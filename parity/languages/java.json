@@ -23,6 +23,7 @@
       {"file": "module-info.java", "why": "names the public packages"},
       {"file": "io/github/ishankgupta95/panchang/internal/jsnum/*.java", "why": "JavaScript number semantics that Java spells differently, and the shortest decimal of a double"},
       {"file": "io/github/ishankgupta95/panchang/internal/json/*.java", "why": "`JSON.parse` and `JSON.stringify`; the JDK has neither"},
+      {"file": "io/github/ishankgupta95/panchang/internal/astronomy/Ephemeris.java", "why": "the caches TypeScript keeps in modules, for a session to own"},
       {"file": "io/github/ishankgupta95/panchang/internal/utils/Zones.java", "why": "what `Intl` knows of a named time zone, for a session to own"},
       {"file": "io/github/ishankgupta95/panchang/internal/types/Unlocalized.java", "why": "`Unlocalized<T>` and `UtcWindow` of `types/elements.ts`: Java has no `Omit`, and they are not public"},
       {"file": "io/github/ishankgupta95/panchang/types/OmittedWhenNull.java", "why": "marks a component that is `undefined` rather than `null` in TypeScript"},
@@ -34,26 +35,6 @@
       {"file": "types/index.ts", "why": "the same, for the types tree"}
     ],
     "toPort": [
-      "astronomy/ayanamsa.ts",
-      "astronomy/cache.ts",
-      "astronomy/deltaT.ts",
-      "astronomy/eclipse.ts",
-      "astronomy/eclipseGeometry.ts",
-      "astronomy/elp.ts",
-      "astronomy/frame.ts",
-      "astronomy/horizon.ts",
-      "astronomy/lunation.ts",
-      "astronomy/moon.ts",
-      "astronomy/moonPhase.ts",
-      "astronomy/moonrise.ts",
-      "astronomy/newMoon.ts",
-      "astronomy/planet.ts",
-      "astronomy/riseSet.ts",
-      "astronomy/riseSetCache.ts",
-      "astronomy/sun.ts",
-      "astronomy/sunrise.ts",
-      "astronomy/topocentric.ts",
-      "astronomy/vsop87.ts",
       "calendar/*.ts",
       "core/anandadiYoga.ts",
       "core/bhadra.ts",
@@ -119,7 +100,10 @@
   },
   "symbols": {
     "noCounterpart": [
-      {"symbol": "types/errors.ts:PanchangError", "why": "it is `PanchangException`: in Java an `Error` is what a program does not catch"}
+      {"symbol": "types/errors.ts:PanchangError", "why": "it is `PanchangException`: in Java an `Error` is what a program does not catch"},
+      {"symbol": "astronomy/riseSet.ts:clearRiseSetTracks", "why": "the caches belong to a session, so a new `Ephemeris` is a cleared one"},
+      {"symbol": "astronomy/riseSetCache.ts:clearRiseSetEventCache", "why": "the same"},
+      {"symbol": "astronomy/moonPhase.ts:getMoonPhasesInRange", "why": "the deprecated name of `computeMoonPhasesInRange`"}
     ]
   }
 }

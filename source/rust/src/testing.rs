@@ -1,7 +1,11 @@
 //! What the tests and the parity programs share. Not compiled into the published library.
 
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::Mutex;
 
+use crate::astronomy::ephemeris::Ephemeris;
 use crate::jsnum;
 use crate::json::Json;
 
@@ -85,6 +89,128 @@ impl Iterator for Uniform {
 
     fn next(&mut self) -> Option<f64> {
         Some((f64::from(self.draw()) / 4294967296.0 * 2.0 - 1.0) * self.range)
+    }
+}
+
+/// `unit01` of `parity/goldens.src.ts`, scaled to whole milliseconds from `low` to `high`.
+pub fn instants(seed: u32, samples: usize, low: f64, high: f64) -> Vec<f64> {
+    let mut draws = Uniform::new(seed, 1.0);
+    (0..samples)
+        .map(|_| (low + f64::from(draws.draw()) / 4294967296.0 * (high - low)).floor())
+        .collect()
+}
+
+type Vector = Box<dyn Fn(&Ephemeris, f64) -> [f64; 3] + Send + Sync>;
+
+/// Functions by the names a golden has for them. One that gives a vector stands for three names.
+#[derive(Default)]
+pub struct Accessors(Vec<(Vec<String>, Vector)>);
+
+impl Accessors {
+    pub fn add(
+        &mut self,
+        name: impl Into<String>,
+        f: impl Fn(&Ephemeris, f64) -> f64 + Send + Sync + 'static,
+    ) {
+        self.0.push((
+            vec![name.into()],
+            Box::new(move |ephemeris, x| [f(ephemeris, x), 0.0, 0.0]),
+        ));
+    }
+
+    pub fn add_vector(
+        &mut self,
+        name: &str,
+        parts: [&str; 3],
+        f: impl Fn(&Ephemeris, f64) -> [f64; 3] + Send + Sync + 'static,
+    ) {
+        let names = parts.map(|part| format!("{name}:{part}")).to_vec();
+        self.0.push((names, Box::new(f)));
+    }
+
+    /// Every digest of the golden over `inputs` and every value of `cases` over `case_inputs`, to the
+    /// bit, and no name on one side only.
+    pub fn check(&self, golden: &Json, inputs: &[f64], cases: &Json, case_inputs: &[f64]) {
+        assert_eq!(inputs.len() as f64, golden.get("samples").num());
+        let digests = golden.get("digests");
+        let mut ours: Vec<&String> = self.0.iter().flat_map(|(names, _)| names).collect();
+        let mut theirs: Vec<&String> = digests.entries().iter().map(|(name, _)| name).collect();
+        ours.sort();
+        theirs.sort();
+        assert_eq!(ours, theirs);
+        for_each_in_parallel(&self.0, |(names, f)| {
+            let ephemeris = Ephemeris::new();
+            let mut sums = [Digest::new(), Digest::new(), Digest::new()];
+            for &x in inputs {
+                let values = f(&ephemeris, x);
+                for (sum, value) in sums.iter_mut().zip(values).take(names.len()) {
+                    sum.push(value);
+                }
+            }
+            for ((i, name), sum) in names.iter().enumerate().zip(sums) {
+                let values = cases.get(name).items();
+                assert_eq!(values.len(), case_inputs.len());
+                for (&x, value) in case_inputs.iter().zip(values) {
+                    let got = f(&ephemeris, x)[i];
+                    assert_eq!(got.to_bits(), value.num().to_bits(), "{name}({x}) is {got}");
+                }
+                assert_eq!(sum.hex(), digests.get(name).str(), "{name}");
+            }
+        });
+    }
+}
+
+/// On as many threads as there are processors. A panic in one ends the test.
+pub fn for_each_in_parallel<T: Sync>(items: &[T], f: impl Fn(&T) + Sync) {
+    let next = AtomicUsize::new(0);
+    let threads = std::thread::available_parallelism().map_or(1, |n| n.get());
+    std::thread::scope(|scope| {
+        for _ in 0..threads.min(items.len()) {
+            scope.spawn(|| {
+                while let Some(item) = items.get(next.fetch_add(1, Ordering::Relaxed)) {
+                    f(item);
+                }
+            });
+        }
+    });
+}
+
+/// How far results are from a published source, by what is compared.
+#[derive(Default)]
+pub struct Errors(BTreeMap<&'static str, Vec<f64>>);
+
+impl Errors {
+    /// `f` over every row, in parallel. What it gives [`Errors::add`] is put together in the end.
+    pub fn over<T: Sync>(rows: &[T], f: impl Fn(&T, &mut Errors) + Sync) -> Errors {
+        let all = Mutex::new(Errors::default());
+        for_each_in_parallel(rows, |row| {
+            let mut errors = Errors::default();
+            f(row, &mut errors);
+            let mut all = all.lock().unwrap();
+            for (name, values) in errors.0 {
+                all.0.entry(name).or_default().extend(values);
+            }
+        });
+        all.into_inner().unwrap()
+    }
+
+    pub fn add(&mut self, name: &'static str, error: f64) {
+        self.0.entry(name).or_default().push(error);
+    }
+
+    pub fn count(&self, name: &str) -> usize {
+        self.0.get(name).map_or(0, Vec::len)
+    }
+
+    pub fn mean(&self, name: &str) -> f64 {
+        self.0[name].iter().sum::<f64>() / self.count(name) as f64
+    }
+
+    /// Fails on an error of `bound` or more, and on NaN.
+    pub fn check(&self, name: &str, bound: f64) {
+        for error in &self.0[name] {
+            assert!(error.abs() < bound, "{name}: {error}, the bound is {bound}");
+        }
     }
 }
 

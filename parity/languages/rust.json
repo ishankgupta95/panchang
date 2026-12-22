@@ -20,6 +20,7 @@
       {"file": "types/js_date.rs", "why": "an instant with the behaviour of JavaScript's `Date`"},
       {"file": "types/timezone.rs", "why": "`number | string`, which Rust spells as an enum"},
       {"file": "types/unlocalized.rs", "why": "`Unlocalized<T>` and `UtcWindow` of `types/elements.ts`: Rust has no `Omit`, and they are not public"},
+      {"file": "astronomy/ephemeris.rs", "why": "the caches TypeScript keeps in modules, for a session to own"},
       {"file": "utils/zones.rs", "why": "what `Intl` knows of a named time zone, for a session to own; the standard library has no zones"},
       {"file": "utils/tzif.rs", "why": "the reader of the system's time zone files, for `utils/zones.rs`"},
       {"file": "testing.rs", "why": "reads the shared `testdata/` tree, for the tests and the parity programs"}
@@ -29,26 +30,6 @@
       {"file": "types/index.ts", "why": "the same, for the types tree"}
     ],
     "toPort": [
-      "astronomy/ayanamsa.ts",
-      "astronomy/cache.ts",
-      "astronomy/deltaT.ts",
-      "astronomy/eclipse.ts",
-      "astronomy/eclipseGeometry.ts",
-      "astronomy/elp.ts",
-      "astronomy/frame.ts",
-      "astronomy/horizon.ts",
-      "astronomy/lunation.ts",
-      "astronomy/moon.ts",
-      "astronomy/moonPhase.ts",
-      "astronomy/moonrise.ts",
-      "astronomy/newMoon.ts",
-      "astronomy/planet.ts",
-      "astronomy/riseSet.ts",
-      "astronomy/riseSetCache.ts",
-      "astronomy/sun.ts",
-      "astronomy/sunrise.ts",
-      "astronomy/topocentric.ts",
-      "astronomy/vsop87.ts",
       "calendar/*.ts",
       "core/anandadiYoga.ts",
       "core/bhadra.ts",
@@ -113,6 +94,10 @@
     ]
   },
   "symbols": {
-    "noCounterpart": []
+    "noCounterpart": [
+      {"symbol": "astronomy/riseSet.ts:clearRiseSetTracks", "why": "the caches belong to a session, so a new `Ephemeris` is a cleared one"},
+      {"symbol": "astronomy/riseSetCache.ts:clearRiseSetEventCache", "why": "the same"},
+      {"symbol": "astronomy/moonPhase.ts:getMoonPhasesInRange", "why": "the deprecated name of `computeMoonPhasesInRange`"}
+    ]
   }
 }

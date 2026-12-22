@@ -146,7 +146,7 @@ The generator stops on an export or an exported type that `spec.ts` does not lis
 
 ### 2.2 Goldens: `bash ci/goldens.sh`, and why it is not in CI
 
-`parity/goldens.sh` regenerates all **38** `testdata/goldens/**/*-golden.json` from
+`parity/goldens.sh` regenerates all **39** `testdata/goldens/**/*-golden.json` from
 the *TypeScript* tree. Rerunning it must be a no-op; this asserts that by
 checksum, so it works on a tree where `go/` is not yet tracked by git.
 
@@ -418,8 +418,8 @@ The individual pieces, when a single one is what you want:
 ```bash
 bash ci/hygiene.sh                                          # 1 s
 bash ci/tree.sh                                             # under 1 s
-bash ci/rust.sh                                             # 5 s
-bash ci/java.sh                                             # 3 s, needs Maven and a JDK, 17 or later
+bash ci/rust.sh                                             # 10 s
+bash ci/java.sh                                             # 13 s, needs Maven and a JDK, 17 or later
 bash ci/timezones.sh                                        # 16 s, after ci/java.sh
 bash ci/goldens.sh                                          # 149 s, pinning host only
 node --test parity/gate.test.mjs                            # 0.6 s

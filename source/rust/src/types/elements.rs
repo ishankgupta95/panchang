@@ -513,6 +513,28 @@ json_object!(FestivalInfo {
 });
 
 string_enum! {
+    /// The four principal lunar phases: precise instants, not the ~24 h tithi windows.
+    pub enum MoonPhaseName {
+        New = "new",
+        FirstQuarter = "first_quarter",
+        Full = "full",
+        LastQuarter = "last_quarter",
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct MoonPhaseEvent {
+    pub phase: MoonPhaseName,
+    /// UTC instant; only the calendar date it lands on is local.
+    pub time: JsDate,
+}
+
+json_object!(MoonPhaseEvent {
+    "phase": phase,
+    "time": time,
+});
+
+string_enum! {
     pub enum EclipseKind {
         Solar = "solar",
         Lunar = "lunar",

@@ -11,6 +11,11 @@ public record Golden(Object value) {
         return new Golden(Json.parse(TestData.read("goldens/" + path)));
     }
 
+    /** A file under {@code testdata/reference/}, which has the published values. */
+    public static Golden reference(String name) {
+        return new Golden(Json.parse(TestData.read("reference/" + name + ".json")));
+    }
+
     public Golden get(String key) {
         Map<?, ?> map = (Map<?, ?>) value;
         if (!map.containsKey(key)) {
@@ -43,6 +48,11 @@ public record Golden(Object value) {
 
     public List<Golden> items() {
         return ((List<?>) value).stream().map(Golden::new).toList();
+    }
+
+    /** A list of numbers. */
+    public double[] nums() {
+        return ((List<?>) value).stream().mapToDouble(Double.class::cast).toArray();
     }
 
     public List<String> keys() {

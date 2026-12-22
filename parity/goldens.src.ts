@@ -130,6 +130,7 @@ import { computeDignity, type Dignity } from '../source/ts/src/jyotish/dignity';
 import { computeAspects } from '../source/ts/src/jyotish/aspects';
 import { GRAHA_ABBR, computePlanetaryPositions } from '../source/ts/src/jyotish/planets';
 import * as ownMath from '../source/ts/src/utils/math';
+import { astronomyEdgesGolden } from './astronomyEdges.src';
 import { edgesGolden } from './edges.src';
 import { javascriptGolden } from './javascript.src';
 import { timezoneGolden } from './timezones.src';
@@ -1736,9 +1737,9 @@ function writeJsDateGolden(): void {
 }
 
 function writeTimezoneAndEdgesGoldens(): void {
-  const write = (name: string, source: string, claim: string, content: object): void => {
+  const write = (name: string, source: string, claim: string, content: object, directory = 'utils'): void => {
     const _meta = { generator: 'parity/goldens.src.ts (bash parity/goldens.sh)', source, claim };
-    writeFileSync(join(REPO, 'testdata', 'goldens', 'utils', name), `${JSON.stringify({ _meta, ...content }, null, 1)}\n`);
+    writeFileSync(join(REPO, 'testdata', 'goldens', directory, name), `${JSON.stringify({ _meta, ...content }, null, 1)}\n`);
     process.stderr.write(`wrote ${name}\n`);
   };
   write('timezone-golden.json', `src/utils/timezone.ts, on the ${process.versions['tz']} zone data in Node`,
@@ -1746,6 +1747,9 @@ function writeTimezoneAndEdgesGoldens(): void {
     timezoneGolden(REPO));
   write('edges-golden.json', 'src/utils/angle.ts, validation.ts, slots.ts and search.ts',
     'Angles are the same bits, and bad input is refused with the same code and text.', edgesGolden(uniform));
+  write('edges-golden.json', 'src/astronomy/{topocentric,sun,moon,sunrise,moonrise,lunation,newMoon,moonPhase,eclipse}.ts',
+    'Bad input is refused with the same code and text, and what the searches find in their corners is the same.',
+    astronomyEdgesGolden(), 'astronomy');
 }
 
 function writeJavascriptGolden(): void {
