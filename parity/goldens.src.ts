@@ -130,6 +130,7 @@ import { computeDignity, type Dignity } from '../source/ts/src/jyotish/dignity';
 import { computeAspects } from '../source/ts/src/jyotish/aspects';
 import { GRAHA_ABBR, computePlanetaryPositions } from '../source/ts/src/jyotish/planets';
 import * as ownMath from '../source/ts/src/utils/math';
+import { javascriptGolden } from './javascript.src';
 import {
   computeLagna, computeHoraLagna, computeGhatiLagna, computeBhavaLagna,
   computeSripatiLagna, findSunriseBefore, _findSunriseBeforeForTest,
@@ -1729,6 +1730,15 @@ function writeJsDateGolden(): void {
   process.stderr.write(
     `wrote jsdate-golden.json (${instants.length} instants, ${file.dateUtc.length} Date.UTC cases)\n`,
   );
+}
+
+function writeJavascriptGolden(): void {
+  writeFileSync(
+    join(REPO, 'testdata', 'goldens', 'utils', 'javascript-golden.json'),
+    JSON.stringify(javascriptGolden(), null, 2) + '\n',
+    'utf8',
+  );
+  process.stderr.write('wrote javascript-golden.json\n');
 }
 
 const CAL_LANGS: Language[] = ['en', 'hi'];
@@ -5876,6 +5886,7 @@ function main(): void {
   writeUtilsGolden();
   writeElementsGolden();
   writeJsDateGolden();
+  writeJavascriptGolden();
   writeCalendarGolden();
   writeSlotsGolden();
   writeWindowsGolden();

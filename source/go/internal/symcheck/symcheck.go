@@ -35,6 +35,7 @@ type Entry struct {
 }
 
 type Report struct {
+	Mapping treecheck.Mapping
 	Checked int
 	Matched int
 
@@ -55,20 +56,21 @@ func (r *Report) OK() bool { return len(r.Problems()) == 0 }
 
 func (r *Report) Problems() []string {
 	var out []string
+	file, lang := r.Mapping.File, r.Mapping.Language
 	for _, s := range r.Missing {
 		out = append(out, fmt.Sprintf(
-			"%s:%d exports %s and the mirrored Go package declares nothing matching it. Port it, or add `%s:%s` to symbols.noCounterpart in "+treecheck.MappingFile+" with its reason",
-			s.File, s.Line, s.Name, strings.TrimPrefix(s.File, tsRoot), s.Name))
+			"%s:%d exports %s and the mirrored %s declares nothing matching it. Port it, or add `%s:%s` to symbols.noCounterpart in %s with its reason",
+			s.File, s.Line, s.Name, lang, strings.TrimPrefix(s.File, tsRoot), s.Name, file))
 	}
 	for _, e := range r.Unused {
 		out = append(out, fmt.Sprintf(
-			treecheck.MappingFile+" exempts `%s:%s`, which matches no exported TypeScript value symbol. Delete the entry",
-			e.FilePattern, e.NamePattern))
+			"%s exempts `%s:%s`, which matches no exported TypeScript value symbol. Delete the entry",
+			file, e.FilePattern, e.NamePattern))
 	}
 	for _, s := range r.Shadowed {
 		out = append(out, fmt.Sprintf(
-			treecheck.MappingFile+" exempts `%s:%s` as having no counterpart, but %s from %s has one. Delete the entry",
-			s.Entry.FilePattern, s.Entry.NamePattern, s.Sym.Name, s.Sym.File))
+			"%s exempts `%s:%s` as having no counterpart, but %s from %s has one. Delete the entry",
+			file, s.Entry.FilePattern, s.Entry.NamePattern, s.Sym.Name, s.Sym.File))
 	}
 	return out
 }
@@ -201,13 +203,54 @@ func GoDeclNames(dir string) (map[string]bool, error) {
 	return names, nil
 }
 
+// declPatterns find what a file outside Go declares. A regular expression is enough, because the
+// formatter or the format test of each port fixes where a declaration starts.
+var declPatterns = map[string][]*regexp.Regexp{
+	".rs": {regexp.MustCompile(`(?m)^(?:pub(?:\([a-z]+\))? )?(?:const |unsafe |extern )*(?:fn|const|static|struct|enum|trait|type) ([A-Za-z0-9_]+)`)},
+	".java": {
+		regexp.MustCompile(`(?m)^(?:    )?(?:[a-z]+ )*(?:class|interface|enum|record) ([A-Za-z0-9_]+)`),
+		// A method or a field: modifiers, a type, a name.
+		regexp.MustCompile(`(?m)^    (?:(?:public|protected|private|static|final|abstract|synchronized) )*[A-Za-z][A-Za-z0-9_.<>\[\], ]* ([A-Za-z0-9_]+)(?:\(| =|;)`),
+	},
+}
+
+// PortDeclNames returns the names one Rust or Java file declares at its top level, tests left out.
+func PortDeclNames(file string) (map[string]bool, error) {
+	patterns := declPatterns[path.Ext(file)]
+	if patterns == nil {
+		return nil, fmt.Errorf("symcheck: no declaration patterns for %s", file)
+	}
+	src, err := os.ReadFile(file)
+	if err != nil {
+		return nil, err
+	}
+	text := reBlockComment.ReplaceAllString(string(src), "")
+	text, _, _ = strings.Cut(text, "\n#[cfg(test)]\nmod tests")
+	names := map[string]bool{}
+	for _, re := range patterns {
+		for _, m := range re.FindAllStringSubmatch(text, -1) {
+			names[Normalize(m[1])] = true
+		}
+	}
+	return names, nil
+}
+
+// scopeOf is where a file's symbols may be declared: anywhere in its package in Go, and in the
+// file itself in the other ports.
+func scopeOf(m treecheck.Mapping, portFile string) string {
+	if m.Extension == ".go" {
+		return path.Dir(portFile)
+	}
+	return portFile
+}
+
 // Entries splits each "file:symbol" exemption at its last colon.
 func Entries(in []treecheck.Entry) ([]Entry, error) {
-	var out []Entry
+	out := []Entry{}
 	for _, e := range in {
 		colon := strings.LastIndex(e.Pattern, ":")
 		if colon <= 0 || colon == len(e.Pattern)-1 {
-			return nil, fmt.Errorf("symcheck: %s: %q is not `file:symbol`", treecheck.MappingFile, e.Pattern)
+			return nil, fmt.Errorf("symcheck: %q is not `file:symbol`", e.Pattern)
 		}
 		out = append(out, Entry{FilePattern: e.Pattern[:colon], NamePattern: e.Pattern[colon+1:], Reason: e.Reason})
 	}
@@ -231,18 +274,18 @@ func Scan(syms []TSSymbol, declsFor map[string]map[string]bool, m treecheck.Mapp
 	if len(syms) == 0 {
 		return nil, errors.New("symcheck: no TypeScript value symbols in the census (extraction found nothing, so every check below would pass vacuously)")
 	}
-	if len(allow) == 0 {
-		return nil, errors.New("symcheck: no exemptions (" + treecheck.MappingFile + " was not read)")
+	// A port may have none yet, and then the list is there and empty.
+	if allow == nil {
+		return nil, errors.New("symcheck: no exemptions (" + m.File + " was not read)")
 	}
-	r := &Report{}
+	r := &Report{Mapping: m}
 	used := make([]bool, len(allow))
 	for _, s := range syms {
-		goFile, err := m.PathFor(s.File)
+		portFile, err := m.PathFor(s.File)
 		if err != nil {
 			continue
 		}
-		pkgDir := path.Dir(goFile)
-		decls := declsFor[pkgDir]
+		decls := declsFor[scopeOf(m, portFile)]
 		if decls == nil {
 			continue
 		}
@@ -291,13 +334,15 @@ func Scan(syms []TSSymbol, declsFor map[string]map[string]bool, m treecheck.Mapp
 	return r, nil
 }
 
-func CheckRepo(root string) (*Report, error) {
-	m, err := treecheck.LoadMapping(root)
+// CheckRepo compares the symbols of every TypeScript file that has a counterpart in the port a
+// mapping file describes.
+func CheckRepo(root, file string) (*Report, error) {
+	m, err := treecheck.LoadMapping(root, file)
 	if err != nil {
 		return nil, err
 	}
 	var syms []TSSymbol
-	pkgDirs := map[string]bool{}
+	scopes := map[string]bool{}
 	err = filepath.WalkDir(filepath.Join(root, "source", "ts", "src"), func(p string, d os.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
 			return err
@@ -310,11 +355,11 @@ func CheckRepo(root string) (*Report, error) {
 			return rerr
 		}
 		rel = filepath.ToSlash(rel)
-		goFile, perr := m.PathFor(rel)
+		portFile, perr := m.PathFor(rel)
 		if perr != nil {
 			return nil
 		}
-		if _, serr := os.Stat(filepath.Join(root, filepath.FromSlash(goFile))); serr != nil {
+		if _, serr := os.Stat(filepath.Join(root, filepath.FromSlash(portFile))); serr != nil {
 			return nil
 		}
 		src, rerr2 := os.ReadFile(p)
@@ -322,19 +367,23 @@ func CheckRepo(root string) (*Report, error) {
 			return rerr2
 		}
 		syms = append(syms, ExtractTSFile(rel, src)...)
-		pkgDirs[path.Dir(goFile)] = true
+		scopes[scopeOf(m, portFile)] = true
 		return nil
 	})
 	if err != nil {
 		return nil, err
 	}
 	declsFor := map[string]map[string]bool{}
-	for dir := range pkgDirs {
-		names, derr := GoDeclNames(filepath.Join(root, filepath.FromSlash(dir)))
+	declNames := PortDeclNames
+	if m.Extension == ".go" {
+		declNames = GoDeclNames
+	}
+	for scope := range scopes {
+		names, derr := declNames(filepath.Join(root, filepath.FromSlash(scope)))
 		if derr != nil {
 			return nil, derr
 		}
-		declsFor[dir] = names
+		declsFor[scope] = names
 	}
 	allow, err := Entries(m.SymbolsOnlyInTS)
 	if err != nil {

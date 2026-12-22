@@ -1,0 +1,26 @@
+[workspace]
+members = ["parity"]
+
+[package]
+name = "panchang"
+version = "5.5.0"
+edition = "2021"
+# The compiler Ubuntu 24.04 LTS ships. Clippy flags a library call newer than this.
+rust-version = "1.75"
+description = "Hindu calendar (panchang) and Jyotish engine with its own ephemeris. No runtime dependencies."
+license = "MIT"
+repository = "https://github.com/ishankgupta95/panchang"
+readme = "README.md"
+# Off until the port is complete.
+publish = false
+
+[features]
+# Opens the private modules to the parity programs. Not part of the public API.
+internals = []
+
+# The digest tests take millions of samples.
+[profile.test]
+opt-level = 2
+
+[lints.rust]
+unsafe_code = "forbid"

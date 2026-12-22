@@ -154,8 +154,10 @@ given values from any almanac.
 
 ### `goldens/`
 
-Thirty-four files, one directory per Go package, holding the TypeScript's own
-answers to a fixed set of questions. Regenerate with
+Thirty-six files, one directory per Go package, holding the TypeScript's own
+answers to a fixed set of questions. Two hold the language's answers instead:
+`types/jsdate-golden.json`, and `utils/javascript-golden.json` for numbers as text,
+rounding and `JSON.stringify`. Regenerate with
 
 ```bash
 bash ci/goldens.sh

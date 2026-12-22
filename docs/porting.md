@@ -2,8 +2,8 @@
 
 Each language lives under `source/<language>/`. The TypeScript in `source/ts/` is canonical: a port
 is right when it gives the same bytes, not when it gives a better approximation. Part 1 holds for
-every language. Part 2 is about Go. A new language gets a part of its own, for what is peculiar to
-it.
+every language. Part 2 is about Go, Part 3 about Rust and Part 4 about Java: what is peculiar to
+each.
 
 [`docs/ci.md`](ci.md) says which check runs where, and [`docs/parity.md`](parity.md) what the
 parity document holds.
@@ -52,20 +52,26 @@ same change that adds the file.
 
 | key | what it holds |
 |---|---|
+| `stages` | the parity stages the port has reached |
 | `dump`, `api` | the commands that write the parity document and the public API results to stdout |
+| `build` | optional: a command that runs once before them |
+| `files.basename` | how a file name changes: `lowercase` in Go, `snake` in Rust, `pascal` in Java |
 | `files.directories` | where each TypeScript directory goes; the first match wins |
+| `files.renamed` | single files that go by another name than the rule gives |
+| `files.toPort` | TypeScript files that still have no counterpart. Empty once `full` is reached |
 | `files.noTypeScript` | files of the port with no TypeScript counterpart |
 | `files.noCounterpart` | TypeScript files the port does not have |
 | `symbols.noCounterpart` | exported TypeScript names the port does not have |
 
 An entry that matches nothing fails the check, so a reason cannot outlive its file. Interfaces and
-type aliases are not checked by name.
+type aliases are not checked by name. In Go a name may be declared anywhere in the package; in Rust
+and Java it has to be in the file itself.
 
 ## Data tables
 
 Do not type a table again. `bash generate/tables/tables.sh` writes them for Rust and Java, one file
-for each TypeScript file, and `bash ci/tables.sh` checks them. Until those projects exist the files
-wait in `generate/tables/rust/` and `generate/tables/java/`. Go's were typed by hand, before there
+for each TypeScript file and right among the hand-written ones, and `bash ci/tables.sh` checks them.
+A file it wrote says so in its first line, and it replaces no file without that line. Go's were typed by hand, before there
 was a generator, and its series files have one of their own in `internal/gen`.
 
 | the TypeScript has | Rust | Java |
@@ -106,8 +112,9 @@ the same input: the cause is sometimes a behaviour of the library that both lang
 1. Write `parity/languages/<language>.json`.
 2. Port `utils/math` and `astronomy/` first, then follow `types, utils, i18n, astronomy, core,
    {jyotish, calendar, muhurta}`.
-3. Write the dump. `parity/dump.src.ts` defines the document; stage `g2` leaves out the festivals
-   and stage `g3` adds the charts, so each can pass before the next part exists.
+3. Write the dump. `parity/dump.src.ts` defines the document. Stage `meta` is its header alone and
+   needs only the numbers, the text and the JSON writer; `g2` leaves out the festivals and `g3` adds
+   the charts, so each can pass before the next part exists. Add a stage to `stages` once it passes.
 4. Write the replay of the public API. The argument forms are described in `parity/api.src.ts`.
 5. Add the language to `parity/bands.json` with the pins the gate prints. Do not copy another
    language's pins.
@@ -807,3 +814,33 @@ can be compared byte for byte.
 The point of the ones that *are* exact is **attribution**: when the G2-G4 dump
 diff shows something off, the answer should be "that is a real bug", not "that
 might be accumulated rounding".
+
+# Part 3: Rust
+
+- **The platform's math is banned by clippy**, in `source/rust/clippy.toml`: `sin`, `powi`,
+  `mul_add`, `round` and the rest. `sqrt`, `floor`, `abs` and `%` are exact and allowed. Rust never
+  fuses `a * b + c` on its own.
+- **`{}` is not `String(x)`.** It never writes an exponent. And when two shortest texts are equally
+  close to the double, Rust takes the upper one and JavaScript the even one: 2072852477396497.25 is
+  `2072852477396497.3` in Rust and `...497.2` in JavaScript. That is 49 of 200,000 random doubles.
+  Use `jsnum::to_text`.
+- **`{:.2}` is not `toFixed(2)`**: it rounds an exact tie to even. Use `jsnum::to_fixed`.
+- **`t as i64` never fails**: NaN becomes 0, which is a valid instant. Use `jsnum::time_clip`.
+- A Rust string cannot hold half of a surrogate pair, so the JSON reader refuses one.
+- Everything is private. The feature `internals` opens the modules to the programs in
+  `source/rust/parity`, which is a crate of its own and never published.
+
+# Part 4: Java
+
+- **The platform's math is banned by a test**, `BannedCallsTest`, which reads the compiled classes:
+  all of `StrictMath`, and of `Math` everything but `sqrt`, `floor`, `abs` and a few others that are
+  exact. Java never fuses `a * b + c` on its own.
+- **`Double.toString` is not `String(x)`**, and before JDK 19 it is not even the shortest text. The
+  same goes for `"" + x`, `String.valueOf(x)`, `append(x)` and `BigDecimal.valueOf(x)`; the test
+  refuses them all. Use `JsNum.toText`, which works the digits out itself.
+- **`Math.round` returns a `long`**, so it has no -0. Use `JsNum.round`.
+- **`(long) t` never fails**: NaN becomes 0. Use `JsNum.timeClip`.
+- `utils/math.ts` is `OwnMath`, because a class named `Math` would hide `java.lang.Math`.
+- Code that is not public sits under `internal`, and `module-info.java` exports the public packages.
+  The parity programs are among the tests, so they are not in the jar.
+- There is no formatter without a download, so `SourceFormatTest` holds the few rules that matter.

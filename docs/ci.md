@@ -12,16 +12,18 @@ its Go counterpart and nothing would have said so.** That is not hypothetical:
 the `MasaSystem` / `GetBounds` drift was found by hand, because no gate could see
 it.
 
-Eight pieces, in the order they should run and roughly in order of what they
+Ten pieces, in the order they should run and roughly in order of what they
 cost:
 
 | | what it answers | where | runs |
 |---|---|---|---|
 | **hygiene** | did a rule that regresses silently regress? em/en dashes, absolute developer paths, links to documents that do not ship, the vendor name. First step of the `typescript` job, since it needs no toolchain and takes a second | `hygiene.sh` | every PR |
-| **tree correspondence** | did a `source/ts/src/` file arrive without a Go counterpart, or a Go file without a justification? | `tree.sh` → `internal/cmd/treecheck` → `internal/treecheck` | every PR, as `TestTreeCorrespondence` inside `go test` |
-| **parity** | does each port still agree with the TypeScript, leaf for leaf, inside the parity bands? | `parity.sh` → `parity/run.mjs` → `parity/gate.mjs` + `parity/tables-gate.mjs` over `parity/bands.json` | every PR, stage `full` |
+| **tree correspondence** | did a `source/ts/src/` file or an exported name arrive without a counterpart in a port, or a port's file without a justification? | `tree.sh` → `internal/cmd/treecheck` → `internal/treecheck` and `internal/symcheck` | every PR, as `TestTreeCorrespondence` inside `go test` |
+| **parity** | does each port still agree with the TypeScript, leaf for leaf, inside the parity bands? | `parity.sh` → `parity/run.mjs` → `parity/gate.mjs` + `parity/tables-gate.mjs` over `parity/bands.json` | every PR, stages `meta` and `full` |
 | **public API** | does every public function pass its arguments and options on? | `parity.sh api` → `parity/api-gate.mjs` over `testdata/goldens/api/` | every PR, and as `TestPublicAPIGolden` inside `go test` |
 | **data tables** | are the Rust and Java data tables still what the generator writes, and do they read back as the TypeScript's values? | `tables.sh` → `generate/tables/tables.sh`, then `rustc` and `javac` | every PR, in the `parity` job |
+| **Rust** | is it formatted, free of lints and of the platform's math, and does it give the goldens? | `rust.sh` | every PR, there also on Rust 1.75 |
+| **Java** | the same | `java.sh` | every PR, there on JDK 17 |
 | **goldens** | did `source/ts/src/` behaviour move without the pinned answers moving with it? | `goldens.sh` → `parity/goldens.sh` | **release only**, §2.2 |
 | **generators** | does each language's generated coefficient series still match the generator that writes it? | `GEN_FULL=1 go test ./internal/gen/` and `generate/notes/ephemeris-generate.sh` | **release only** |
 | **festival years** | does each once-a-year festival fall exactly once a year from 1900 to 2100, in six cities? The ordinary suites run the same test on 14 sampled years | `FESTIVALS_FULL=1 go test ./internal/calendar/ -run TestOnceAYearFestivalsFallOnce` | **release only** |
@@ -47,13 +49,15 @@ third item, release lockstep.
 
 ## 1. The workflow, and where it lives
 
-One file, `.github/workflows/ci.yml`, with three gate jobs and nothing else:
+One file, `.github/workflows/ci.yml`, with five gate jobs and nothing else:
 
 | job | what it gates | roughly |
 |---|---|---|
 | `typescript` | hygiene, then the npm package: typecheck, lint, the suite, the Hermes syntax check, and that `dist/` packs | 7 min |
 | `go` | the Go module: gofmt, vet, the full suite, and `-race` on the three packages that start goroutines | 6 min |
 | `parity` | the two implementations agreeing, leaf for leaf, inside the bands, and the Rust and Java data tables | 5 min |
+| `rust` | the Rust crate: `ci/rust.sh`, then a build and the tests on the oldest Rust it supports | 1 min, not measured yet |
+| `java` | the Java library: `ci/java.sh` on JDK 17 | 1 min, not measured yet |
 
 They run concurrently, so a pull request settles in about seven minutes.
 
@@ -65,7 +69,7 @@ uses, it is gone. Nothing in CI writes, publishes, tags or pushes.
 
 **Why one file and not four.** Concurrency groups and `needs:` are both scoped to a workflow, so
 four files could not share either. The split was made on the reasoning that a red check should
-name its own cause; three well-named jobs do that just as well, and one file does not raise the
+name its own cause; well-named jobs do that just as well, and one file does not raise the
 question of which lane a check is in.
 
 Every script the workflow calls lives in `ci/` and is runnable by hand, which is
@@ -73,7 +77,7 @@ deliberate: the workflow is a thin shim over scripts that can be debugged locall
 rather than logic that only exists inside a YAML file nobody can run.
 
 **Required status checks are the job names**, not the workflow or the file: they
-are now `typescript`, `go` and `parity`. Branch protection has to be updated by
+are now `typescript`, `go`, `rust`, `java` and `parity`. Branch protection has to be updated by
 hand when these change, or every pull request waits forever on checks that no
 longer run.
 
@@ -98,16 +102,19 @@ raises it, so the whole workflow can only read the repository.
 
 ### 2.1 Tree correspondence: `bash ci/tree.sh`
 
-The highest-value piece here, and the cheapest: **50 ms**.
+The highest-value piece here, and the cheapest: under a second.
 
 `source/ts/src/a/b/cName.ts` must have `source/go/internal/a/b/cname.go` (`source/ts/src/types/*.ts`
 maps to the public `source/go/types/*.go` instead), and vice versa. The
 mapping and the exceptions in both directions are data, in
-`parity/languages/go.json`, with a reason for each. Four conditions fail the build:
+`parity/languages/<language>.json`, with a reason for each, and every language there is
+checked. Each exported function and constant of a file that has a counterpart must be
+declared there too. These conditions fail the build:
 
-- a `source/ts/src/` file with no Go counterpart and no entry;
-- a Go file mirroring nothing, with no entry;
+- a `source/ts/src/` file, or an exported name in one, with no counterpart and no entry;
+- a file of the port mirroring nothing, with no entry;
 - an entry matching no file on disk (a justification outliving its file);
+- a file listed under `toPort` that has a counterpart by now;
 - two `source/ts/src/` files whose names differ only in case, which the lowercasing rule
   would send to one Go path.
 
@@ -138,7 +145,7 @@ The generator stops on an export or an exported type that `spec.ts` does not lis
 
 ### 2.2 Goldens: `bash ci/goldens.sh`, and why it is not in CI
 
-`parity/goldens.sh` regenerates all **35** `testdata/goldens/**/*-golden.json` from
+`parity/goldens.sh` regenerates all **36** `testdata/goldens/**/*-golden.json` from
 the *TypeScript* tree. Rerunning it must be a no-op; this asserts that by
 checksum, so it works on a tree where `go/` is not yet tracked by git.
 
@@ -167,8 +174,9 @@ its cause first (`docs/validation-tiers.md`).
 
 One TypeScript dump per stage, compared with the dump of every language asked for;
 then the table byte gate. The languages are the files in `parity/languages/`, and all
-of them run unless `--lang` names one. With no stage named, `g2`, `g3`, `full` and
-`api` all run.
+of them run unless `--lang` names one. With no stage named, `meta`, `g2`, `g3`, `full`
+and `api` all run, each for the languages that have reached it
+([`docs/parity.md`](parity.md)).
 
 Everything about a stage (labels, the environment each side needs, the bands,
 the pins) comes out of **`parity/bands.json`**, which is the only place those
@@ -263,7 +271,7 @@ job's `timeout-minutes: 20` and prints a goroutine dump naming the hung test, wh
 kills the runner with no diagnostic. No explicit `-timeout` is set, because setting one to its own
 default would be noise; revisit if a single package passes roughly 400 s on the runner.
 
-**CI runs `parity.sh full api`, not every stage.** g2's document is contained
+**CI runs `parity.sh meta full api`, not every stage.** g2's document is contained
 in g3's and g3's in full's, full's numeric leaves cover both, and `tables-gate.mjs`
 only runs on `full` anyway, so one stage buys back two thirds of the dump work and
 two of the three 2.5 GB gate passes. `ci/prerelease.sh` still runs them all.
@@ -378,7 +386,7 @@ bash ci/prerelease.sh
 ```
 
 That is also the release gate. The npm suite and its coverage run come first and alone, on purpose.
-The rest measures no time, so it runs side by side in three chains: goldens, Go, parity and tables;
+The rest measures no time, so it runs side by side in three chains: goldens, Rust, Java, Go, parity and tables;
 the Go series generator; the TypeScript series generator. One after the other they took about 15
 minutes on 2026-12-22.
 `source/ts/tests/perf/perf.test.ts` makes ratio assertions and its own docblock
@@ -397,7 +405,9 @@ The individual pieces, when a single one is what you want:
 
 ```bash
 bash ci/hygiene.sh                                          # 1 s
-bash ci/tree.sh                                             # 0.05 s
+bash ci/tree.sh                                             # under 1 s
+bash ci/rust.sh                                             # 5 s
+bash ci/java.sh                                             # 3 s, needs Maven and a JDK, 17 or later
 bash ci/goldens.sh                                          # 149 s, pinning host only
 node --test parity/gate.test.mjs                            # 0.6 s
 bash ci/parity.sh                                           # 20 s, all stages
@@ -405,5 +415,8 @@ bash ci/parity.sh api --lang go                             # 2 s, the public AP
 bash ci/tables.sh                                           # 2 s, needs rustc and a JDK, 17 or later
 npm --prefix source/ts run typecheck                        # covers src, tests, the parity harness and the table generator
 npm --prefix source/ts run test:run                         # 57 s, NOT while the Go race suite runs
-cd source/go && gofmt -l . && go vet ./... && go test ./... -race
+cd source/go && gofmt -l . && go vet ./... && go test ./... -race -count=1
 ```
+
+`-count=1` matters when a file in `testdata/` has changed. Go's test cache only watches files inside
+the module, and `testdata/` is outside it, so a cached run still says ok. CI starts with no cache.

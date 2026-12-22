@@ -260,6 +260,7 @@ var pinMs = types.DateUTC(2026, 7, 23).Ms()
 type parityStage string
 
 const (
+	stageMeta parityStage = "meta"
 	stageG2   parityStage = "g2"
 	stageG3   parityStage = "g3"
 	stageFull parityStage = "full"
@@ -275,10 +276,10 @@ func resolveStage() parityStage {
 		fatal(fmt.Errorf("PARITY_G2=1 and PARITY_STAGE=%s disagree; set one", raw))
 	}
 	switch parityStage(raw) {
-	case stageG2, stageG3, stageFull:
+	case stageMeta, stageG2, stageG3, stageFull:
 		return parityStage(raw)
 	}
-	fatal(fmt.Errorf("PARITY_STAGE must be g2 | g3 | full, got %q", raw))
+	fatal(fmt.Errorf("PARITY_STAGE must be meta | g2 | g3 | full, got %q", raw))
 	return stageG2
 }
 
@@ -381,6 +382,11 @@ func writeMeta(doc *obj) {
 func writeG2Descriptor(m *obj) {
 	g2 := m.obj("g2")
 	switch stage {
+	case stageMeta:
+		g2.put("mode", "PARITY_STAGE=meta: this header alone")
+		g2.put("note",
+			"Nothing else is in the document. It is the first stage of a new port: "+
+				"it needs the numbers, the text and the JSON writer, and no astronomy.")
 	case stageG3:
 		g2.put("mode", "PARITY_STAGE=g3: G2 plus the jyotish chart sections")
 		g2.put("dailySections", []string{"eclipse", "moonTimes", "lunarWindows"})
@@ -1239,6 +1245,18 @@ func main() {
 	start := time.Now()
 	doc := newObj()
 	writeMeta(doc)
+	if stage != stageMeta {
+		writeSections(doc)
+	}
+	doc.end()
+	raw("\n")
+	if err := out.Flush(); err != nil {
+		fatal(err)
+	}
+	fmt.Fprintf(os.Stderr, "dump: %s\n", time.Since(start).Round(time.Millisecond))
+}
+
+func writeSections(doc *obj) {
 	writeDaily(doc)
 	writeInstant(doc)
 	if stage == stageFull {
@@ -1257,10 +1275,4 @@ func main() {
 		writeHelpers(doc)
 		writeTables(doc)
 	}
-	doc.end()
-	raw("\n")
-	if err := out.Flush(); err != nil {
-		fatal(err)
-	}
-	fmt.Fprintf(os.Stderr, "dump: %s\n", time.Since(start).Round(time.Millisecond))
 }

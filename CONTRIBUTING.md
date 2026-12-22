@@ -9,6 +9,7 @@ and the repository has gates that say so.
 ```
 source/ts/     the npm package: package.json, src/, tests/
 source/go/     the Go module. panchang/ is the public API, internal/ the port
+source/rust/   the Rust crate, and source/java/ the Java library: both under way, no public API yet
 generate/      cross-language generators; tables/ writes the Rust and Java data
 testdata/      the data both implementations are held to
 docs/          porting rules, the gates, the release process
@@ -27,7 +28,9 @@ names and order. `internal/treecheck` enforces this in both directions and
 `internal/symcheck` does it at symbol level. Both read their exemptions from
 `parity/languages/go.json`, so add the entry in the same change that adds the
 file. A public function also needs a call in `parity/api.src.ts`: the generator
-and the Go tests fail without one.
+and the Go tests fail without one. Rust and Java follow the same rule with their own
+file names; a file that waits is under `files.toPort` in their file, and leaves that
+list in the change that ports it.
 
 **Never re-pin an expectation to make a test pass.** A fixture, a golden, a
 tolerance or a parity band moves only after the delta has been predicted in
@@ -51,13 +54,14 @@ goldens and the two generator reproductions are pinned to `darwin/arm64` and
 cannot be checked on a runner at all, so this script is the only thing that ever
 sees them. Run it on that host before tagging.
 
-While iterating, the three gates CI actually blocks on:
+While iterating, what CI actually blocks on:
 
 ```bash
 bash ci/hygiene.sh && bash ci/tree.sh
 npm --prefix source/ts run typecheck && npm --prefix source/ts run lint && npm --prefix source/ts run test:run
-cd source/go && gofmt -l . && go vet ./... && go test ./... && cd ..
-bash ci/parity.sh full
+cd source/go && gofmt -l . && go vet ./... && go test ./... -count=1 && cd ../..
+bash ci/parity.sh meta full
+bash ci/rust.sh && bash ci/java.sh
 ```
 
 Each language ships a truncated copy of the same coefficient tables, written by

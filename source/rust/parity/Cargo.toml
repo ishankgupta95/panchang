@@ -1,0 +1,20 @@
+# The programs parity/run.mjs starts. Never published: they are not in the library's package.
+[package]
+name = "panchang-parity"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.75"
+publish = false
+
+[dependencies]
+panchang = { path = ".." }
+
+[features]
+internals = ["panchang/internals"]
+
+[[bin]]
+name = "dump"
+required-features = ["internals"]
+
+[lints.rust]
+unsafe_code = "forbid"

@@ -11,15 +11,38 @@ import (
 )
 
 func TestTreeCorrespondence(t *testing.T) {
-	r, err := CheckRepo(repopath.Root())
+	files, err := MappingFiles(repopath.Root())
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, p := range r.Problems() {
-		t.Error(p)
+	for _, file := range files {
+		r, err := CheckRepo(repopath.Root(), file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, p := range r.Problems() {
+			t.Error(p)
+		}
+		t.Logf("%s: %d pairs · %d files exempt · %d TypeScript files exempt · %d to port",
+			r.Mapping.Language, len(r.Pairs), len(r.AllowedPort), len(r.AllowedTS), len(r.ToPort))
 	}
-	t.Logf("%d src/↔go/ pairs · %d Go files exempt · %d TypeScript files exempt",
-		len(r.Pairs), len(r.AllowedGo), len(r.AllowedTS))
+}
+
+// A port that is under way moves files from the second number to the first.
+func TestPortsUnderWayArePinned(t *testing.T) {
+	for file, want := range map[string]struct{ pairs, toPort, exempt int }{
+		MappingDir + "/java.json": {14, 104, 6},
+		MappingDir + "/rust.json": {14, 104, 12},
+	} {
+		r, err := CheckRepo(repopath.Root(), file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(r.Pairs) != want.pairs || len(r.ToPort) != want.toPort || len(r.AllowedPort) != want.exempt {
+			t.Errorf("%s: %d pairs, %d to port, %d exempt, want %+v",
+				file, len(r.Pairs), len(r.ToPort), len(r.AllowedPort), want)
+		}
+	}
 }
 
 func TestTreeCensusIsPinned(t *testing.T) {
@@ -33,7 +56,7 @@ func TestTreeCensusIsPinned(t *testing.T) {
 		wantAllowedGo = 38
 	)
 
-	r, err := CheckRepo(repopath.Root())
+	r, err := CheckRepo(repopath.Root(), MappingFile)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -44,18 +67,18 @@ func TestTreeCensusIsPinned(t *testing.T) {
 	}{
 		{"source/ts/src/**/*.ts", len(r.Tree.TS), wantTS},
 		{"source/ts/src/**/*.d.ts", len(r.Tree.DTS), wantDTS},
-		{"source/go/**/*.go", len(r.Tree.Go), wantGo},
-		{"source/go/**/*_test.go", len(r.Tree.GoTests), wantGoTests},
+		{"source/go/**/*.go", len(r.Tree.Port), wantGo},
+		{"source/go/**/*_test.go", len(r.Tree.PortTests), wantGoTests},
 		{"pairs", len(r.Pairs), wantPairs},
 		{"TypeScript files exempt", len(r.AllowedTS), wantAllowedTS},
-		{"Go files exempt", len(r.AllowedGo), wantAllowedGo},
+		{"Go files exempt", len(r.AllowedPort), wantAllowedGo},
 	} {
 		if c.got != c.want {
 			t.Errorf("%s: %d, want %d", c.name, c.got, c.want)
 		}
 	}
-	if len(r.Pairs)+len(r.AllowedGo) != len(r.Tree.Go) {
-		t.Errorf("%d pairs + %d exempt != %d Go files", len(r.Pairs), len(r.AllowedGo), len(r.Tree.Go))
+	if len(r.Pairs)+len(r.AllowedPort) != len(r.Tree.Port) {
+		t.Errorf("%d pairs + %d exempt != %d Go files", len(r.Pairs), len(r.AllowedPort), len(r.Tree.Port))
 	}
 	if len(r.Pairs)+len(r.AllowedTS) != len(r.Tree.TS) {
 		t.Errorf("%d pairs + %d exempt != %d TypeScript files", len(r.Pairs), len(r.AllowedTS), len(r.Tree.TS))
@@ -63,12 +86,12 @@ func TestTreeCensusIsPinned(t *testing.T) {
 }
 
 func TestGeneratorRidesOneGlobRow(t *testing.T) {
-	r, err := CheckRepo(repopath.Root())
+	r, err := CheckRepo(repopath.Root(), MappingFile)
 	if err != nil {
 		t.Fatal(err)
 	}
 	var gen []string
-	for _, a := range r.AllowedGo {
+	for _, a := range r.AllowedPort {
 		if strings.HasPrefix(a.Path, "source/go/internal/gen/") {
 			if a.Entry.Pattern != "source/go/internal/gen/*.go" {
 				t.Errorf("%s is exempted by %q, want the glob row", a.Path, a.Entry.Pattern)
@@ -83,6 +106,7 @@ func TestGeneratorRidesOneGlobRow(t *testing.T) {
 }
 
 var goMapping = Mapping{
+	File: MappingFile, Language: "Go", Basename: "lowercase",
 	Root: "source/go/", Extension: ".go", TestSuffix: "_test.go",
 	Directories: []Directory{{TS: "types/", To: "types/"}, {TS: "", To: "internal/"}},
 }
@@ -107,6 +131,32 @@ func TestPathFor(t *testing.T) {
 	for _, bad := range []string{"source/ts/tests/unit/foo.ts", "parity/dump.src.ts", "source/ts/src/global.d.ts", "source/ts/src/core/panchang.js"} {
 		if _, err := goMapping.PathFor(bad); err == nil {
 			t.Errorf("%s: want an error", bad)
+		}
+	}
+}
+
+func TestPathForInTheOtherPorts(t *testing.T) {
+	rust := Mapping{
+		File: "rust.json", Basename: "snake", Root: "source/rust/src/", Extension: ".rs",
+		Directories: []Directory{{TS: "", To: ""}},
+		Renamed:     map[string]string{"source/ts/src/muhurta/rules/index.ts": "source/rust/src/muhurta/rules.rs"},
+	}
+	java := Mapping{
+		File: "java.json", Basename: "pascal", Root: "source/java/", Extension: ".java",
+		Directories: []Directory{{TS: "", To: "internal/"}},
+	}
+	for _, c := range []struct {
+		m        Mapping
+		ts, want string
+	}{
+		{rust, "source/ts/src/jyotish/kpSubLord.ts", "source/rust/src/jyotish/kp_sub_lord.rs"},
+		{rust, "source/ts/src/astronomy/series/elp2000-82b.ts", "source/rust/src/astronomy/series/elp2000_82b.rs"},
+		{rust, "source/ts/src/muhurta/rules/index.ts", "source/rust/src/muhurta/rules.rs"},
+		{java, "source/ts/src/jyotish/kpSubLord.ts", "source/java/internal/jyotish/KpSubLord.java"},
+		{java, "source/ts/src/astronomy/series/nutation-iau2000.ts", "source/java/internal/astronomy/series/NutationIau2000.java"},
+	} {
+		if got, err := c.m.PathFor(c.ts); err != nil || got != c.want {
+			t.Errorf("%s -> %s (%v), want %s", c.ts, got, err, c.want)
 		}
 	}
 }
@@ -137,11 +187,11 @@ func TestMatchPattern(t *testing.T) {
 
 func fixture() (Tree, Mapping) {
 	m := goMapping
-	m.GoOnly = []Entry{{Pattern: "source/go/internal/store/store.go", Reason: "D19 class D"}}
+	m.PortOnly = []Entry{{Pattern: "source/go/internal/store/store.go", Reason: "D19 class D"}}
 	m.TSOnly = []Entry{{Pattern: "source/ts/src/index.ts", Reason: "barrel"}}
 	return Tree{
-		TS: []string{"source/ts/src/core/panchang.ts", "source/ts/src/index.ts", "source/ts/src/jyotish/kpSubLord.ts"},
-		Go: []string{"source/go/internal/core/panchang.go", "source/go/internal/jyotish/kpsublord.go", "source/go/internal/store/store.go"},
+		TS:   []string{"source/ts/src/core/panchang.ts", "source/ts/src/index.ts", "source/ts/src/jyotish/kpSubLord.ts"},
+		Port: []string{"source/go/internal/core/panchang.go", "source/go/internal/jyotish/kpsublord.go", "source/go/internal/store/store.go"},
 	}, m
 }
 
@@ -171,16 +221,42 @@ func TestScanReportsAMissingGoCounterpart(t *testing.T) {
 	sort.Strings(tr.TS)
 
 	r := mustScan(t, tr, a)
-	if len(r.MissingGo) != 1 || r.MissingGo[0].Go != "source/go/internal/core/newthing.go" {
-		t.Fatalf("MissingGo = %+v, want the one mapped path", r.MissingGo)
+	if len(r.MissingPort) != 1 || r.MissingPort[0].Port != "source/go/internal/core/newthing.go" {
+		t.Fatalf("MissingPort = %+v, want the one mapped path", r.MissingPort)
 	}
 	assertProblemMentions(t, r, "source/ts/src/core/newThing.ts", "source/go/internal/core/newthing.go")
 }
 
+func TestScanOfAPortUnderWay(t *testing.T) {
+	tr, a := fixture()
+	tr.TS = append(tr.TS, "source/ts/src/calendar/a.ts", "source/ts/src/calendar/b.ts")
+	sort.Strings(tr.TS)
+	a.ToPort = []Entry{{Pattern: "source/ts/src/calendar/*.ts", Reason: "not ported yet"}}
+
+	r := mustScan(t, tr, a)
+	if !r.OK() || len(r.ToPort) != 2 {
+		t.Fatalf("to port = %v, problems = %v, want both files and no problem", r.ToPort, r.Problems())
+	}
+
+	// Once one of them is ported the entry is out of date, and says so.
+	tr.Port = append(tr.Port, "source/go/internal/calendar/a.go")
+	sort.Strings(tr.Port)
+	r = mustScan(t, tr, a)
+	assertProblemMentions(t, r, "source/ts/src/calendar/a.ts", "does have one")
+
+	tr, a = fixture()
+	a.ToPort = []Entry{{Pattern: "source/ts/src/calendar/*.ts", Reason: "not ported yet"}}
+	assertProblemMentions(t, mustScan(t, tr, a), "calendar/*.ts", "matches no TypeScript file")
+
+	tr, a = fixture()
+	a.Renamed = map[string]string{"source/ts/src/core/gone.ts": "source/go/internal/core/other.go"}
+	assertProblemMentions(t, mustScan(t, tr, a), "source/ts/src/core/gone.ts", "not on disk")
+}
+
 func TestScanReportsAnUnallowedGoFile(t *testing.T) {
 	tr, a := fixture()
-	tr.Go = append(tr.Go, "source/go/internal/core/invented.go")
-	sort.Strings(tr.Go)
+	tr.Port = append(tr.Port, "source/go/internal/core/invented.go")
+	sort.Strings(tr.Port)
 
 	r := mustScan(t, tr, a)
 	if len(r.Unallowed) != 1 || r.Unallowed[0] != "source/go/internal/core/invented.go" {
@@ -191,11 +267,11 @@ func TestScanReportsAnUnallowedGoFile(t *testing.T) {
 
 func TestScanReportsAnUnusedGoRow(t *testing.T) {
 	tr, a := fixture()
-	tr.Go = tr.Go[:2]
+	tr.Port = tr.Port[:2]
 
 	r := mustScan(t, tr, a)
-	if len(r.UnusedGo) != 1 || r.UnusedGo[0].Pattern != "source/go/internal/store/store.go" {
-		t.Fatalf("UnusedGo = %+v, want the orphaned row", r.UnusedGo)
+	if len(r.UnusedPort) != 1 || r.UnusedPort[0].Pattern != "source/go/internal/store/store.go" {
+		t.Fatalf("UnusedPort = %+v, want the orphaned row", r.UnusedPort)
 	}
 	assertProblemMentions(t, r, MappingFile, "source/go/internal/store/store.go", "matches no Go file")
 }
@@ -221,7 +297,7 @@ func TestScanReportsACaseCollision(t *testing.T) {
 		t.Fatalf("Collisions = %+v, want 1", r.Collisions)
 	}
 	c := r.Collisions[0]
-	if c.Go != "source/go/internal/jyotish/kpsublord.go" || len(c.TS) != 2 {
+	if c.Port != "source/go/internal/jyotish/kpsublord.go" || len(c.TS) != 2 {
 		t.Fatalf("collision = %+v, want both spellings on one Go path", c)
 	}
 	assertProblemMentions(t, r, "differ only in case")
@@ -229,7 +305,7 @@ func TestScanReportsACaseCollision(t *testing.T) {
 
 func TestScanReportsAShadowedRow(t *testing.T) {
 	tr, a := fixture()
-	a.GoOnly = append(a.GoOnly, Entry{Pattern: "source/go/internal/core/panchang.go", Reason: "wrong"})
+	a.PortOnly = append(a.PortOnly, Entry{Pattern: "source/go/internal/core/panchang.go", Reason: "wrong"})
 
 	r := mustScan(t, tr, a)
 	if len(r.Shadowed) != 1 || r.Shadowed[0].Path != "source/go/internal/core/panchang.go" {
@@ -240,9 +316,9 @@ func TestScanReportsAShadowedRow(t *testing.T) {
 
 func TestScanReportsAShadowedBarrel(t *testing.T) {
 	tr, a := fixture()
-	tr.Go = append(tr.Go, "source/go/internal/index.go")
-	sort.Strings(tr.Go)
-	a.GoOnly = append(a.GoOnly, Entry{Pattern: "source/go/internal/index.go", Reason: "would be wrong too"})
+	tr.Port = append(tr.Port, "source/go/internal/index.go")
+	sort.Strings(tr.Port)
+	a.PortOnly = append(a.PortOnly, Entry{Pattern: "source/go/internal/index.go", Reason: "would be wrong too"})
 
 	r := mustScan(t, tr, a)
 	if len(r.Shadowed) != 2 {
@@ -264,8 +340,8 @@ func TestScanRefusesAnEmptyCensus(t *testing.T) {
 		mut  func(*Tree, *Mapping)
 	}{
 		{"no TypeScript", func(t *Tree, _ *Mapping) { t.TS = nil }},
-		{"no Go", func(t *Tree, _ *Mapping) { t.Go = nil }},
-		{"no GoOnly rows", func(_ *Tree, a *Mapping) { a.GoOnly = nil }},
+		{"no Go", func(t *Tree, _ *Mapping) { t.Port = nil }},
+		{"no PortOnly rows", func(_ *Tree, a *Mapping) { a.PortOnly = nil }},
 		{"no TSOnly rows", func(_ *Tree, a *Mapping) { a.TSOnly = nil }},
 	} {
 		tt, aa := tr, a
@@ -291,6 +367,7 @@ func assertProblemMentions(t *testing.T, r *Report, subs ...string) {
 
 const syntheticMapping = `{
   "language": "Go",
+  "stages": ["meta", "full", "api"],
   "dump": {"dir": "source/go", "run": ["go", "run", "./internal/cmd/dump"]},
   "api": {"dir": "source/go", "run": ["go", "run", "./internal/cmd/apireplay"]},
   "files": {
@@ -303,7 +380,7 @@ const syntheticMapping = `{
 }`
 
 func TestParseMapping(t *testing.T) {
-	m, err := ParseMapping([]byte(syntheticMapping))
+	m, err := ParseMapping(MappingFile, []byte(syntheticMapping))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -312,7 +389,7 @@ func TestParseMapping(t *testing.T) {
 		got  []Entry
 		want Entry
 	}{
-		{"noTypeScript", m.GoOnly, Entry{"source/go/internal/store/store.go", "D19 class D"}},
+		{"noTypeScript", m.PortOnly, Entry{"source/go/internal/store/store.go", "D19 class D"}},
 		{"noCounterpart", m.TSOnly, Entry{"source/ts/src/index.ts", "a barrel"}},
 		{"symbols", m.SymbolsOnlyInTS, Entry{"**:_*ForTest", "test idiom"}},
 	} {
@@ -334,13 +411,18 @@ func TestParseMappingRejects(t *testing.T) {
 		{"an empty list", store, "", "files.noTypeScript is empty"},
 		{"a repo-relative path", `"index.ts"`, `"source/ts/tests/foo.ts"`, "relative to its root"},
 		{"an absolute path", `"index.ts"`, `"/index.ts"`, "relative to its root"},
-		{"an unknown basename rule", `"lowercase"`, `"snake_case"`, "only \"lowercase\""},
+		{"an unknown basename rule", `"lowercase"`, `"snake_case"`, "it is one of"},
+		{"no stages", `["meta", "full", "api"]`, `[]`, "stages is empty"},
+		{"an api command and no api stage", `, "api"]`, `]`, "go together"},
+		{"files to port at stage full", `"noCounterpart": [{"file"`, `"toPort": ["core/a.ts"], "noCounterpart": [{"file"`, "reached stage full"},
+		{"a rename with no reason", `"noCounterpart": [{"file"`, `"renamed": [{"ts": "a.ts", "to": "b.go"}], "noCounterpart": [{"file"`, "files.renamed[0]"},
+		{"no symbol list", `"symbols": {"noCounterpart": [{"symbol": "**:_*ForTest", "why": "test idiom"}]}`, `"symbols": {}`, "symbols.noCounterpart is empty"},
 		{"no directories", `{"ts": "types/", "to": "types/"}, {"ts": "", "to": "internal/"}`, "", "directories"},
 	} {
 		if !strings.Contains(syntheticMapping, c.old) {
 			t.Fatalf("%s: the synthetic mapping has no %q to replace", c.name, c.old)
 		}
-		_, err := ParseMapping([]byte(strings.Replace(syntheticMapping, c.old, c.new, 1)))
+		_, err := ParseMapping(MappingFile, []byte(strings.Replace(syntheticMapping, c.old, c.new, 1)))
 		if err == nil {
 			t.Errorf("%s: no error", c.name)
 			continue
@@ -352,12 +434,12 @@ func TestParseMappingRejects(t *testing.T) {
 }
 
 func TestMappingFileParses(t *testing.T) {
-	m, err := LoadMapping(repopath.Root())
+	m, err := LoadMapping(repopath.Root(), MappingFile)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(m.GoOnly) != 32 {
-		t.Errorf("noTypeScript entries = %d, want 32", len(m.GoOnly))
+	if len(m.PortOnly) != 32 {
+		t.Errorf("noTypeScript entries = %d, want 32", len(m.PortOnly))
 	}
 	if len(m.TSOnly) != 2 {
 		t.Errorf("noCounterpart entries = %d, want 2", len(m.TSOnly))
@@ -399,18 +481,18 @@ func TestCheckRepoOnASyntheticTree(t *testing.T) {
 	}
 
 	t.Run("clean", func(t *testing.T) {
-		r, err := CheckRepo(build(t, nil))
+		r, err := CheckRepo(build(t, nil), MappingFile)
 		if err != nil {
 			t.Fatal(err)
 		}
 		if !r.OK() {
 			t.Fatalf("problems on a correct tree: %v", r.Problems())
 		}
-		if len(r.Pairs) != 2 || len(r.AllowedGo) != 1 || len(r.AllowedTS) != 1 {
-			t.Errorf("pairs=%d allowedGo=%d allowedTS=%d, want 2/1/1", len(r.Pairs), len(r.AllowedGo), len(r.AllowedTS))
+		if len(r.Pairs) != 2 || len(r.AllowedPort) != 1 || len(r.AllowedTS) != 1 {
+			t.Errorf("pairs=%d allowedPort=%d allowedTS=%d, want 2/1/1", len(r.Pairs), len(r.AllowedPort), len(r.AllowedTS))
 		}
-		if len(r.Tree.DTS) != 1 || len(r.Tree.GoTests) != 1 {
-			t.Errorf("d.ts=%d _test.go=%d, want 1/1", len(r.Tree.DTS), len(r.Tree.GoTests))
+		if len(r.Tree.DTS) != 1 || len(r.Tree.PortTests) != 1 {
+			t.Errorf("d.ts=%d _test.go=%d, want 1/1", len(r.Tree.DTS), len(r.Tree.PortTests))
 		}
 		for _, ts := range r.Tree.TS {
 			if strings.HasPrefix(ts, goMapping.Root) {
@@ -420,7 +502,7 @@ func TestCheckRepoOnASyntheticTree(t *testing.T) {
 	})
 
 	t.Run("an unported src file", func(t *testing.T) {
-		r, err := CheckRepo(build(t, map[string]string{"source/ts/src/core/masaSystem.ts": "export const c = 3;\n"}))
+		r, err := CheckRepo(build(t, map[string]string{"source/ts/src/core/masaSystem.ts": "export const c = 3;\n"}), MappingFile)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -428,7 +510,7 @@ func TestCheckRepoOnASyntheticTree(t *testing.T) {
 	})
 
 	t.Run("an unjustified go file", func(t *testing.T) {
-		r, err := CheckRepo(build(t, map[string]string{"source/go/internal/core/invented.go": "package core\n"}))
+		r, err := CheckRepo(build(t, map[string]string{"source/go/internal/core/invented.go": "package core\n"}), MappingFile)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -437,7 +519,7 @@ func TestCheckRepoOnASyntheticTree(t *testing.T) {
 
 	t.Run("a malformed mapping file", func(t *testing.T) {
 		root := build(t, map[string]string{MappingFile: "no mapping here\n"})
-		if _, err := CheckRepo(root); err == nil {
+		if _, err := CheckRepo(root, MappingFile); err == nil {
 			t.Fatal("no error; a file the parser cannot read must not score as clean")
 		}
 	})

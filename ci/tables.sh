@@ -12,10 +12,23 @@ trap 'rm -rf "$WORK"' EXIT
 
 bash generate/tables/tables.sh prove "$WORK"
 
-# main.rs and Main.java are the reading programs, not part of the output.
+# The tables sit among hand-written files, which this leaves out: it compares the files the generator
+# writes and the files whose header says that it wrote them. main.rs and Main.java are the reading
+# programs, not part of the output.
+source generate/tables/lib.sh
 failed=0
 for language in rust java; do
-  diff -r -x main.rs -x Main.java "generate/tables/$language" "$WORK/$language" || failed=1
+  root="$(table_root "$language")"
+  files_in "$WORK/$language" | grep -vxE 'main\.rs|Main\.java' > "$WORK/$language.want"
+  generated_in "$root" > "$WORK/$language.have"
+  if ! diff "$WORK/$language.want" "$WORK/$language.have" > "$WORK/$language.names"; then
+    echo "tables: $root: < not there, or without its generated header; > no longer written by the generator" >&2
+    grep '^[<>]' "$WORK/$language.names" >&2
+    failed=1
+  fi
+  while IFS= read -r file; do
+    if [ -f "$root/$file" ]; then diff -u "$root/$file" "$WORK/$language/$file" || failed=1; fi
+  done < "$WORK/$language.want"
 done
 if [ "$failed" -ne 0 ]; then
   cat >&2 <<'MSG'

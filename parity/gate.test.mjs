@@ -1,5 +1,5 @@
 /**
- * Negative tests for `gate.mjs` and `tables-gate.mjs`.
+ * Negative tests for `gate.mjs`, `tables-gate.mjs` and `stages.mjs`.
  *
  *   node --test parity/gate.test.mjs
  *
@@ -15,6 +15,7 @@ import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { Stop, checkLanguages, plan } from './stages.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const HOST = `${process.platform}/${process.arch}`;
@@ -370,4 +371,78 @@ test('api: keys in another order, a missing call and a wrong id all fail', (t) =
 
 test('api: a replay that is not there exits 2', () => {
   assert.equal(run('api-gate.mjs', ['/nonexistent/replay.json', 'go']).code, 2);
+});
+
+/** One byte apart in a place the leaf comparison forgives. */
+function identicalGate(t, ts, port) {
+  const d = scratch(t);
+  writeFileSync(join(d, 'ts.json'), ts);
+  writeFileSync(join(d, 'port.json'), port);
+  writeFileSync(join(d, 'bands.json'), JSON.stringify({
+    bands: { invariants: 0, instantMs: 1, numericAbs: 1e-9 },
+    stages: { t: { identical: true } },
+    languages: { java: { name: 'Java', stages: {} } },
+  }));
+  return run('gate.mjs', ['t', 'java', join(d, 'ts.json'), join(d, 'port.json'), `--bands=${join(d, 'bands.json')}`]);
+}
+
+test('gate: an identical stage passes on the same bytes, and asks for no pins', (t) => {
+  const r = identicalGate(t, doc(0, T0), doc(0, T0));
+  assert.equal(r.code, 0, r.out);
+  assert.doesNotMatch(r.out, /NOTICE/);
+});
+
+test('gate: an identical stage fails on a difference every band allows', (t) => {
+  for (const port of [doc(1e-12, T0), `${doc(0, T0)}\n`, doc(0, T0).replace('"deg":0', '"deg":0.0')]) {
+    const r = identicalGate(t, doc(0, T0), port);
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, /FAIL {4}\[BAND\] identical documents/);
+  }
+});
+
+const STAGE_BANDS = {
+  stages: { meta: {}, full: {} },
+  languages: { go: { stages: { full: {} } }, rust: { stages: {} } },
+};
+const languages = (over = {}) => new Map(Object.entries({
+  go: { stages: ['meta', 'full', 'api'], dump: {}, api: {} },
+  rust: { stages: ['meta'], dump: {} },
+  ...over,
+}));
+const stops = (f, pattern) => assert.throws(f, (e) => e instanceof Stop && e.code === 2 && pattern.test(e.message));
+
+test('stages: a run that names no language skips what a port has not reached, and says so', () => {
+  for (const argv of [[], ['meta', 'full', 'api']]) {
+    assert.deepEqual(plan(argv, languages(), STAGE_BANDS).stages, [
+      { stage: 'meta', langs: ['go', 'rust'], skipped: [] },
+      { stage: 'full', langs: ['go'], skipped: ['rust'] },
+      { stage: 'api', langs: ['go'], skipped: ['rust'] },
+    ]);
+  }
+  assert.deepEqual(plan(['--lang', 'rust'], languages(), STAGE_BANDS).stages, [
+    { stage: 'meta', langs: ['rust'], skipped: [] },
+  ]);
+});
+
+test('stages: asking for a stage nobody asked has reached is an error', () => {
+  stops(() => plan(['full', '--lang=rust'], languages(), STAGE_BANDS), /rust has not reached stage full/);
+  stops(() => plan(['meta', 'api', '--lang', 'rust'], languages(), STAGE_BANDS), /not reached stage api/);
+  stops(() => plan(['g9'], languages(), STAGE_BANDS), /unknown argument g9/);
+  stops(() => plan(['--lang', 'perl'], languages(), STAGE_BANDS), /no language "perl"/);
+});
+
+test('stages: a language file that is wrong stops the run', () => {
+  checkLanguages(languages(), STAGE_BANDS);
+  const wrong = (over, pattern) => stops(() => checkLanguages(languages(over), STAGE_BANDS), pattern);
+  wrong({ rust: { dump: {} } }, /needs "stages"/);
+  wrong({ rust: { stages: [], dump: {} } }, /needs "stages"/);
+  wrong({ rust: { stages: ['mata'], dump: {} } }, /unknown stage "mata"/);
+  wrong({ rust: { stages: ['meta'] } }, /no "dump" command/);
+  wrong({ rust: { stages: ['meta', 'api'], dump: {} } }, /go together/);
+  wrong({ perl: { stages: ['meta'], dump: {} } }, /no entry under "languages"/);
+  // Go leaves out a stage it is pinned at.
+  wrong({ go: { stages: ['meta', 'api'], dump: {}, api: {} } }, /pins for stage full/);
+  const one = languages();
+  one.delete('rust');
+  stops(() => checkLanguages(one, STAGE_BANDS), /"rust", which has no file/);
 });

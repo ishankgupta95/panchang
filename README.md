@@ -5,7 +5,7 @@ nakshatra, yoga, karana, sunrise and moonrise, festivals, muhurta, birth charts,
 dashas and compatibility. No external ephemeris files, no runtime dependencies,
 nothing to download at startup.
 
-Two implementations, one set of answers.
+Two implementations, one set of answers. Rust and Java are being added.
 
 | language | install | docs |
 |---|---|---|
@@ -33,7 +33,9 @@ the narrower one wins.
 ```
 source/ts/        the npm package
 source/go/        the Go module: panchang/ and types/ are the public API, internal/ the port
-testdata/         golden files, shared by both languages
+source/rust/      the Rust crate, not finished: no public API yet
+source/java/      the Java library, the same
+testdata/         golden files, shared by every language
 generate/         cross-language generators and their research notes
 ci/               the gates
 docs/             parity, porting, CI, releases
@@ -52,7 +54,8 @@ the goldens were generated on. [`docs/ci.md`](docs/ci.md) says which and why CI 
 run them.
 
 A change to `source/ts/src/` needs a matching Go file and matching exported symbols,
-enforced rather than asked for. The exceptions are in `parity/languages/go.json`.
+enforced rather than asked for. The exceptions are in `parity/languages/go.json`. Rust and Java
+have a file there too, which lists what they still have to port.
 [`docs/parity.md`](docs/parity.md) covers the bands and how they move,
 [`docs/porting.md`](docs/porting.md) the rules that keep them there, and
 [`docs/release.md`](docs/release.md) the npm and Go module lockstep.
