@@ -8,8 +8,12 @@
     "extension": ".java",
     "testSuffix": "Test.java",
     "basename": "pascal",
-    "directories": [{"ts": "", "to": "io/github/ishankgupta95/panchang/internal/"}],
+    "directories": [{"ts": "types", "to": "io/github/ishankgupta95/panchang/types/"}, {"ts": "", "to": "io/github/ishankgupta95/panchang/internal/"}],
     "renamed": [
+      {"ts": "types/errors.ts", "to": "io/github/ishankgupta95/panchang/types/PanchangException.java", "why": "a public class has its own file"},
+      {"ts": "types/location.ts", "to": "io/github/ishankgupta95/panchang/types/GeoLocation.java", "why": "the same"},
+      {"ts": "types/panchang.ts", "to": "io/github/ishankgupta95/panchang/types/Results.java", "why": "`Panchang` is the name of the entry point"},
+      {"ts": "utils/timezone.ts", "to": "io/github/ishankgupta95/panchang/internal/utils/Timezones.java", "why": "`Timezone` is the public type its functions take"},
       {"ts": "utils/math.ts", "to": "io/github/ishankgupta95/panchang/internal/utils/OwnMath.java", "why": "a class named `Math` would hide `java.lang.Math`"},
       {"ts": "i18n/types.ts", "to": "io/github/ishankgupta95/panchang/internal/i18n/PanchangTranslations.java", "why": "a public class has its own file, so the file has the name of the type it holds"},
       {"ts": "astronomy/series/elp2000-82b.ts", "to": "io/github/ishankgupta95/panchang/internal/astronomy/series/Elp2000.java", "why": "`Elp200082b` cannot be read"},
@@ -18,7 +22,12 @@
     "noTypeScript": [
       {"file": "module-info.java", "why": "names the public packages"},
       {"file": "io/github/ishankgupta95/panchang/internal/jsnum/*.java", "why": "JavaScript number semantics that Java spells differently, and the shortest decimal of a double"},
-      {"file": "io/github/ishankgupta95/panchang/internal/json/*.java", "why": "`JSON.parse` and `JSON.stringify`; the JDK has neither"}
+      {"file": "io/github/ishankgupta95/panchang/internal/json/*.java", "why": "`JSON.parse` and `JSON.stringify`; the JDK has neither"},
+      {"file": "io/github/ishankgupta95/panchang/internal/utils/Zones.java", "why": "what `Intl` knows of a named time zone, for a session to own"},
+      {"file": "io/github/ishankgupta95/panchang/internal/types/Unlocalized.java", "why": "`Unlocalized<T>` and `UtcWindow` of `types/elements.ts`: Java has no `Omit`, and they are not public"},
+      {"file": "io/github/ishankgupta95/panchang/types/OmittedWhenNull.java", "why": "marks a component that is `undefined` rather than `null` in TypeScript"},
+      {"file": "io/github/ishankgupta95/panchang/types/StringEnum.java", "why": "what the enums for unions of strings have in common"},
+      {"file": "io/github/ishankgupta95/panchang/types/Timezone.java", "why": "`number | string`, which Java spells as a sealed interface"}
     ],
     "noCounterpart": [
       {"file": "index.ts", "why": "a re-export barrel. Java has no re-exports: `module-info.java` names the public packages"},
@@ -74,7 +83,6 @@
       "core/vara.ts",
       "core/varjyam.ts",
       "core/yoga.ts",
-      "i18n/resolver.ts",
       "jyotish/argala.ts",
       "jyotish/arudha.ts",
       "jyotish/ashtakavarga.ts",
@@ -106,22 +114,12 @@
       "muhurta/engine.ts",
       "muhurta/muhurtaTable.ts",
       "muhurta/muhurtaTableTypes.ts",
-      "muhurta/varaTithiYogas.ts",
-      "types/elements.ts",
-      "types/errors.ts",
-      "types/jyotish.ts",
-      "types/location.ts",
-      "types/options.ts",
-      "types/panchang.ts",
-      "utils/angle.ts",
-      "utils/constants.ts",
-      "utils/search.ts",
-      "utils/slots.ts",
-      "utils/timezone.ts",
-      "utils/validation.ts"
+      "muhurta/varaTithiYogas.ts"
     ]
   },
   "symbols": {
-    "noCounterpart": []
+    "noCounterpart": [
+      {"symbol": "types/errors.ts:PanchangError", "why": "it is `PanchangException`: in Java an `Error` is what a program does not catch"}
+    ]
   }
 }

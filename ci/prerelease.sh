@@ -40,6 +40,8 @@ against_goldens() {
   bash ci/rust.sh
   step "java: compile, lint, tests"
   bash ci/java.sh
+  step "time zones: every zone as Rust and Java read it here, against Node"
+  bash ci/timezones.sh
   step "go: fmt, vet, full suite, full race"
   local unformatted; unformatted="$(gofmt -l source/go)"
   if [ -n "$unformatted" ]; then printf 'gofmt -l:\n%s\n' "$unformatted"; return 1; fi

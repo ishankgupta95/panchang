@@ -10,7 +10,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { JAVA_PACKAGE, MODULES, type ModuleSpec, type Shape } from './spec';
+import { JAVA_PACKAGE, MODULES, type BorrowedEnum, type ModuleSpec, type Shape } from './spec';
 
 const REPO = process.env['TABLES_REPO']!;
 const WIDTH = 100;
@@ -92,8 +92,24 @@ function headerOf(spec: ModuleSpec): string[] {
 function membersOf(spec: ModuleSpec, name: string): readonly string[] {
   const given = spec.enums?.[name];
   if (given) return given;
-  const union = new RegExp(`export type ${name} =([^;]*);`).exec(typeScript(spec))?.[1] ?? fail(`no type ${name}`);
+  const borrowed = Object.values(spec.borrowed ?? {}).find((b) => b.name === name);
+  if (borrowed) return borrowed.members;
+  return unionIn(typeScript(spec), name);
+}
+
+function unionIn(source: string, name: string): string[] {
+  const union = new RegExp(`export type ${name} =([^;]*);`).exec(source)?.[1] ?? fail(`no type ${name}`);
   return [...union.matchAll(/'([^']*)'/g)].map((m) => m[1]!);
+}
+
+/** Every borrowed enum once, with all its members. */
+function borrowedEnums(): (BorrowedEnum & { readonly all: readonly string[] })[] {
+  const found = new Map(MODULES.flatMap((spec) => Object.values(spec.borrowed ?? {})).map((b) => [b.name, b]));
+  return [...found.values()].map((b) => {
+    const all = unionIn(readFileSync(join(REPO, 'source/ts/src', b.source), 'utf8'), b.name);
+    if (b.members.some((m, i) => all[i] !== m)) fail(`${b.name}: the members used are not its first ones`);
+    return { ...b, all };
+  });
 }
 
 function structsIn(shape: Shape): StructShape[] {
@@ -121,7 +137,7 @@ function checkComplete(spec: ModuleSpec): void {
   same('exports', Object.keys(spec.exports), [...Object.keys(spec.values), ...Object.keys(spec.functions ?? {})]);
   const types = [...typeScript(spec).matchAll(/^export (?:type|interface) (\w+)/gm)].map((m) => m[1]!);
   // The stock rules' struct is the one declared here and not there: see its comment in the spec.
-  const declared = [...Object.keys(spec.enums ?? {}), ...Object.keys(spec.structs ?? {})];
+  const declared = [...Object.keys(spec.enums ?? {}), ...Object.keys(spec.borrowed ?? {}), ...Object.keys(spec.structs ?? {})];
   same('types', types, declared.filter((name) => name !== 'StockMuhurtaRule'));
 }
 
@@ -252,6 +268,8 @@ function rustFile(spec: ModuleSpec): string {
   const borrowed = new Set(Object.values(spec.values).flatMap(structsIn).map((s) => s.name)
     .filter((name) => HOME.get(name) !== spec));
   if (borrowed.size > 0) parts.push(`use super::types::${bracket('{', [...borrowed].sort(), '}', 20)};\n`);
+
+  for (const b of Object.values(spec.borrowed ?? {})) parts.push(`use crate::${b.rust}::${b.name};\n`);
 
   for (const name of Object.keys(spec.enums ?? {})) {
     const members = membersOf(spec, name);
@@ -401,6 +419,9 @@ function mapsIn(shape: Shape, value: unknown, where: string): [Extract<Shape, { 
     : [];
 }
 
+const javaBorrowed = (b: BorrowedEnum): string =>
+  `${JAVA_PACKAGE.replace(/\.internal$/, '')}.${b.java.replace(/\//g, '.')}.${b.name}`;
+
 function javaFile(spec: ModuleSpec): string {
   const source = typeScript(spec);
   const name = javaClass(spec);
@@ -454,6 +475,7 @@ function javaFile(spec: ModuleSpec): string {
   const all = parts.join('\n');
   const uses = `${all}${outer ? record(outer, '', []) : ''}`;
   const imports = [
+    ...Object.values(spec.borrowed ?? {}).map((b) => javaBorrowed(b)),
     ...(uses.includes('LinkedHashMap') ? ['java.util.Collections', 'java.util.LinkedHashMap'] : []),
     ...(/\bList\b/.test(uses) ? ['java.util.List'] : []),
     ...(/\bMap\b/.test(uses) ? ['java.util.Map'] : []),
@@ -529,7 +551,7 @@ const RUST_READER: Reader = {
   each: (_, expr, index, item, body) => `for (${index}, ${item}) in ${expr}.iter().copied().enumerate() {\n${indent(body)}\n}`,
   map: (_, expr, key, item, path, body) =>
     `println!("{}#order={}", ${path}, ${expr}.iter().map(|e| e.0.to_string()).collect::<Vec<_>>().join(","));\nfor (${key}, ${item}) in ${expr}.iter().copied() {\n${indent(body)}\n}`,
-  by: (name, _, expr, key, item, body) => `for ${key} in ${name}::ALL {\n    let ${item} = ${expr}[${key} as usize];\n${indent(body)}\n}`,
+  by: (name, _, expr, key, item, body) => `for ${key} in ${name}::ALL.iter().copied().take(${expr}.len()) {\n    let ${item} = ${expr}[${key} as usize];\n${indent(body)}\n}`,
   optional: (expr, item, body) => `if let Some(${item}) = ${expr} {\n${indent(body)}\n}`,
   field: (expr, name) => `${expr}.${snake(name)}`,
   key: (shape, key) => (shape.k === 'enum' ? `${key}.as_str()` : key),
@@ -550,7 +572,7 @@ const javaReader = (spec: ModuleSpec): Reader => {
     map: (shape, expr, key, item, path, body) =>
       `out.println(${path} + "#order=" + ${expr}.keySet().stream().map(String::valueOf).collect(java.util.stream.Collectors.joining(",")));\nfor (var ${key} : ${expr}.keySet()) {\n    ${of(shape)} ${item} = ${expr}.get(${key});\n${indent(body)}\n}`,
     by: (name, shape, expr, key, item, body) =>
-      `for (${name} ${key} : ${name}.values()) {\n    ${of(shape)} ${item} = ${get(shape, expr, `${key}.ordinal()`)};\n${indent(body)}\n}`,
+      `for (${name} ${key} : ${name}.values()) {\n    if (${key}.ordinal() == ${expr}.${isPrimitiveArray(shape) ? 'length' : 'size()'}) break;\n    ${of(shape)} ${item} = ${get(shape, expr, `${key}.ordinal()`)};\n${indent(body)}\n}`,
     optional: (expr, item, body) => `if (${expr} != null) {\n    var ${item} = ${expr};\n${indent(body)}\n}`,
     field: (expr, name) => `${expr}.${component(name)}()`,
     key: (shape, key) => (shape.k === 'enum' ? `${key}.value()` : key),
@@ -581,6 +603,34 @@ function listing(): string {
   return `${out.sort().join('\n')}\n`;
 }
 
+/** The proof compiles without the hand-written types, so it has its own copy of what they lend. */
+const rustStandIn = (b: ReturnType<typeof borrowedEnums>[number]): string => `pub mod ${b.rust} {
+    #[derive(Clone, Copy, Debug, PartialEq)]
+    pub enum ${b.name} { ${b.all.map(pascal).join(', ')} }
+    impl ${b.name} {
+        pub const ALL: &'static [${b.name}] = &[${b.all.map((m) => `${b.name}::${pascal(m)}`).join(', ')}];
+        pub fn as_str(self) -> &'static str {
+            match self { ${b.all.map((m) => `${b.name}::${pascal(m)} => "${m}"`).join(', ')} }
+        }
+    }
+}
+`;
+
+function javaStandIn(b: ReturnType<typeof borrowedEnums>[number]): string {
+  const [pack, holder] = [javaBorrowed(b).split('.').slice(0, -2).join('.'), last(b.java.split('/'))];
+  return `package ${pack};
+
+public final class ${holder} {
+    public enum ${b.name} {
+        ${b.all.map((m) => `${screaming(m)}("${m}")`).join(', ')};
+        private final String value;
+        ${b.name}(String value) { this.value = value; }
+        public String value() { return value; }
+    }
+}
+`;
+}
+
 function rustProgram(): string {
   interface Tree { [part: string]: Tree }
   const tree: Tree = {};
@@ -602,7 +652,7 @@ function rustProgram(): string {
     return `fn m${i}() {\n    use crate::${spec.rust.replace(/\//g, '::')}::*;\n${indent([...values, ...functions].join('\n'))}\n}\n`;
   });
   const main = bodies.map((body, i) => (body === '' ? '' : `    m${i}();\n`)).join('');
-  return `${mods(tree)}\n\n${bodies.join('\n')}\nfn main() {\n${main}}\n`;
+  return `${mods(tree)}\n\n${borrowedEnums().map((b) => `use crate::${b.rust}::${b.name};\n${rustStandIn(b)}`).join('\n')}\n${bodies.join('\n')}\nfn main() {\n${main}}\n`;
 }
 
 function javaProgram(): string {
@@ -623,6 +673,7 @@ function javaProgram(): string {
     const full = `${JAVA_PACKAGE}.${spec.java.replace(/\//g, '.')}`;
     return [`import ${full};`, ...(spec.enums || spec.structs ? [`import ${full}.*;`] : [])];
   });
+  imports.push(...borrowedEnums().map((b) => `import ${javaBorrowed(b)};`));
   return `import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -663,6 +714,7 @@ for (const spec of MODULES) {
 if (mode === 'prove') {
   save('rust/main.rs', rustProgram());
   save('java/Main.java', javaProgram());
+  for (const b of borrowedEnums()) save(`stand-in/${b.java}.java`, javaStandIn(b));
   save('expected.txt', listing());
 }
 console.log(`tables: wrote ${MODULES.length} files a language`);

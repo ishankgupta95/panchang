@@ -53,6 +53,8 @@ mod muhurta;
 #[doc(hidden)]
 pub mod muhurta;
 
+pub mod types;
+
 #[cfg(not(feature = "internals"))]
 mod utils;
 #[cfg(feature = "internals")]

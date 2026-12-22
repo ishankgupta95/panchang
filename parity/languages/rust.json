@@ -17,6 +17,11 @@
       {"file": "jsnum.rs", "why": "JavaScript number semantics that Rust spells differently"},
       {"file": "json.rs", "why": "`JSON.parse`; the standard library has none"},
       {"file": "json_writer.rs", "why": "`JSON.stringify`; the same"},
+      {"file": "types/js_date.rs", "why": "an instant with the behaviour of JavaScript's `Date`"},
+      {"file": "types/timezone.rs", "why": "`number | string`, which Rust spells as an enum"},
+      {"file": "types/unlocalized.rs", "why": "`Unlocalized<T>` and `UtcWindow` of `types/elements.ts`: Rust has no `Omit`, and they are not public"},
+      {"file": "utils/zones.rs", "why": "what `Intl` knows of a named time zone, for a session to own; the standard library has no zones"},
+      {"file": "utils/tzif.rs", "why": "the reader of the system's time zone files, for `utils/zones.rs`"},
       {"file": "testing.rs", "why": "reads the shared `testdata/` tree, for the tests and the parity programs"}
     ],
     "noCounterpart": [
@@ -73,7 +78,6 @@
       "core/vara.ts",
       "core/varjyam.ts",
       "core/yoga.ts",
-      "i18n/resolver.ts",
       "jyotish/argala.ts",
       "jyotish/arudha.ts",
       "jyotish/ashtakavarga.ts",
@@ -105,19 +109,7 @@
       "muhurta/engine.ts",
       "muhurta/muhurtaTable.ts",
       "muhurta/muhurtaTableTypes.ts",
-      "muhurta/varaTithiYogas.ts",
-      "types/elements.ts",
-      "types/errors.ts",
-      "types/jyotish.ts",
-      "types/location.ts",
-      "types/options.ts",
-      "types/panchang.ts",
-      "utils/angle.ts",
-      "utils/constants.ts",
-      "utils/search.ts",
-      "utils/slots.ts",
-      "utils/timezone.ts",
-      "utils/validation.ts"
+      "muhurta/varaTithiYogas.ts"
     ]
   },
   "symbols": {

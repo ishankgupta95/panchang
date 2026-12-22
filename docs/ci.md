@@ -12,7 +12,7 @@ its Go counterpart and nothing would have said so.** That is not hypothetical:
 the `MasaSystem` / `GetBounds` drift was found by hand, because no gate could see
 it.
 
-Ten pieces, in the order they should run and roughly in order of what they
+Eleven pieces, in the order they should run and roughly in order of what they
 cost:
 
 | | what it answers | where | runs |
@@ -24,6 +24,7 @@ cost:
 | **data tables** | are the Rust and Java data tables still what the generator writes, and do they read back as the TypeScript's values? | `tables.sh` → `generate/tables/tables.sh`, then `rustc` and `javac` | every PR, in the `parity` job |
 | **Rust** | is it formatted, free of lints and of the platform's math, and does it give the goldens? | `rust.sh` | every PR, there also on Rust 1.75 |
 | **Java** | the same | `java.sh` | every PR, there on JDK 17 |
+| **time zones** | do Rust and Java read every IANA zone on this machine as Node does? | `timezones.sh` → `parity/timezones-gate.src.ts` | **release only**: zone data on a runner changes without a commit |
 | **goldens** | did `source/ts/src/` behaviour move without the pinned answers moving with it? | `goldens.sh` → `parity/goldens.sh` | **release only**, §2.2 |
 | **generators** | does each language's generated coefficient series still match the generator that writes it? | `GEN_FULL=1 go test ./internal/gen/` and `generate/notes/ephemeris-generate.sh` | **release only** |
 | **festival years** | does each once-a-year festival fall exactly once a year from 1900 to 2100, in six cities? The ordinary suites run the same test on 14 sampled years | `FESTIVALS_FULL=1 go test ./internal/calendar/ -run TestOnceAYearFestivalsFallOnce` | **release only** |
@@ -145,7 +146,7 @@ The generator stops on an export or an exported type that `spec.ts` does not lis
 
 ### 2.2 Goldens: `bash ci/goldens.sh`, and why it is not in CI
 
-`parity/goldens.sh` regenerates all **36** `testdata/goldens/**/*-golden.json` from
+`parity/goldens.sh` regenerates all **38** `testdata/goldens/**/*-golden.json` from
 the *TypeScript* tree. Rerunning it must be a no-op; this asserts that by
 checksum, so it works on a tree where `go/` is not yet tracked by git.
 
@@ -169,6 +170,17 @@ off the host that pinned it.
 
 A golden that changes is a review event, never a re-pin: predict the delta and
 its cause first (`docs/validation-tiers.md`).
+
+### Time zones: `bash ci/timezones.sh`
+
+The `timezone` golden holds what the functions do with given offsets, on every machine. This holds the
+offsets themselves: all 597 names in `parity/zones.txt`, in 2025 and in 2090, as Rust reads them from
+the system and Java from the JDK, against Node. It prints the version of each and every zone that differs.
+
+A difference fails unless `parity/zone-differences.json` explains it for exactly those two versions, and
+an explanation that is no longer needed fails too. So an update of Node, macOS or the JDK can turn
+this red with no change in the code. Look at what it prints: if the newer data is the cause, add an entry.
+To see whether it is, point `TZDIR` at zone files of Node's version; Rust must then agree in every zone.
 
 ### 2.3 Parity: `bash ci/parity.sh [stages…] [--lang <name>|all] [--allow-pin-drift]`
 
@@ -386,7 +398,7 @@ bash ci/prerelease.sh
 ```
 
 That is also the release gate. The npm suite and its coverage run come first and alone, on purpose.
-The rest measures no time, so it runs side by side in three chains: goldens, Rust, Java, Go, parity and tables;
+The rest measures no time, so it runs side by side in three chains: goldens, Rust, Java, time zones, Go, parity and tables;
 the Go series generator; the TypeScript series generator. One after the other they took about 15
 minutes on 2026-12-22.
 `source/ts/tests/perf/perf.test.ts` makes ratio assertions and its own docblock
@@ -408,6 +420,7 @@ bash ci/hygiene.sh                                          # 1 s
 bash ci/tree.sh                                             # under 1 s
 bash ci/rust.sh                                             # 5 s
 bash ci/java.sh                                             # 3 s, needs Maven and a JDK, 17 or later
+bash ci/timezones.sh                                        # 16 s, after ci/java.sh
 bash ci/goldens.sh                                          # 149 s, pinning host only
 node --test parity/gate.test.mjs                            # 0.6 s
 bash ci/parity.sh                                           # 20 s, all stages

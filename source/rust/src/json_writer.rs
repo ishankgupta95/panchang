@@ -4,7 +4,141 @@
 //! caller's here: the order of the keys, and leaving out a key whose value is `undefined`. An object
 //! in JavaScript puts keys that are whole numbers first, in rising order, wherever they were added.
 
+use std::borrow::Cow;
+use std::collections::BTreeMap;
+
 use crate::jsnum;
+
+/// A value that knows its JSON.
+pub trait WriteJson {
+    fn write_json(&self, out: &mut JsonWriter);
+}
+
+/// A struct's keys in order, and whether each is left out when its value is `None`. For the tests: what
+/// is written comes from the same list.
+pub trait JsonObject: WriteJson {
+    const KEYS: &'static [(&'static str, bool)];
+}
+
+/// The JSON of a struct, key by key, in the order of the object the TypeScript returns.
+///
+/// `"key": field` is always there, and a `None` is null. `"key"? field` is left out when it is `None`,
+/// as `JSON.stringify` leaves out what is `undefined`. A field that is not listed does not compile.
+macro_rules! json_object {
+    ($type:ident { $($key:literal $mode:tt $field:ident),* $(,)? }) => {
+        impl $crate::json_writer::WriteJson for $type {
+            fn write_json(&self, out: &mut $crate::json_writer::JsonWriter) {
+                let $type { $($field),* } = self;
+                out.begin_object();
+                $($crate::json_writer::json_object!(@write $mode out, $key, $field);)*
+                out.end_object();
+            }
+        }
+        impl $crate::json_writer::JsonObject for $type {
+            const KEYS: &'static [(&'static str, bool)] =
+                &[$(($key, $crate::json_writer::json_object!(@optional $mode))),*];
+        }
+    };
+    (@write : $out:ident, $key:literal, $field:ident) => {
+        $out.key($key);
+        $crate::json_writer::WriteJson::write_json($field, $out);
+    };
+    (@write ? $out:ident, $key:literal, $field:ident) => {
+        if let Some(value) = $field {
+            $out.key($key);
+            $crate::json_writer::WriteJson::write_json(value, $out);
+        }
+    };
+    (@optional :) => { false };
+    (@optional ?) => { true };
+}
+pub(crate) use json_object;
+
+impl WriteJson for bool {
+    fn write_json(&self, out: &mut JsonWriter) {
+        out.boolean(*self);
+    }
+}
+
+impl WriteJson for i32 {
+    fn write_json(&self, out: &mut JsonWriter) {
+        out.number(f64::from(*self));
+    }
+}
+
+impl WriteJson for f64 {
+    fn write_json(&self, out: &mut JsonWriter) {
+        out.number(*self);
+    }
+}
+
+impl WriteJson for str {
+    fn write_json(&self, out: &mut JsonWriter) {
+        out.string(self);
+    }
+}
+
+impl WriteJson for &str {
+    fn write_json(&self, out: &mut JsonWriter) {
+        out.string(self);
+    }
+}
+
+impl WriteJson for String {
+    fn write_json(&self, out: &mut JsonWriter) {
+        out.string(self);
+    }
+}
+
+impl WriteJson for Cow<'_, str> {
+    fn write_json(&self, out: &mut JsonWriter) {
+        out.string(self);
+    }
+}
+
+/// `None` is null. A key that is left out instead says so in `json_object!`.
+impl<T: WriteJson> WriteJson for Option<T> {
+    fn write_json(&self, out: &mut JsonWriter) {
+        match self {
+            Some(value) => value.write_json(out),
+            None => out.null(),
+        }
+    }
+}
+
+impl<T: WriteJson> WriteJson for [T] {
+    fn write_json(&self, out: &mut JsonWriter) {
+        out.begin_array();
+        for item in self {
+            item.write_json(out);
+        }
+        out.end_array();
+    }
+}
+
+impl<T: WriteJson, const N: usize> WriteJson for [T; N] {
+    fn write_json(&self, out: &mut JsonWriter) {
+        self.as_slice().write_json(out);
+    }
+}
+
+impl<T: WriteJson> WriteJson for Vec<T> {
+    fn write_json(&self, out: &mut JsonWriter) {
+        self.as_slice().write_json(out);
+    }
+}
+
+/// A `Record` whose keys are the members of a union: the keys come in the order of the enum.
+impl<K: AsRef<str>, V: WriteJson> WriteJson for BTreeMap<K, V> {
+    fn write_json(&self, out: &mut JsonWriter) {
+        out.begin_object();
+        for (key, value) in self {
+            out.key(key.as_ref());
+            value.write_json(out);
+        }
+        out.end_object();
+    }
+}
 
 pub struct JsonWriter {
     out: String,

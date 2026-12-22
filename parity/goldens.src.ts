@@ -78,7 +78,7 @@ import { computeNakshatraFromLongitude } from '../source/ts/src/core/nakshatra';
 import { computeYogaFromLongitudes, getYogaIndex } from '../source/ts/src/core/yoga';
 import { computeKaranaFromLongitudes, getKaranaIndex, getKaranaType } from '../source/ts/src/core/karana';
 import {
-  resolvePakshaName, resolveTithiName, resolveNakshatraName, resolveYogaName,
+  resolveAnandadiYogaName, resolvePakshaName, resolveTithiName, resolveNakshatraName, resolveYogaName,
   resolveKaranaName, resolveMasaName, resolveChandraMasaName,
 } from '../source/ts/src/i18n/resolver';
 import type { Language } from '../source/ts/src/types/options';
@@ -130,7 +130,9 @@ import { computeDignity, type Dignity } from '../source/ts/src/jyotish/dignity';
 import { computeAspects } from '../source/ts/src/jyotish/aspects';
 import { GRAHA_ABBR, computePlanetaryPositions } from '../source/ts/src/jyotish/planets';
 import * as ownMath from '../source/ts/src/utils/math';
+import { edgesGolden } from './edges.src';
 import { javascriptGolden } from './javascript.src';
+import { timezoneGolden } from './timezones.src';
 import {
   computeLagna, computeHoraLagna, computeGhatiLagna, computeBhavaLagna,
   computeSripatiLagna, findSunriseBefore, _findSunriseBeforeForTest,
@@ -1587,6 +1589,7 @@ function resolverTable(): Record<string, Record<string, string[]>> {
       tithi: range(30).map((i) => resolveTithiName(i, lang)),
       nakshatra: range(27).map((i) => resolveNakshatraName(i, lang)),
       yoga: range(27).map((i) => resolveYogaName(i, lang)),
+      anandadiYoga: range(28).map((i) => resolveAnandadiYogaName(i, lang)),
       karana: range(60).map((i) => resolveKaranaName(i, lang)),
       karanaType: range(60).map((i) => getKaranaType(i)),
       masa: range(12).map((i) => resolveMasaName(i, lang)),
@@ -1730,6 +1733,19 @@ function writeJsDateGolden(): void {
   process.stderr.write(
     `wrote jsdate-golden.json (${instants.length} instants, ${file.dateUtc.length} Date.UTC cases)\n`,
   );
+}
+
+function writeTimezoneAndEdgesGoldens(): void {
+  const write = (name: string, source: string, claim: string, content: object): void => {
+    const _meta = { generator: 'parity/goldens.src.ts (bash parity/goldens.sh)', source, claim };
+    writeFileSync(join(REPO, 'testdata', 'goldens', 'utils', name), `${JSON.stringify({ _meta, ...content }, null, 1)}\n`);
+    process.stderr.write(`wrote ${name}\n`);
+  };
+  write('timezone-golden.json', `src/utils/timezone.ts, on the ${process.versions['tz']} zone data in Node`,
+    'A port given these offsets returns what the TypeScript returns, in every zone of 2025. Digests are over one line a call.',
+    timezoneGolden(REPO));
+  write('edges-golden.json', 'src/utils/angle.ts, validation.ts, slots.ts and search.ts',
+    'Angles are the same bits, and bad input is refused with the same code and text.', edgesGolden(uniform));
 }
 
 function writeJavascriptGolden(): void {
@@ -2580,6 +2596,30 @@ function writeKeyOrderGolden(): void {
   published['KpByHouse'] = Object.keys(koKpSig.byHouse);
   published['TithiPraveshaChart'] = Object.keys(
     computeTithiPravesha(new Date(Date.UTC(1995, 7, 15, 5, 30)), 30, CHART_LOCS[0]!));
+
+  // What only some days have: a lunar eclipse, a Bhadra window, festivals with and without a description.
+  published['ChandraBalamInfo'] = Object.keys(computeChandraBalam(0, 0, 'en'));
+  published['TarabalaInfo'] = Object.keys(computeTarabala(0, 0, 'en'));
+  for (let day = 1; day <= 30; day++) {
+    const found = getDailyPanchang(new Date(Date.UTC(2025, 8, day, 6)), pune, { timezone: 330 })!;
+    const { eclipse, inauspicious: { bhadra }, festivals, specialYogas } = found;
+    if (eclipse !== null) published['DailyEclipseInfo'] ??= Object.keys(eclipse);
+    if (bhadra !== null) {
+      published['BhadraInfo'] ??= Object.keys(bhadra);
+      published['BhadraVasaSegment'] ??= Object.keys(bhadra.vasa[0]!);
+    }
+    for (const f of festivals) {
+      const described = Object.prototype.hasOwnProperty.call(f, 'description') && f.description !== undefined;
+      published[described ? 'FestivalInfo' : 'FestivalInfoWithoutDescription'] ??=
+        Object.keys(JSON.parse(JSON.stringify(f)) as object);
+    }
+    if (specialYogas.length > 0) published['SpecialYogaInfo'] ??= Object.keys(specialYogas[0]!);
+  }
+  published['EclipseInfo'] = Object.keys(getUpcomingLunarEclipse(new Date(Date.UTC(2025, 8, 1)), pune, 30)!);
+  for (const name of ['DailyEclipseInfo', 'BhadraInfo', 'BhadraVasaSegment', 'FestivalInfo',
+    'FestivalInfoWithoutDescription', 'SpecialYogaInfo']) {
+    if (published[name] === undefined) throw new Error(`key-order golden: no day of the sample has a ${name}`);
+  }
 
   for (const field of ['tithis', 'nakshatras', 'yogas', 'karanas'] as const) {
     const on = Object.keys(daily.angas[field][0]!).join(',');
@@ -5887,6 +5927,7 @@ function main(): void {
   writeElementsGolden();
   writeJsDateGolden();
   writeJavascriptGolden();
+  writeTimezoneAndEdgesGoldens();
   writeCalendarGolden();
   writeSlotsGolden();
   writeWindowsGolden();

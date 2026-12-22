@@ -1,0 +1,606 @@
+{
+ "_meta": {
+  "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
+  "source": "src/utils/angle.ts, validation.ts, slots.ts and search.ts",
+  "claim": "Angles are the same bits, and bad input is refused with the same code and text."
+ },
+ "angles": [
+  {
+   "x": "0000000000000000",
+   "normalize360": "0000000000000000",
+   "degToRad": "0000000000000000",
+   "radToDeg": "0000000000000000"
+  },
+  {
+   "x": "8000000000000000",
+   "normalize360": "0000000000000000",
+   "degToRad": "8000000000000000",
+   "radToDeg": "8000000000000000"
+  },
+  {
+   "x": "4076800000000000",
+   "normalize360": "0000000000000000",
+   "degToRad": "401921fb54442d18",
+   "radToDeg": "40d4249ec28e2462"
+  },
+  {
+   "x": "c076800000000000",
+   "normalize360": "0000000000000000",
+   "degToRad": "c01921fb54442d18",
+   "radToDeg": "c0d4249ec28e2462"
+  },
+  {
+   "x": "4086800000000000",
+   "normalize360": "0000000000000000",
+   "degToRad": "402921fb54442d18",
+   "radToDeg": "40e4249ec28e2462"
+  },
+  {
+   "x": "c086800000000000",
+   "normalize360": "0000000000000000",
+   "degToRad": "c02921fb54442d18",
+   "radToDeg": "c0e4249ec28e2462"
+  },
+  {
+   "x": "40767fffffffffff",
+   "normalize360": "40767fffffffffff",
+   "degToRad": "401921fb54442d17",
+   "radToDeg": "40d4249ec28e2461"
+  },
+  {
+   "x": "bbc79ca10c924223",
+   "normalize360": "0000000000000000",
+   "degToRad": "bb6a5fea5ec6fd1d",
+   "radToDeg": "bc25236ef1b4e0fd"
+  },
+  {
+   "x": "3bc79ca10c924223",
+   "normalize360": "3bc79ca10c924223",
+   "degToRad": "3b6a5fea5ec6fd1d",
+   "radToDeg": "3c25236ef1b4e0fd"
+  },
+  {
+   "x": "8000000000000001",
+   "normalize360": "0000000000000000",
+   "degToRad": "8000000000000000",
+   "radToDeg": "8000000000000039"
+  },
+  {
+   "x": "4076800000000001",
+   "normalize360": "3d30000000000000",
+   "degToRad": "401921fb54442d19",
+   "radToDeg": "40d4249ec28e2463"
+  },
+  {
+   "x": "c0767fffffffffff",
+   "normalize360": "3d30000000000000",
+   "degToRad": "c01921fb54442d17",
+   "radToDeg": "c0d4249ec28e2461"
+  },
+  {
+   "x": "4376345785d8a000",
+   "normalize360": "4071800000000000",
+   "degToRad": "4318cd7888532b66",
+   "radToDeg": "43d3e0e3329128ce"
+  },
+  {
+   "x": "c376345785d8a000",
+   "normalize360": "4054000000000000",
+   "degToRad": "c318cd7888532b66",
+   "radToDeg": "c3d3e0e3329128ce"
+  },
+  {
+   "x": "7fee42d130773b76",
+   "normalize360": "4063000000000000",
+   "degToRad": "7f90e6a38f33136d",
+   "radToDeg": "7ff0000000000000"
+  },
+  {
+   "x": "7ff8000000000000",
+   "normalize360": "7ff8000000000000",
+   "degToRad": "7ff8000000000000",
+   "radToDeg": "7ff8000000000000"
+  },
+  {
+   "x": "7ff0000000000000",
+   "normalize360": "7ff8000000000000",
+   "degToRad": "7ff0000000000000",
+   "radToDeg": "7ff0000000000000"
+  },
+  {
+   "x": "fff0000000000000",
+   "normalize360": "7ff8000000000000",
+   "degToRad": "fff0000000000000",
+   "radToDeg": "fff0000000000000"
+  },
+  {
+   "x": "4066800000000000",
+   "normalize360": "4066800000000000",
+   "degToRad": "400921fb54442d18",
+   "radToDeg": "40c4249ec28e2462"
+  },
+  {
+   "x": "4056a00000000000",
+   "normalize360": "4056a00000000000",
+   "degToRad": "3ff945b9e188d253",
+   "radToDeg": "40b441449ea88824"
+  },
+  {
+   "x": "c056a00000000000",
+   "normalize360": "4070d80000000000",
+   "degToRad": "bff945b9e188d253",
+   "radToDeg": "c0b441449ea88824"
+  }
+ ],
+ "angleSamples": 100000,
+ "angleSweeps": {
+  "normalize360": {
+   "seed": 24833,
+   "range": 1000,
+   "sha256": "834a6722373979c376e0249e150bfebba05874de1d9587ea34283fd45f795824"
+  },
+  "degToRad": {
+   "seed": 24834,
+   "range": 720,
+   "sha256": "ce83e78d79e02d3e5749c56b1be73eeb09529bfd6313a66ad186b958171b4392"
+  },
+  "radToDeg": {
+   "seed": 24835,
+   "range": 7,
+   "sha256": "22c72e0da217d1a31ccdaf85d2b8bb35410c0eccc270ab6bcd72d5fab363bd85"
+  }
+ },
+ "locations": [
+  {
+   "place": [
+    "4032800000000000",
+    "4052733333333333",
+    null
+   ],
+   "refused": null
+  },
+  {
+   "place": [
+    "4056800000000000",
+    "4066800000000000",
+    null
+   ],
+   "refused": null
+  },
+  {
+   "place": [
+    "c056800000000000",
+    "c066800000000000",
+    "c07f400000000000"
+   ],
+   "refused": null
+  },
+  {
+   "place": [
+    "4056800000000001",
+    "0000000000000000",
+    null
+   ],
+   "refused": [
+    "INVALID_LATITUDE",
+    "Latitude must be a finite number between -90 and 90, got 90.00000000000001"
+   ]
+  },
+  {
+   "place": [
+    "c056c00000000000",
+    "0000000000000000",
+    null
+   ],
+   "refused": [
+    "INVALID_LATITUDE",
+    "Latitude must be a finite number between -90 and 90, got -91"
+   ]
+  },
+  {
+   "place": [
+    "7ff8000000000000",
+    "0000000000000000",
+    null
+   ],
+   "refused": [
+    "INVALID_LATITUDE",
+    "Latitude must be a finite number between -90 and 90, got NaN"
+   ]
+  },
+  {
+   "place": [
+    "7ff0000000000000",
+    "0000000000000000",
+    null
+   ],
+   "refused": [
+    "INVALID_LATITUDE",
+    "Latitude must be a finite number between -90 and 90, got Infinity"
+   ]
+  },
+  {
+   "place": [
+    "0000000000000000",
+    "4066900000000000",
+    null
+   ],
+   "refused": [
+    "INVALID_LONGITUDE",
+    "Longitude must be a finite number between -180 and 180, got 180.5"
+   ]
+  },
+  {
+   "place": [
+    "0000000000000000",
+    "c44b1ae4d6e2ef50",
+    null
+   ],
+   "refused": [
+    "INVALID_LONGITUDE",
+    "Longitude must be a finite number between -180 and 180, got -1e+21"
+   ]
+  },
+  {
+   "place": [
+    "0000000000000000",
+    "7ff8000000000000",
+    null
+   ],
+   "refused": [
+    "INVALID_LONGITUDE",
+    "Longitude must be a finite number between -180 and 180, got NaN"
+   ]
+  },
+  {
+   "place": [
+    "0000000000000000",
+    "fff0000000000000",
+    null
+   ],
+   "refused": [
+    "INVALID_LONGITUDE",
+    "Longitude must be a finite number between -180 and 180, got -Infinity"
+   ]
+  },
+  {
+   "place": [
+    "0000000000000000",
+    "0000000000000000",
+    "0000000000000000"
+   ],
+   "refused": null
+  },
+  {
+   "place": [
+    "0000000000000000",
+    "0000000000000000",
+    "416312d000000000"
+   ],
+   "refused": null
+  },
+  {
+   "place": [
+    "0000000000000000",
+    "0000000000000000",
+    "c07f480000000000"
+   ],
+   "refused": [
+    "INVALID_ELEVATION",
+    "Elevation must be >= -500 meters, got -500.5"
+   ]
+  },
+  {
+   "place": [
+    "0000000000000000",
+    "0000000000000000",
+    "7ff8000000000000"
+   ],
+   "refused": [
+    "INVALID_ELEVATION",
+    "Elevation must be >= -500 meters, got NaN"
+   ]
+  },
+  {
+   "place": [
+    "0000000000000000",
+    "0000000000000000",
+    "7ff0000000000000"
+   ],
+   "refused": [
+    "INVALID_ELEVATION",
+    "Elevation must be >= -500 meters, got Infinity"
+   ]
+  },
+  {
+   "place": [
+    "4056c00000000000",
+    "4066a00000000000",
+    "c07f500000000000"
+   ],
+   "refused": [
+    "INVALID_LATITUDE",
+    "Latitude must be a finite number between -90 and 90, got 91"
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "ms": -2208988800001,
+   "supported": [
+    "INVALID_DATE",
+    "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+   ],
+   "any": null
+  },
+  {
+   "ms": -2208988800000,
+   "supported": null,
+   "any": null
+  },
+  {
+   "ms": 0,
+   "supported": null,
+   "any": null
+  },
+  {
+   "ms": 4133980799999,
+   "supported": null,
+   "any": null
+  },
+  {
+   "ms": 4133980800000,
+   "supported": [
+    "INVALID_DATE",
+    "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+   ],
+   "any": null
+  },
+  {
+   "ms": 8640000000000000,
+   "supported": [
+    "INVALID_DATE",
+    "Date must be between 1900 and 2100 for astronomical accuracy, got year 275760"
+   ],
+   "any": null
+  },
+  {
+   "ms": -8640000000000000,
+   "supported": [
+    "INVALID_DATE",
+    "Date must be between 1900 and 2100 for astronomical accuracy, got year -271821"
+   ],
+   "any": null
+  },
+  {
+   "ms": 8640000000000001,
+   "supported": [
+    "INVALID_DATE",
+    "Invalid Date: Invalid Date"
+   ],
+   "any": [
+    "INVALID_DATE",
+    "Invalid Date: Invalid Date"
+   ]
+  }
+ ],
+ "yearWindows": [
+  {
+   "year": 1900,
+   "start": -2209039200000,
+   "end": -2177452800000,
+   "refused": null
+  },
+  {
+   "year": 1900,
+   "start": -2209039200001,
+   "end": -2177452800000,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+   ]
+  },
+  {
+   "year": 2100,
+   "start": 4102444799999,
+   "end": 4134031199999,
+   "refused": null
+  },
+  {
+   "year": 2100,
+   "start": 4102444799999,
+   "end": 4134031200000,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+   ]
+  },
+  {
+   "year": 1899,
+   "start": -2240524800000,
+   "end": -2208988800001,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+   ]
+  },
+  {
+   "year": 1899,
+   "start": -2208988800000,
+   "end": -2208988800000,
+   "refused": null
+  },
+  {
+   "year": 2101,
+   "start": 4133980799999,
+   "end": 4133980800000,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+   ]
+  },
+  {
+   "year": 2025,
+   "start": 0,
+   "end": 86400000,
+   "refused": null
+  }
+ ],
+ "indices": [
+  {
+   "value": -1,
+   "nakshatra": [
+    "RangeError",
+    "nakshatra index must be integer in [0, 26], got -1"
+   ],
+   "vara": [
+    "RangeError",
+    "vara index must be integer in [0, 6], got -1"
+   ],
+   "tithi": [
+    "RangeError",
+    "the tithi must be integer in [0, 29], got -1"
+   ]
+  },
+  {
+   "value": 0,
+   "nakshatra": null,
+   "vara": null,
+   "tithi": null
+  },
+  {
+   "value": 6,
+   "nakshatra": null,
+   "vara": null,
+   "tithi": null
+  },
+  {
+   "value": 7,
+   "nakshatra": null,
+   "vara": [
+    "RangeError",
+    "vara index must be integer in [0, 6], got 7"
+   ],
+   "tithi": null
+  },
+  {
+   "value": 26,
+   "nakshatra": null,
+   "vara": [
+    "RangeError",
+    "vara index must be integer in [0, 6], got 26"
+   ],
+   "tithi": null
+  },
+  {
+   "value": 27,
+   "nakshatra": [
+    "RangeError",
+    "nakshatra index must be integer in [0, 26], got 27"
+   ],
+   "vara": [
+    "RangeError",
+    "vara index must be integer in [0, 6], got 27"
+   ],
+   "tithi": null
+  },
+  {
+   "value": 29,
+   "nakshatra": [
+    "RangeError",
+    "nakshatra index must be integer in [0, 26], got 29"
+   ],
+   "vara": [
+    "RangeError",
+    "vara index must be integer in [0, 6], got 29"
+   ],
+   "tithi": null
+  },
+  {
+   "value": 30,
+   "nakshatra": [
+    "RangeError",
+    "nakshatra index must be integer in [0, 26], got 30"
+   ],
+   "vara": [
+    "RangeError",
+    "vara index must be integer in [0, 6], got 30"
+   ],
+   "tithi": [
+    "RangeError",
+    "the tithi must be integer in [0, 29], got 30"
+   ]
+  }
+ ],
+ "anchoredSlots": [
+  {
+   "refMs": 0,
+   "durationMs": 61,
+   "count": 7,
+   "ends": [
+    8,
+    17,
+    26,
+    34,
+    43,
+    52,
+    61
+   ]
+  },
+  {
+   "refMs": 0,
+   "durationMs": 115,
+   "count": 7,
+   "ends": [
+    16,
+    32,
+    49,
+    65,
+    82,
+    98,
+    115
+   ]
+  },
+  {
+   "refMs": 0,
+   "durationMs": 122,
+   "count": 7,
+   "ends": [
+    17,
+    34,
+    52,
+    69,
+    87,
+    104,
+    122
+   ]
+  }
+ ],
+ "lateTransitions": [
+  {
+   "hoursAfter": -1,
+   "value": 126008789
+  },
+  {
+   "hoursAfter": 5,
+   "value": 147600878
+  },
+  {
+   "hoursAfter": 11,
+   "value": 169214062
+  },
+  {
+   "hoursAfter": 17,
+   "value": 190816699
+  },
+  {
+   "hoursAfter": 23,
+   "value": 212414062
+  },
+  {
+   "hoursAfter": 25,
+   "value": "SEARCH_DIVERGED"
+  }
+ ],
+ "fractionalBracket": 1025
+}

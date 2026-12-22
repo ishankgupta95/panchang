@@ -31,7 +31,37 @@ rounded on its own. Most of these mistakes give no error, only another number.
 | `String(x)` | the shortest text that reads back as `x`: a plain decimal from 1e-6 up to 1e21, an exponent outside |
 
 Instants are whole milliseconds since 1970 in UTC. A search between two instants stays in doubles
-until the TypeScript builds the `Date`.
+until the TypeScript builds the `Date`: a search bracket can carry a fraction, and the boundary solver
+compares its next step with `Math.floor(lo)`, not with `lo`.
+
+`Date.UTC` reads a year from 0 to 99 as 1900 to 1999. `getLocalMidnightUtc` has that, and `utcDateMs`
+exists to avoid it: keep both. A year far out of range gives an invalid date in JavaScript, so a port
+must not overflow on it either.
+
+## Missing, null and unions
+
+- A key that is `undefined` in TypeScript is left out of the JSON, and one that is `null` is written.
+  Both occur, so each field follows its own type: there is no rule for all. In Rust `"key"? field` in
+  `json_object!` marks the first kind, in Java `@OmittedWhenNull`.
+- A union of strings is one enum, in the file of the type it belongs to. A generated table that uses
+  it borrows it (`borrowed` in `generate/tables/spec.ts`) and does not declare another.
+- A `RangeError` has no code in TypeScript. The ports give `INVALID_INPUT`.
+- TypeScript falls back to English for a language it does not know. With an enum there is none.
+
+## Time zones
+
+TypeScript asks `Intl`. The ports have a `Zones` object instead, given to each function that takes a
+zone and owned by the session, so there are no globals. It takes any source of offsets, which is how
+the goldens test the functions without the machine's zone data.
+
+- **Zone data is not part of the library**, and two machines can disagree on a date because one is
+  older. `bash ci/timezones.sh` compares them ([`docs/ci.md`](ci.md)).
+- A name is an IANA name in any letter case, or an offset as ECMA-402 spells it: `+05`, `+0530`,
+  `+05:30`. V8 takes U+2212 for the minus too. `Z`, `UTC+5`, `IST` and `Local` are refused.
+- An offset with seconds, such as Monrovia's -0:44:30 before 1972, is cut to whole minutes towards
+  zero.
+- `EST`, `MST` and `HST` are links to Panama, Phoenix and Honolulu, not fixed offsets.
+- A date can be missing: Apia had no 30 December 2011. A clock can change by half an hour: Lord Howe.
 
 ## The published JSON
 
@@ -826,6 +856,13 @@ might be accumulated rounding".
   Use `jsnum::to_text`.
 - **`{:.2}` is not `toFixed(2)`**: it rounds an exact tie to even. Use `jsnum::to_fixed`.
 - **`t as i64` never fails**: NaN becomes 0, which is a valid instant. Use `jsnum::time_clip`.
+- **The standard library has no time zones.** `utils/tzif.rs` reads the system's files: the 64-bit half
+  of a TZif file, and then the rule in its last line for the years after. `TZDIR` comes first, then
+  the usual folders. A file name decides the zone, so a name is checked before it joins a path, and
+  a folder is searched by hand for another letter case, which only a Mac does by itself.
+- Without the default feature `tz`, or on a system without those files (Windows, a bare container),
+  only offsets work and a name gives `TIMEZONE_RESOLUTION_FAILED`. Debian and Ubuntu keep old names
+  such as `US/Eastern` in the package `tzdata-legacy`.
 - A Rust string cannot hold half of a surrogate pair, so the JSON reader refuses one.
 - Everything is private. The feature `internals` opens the modules to the programs in
   `source/rust/parity`, which is a crate of its own and never published.
@@ -840,6 +877,11 @@ might be accumulated rounding".
   refuses them all. Use `JsNum.toText`, which works the digits out itself.
 - **`Math.round` returns a `long`**, so it has no -0. Use `JsNum.round`.
 - **`(long) t` never fails**: NaN becomes 0. Use `JsNum.timeClip`.
+- **`ZoneId` is not `Intl`.** It takes `UTC+5` and `Z`, minds the letter case, stops at 18 hours, has 13
+  `SystemV/` names of its own and lacks `EST`, `MST`, `HST`, `ROC`, `GMT+0` and `GMT-0`. `Zones` looks
+  names up in a list of its own. Its data is the JDK's, not the system's.
+- `toLowerCase` turns the Kelvin sign into a plain `k`, so a name outside ASCII is refused first.
+- `utils/timezone.ts` is `Timezones`, because `Timezone` is the public type.
 - `utils/math.ts` is `OwnMath`, because a class named `Math` would hide `java.lang.Math`.
 - Code that is not public sits under `internal`, and `module-info.java` exports the public packages.
   The parity programs are among the tests, so they are not in the jar.

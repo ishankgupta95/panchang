@@ -1,0 +1,39 @@
+[
+  {
+    "node": "2025b",
+    "other": "2026f-rearguard",
+    "zones": {
+      "Africa/Casablanca": "Morocco stays at +00:00 from September 2026 in the newer data",
+      "Africa/El_Aaiun": "Morocco stays at +00:00 from September 2026 in the newer data",
+      "America/Edmonton": "in the newer data it no longer changes its clocks after 2026, and stays at -06:00",
+      "America/Inuvik": "in the newer data it no longer changes its clocks after 2026, and stays at -06:00",
+      "America/Rainy_River": "in the newer data it no longer changes its clocks after 2026, and stays at -05:00",
+      "America/Vancouver": "in the newer data it no longer changes its clocks after 2026, and stays at -07:00",
+      "America/Winnipeg": "in the newer data it no longer changes its clocks after 2026, and stays at -05:00",
+      "America/Yellowknife": "in the newer data it no longer changes its clocks after 2026, and stays at -06:00",
+      "Canada/Central": "in the newer data it no longer changes its clocks after 2026, and stays at -05:00",
+      "Canada/Mountain": "in the newer data it no longer changes its clocks after 2026, and stays at -06:00",
+      "Canada/Pacific": "in the newer data it no longer changes its clocks after 2026, and stays at -07:00",
+      "Europe/Chisinau": "Moldova changes its clocks an hour later in the newer data, at 01:00 UTC as the EU does",
+      "Europe/Tiraspol": "Moldova changes its clocks an hour later in the newer data, at 01:00 UTC as the EU does"
+    }
+  },
+  {
+    "node": "2025b",
+    "other": "2026b",
+    "zones": {
+      "America/Vancouver": "in the newer data it no longer changes its clocks after 2026, and stays at -07:00",
+      "Canada/Pacific": "in the newer data it no longer changes its clocks after 2026, and stays at -07:00",
+      "Europe/Chisinau": "Moldova changes its clocks an hour later in the newer data, at 01:00 UTC as the EU does",
+      "Europe/Tiraspol": "Moldova changes its clocks an hour later in the newer data, at 01:00 UTC as the EU does"
+    }
+  },
+  {
+    "node": "2025b",
+    "other": "2024a",
+    "zones": {
+      "America/Asuncion": "the older data still has Paraguay changing its clocks; it has stayed at -03:00 since October 2024",
+      "America/Coyhaique": "the zone was added in 2025b"
+    }
+  }
+]

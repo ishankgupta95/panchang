@@ -23,6 +23,20 @@ public record Golden(Object value) {
         return (Double) value;
     }
 
+    /** A number that is a whole one. */
+    public long whole() {
+        double x = num();
+        if (x != Math.floor(x) || Math.abs(x) > 9007199254740991.0) {
+            throw new IllegalArgumentException("not whole: " + x);
+        }
+        return (long) x;
+    }
+
+    /** A double written as its 64 bits in hexadecimal. */
+    public double bits() {
+        return Double.longBitsToDouble(Long.parseUnsignedLong(str(), 16));
+    }
+
     public String str() {
         return (String) value;
     }

@@ -52,6 +52,18 @@ export interface FunctionSpec {
   readonly domain: string | readonly [number, number];
 }
 
+/** A union the tables use that the hand-written types already declare. */
+export interface BorrowedEnum {
+  readonly name: string;
+  /** The TypeScript file with the union, under `source/ts/src/`. */
+  readonly source: string;
+  /** The ones used, which must be the first ones of the union. */
+  readonly members: readonly string[];
+  /** The Rust module and the Java class that hold it. */
+  readonly rust: string;
+  readonly java: string;
+}
+
 export interface ModuleSpec {
   /** Under `source/ts/src/`. */
   readonly source: string;
@@ -61,6 +73,8 @@ export interface ModuleSpec {
   readonly exports: Readonly<Record<string, unknown>>;
   /** Members in index order. Taken from the union in the source when `null`. */
   readonly enums?: Readonly<Record<string, readonly string[] | null>>;
+  /** The TypeScript's name for the union in this file, and what the ports use for it. */
+  readonly borrowed?: Readonly<Record<string, BorrowedEnum>>;
   /** Structs this file declares; those they contain come with them. */
   readonly structs?: Readonly<Record<string, Shape>>;
   readonly values: Readonly<Record<string, Shape>>;
@@ -239,15 +253,21 @@ export const MODULES: readonly ModuleSpec[] = [
     rust: 'jyotish/ashtakavarga_tables',
     java: 'jyotish/AshtakavargaTables',
     exports: ashtakavarga,
-    enums: {
-      AshtakavargaReceiver: ashtakavarga.ASHTAKAVARGA_RECEIVERS,
-      AshtakavargaContributor: ashtakavarga.ASHTAKAVARGA_CONTRIBUTORS,
+    enums: { AshtakavargaContributor: ashtakavarga.ASHTAKAVARGA_CONTRIBUTORS },
+    borrowed: {
+      AshtakavargaReceiver: {
+        name: 'GrahaName',
+        source: 'types/jyotish.ts',
+        members: ashtakavarga.ASHTAKAVARGA_RECEIVERS,
+        rust: 'types',
+        java: 'types/Jyotish',
+      },
     },
     values: {
       ASHTAKAVARGA_CONTRIBUTORS: array(en('AshtakavargaContributor')),
-      ASHTAKAVARGA_RECEIVERS: array(en('AshtakavargaReceiver')),
-      BENEFIC_OFFSETS: by('AshtakavargaReceiver', by('AshtakavargaContributor', list(i32))),
-      BHINNASHTAKA_TOTAL: by('AshtakavargaReceiver', i32),
+      ASHTAKAVARGA_RECEIVERS: array(en('GrahaName')),
+      BENEFIC_OFFSETS: by('GrahaName', by('AshtakavargaContributor', list(i32))),
+      BHINNASHTAKA_TOTAL: by('GrahaName', i32),
       SARVASHTAKA_TOTAL: i32,
       EKADHIPATYA_PAIRS: array(array(i32)),
       TRIKONA_TRIADS: array(array(i32)),

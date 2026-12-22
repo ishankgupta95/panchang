@@ -164,6 +164,16 @@ func keyOrderRegistry() map[string]any {
 		"SadeSatiInfo":         types.SadeSatiInfo{},
 		"SadeSatiInfoInactive": types.SadeSatiInfo{},
 
+		"BhadraInfo":                     types.BhadraInfo{Vasa: []types.BhadraVasaSegment{}},
+		"BhadraVasaSegment":              types.BhadraVasaSegment{},
+		"EclipseInfo":                    types.EclipseInfo{},
+		"DailyEclipseInfo":               types.DailyEclipseInfo{},
+		"FestivalInfo":                   types.FestivalInfo{Description: "d"},
+		"FestivalInfoWithoutDescription": types.FestivalInfo{},
+		"SpecialYogaInfo":                types.SpecialYogaInfo{},
+		"ChandraBalamInfo":               types.ChandraBalamInfo{},
+		"TarabalaInfo":                   types.TarabalaInfo{},
+
 		"Upagrahas":        types.Upagrahas{},
 		"UpagrahaPosition": types.UpagrahaPosition{},
 	}

@@ -1,0 +1,27 @@
+use crate::json_writer::json_object;
+
+/// Latitude and longitude in decimal degrees; elevation in metres above sea level (default 0).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct GeoLocation {
+    pub latitude: f64,
+    pub longitude: f64,
+    /// No key in JSON when it is `None`.
+    pub elevation: Option<f64>,
+}
+
+impl GeoLocation {
+    /// At sea level.
+    pub const fn new(latitude: f64, longitude: f64) -> GeoLocation {
+        GeoLocation {
+            latitude,
+            longitude,
+            elevation: None,
+        }
+    }
+}
+
+json_object!(GeoLocation {
+    "latitude": latitude,
+    "longitude": longitude,
+    "elevation"? elevation,
+});

@@ -1,40 +1,7 @@
 //! GENERATED FILE: do not edit. Written from `source/ts/src/jyotish/ashtakavargaTables.ts` by
 //! `bash generate/tables/tables.sh`.
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum AshtakavargaReceiver {
-    Sun,
-    Moon,
-    Mars,
-    Mercury,
-    Jupiter,
-    Venus,
-    Saturn,
-}
-
-impl AshtakavargaReceiver {
-    pub const ALL: [AshtakavargaReceiver; 7] = [
-        AshtakavargaReceiver::Sun,
-        AshtakavargaReceiver::Moon,
-        AshtakavargaReceiver::Mars,
-        AshtakavargaReceiver::Mercury,
-        AshtakavargaReceiver::Jupiter,
-        AshtakavargaReceiver::Venus,
-        AshtakavargaReceiver::Saturn,
-    ];
-
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            AshtakavargaReceiver::Sun => "Sun",
-            AshtakavargaReceiver::Moon => "Moon",
-            AshtakavargaReceiver::Mars => "Mars",
-            AshtakavargaReceiver::Mercury => "Mercury",
-            AshtakavargaReceiver::Jupiter => "Jupiter",
-            AshtakavargaReceiver::Venus => "Venus",
-            AshtakavargaReceiver::Saturn => "Saturn",
-        }
-    }
-}
+use crate::types::GrahaName;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum AshtakavargaContributor {
@@ -83,10 +50,9 @@ pub static ASHTAKAVARGA_CONTRIBUTORS: [AshtakavargaContributor; 8] = [
 ];
 
 #[rustfmt::skip]
-pub static ASHTAKAVARGA_RECEIVERS: [AshtakavargaReceiver; 7] = [
-    AshtakavargaReceiver::Sun, AshtakavargaReceiver::Moon, AshtakavargaReceiver::Mars,
-    AshtakavargaReceiver::Mercury, AshtakavargaReceiver::Jupiter,
-    AshtakavargaReceiver::Venus, AshtakavargaReceiver::Saturn,
+pub static ASHTAKAVARGA_RECEIVERS: [GrahaName; 7] = [
+    GrahaName::Sun, GrahaName::Moon, GrahaName::Mars, GrahaName::Mercury,
+    GrahaName::Jupiter, GrahaName::Venus, GrahaName::Saturn,
 ];
 
 /// `[receiver][contributor]` → 1-based offsets from the contributor's rashi at which

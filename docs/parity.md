@@ -12,7 +12,8 @@ against the TypeScript package as an oracle, through the dump in `parity/`;
 | `dump.src.ts`, `dump.sh` | the oracle: the TypeScript's document |
 | `gate.mjs`, `tables-gate.mjs`, `difflib.mjs` | the comparison with a port's document and tables |
 | `api.src.ts`, `api.sh`, `api-gate.mjs` | the public API stage |
-| `goldens.src.ts`, `javascript.src.ts`, `goldens.sh` | the generator of `testdata/goldens/` |
+| `goldens.src.ts`, `javascript.src.ts`, `edges.src.ts`, `timezones.src.ts`, `goldens.sh` | the generator of `testdata/goldens/` |
+| `timezones-gate.src.ts`, `zones.txt`, `zone-differences.json` | the comparison of each platform's zone data, for `ci/timezones.sh` |
 | `diff.mjs` | a readable diff of any two documents |
 
 ## Running
