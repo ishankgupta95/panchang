@@ -394,6 +394,43 @@ json_object!(TarabalaInfo {
     "quality": quality,
 });
 
+string_enum! {
+    /// Planetary dignity, strongest to weakest.
+    pub enum Dignity {
+        Exalted = "exalted",
+        Moolatrikona = "moolatrikona",
+        Own = "own",
+        Friend = "friend",
+        Neutral = "neutral",
+        Enemy = "enemy",
+        Debilitated = "debilitated",
+    }
+}
+
+string_enum! {
+    /// Which houses Rahu and Ketu aspect.
+    pub enum NodeAspects {
+        /// As in BPHS.
+        SevenOnly = "7-only",
+        /// BV Raman / KP.
+        FiveAndNine = "5-and-9",
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct AspectsOptions {
+    /// Default `SevenOnly`.
+    pub node_aspects: NodeAspects,
+}
+
+impl Default for AspectsOptions {
+    fn default() -> AspectsOptions {
+        AspectsOptions {
+            node_aspects: NodeAspects::SevenOnly,
+        }
+    }
+}
+
 /// Aspected houses counted from the graha's own house, not from the lagna (BPHS Ch. 26).
 pub type AspectMap = BTreeMap<GrahaName, Vec<i32>>;
 
@@ -728,4 +765,452 @@ json_object!(ArgalaPerBhava {
     "argala": argala,
     "virodhargala": virodhargala,
     "trikona"? trikona,
+});
+
+string_enum! {
+    /// The 8 Yoginis, in classical order.
+    pub enum YoginiName {
+        Mangala = "Mangala",
+        Pingala = "Pingala",
+        Dhanya = "Dhanya",
+        Bhramari = "Bhramari",
+        Bhadrika = "Bhadrika",
+        Ulka = "Ulka",
+        Siddha = "Siddha",
+        Sankata = "Sankata",
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct YoginiAntarDasha {
+    pub yogini: YoginiName,
+    pub lord: DashaLord,
+    pub start_date: JsDate,
+    pub end_date: JsDate,
+}
+
+json_object!(YoginiAntarDasha {
+    "yogini": yogini,
+    "lord": lord,
+    "startDate": start_date,
+    "endDate": end_date,
+});
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct YoginiMahaDasha {
+    pub yogini: YoginiName,
+    pub lord: DashaLord,
+    pub start_date: JsDate,
+    pub end_date: JsDate,
+    pub years: f64,
+    pub antar_dashas: Vec<YoginiAntarDasha>,
+}
+
+json_object!(YoginiMahaDasha {
+    "yogini": yogini,
+    "lord": lord,
+    "startDate": start_date,
+    "endDate": end_date,
+    "years": years,
+    "antarDashas": antar_dashas,
+});
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct YoginiDashaResult {
+    pub current_yogini: YoginiName,
+    pub current_index: i32,
+    pub maha_dashas: Vec<YoginiMahaDasha>,
+}
+
+json_object!(YoginiDashaResult {
+    "currentYogini": current_yogini,
+    "currentIndex": current_index,
+    "mahaDashas": maha_dashas,
+});
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct CharaMahaDasha {
+    /// 0 = Mesha … 11 = Meena
+    pub rashi: i32,
+    pub lord: DashaLord,
+    pub start_date: JsDate,
+    pub end_date: JsDate,
+    pub years: f64,
+}
+
+json_object!(CharaMahaDasha {
+    "rashi": rashi,
+    "lord": lord,
+    "startDate": start_date,
+    "endDate": end_date,
+    "years": years,
+});
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct CharaDashaResult {
+    pub current_index: i32,
+    pub current_rashi: i32,
+    pub maha_dashas: Vec<CharaMahaDasha>,
+}
+
+json_object!(CharaDashaResult {
+    "currentIndex": current_index,
+    "currentRashi": current_rashi,
+    "mahaDashas": maha_dashas,
+});
+
+string_enum! {
+    /// Which way round the zodiac the dashas run.
+    pub enum NarayanDirection {
+        Forward = "forward",
+        Backward = "backward",
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct NarayanMahaDasha {
+    /// 0 = Mesha … 11 = Meena
+    pub rashi: i32,
+    pub lord: DashaLord,
+    pub start_date: JsDate,
+    pub end_date: JsDate,
+    pub years: f64,
+}
+
+json_object!(NarayanMahaDasha {
+    "rashi": rashi,
+    "lord": lord,
+    "startDate": start_date,
+    "endDate": end_date,
+    "years": years,
+});
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct NarayanDashaResult {
+    pub direction: NarayanDirection,
+    /// Lagna's rashi: the first dasha begins here.
+    pub starting_rashi: i32,
+    pub current_index: i32,
+    pub current_rashi: i32,
+    pub maha_dashas: Vec<NarayanMahaDasha>,
+}
+
+json_object!(NarayanDashaResult {
+    "direction": direction,
+    "startingRashi": starting_rashi,
+    "currentIndex": current_index,
+    "currentRashi": current_rashi,
+    "mahaDashas": maha_dashas,
+});
+
+/// A native's Moon at birth, for matching.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct NatalMoon {
+    /// Moon's rashi at birth (0 = Mesha … 11 = Meena).
+    pub rashi: i32,
+    /// Moon's nakshatra at birth (0 = Ashwini … 26 = Revati).
+    pub nakshatra: i32,
+    /// Lagna rashi, 0..11. Enables the same-lagna-lord and same-7th-lord Bhakoot cancellations when BOTH
+    /// natives carry it.
+    pub lagna_rashi: Option<i32>,
+    /// Moon's Navamsa (D9) rashi, 0..11. Enables the same-Navamsa-lord Bhakoot cancellation when BOTH
+    /// natives carry it.
+    pub navamsa_rashi: Option<i32>,
+    /// Nakshatra pada, 1..4. Checked but not used in scoring.
+    pub nakshatra_pada: Option<i32>,
+}
+
+/// Every flag defaults off.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct AshtakootOptions {
+    /// Restore a doshic Gana score (≤ 1) to 6 when the rashi-lords are the same graha or mutual friends;
+    /// the reference almanac applies no Gana cancellation.
+    pub gana_cancellation: bool,
+}
+
+string_enum! {
+    pub enum KootName {
+        Varna = "Varna",
+        Vashya = "Vashya",
+        Tara = "Tara",
+        Yoni = "Yoni",
+        GrahaMaitri = "Graha Maitri",
+        Gana = "Gana",
+        Bhakoot = "Bhakoot",
+        Nadi = "Nadi",
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct KootScore {
+    pub name: KootName,
+    pub score: f64,
+    pub max_score: i32,
+    pub description: Text,
+}
+
+json_object!(KootScore {
+    "name": name,
+    "score": score,
+    "maxScore": max_score,
+    "description": description,
+});
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct AshtakootResult {
+    /// Sum of the 8 koot scores, 0..36.
+    pub total_score: f64,
+    /// In canonical Brihat-Samhita order.
+    pub koots: Vec<KootScore>,
+    /// Cancellations that were *applied* (raised a 0 to full marks).
+    pub cancellations: Vec<Text>,
+}
+
+json_object!(AshtakootResult {
+    "totalScore": total_score,
+    "koots": koots,
+    "cancellations": cancellations,
+});
+
+string_enum! {
+    pub enum PoruthamName {
+        Dina = "Dina",
+        Gana = "Gana",
+        Mahendra = "Mahendra",
+        SthreeDeergha = "SthreeDeergha",
+        Yoni = "Yoni",
+        Rashi = "Rashi",
+        Rashyathipathi = "Rashyathipathi",
+        Vasya = "Vasya",
+        Rajju = "Rajju",
+        Vedha = "Vedha",
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct PoruthamScore {
+    pub name: PoruthamName,
+    pub passes: bool,
+    pub description: Text,
+    /// Present only when this koot is a strong veto (Yoni / Rajju / Vedha) and failed.
+    pub veto: Option<bool>,
+}
+
+json_object!(PoruthamScore {
+    "name": name,
+    "passes": passes,
+    "description": description,
+    "veto"? veto,
+});
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct PathuPoruthamResult {
+    pub total_passes: i32,
+    /// True iff no veto-level koot failed and at least 5 pass.
+    pub recommended: bool,
+    pub poruthams: Vec<PoruthamScore>,
+}
+
+json_object!(PathuPoruthamResult {
+    "totalPasses": total_passes,
+    "recommended": recommended,
+    "poruthams": poruthams,
+});
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct AshtakavargaOptions {
+    /// Add the Trikona- and Ekadhipatya-Sodhana grids. Default false.
+    pub reductions: bool,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct ArgalaOptions {
+    /// Add the 5/9 trine variant. Default false.
+    pub include_trikonargala: bool,
+}
+
+/// The default evaluates the whole catalog, without Vargottama.
+#[derive(Clone, Copy, Debug)]
+pub struct ComputeYogasOptions<'a> {
+    /// Leave empty to evaluate the whole catalog.
+    pub types: &'a [YogaType],
+    /// D9 chart for the Vargottama rule; without it Vargottama is silently skipped.
+    pub navamsa: Option<&'a DivisionalChart>,
+    /// Defaults to BPHS-literal `SevenOnly`.
+    pub node_aspects: NodeAspects,
+}
+
+impl Default for ComputeYogasOptions<'_> {
+    fn default() -> Self {
+        ComputeYogasOptions {
+            types: &[],
+            navamsa: None,
+            node_aspects: NodeAspects::SevenOnly,
+        }
+    }
+}
+
+string_enum! {
+    /// Tajik Sahams, as in Neelakantha's Tajika Neelakanthi (1587).
+    pub enum SahamName {
+        Punya = "Punya",
+        Vidya = "Vidya",
+        Yasas = "Yasas",
+        Mitra = "Mitra",
+        Karma = "Karma",
+        Vivaha = "Vivaha",
+        Putra = "Putra",
+        Roga = "Roga",
+        Marana = "Marana",
+        Rajya = "Rajya",
+        Raja = "Raja",
+        Bandhu = "Bandhu",
+        Dharma = "Dharma",
+        Gnati = "Gnati",
+        Apamrityu = "Apamrityu",
+        Bhratri = "Bhratri",
+        Matri = "Matri",
+        Pitri = "Pitri",
+        Sama = "Sama",
+        Bandhana = "Bandhana",
+        Karyasiddhi = "Karyasiddhi",
+        Vyapara = "Vyapara",
+        Sastra = "Sastra",
+        Asha = "Asha",
+        Labha = "Labha",
+        Susha = "Susha",
+        Tapas = "Tapas",
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct SahamPosition {
+    pub longitude: f64,
+    /// 0..11.
+    pub rashi: i32,
+    pub rashi_name: Text,
+    /// 1..12, whole-sign from the varsha lagna.
+    pub house: i32,
+}
+
+json_object!(SahamPosition {
+    "longitude": longitude,
+    "rashi": rashi,
+    "rashiName": rashi_name,
+    "house": house,
+});
+
+/// Muntha: anchored at the natal lagna's rashi, advanced one rashi per year of age.
+#[derive(Clone, Debug, PartialEq)]
+pub struct MunthaInfo {
+    /// 0..11.
+    pub rashi: i32,
+    pub lord: GrahaName,
+    /// 1..12, whole-sign from the varsha lagna.
+    pub house: i32,
+}
+
+json_object!(MunthaInfo {
+    "rashi": rashi,
+    "lord": lord,
+    "house": house,
+});
+
+/// Varshaphala (Tajik annual) chart, cast at the solar-return instant.
+#[derive(Clone, Debug, PartialEq)]
+pub struct VarshaphalaChart {
+    pub solar_return_instant: JsDate,
+    pub varsha_lagna: LagnaInfo,
+    pub muntha: MunthaInfo,
+    /// Varsha Pati: strongest of the four classical candidates by Shadbala.
+    pub year_lord: GrahaName,
+    pub sahams: BTreeMap<SahamName, SahamPosition>,
+    pub is_day_birth: bool,
+    pub planets: Vec<PlanetPlacement>,
+    pub bhava: BhavaChart,
+}
+
+json_object!(VarshaphalaChart {
+    "solarReturnInstant": solar_return_instant,
+    "varshaLagna": varsha_lagna,
+    "muntha": muntha,
+    "yearLord": year_lord,
+    "sahams": sahams,
+    "isDayBirth": is_day_birth,
+    "planets": planets,
+    "bhava": bhava,
+});
+
+/// Tithi-Pravesha (annual soli-lunar return) chart, cast at the PVR Narasimha Rao redefinition moment:
+/// the Sun-Moon separation back at its natal value, at the match near the solar return that has the
+/// sidereal Sun in its natal sign. When two matches qualify the one nearer the solar return is taken;
+/// when neither does (the Sun can stay in a sign for less than the ~29.5 days between matches, e.g.
+/// Vrischika, Dhanu, Makara), the nearer one is taken and the Sun is in an adjacent sign.
+#[derive(Clone, Debug, PartialEq)]
+pub struct TithiPraveshaChart {
+    pub pravesh_instant: JsDate,
+    /// 0..29: Shukla 1..15 → 0..14, Krishna 1..15 → 15..29.
+    pub natal_tithi: i32,
+    /// Equals `natalTithi` except when the natal separation lies within about 1e-4° (under a second of
+    /// time) of a tithi boundary, the tolerance the match is found to.
+    pub pravesh_tithi: i32,
+    pub varsha_lagna: LagnaInfo,
+    pub planets: Vec<PlanetPlacement>,
+    pub bhava: BhavaChart,
+}
+
+json_object!(TithiPraveshaChart {
+    "praveshInstant": pravesh_instant,
+    "natalTithi": natal_tithi,
+    "praveshTithi": pravesh_tithi,
+    "varshaLagna": varsha_lagna,
+    "planets": planets,
+    "bhava": bhava,
+});
+
+/// Sign lord, star (nakshatra) lord and KP sub-lord of one longitude.
+#[derive(Clone, Debug, PartialEq)]
+pub struct KpSubLordInfo {
+    /// Sidereal longitude in degrees, [0, 360).
+    pub longitude: f64,
+    /// Rashi index 0..11.
+    pub rashi: i32,
+    /// Nakshatra index 0..26.
+    pub nakshatra: i32,
+    pub sign_lord: GrahaName,
+    pub star_lord: DashaLord,
+    pub sub_lord: DashaLord,
+}
+
+json_object!(KpSubLordInfo {
+    "longitude": longitude,
+    "rashi": rashi,
+    "nakshatra": nakshatra,
+    "signLord": sign_lord,
+    "starLord": star_lord,
+    "subLord": sub_lord,
+});
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct KpCuspalSubLords {
+    /// 12 cusps in order: index 0 = cusp 1 = ascendant.
+    pub cusps: Vec<KpSubLordInfo>,
+}
+
+json_object!(KpCuspalSubLords {
+    "cusps": cusps,
+});
+
+/// Houses each planet signifies: the union of the houses occupied and owned by the planet and by its
+/// star-lord.
+#[derive(Clone, Debug, PartialEq)]
+pub struct KpSignificators {
+    pub by_planet: BTreeMap<GrahaName, Vec<i32>>,
+    /// By house, 1..12.
+    pub by_house: BTreeMap<i32, Vec<GrahaName>>,
+}
+
+json_object!(KpSignificators {
+    "byPlanet": by_planet,
+    "byHouse": by_house,
 });

@@ -1,0 +1,2734 @@
+{
+ "_meta": {
+  "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
+  "source": "src/jyotish/*.ts",
+  "claim": "Polar places, the ends of the years, bad input and charts made by hand give the same JSON, or are refused."
+ },
+ "asOf": 1787443200000,
+ "births": [
+  {
+   "location": {
+    "latitude": 18.52,
+    "longitude": 73.86,
+    "elevation": 560
+   },
+   "at": -2208988800000,
+   "rashiChart": "cf5a8a25d682bbc11a5e71d04d3486eb1ada57dceec30300576ea235cb54b294",
+   "navamsa": "6250cd08259449e7b42c97ff0dda2b5cae0a42395bc9b42b9ddfb8624815a706",
+   "horaLagna": "f3098c68e9ba8959b4567fb8ab3bbef6e897c8ae0dc62edcff6808502fcdbdc9",
+   "ghatiLagna": "3664c42e49f7b351e30528a78427a1713c6bbdf8ed88ab10dc14ea14e9b65b44",
+   "bhavaLagna": "065e8115763275323151e8bf4f783fb0dd037422c9bab9517dc9a656000acc27",
+   "sripatiCusps": "b24a57691afe441783e6b0a5dc32b591e94087002c24fc66977efdff43e75193",
+   "placidus": "e78302409ef552a34f5ba69ca2fe3fd72a3b8ae34ac546002287f18539acdb36",
+   "shadbala": "b059737f9c69c599678200cc21665cf2c02a2ea01c7ace48c97c6f1ea4799e21",
+   "bhavaBala": "ae26dc5024f4ff199857d63ffea193981f280d8e72f5efa28ac1b5e8fb029d5b",
+   "upagrahas": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "vimshottari": "a9638f46586248a3c3707405c964e4fd5573288b9790e3399420fd2ec7cd9f76",
+   "chara": "6d975de09641d7967106cb755bab164ed336907f2430732f533cc5b379a1aeb1",
+   "narayan": "619b150ccd3600c43b69902431431c9d1e1fd9e2e590493005e7e9c2de4f0421",
+   "varshaphala": "e39fa0bbf603309a17af4f1e5daad50dd89a5b9c3bf88152256b3cc2548bea77",
+   "tithiPravesha": "ab54f9214e7cf5fa4a3f546699b7d2699672de2d43ee0267d8b2918b13b4fccd",
+   "kpCuspal": "e48279eb41106078031997ce7dcf48018c1a119b65cb9d6506ede996a6e40542",
+   "prashna": "bf30343f2c5409efae276a92eafb16267976bf99775bbc88c031ded8cbd74e6f"
+  },
+  {
+   "location": {
+    "latitude": 18.52,
+    "longitude": 73.86,
+    "elevation": 560
+   },
+   "at": 4133980799999,
+   "rashiChart": "b45d79afe8682e971b40ea79c140363b7aa738c8ce155ab2a7bed1f58530605f",
+   "navamsa": "a0fc62423911ff9da03a33ddca9c286c5bf0ae258f4c16ef19814af9963e8959",
+   "horaLagna": "a5bed40db1edcde601d51cd6ae57fb797c6313c4e7cec42b40478b9bf14d5054",
+   "ghatiLagna": "78c5120bb2a63431fe3e2d001cd24250e16e68d3154024e91ae793733e658e3d",
+   "bhavaLagna": "d7fd465458e7f4783703adb64f8ad82371bb321fa5e537cf0c2294c2c4f269ab",
+   "sripatiCusps": "53a03556c9a9d9fa5267de5bae9a07c1aa3029a95c0c644cf57a220683b5fb6e",
+   "placidus": "65b09b3d3a93f8c384ffffd6a6bd600800da0507d83e8353a96584bb5ff3fdf3",
+   "shadbala": "d003dfaebafff2f8e2f5d99a3780331e54fafdea689a21cf37a676afe5be08a9",
+   "bhavaBala": "ebbb77c1786876ee532df59f201f2833ae7addf771ad1c48d27d66ec3f6ada0a",
+   "upagrahas": "0fc013d65207aff8d0310c5e5a21c7f1d445bc416d538df5e294937ec91171ec",
+   "vimshottari": "c2c02fe7fd8a3776d7796179af37f2e51089b0d6eb4223228eb2a2223e84e0bd",
+   "chara": "dcc1f8b04c866bd8b244a0959968295db8d424fc43fc7ad6af6db1754701a2e2",
+   "narayan": "3e0c5761833b0fc3f2013004ee7b1a49690f5bd57588a48c21d90df82fd78b3b",
+   "varshaphala": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2102"
+    ]
+   },
+   "tithiPravesha": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "kpCuspal": "c3fc91e63946be25b48a4750d68df37ac0cc4615a6580df64d0119a827aa7eaf",
+   "prashna": "c81917946b8f2ddc8b5ed45064d6bf41f58bbb1053ec1369f4388d5e69758c62"
+  },
+  {
+   "location": {
+    "latitude": 18.52,
+    "longitude": 73.86,
+    "elevation": 560
+   },
+   "at": -2208988800001,
+   "rashiChart": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "navamsa": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "horaLagna": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "ghatiLagna": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "bhavaLagna": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "sripatiCusps": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "placidus": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "shadbala": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "bhavaBala": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "upagrahas": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "vimshottari": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "chara": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "narayan": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "varshaphala": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "tithiPravesha": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "kpCuspal": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "prashna": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   }
+  },
+  {
+   "location": {
+    "latitude": 18.52,
+    "longitude": 73.86,
+    "elevation": 560
+   },
+   "at": 4133980800000,
+   "rashiChart": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "navamsa": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "horaLagna": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "ghatiLagna": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "bhavaLagna": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "sripatiCusps": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "placidus": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "shadbala": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "bhavaBala": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "upagrahas": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "vimshottari": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "chara": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "narayan": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "varshaphala": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "tithiPravesha": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "kpCuspal": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   },
+   "prashna": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+    ]
+   }
+  },
+  {
+   "location": {
+    "latitude": 18.52,
+    "longitude": 73.86,
+    "elevation": 560
+   },
+   "at": "NaN",
+   "rashiChart": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "navamsa": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "horaLagna": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "ghatiLagna": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "bhavaLagna": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "sripatiCusps": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "placidus": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "shadbala": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "bhavaBala": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "upagrahas": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "vimshottari": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "chara": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "narayan": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "varshaphala": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "tithiPravesha": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "kpCuspal": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "prashna": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   }
+  },
+  {
+   "location": {
+    "latitude": 18.52,
+    "longitude": 73.86,
+    "elevation": 560
+   },
+   "at": -1,
+   "rashiChart": "81257e61d66379c26f66f1d9d209d92ffab7423eaccf0791378c1a7d5c47535a",
+   "navamsa": "3f5852fd85ef93c439b3f291c3f63a6a2c8de2e2dc445c6034a77862b8255002",
+   "horaLagna": "be8121ef00a8dfcad1c69a587ed25c2d4e9c06180b153617d5da79dfba73b77a",
+   "ghatiLagna": "ef9826d249a4ee6c686d4935523b6887a4fe899ed34446c3329fee9b7e95fd9d",
+   "bhavaLagna": "3bf7b8f8b3cc1b98919fe17528fbd5f166e1da57dd2831b0f5ee69a21411292a",
+   "sripatiCusps": "e2b7afb00ece6c562065505472753a3a3d87769a9434a4a56c829e8b20e7a398",
+   "placidus": "3d2969f791ac27e9f5c564fadfd5f7332ef23aae74706c30da773bc0c7022513",
+   "shadbala": "e29448076abd2822bde87e373c2e4ed0f524df2cf5f179828a61c9e29d20aeef",
+   "bhavaBala": "e776e6e96c6e7616376d77686644760628d609f4be47b2ba3f2b1f9abbc65e4d",
+   "upagrahas": "4de4e93f1be8ceb468ba733603270b24c7ac7d3c8f6039f1fff721084262a438",
+   "vimshottari": "957b9a8e95cd5ef06a3969115abbfd1e322aedb9cbd1e10dae46415daa2c1390",
+   "chara": "76c8eb400fa74ed184cf6e0bece40691710ed2b44739ad48cfef3c76a4a3cf65",
+   "narayan": "a80ebed4a70cd039367f421228d8a7d35da19b0884e631f9b7e6d3f6ba83e522",
+   "varshaphala": "cc8ae5e97fe2c6bba1b72f18f631dd1c26b5590d90524bb63d41d3ac5a75fef9",
+   "tithiPravesha": "529cecbc32efc044b7b57b729a179254814347b63ce0e1650fdae63322fff359",
+   "kpCuspal": "8e39c23a976bd16987b6ae3250719da920f8773a31644a1db238391708a0d215",
+   "prashna": "32f88ad178b20cf4a136d0182688587303040bcfa4ef5f086b9f65e14732e24a"
+  },
+  {
+   "location": {
+    "latitude": 69.6492,
+    "longitude": 18.9553
+   },
+   "at": 1750500000000,
+   "rashiChart": "d5d0f82a5b8e5dfa066acfe3151a91f0252eafc93632607cab41b9c0e962013a",
+   "navamsa": "c2bde2b293b6ccc670914804973ae91a0c61020913e9a7694f51c76afa2bbbd5",
+   "horaLagna": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (69.6492°, 18.9553°) near 2025-06-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "ghatiLagna": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (69.6492°, 18.9553°) near 2025-06-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "bhavaLagna": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (69.6492°, 18.9553°) near 2025-06-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "sripatiCusps": "932f6ba312c5356014d628d32c5652c23f064099350aaf49a1c695864b573ed2",
+   "placidus": {
+    "refused": [
+     "CIRCUMPOLAR",
+     "Placidus cusp 11 undefined at latitude 69.65° (circumpolar). Use 'whole-sign' or 'equal'."
+    ]
+   },
+   "shadbala": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (69.6492°, 18.9553°) near 2025-06-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "bhavaBala": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (69.6492°, 18.9553°) near 2025-06-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "upagrahas": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (69.6492°, 18.9553°) near 2025-06-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "vimshottari": "9c2f968f6392544204c415f00c560ab4cfc78f2679fb81f28192aeb7b9ee8fe1",
+   "chara": "a8fbe2ebb78f1a15f0777c6e1d7495f47ea0f76729d04896d296d5ed6457758d",
+   "narayan": "0a1ce1118220701933c4fa468b411a556dfee83c9bf4be078330886b97c68646",
+   "varshaphala": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (69.6492°, 18.9553°) near 2026-06-20T10:03:23.073Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "tithiPravesha": "34ca891d875e9e92631f1f091581cfc4f0a336cbad1c0934cb79739942cf29c6",
+   "kpCuspal": {
+    "refused": [
+     "CIRCUMPOLAR",
+     "Placidus cusp 11 undefined at latitude 69.65° (circumpolar). Use 'whole-sign' or 'equal'."
+    ]
+   },
+   "prashna": {
+    "refused": [
+     "CIRCUMPOLAR",
+     "Placidus cusp 11 undefined at latitude 69.65° (circumpolar). Use 'whole-sign' or 'equal'."
+    ]
+   }
+  },
+  {
+   "location": {
+    "latitude": 69.6492,
+    "longitude": 18.9553
+   },
+   "at": 1766311200000,
+   "rashiChart": "827a7f1576e2c77ce312aa89f8183788bbe30ef29bcf251984fe357fa2bd0e4b",
+   "navamsa": "7504b685866ae4fae6b3b5f8e99b5dd3078796460849e359ec7a386d940b8ba8",
+   "horaLagna": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (69.6492°, 18.9553°) near 2025-12-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "ghatiLagna": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (69.6492°, 18.9553°) near 2025-12-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "bhavaLagna": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (69.6492°, 18.9553°) near 2025-12-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "sripatiCusps": "a0aeb524ada3937a4b8cbf549855bea3507a2b0a5d9116ca35f36045346a557f",
+   "placidus": {
+    "refused": [
+     "CIRCUMPOLAR",
+     "Placidus cusp 11 undefined at latitude 69.65° (circumpolar). Use 'whole-sign' or 'equal'."
+    ]
+   },
+   "shadbala": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (69.6492°, 18.9553°) near 2025-12-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "bhavaBala": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (69.6492°, 18.9553°) near 2025-12-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "upagrahas": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (69.6492°, 18.9553°) near 2025-12-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "vimshottari": "252f0ca8678e117c49f2ab31d999e19283068c886e761a3804f9ce91f300d63f",
+   "chara": "04804fa124cd2d3c0e28573ecce9196dfff1d86b17ea30407554004acc843dfe",
+   "narayan": "09acc2d64d674b96c5538e54c40ae65eab96866fb311f3b963fd0b4d5b10268d",
+   "varshaphala": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (69.6492°, 18.9553°) near 2026-12-20T10:06:41.042Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "tithiPravesha": "6c6357c8b632b4a58856ddbd5382b4ddad7cad950de8afff7d1bc20fc4138498",
+   "kpCuspal": {
+    "refused": [
+     "CIRCUMPOLAR",
+     "Placidus cusp 11 undefined at latitude 69.65° (circumpolar). Use 'whole-sign' or 'equal'."
+    ]
+   },
+   "prashna": {
+    "refused": [
+     "CIRCUMPOLAR",
+     "Placidus cusp 11 undefined at latitude 69.65° (circumpolar). Use 'whole-sign' or 'equal'."
+    ]
+   }
+  },
+  {
+   "location": {
+    "latitude": 69.6492,
+    "longitude": 18.9553
+   },
+   "at": 1742551200000,
+   "rashiChart": "ffc5ffb47b7a998c499f3e9fa389c0cfeb28d38309da5af7e82baf6a75417e32",
+   "navamsa": "9402f60921db92ec59da48302c901afcdcbfd83b2082133e90a7d913f5333147",
+   "horaLagna": "571841abb582a53862805f43f6485d0e220bab525820456d80101a9db8773853",
+   "ghatiLagna": "0e837b933faab2efe1c8d435254568f4bbf3f7a461605724c3eb103c12df1bd4",
+   "bhavaLagna": "4c35f59fb7ffb98cca711f81913f11de48aab0328e61ec0b7bbfb23456767a83",
+   "sripatiCusps": "c2dabad6d3f9ae0c78a2aa34a78ee7d69e42e45b3a2807b25588c9622a7640c8",
+   "placidus": {
+    "refused": [
+     "CIRCUMPOLAR",
+     "Placidus cusp 12 undefined at latitude 69.65° (circumpolar). Use 'whole-sign' or 'equal'."
+    ]
+   },
+   "shadbala": "ce5cf5adc61ecb0891940462ff57a3601b139a1ca613aa638f12f9a498653f64",
+   "bhavaBala": "0be3b090e16cb2ba5b0ca40c51c7bf6c91b878c8edb496615941957807b88040",
+   "upagrahas": "1b77447302bf3f55ae988e737128aa6ba62a137db397229256a47f37c6cefb9f",
+   "vimshottari": "c1486f74d8ebf1c6001d01947a11b8732b356ac0a68ab674f9abc0eba040d01c",
+   "chara": "b54e7f871149f1b27b61e63d3dad8d2f87dc731d1f75e21c607a51bdfc489122",
+   "narayan": "2108270293bb7e43a27077d6284676ab204da2747ad4958298903b0e5b12e740",
+   "varshaphala": "43130181f37a1f25120fe92ef5d55dcd4b1b13467775a43433f1ecf0482e4fe3",
+   "tithiPravesha": "c1ffe78bd7e6d42245e4d3cf490e5eb0f8db83522e0d068255850009134fbf50",
+   "kpCuspal": {
+    "refused": [
+     "CIRCUMPOLAR",
+     "Placidus cusp 12 undefined at latitude 69.65° (circumpolar). Use 'whole-sign' or 'equal'."
+    ]
+   },
+   "prashna": {
+    "refused": [
+     "CIRCUMPOLAR",
+     "Placidus cusp 12 undefined at latitude 69.65° (circumpolar). Use 'whole-sign' or 'equal'."
+    ]
+   }
+  },
+  {
+   "location": {
+    "latitude": 90,
+    "longitude": 0
+   },
+   "at": 1742551200000,
+   "rashiChart": "40db642de5098b7b2983e407b4a147a5b3c2d20ccf920595f79ac624d1e0ba2a",
+   "navamsa": "2d72b69ebeef78ce6c6ed2be4175b9ab612016711ad7ce5bf6fd4ba26b0cacc7",
+   "horaLagna": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (90°, 0°) near 2025-03-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "ghatiLagna": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (90°, 0°) near 2025-03-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "bhavaLagna": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (90°, 0°) near 2025-03-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "sripatiCusps": "b61333cf4e3b31f8fe0c5408a29b6121262f494db5e601a1b3428b24a81e6fae",
+   "placidus": {
+    "refused": [
+     "CIRCUMPOLAR",
+     "Placidus cusp 11 undefined at latitude 90.00° (circumpolar). Use 'whole-sign' or 'equal'."
+    ]
+   },
+   "shadbala": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (90°, 0°) near 2025-03-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "bhavaBala": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (90°, 0°) near 2025-03-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "upagrahas": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (90°, 0°) near 2025-03-20T04:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "vimshottari": "c1486f74d8ebf1c6001d01947a11b8732b356ac0a68ab674f9abc0eba040d01c",
+   "chara": "d35bfd4b3185a0297b0e24d333818ccb7eab2f146d779ce1977ff67ee8ff80f7",
+   "narayan": "2f1e7a0cc1d155cacce0d852fa6e9d85d165edc28c1529b1b22103463d233ce4",
+   "varshaphala": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (90°, 0°) near 2026-03-20T10:03:56.450Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "tithiPravesha": "d4a1d3bcf36c990e96dbd9c8ab75299c8a28b33cefb4ca08b09356ea7019c4f7",
+   "kpCuspal": {
+    "refused": [
+     "CIRCUMPOLAR",
+     "Placidus cusp 11 undefined at latitude 90.00° (circumpolar). Use 'whole-sign' or 'equal'."
+    ]
+   },
+   "prashna": {
+    "refused": [
+     "CIRCUMPOLAR",
+     "Placidus cusp 11 undefined at latitude 90.00° (circumpolar). Use 'whole-sign' or 'equal'."
+    ]
+   }
+  },
+  {
+   "location": {
+    "latitude": -90,
+    "longitude": 0
+   },
+   "at": -610156800000,
+   "rashiChart": "41c2adf1e29254e9f8562a3b66dba97d829181d2b5b229f7702a650e77a98d47",
+   "navamsa": "cd4f5685643e9b580a64069a3c4b3e98ba5725c50e1373a57e4206d8095a4dff",
+   "horaLagna": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (-90°, 0°) near 1950-08-30T18:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "ghatiLagna": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (-90°, 0°) near 1950-08-30T18:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "bhavaLagna": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (-90°, 0°) near 1950-08-30T18:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "sripatiCusps": "53b284994e6f04671478e17fe3570669fbfa89531480aadc27929d8c987b7aee",
+   "placidus": {
+    "refused": [
+     "CIRCUMPOLAR",
+     "Placidus cusp 11 undefined at latitude -90.00° (circumpolar). Use 'whole-sign' or 'equal'."
+    ]
+   },
+   "shadbala": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (-90°, 0°) near 1950-08-30T18:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "bhavaBala": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (-90°, 0°) near 1950-08-30T18:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "upagrahas": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (-90°, 0°) near 1950-08-30T18:00:00.000Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "vimshottari": "8e6a36ee2c6b290c632e53564fb860f88f383ecf449b0839d06e4fe3d4488958",
+   "chara": "e2ee3ebc4a4c539cd6ec3f35453030af014b96eea162872f38dfd1f39d9fd5db",
+   "narayan": "ef178b0a70b45abc7444c6449d5ac77390fdf3aa70c3588da5ea42bfba1ba4bb",
+   "varshaphala": {
+    "refused": [
+     "NO_SUNRISE",
+     "No sunrise found within 2 days for (-90°, 0°) near 1951-08-31T00:07:16.136Z. This location may be experiencing midnight sun or polar night."
+    ]
+   },
+   "tithiPravesha": "42fa093b9d2284f8f3ac1f6b24f86ca08ce2413c3799243667ddeef1a482e9bb",
+   "kpCuspal": {
+    "refused": [
+     "CIRCUMPOLAR",
+     "Placidus cusp 11 undefined at latitude -90.00° (circumpolar). Use 'whole-sign' or 'equal'."
+    ]
+   },
+   "prashna": {
+    "refused": [
+     "CIRCUMPOLAR",
+     "Placidus cusp 11 undefined at latitude -90.00° (circumpolar). Use 'whole-sign' or 'equal'."
+    ]
+   }
+  },
+  {
+   "location": {
+    "latitude": -54.8019,
+    "longitude": -68.303
+   },
+   "at": 472446000000,
+   "rashiChart": "6d16da5a49e6e08bb437987386b6830b21ffaa4d4241d45067517d4f1dc1390d",
+   "navamsa": "65bc802d362972fc860a0d8e41d340f2d205a75d5a7713a1e33ab565c8fe0823",
+   "horaLagna": "d59aa3bc5758380a49966b2209bc6210c0ab5fbb92602386cddd60abab9d20aa",
+   "ghatiLagna": "67d44bffdb725ba5aa68658503b0206455c204e89365a9a74aa452bf26553cfb",
+   "bhavaLagna": "65e332a58db004266f7156a20c5989449399c4169d973091e25ee67b5a60347f",
+   "sripatiCusps": "931ed604bc7b66c3e94434cb1911cde00713d4575349e7b6566ff07ab9a2a1d1",
+   "placidus": "a915d19b3076f561e6598c01e5abc2ae9471bea7198a817113d514cb9bba3941",
+   "shadbala": "1d2da5c2106d57f596146dcf468fb999fff05135450e3f4c669c29f4f3017a3b",
+   "bhavaBala": "fb67b37fcbd349feca1cf1eb9223fdb73e47958f3f31eeaedebb327ded7119af",
+   "upagrahas": "b62e4519d0f1d0ad417050e129e3b4ef8d71ac0fb9f5fff48050789945541672",
+   "vimshottari": "05478a71d596607a500b47b3310a440ccf0165b01061278e0d65b04319ddaf43",
+   "chara": "e513ee980d548076c9e75e0fedb51ca67120ddb0c8fff384db61f97573971894",
+   "narayan": "e94da952968484a6d2d2ae21ee71c5fa09ee6f144eac82f70809de123122ce3e",
+   "varshaphala": "e6ee599af5c6bd32296a6ac69e5b05356c7575fbe64f918ff15651205fa9ca89",
+   "tithiPravesha": "d562017ddc41787d56225826a71d588731a53304387dd5945b603a5a9fe1d4d5",
+   "kpCuspal": "a925064ffa60a8db22bd36af325f53c428eb4af8a0f4501ff7f5394e0c10cbef",
+   "prashna": "4b77639ab31b32e99b272ab15eda332b213d515e0731a3c2bbee3347ad169fdf"
+  },
+  {
+   "location": {
+    "latitude": 0,
+    "longitude": 180
+   },
+   "at": 946684740000,
+   "rashiChart": "e8208c257a181ab45002aaac1fe12540276b6aee6f6ac5e07b9cdbb0c26291b7",
+   "navamsa": "ac59b6d71ce01e2be87cb4febd6d1121b8efa986c1145296b24424dc8d81f10a",
+   "horaLagna": "ac9e9b8925dbc42e4c4e41bd203f50a51edb47cdd4afce11ab625e704878dd3a",
+   "ghatiLagna": "e7e5eb66bfb0df21ac7e74d223fe15eb865167112c0f07d6fbf32471927057de",
+   "bhavaLagna": "a0602d5e246861580b9f7af34c898699f69200b2daca741a4aee36d9bc72e345",
+   "sripatiCusps": "2ee4f2dac6cc6b166122e2a6010255a9b88f8d1768f69be4538174f2c918b098",
+   "placidus": "dafa7cd6f63c37d805dc2e99bbac51edaeeb810a3218988004d4e12d1e7314db",
+   "shadbala": "1230035fdbb806d125ce4334bc30c099ee4d687416a372fa6ca1423398f21637",
+   "bhavaBala": "05c3a3b9c5516db453168432ac6201da3bfc1b87bf1383f78742323a59d7d479",
+   "upagrahas": "9adf66e0d8e97a7c9857a67b542aa177093494538ee871fb2b9b832f4feb02a3",
+   "vimshottari": "4bb904446708458b42e76f347ef2d87a0badbcb2efeee7bceec3f5a646df12e4",
+   "chara": "6847146a4b7bfe6abc03a9e470fcebe84a206912953ed6a96277ed08dd666e0b",
+   "narayan": "0774246c10bcc105dee6c2277153c864d4397025387219a01f5639ba30764251",
+   "varshaphala": "080a33747a53621d553acf1b449ef1225e7b757032c4e29d2fc09f1fed3b33d5",
+   "tithiPravesha": "9bbefa099cc8bfa8eb5d0758d1573b68ad2c4e31f1e862ea17cd388c6aaecfc6",
+   "kpCuspal": "f03c7f6faa89c374bf02b736124b7ada67e01217d438da14ff9c4aab97f72607",
+   "prashna": "9e4c451e8d5796b1ede13e479904f74a9847118698df9bf0e4a9e2a198201953"
+  },
+  {
+   "location": {
+    "latitude": 0,
+    "longitude": -180
+   },
+   "at": 951825600000,
+   "rashiChart": "9020f99e67dbe13836e1991caa442c3698ff21bbda7f1f5fb67cc55b01ca91ac",
+   "navamsa": "4543f5b72e7656f6ff34e2d46cac22bb7f6b87436901efed3342b789eb4415fd",
+   "horaLagna": "a09e8a5bf29dda4d6514a9f97a1f0e769380ce233b423d9c8e0df41a68d37b72",
+   "ghatiLagna": "fd3f44ea44b3e40f0ac5e58a60a1ad1e12e486465a5a2ac8d0746aec1b01ddf8",
+   "bhavaLagna": "b4a42c98e8145e4daf6e831269994c522a0c7bb34b747d6fbe322d8614ca3fcf",
+   "sripatiCusps": "35b1858be01ac5a2f314118298d2bb45cf59dfc25623cc7a26163884d6af5523",
+   "placidus": "748c8ee83d7bb218e5b69735b9806e80ee41437483f396b27e2a904117d8c8e2",
+   "shadbala": "b461ff052e1d3fe890bdf1dd737c54cf0a6763f36ca096863d5dbdf3fb947651",
+   "bhavaBala": "f352a2b46e85bc8fd57cfb0a27f530b72caa3337d67d3dd6fbe38addf4d1c135",
+   "upagrahas": "d2bbb802e6d7c0ec23f9c9541596352cacd8f99cc02dea7ba84e96b99c398569",
+   "vimshottari": "7be489675daa6e5acfc9a84a39bee4a30bcd0f5478b0f8a7f7972d97cca1f3b9",
+   "chara": "4e5330445efd84a58b0118e32bdc6c87cb284a5c00c229573e70d193d69f8f9c",
+   "narayan": "498c283b89eeb74db705981aef9bf344ff643147ce392329644e2f25008b8f8f",
+   "varshaphala": "c7d6a1b222f70b9aa08f9ed6b623dc1eb913a2d0795eb00e28d37bb6f9444a3b",
+   "tithiPravesha": "c73260719fbf1bbfcfa5be9521c069f9b710f87ecf3ac8b46292ebf6d7c774f8",
+   "kpCuspal": "fb482f751fbbc9fc1feaef78884cd9c644c85b37f766a31cb43e0c91a31369a0",
+   "prashna": "d4af0dc8f5510e47ea953f2bf45a4bfaf3dfb00155f402deb39ce9ffb52f9e58"
+  },
+  {
+   "location": {
+    "latitude": 90.5,
+    "longitude": 0
+   },
+   "at": 0,
+   "rashiChart": {
+    "refused": [
+     "INVALID_LATITUDE",
+     "Latitude must be a finite number between -90 and 90, got 90.5"
+    ]
+   },
+   "navamsa": {
+    "refused": [
+     "INVALID_LATITUDE",
+     "Latitude must be a finite number between -90 and 90, got 90.5"
+    ]
+   },
+   "horaLagna": {
+    "refused": [
+     "INVALID_LATITUDE",
+     "Latitude must be a finite number between -90 and 90, got 90.5"
+    ]
+   },
+   "ghatiLagna": {
+    "refused": [
+     "INVALID_LATITUDE",
+     "Latitude must be a finite number between -90 and 90, got 90.5"
+    ]
+   },
+   "bhavaLagna": {
+    "refused": [
+     "INVALID_LATITUDE",
+     "Latitude must be a finite number between -90 and 90, got 90.5"
+    ]
+   },
+   "sripatiCusps": {
+    "refused": [
+     "INVALID_LATITUDE",
+     "Latitude must be a finite number between -90 and 90, got 90.5"
+    ]
+   },
+   "placidus": {
+    "refused": [
+     "INVALID_LATITUDE",
+     "Latitude must be a finite number between -90 and 90, got 90.5"
+    ]
+   },
+   "shadbala": {
+    "refused": [
+     "INVALID_LATITUDE",
+     "Latitude must be a finite number between -90 and 90, got 90.5"
+    ]
+   },
+   "bhavaBala": {
+    "refused": [
+     "INVALID_LATITUDE",
+     "Latitude must be a finite number between -90 and 90, got 90.5"
+    ]
+   },
+   "upagrahas": {
+    "refused": [
+     "INVALID_LATITUDE",
+     "Latitude must be a finite number between -90 and 90, got 90.5"
+    ]
+   },
+   "vimshottari": "2da686d64ef1e16f036ecaa2236f39e6ebb0d6b6cfe4fd07e1ec1d4e83c41601",
+   "chara": {
+    "refused": [
+     "INVALID_LATITUDE",
+     "Latitude must be a finite number between -90 and 90, got 90.5"
+    ]
+   },
+   "narayan": {
+    "refused": [
+     "INVALID_LATITUDE",
+     "Latitude must be a finite number between -90 and 90, got 90.5"
+    ]
+   },
+   "varshaphala": {
+    "refused": [
+     "INVALID_LATITUDE",
+     "Latitude must be a finite number between -90 and 90, got 90.5"
+    ]
+   },
+   "tithiPravesha": {
+    "refused": [
+     "INVALID_LATITUDE",
+     "Latitude must be a finite number between -90 and 90, got 90.5"
+    ]
+   },
+   "kpCuspal": {
+    "refused": [
+     "INVALID_LATITUDE",
+     "Latitude must be a finite number between -90 and 90, got 90.5"
+    ]
+   },
+   "prashna": {
+    "refused": [
+     "INVALID_LATITUDE",
+     "Latitude must be a finite number between -90 and 90, got 90.5"
+    ]
+   }
+  },
+  {
+   "location": {
+    "latitude": 0,
+    "longitude": -181
+   },
+   "at": 0,
+   "rashiChart": {
+    "refused": [
+     "INVALID_LONGITUDE",
+     "Longitude must be a finite number between -180 and 180, got -181"
+    ]
+   },
+   "navamsa": {
+    "refused": [
+     "INVALID_LONGITUDE",
+     "Longitude must be a finite number between -180 and 180, got -181"
+    ]
+   },
+   "horaLagna": {
+    "refused": [
+     "INVALID_LONGITUDE",
+     "Longitude must be a finite number between -180 and 180, got -181"
+    ]
+   },
+   "ghatiLagna": {
+    "refused": [
+     "INVALID_LONGITUDE",
+     "Longitude must be a finite number between -180 and 180, got -181"
+    ]
+   },
+   "bhavaLagna": {
+    "refused": [
+     "INVALID_LONGITUDE",
+     "Longitude must be a finite number between -180 and 180, got -181"
+    ]
+   },
+   "sripatiCusps": {
+    "refused": [
+     "INVALID_LONGITUDE",
+     "Longitude must be a finite number between -180 and 180, got -181"
+    ]
+   },
+   "placidus": {
+    "refused": [
+     "INVALID_LONGITUDE",
+     "Longitude must be a finite number between -180 and 180, got -181"
+    ]
+   },
+   "shadbala": {
+    "refused": [
+     "INVALID_LONGITUDE",
+     "Longitude must be a finite number between -180 and 180, got -181"
+    ]
+   },
+   "bhavaBala": {
+    "refused": [
+     "INVALID_LONGITUDE",
+     "Longitude must be a finite number between -180 and 180, got -181"
+    ]
+   },
+   "upagrahas": {
+    "refused": [
+     "INVALID_LONGITUDE",
+     "Longitude must be a finite number between -180 and 180, got -181"
+    ]
+   },
+   "vimshottari": "2da686d64ef1e16f036ecaa2236f39e6ebb0d6b6cfe4fd07e1ec1d4e83c41601",
+   "chara": {
+    "refused": [
+     "INVALID_LONGITUDE",
+     "Longitude must be a finite number between -180 and 180, got -181"
+    ]
+   },
+   "narayan": {
+    "refused": [
+     "INVALID_LONGITUDE",
+     "Longitude must be a finite number between -180 and 180, got -181"
+    ]
+   },
+   "varshaphala": {
+    "refused": [
+     "INVALID_LONGITUDE",
+     "Longitude must be a finite number between -180 and 180, got -181"
+    ]
+   },
+   "tithiPravesha": {
+    "refused": [
+     "INVALID_LONGITUDE",
+     "Longitude must be a finite number between -180 and 180, got -181"
+    ]
+   },
+   "kpCuspal": {
+    "refused": [
+     "INVALID_LONGITUDE",
+     "Longitude must be a finite number between -180 and 180, got -181"
+    ]
+   },
+   "prashna": {
+    "refused": [
+     "INVALID_LONGITUDE",
+     "Longitude must be a finite number between -180 and 180, got -181"
+    ]
+   }
+  }
+ ],
+ "handmadeFrom": {
+  "location": {
+   "latitude": 18.52,
+   "longitude": 73.86,
+   "elevation": 560
+  },
+  "at": 808464600000
+ },
+ "handmade": [
+  {
+   "edit": {},
+   "yogas": "571707ed48f5102b6efe866dd9bbf2444a5939971abcbde10f6e2c75f9f8b5ae",
+   "karakas7": "2df01b0fbc651073c4206c93acc2e8f85fbf4467cbc64c623f2f3a41fe2b70dd",
+   "karakas8": "b8df3bd0aed898ed8d1c41e71f59d04fe02bccd7c9edf79b2e5df048904de080",
+   "ashtakavarga": "ba76e9c2b4d6dd5ce29c4f8e92c6f41c04d73875787a51b42c07e1d1d279ea19",
+   "argala": "8cab1acb37d1b672ecde67647c2e0654c8b82fc8a2a7259822f6c01dcec7c937",
+   "arudhas": "0fe631b1482e75c7a400b861003287b16b62a9f97482258cb58d10a0d2d2ca53",
+   "aspects": "a341e38117fb96561fc3751173fde6558085a1f112665bca1171f70f9135edba",
+   "mangal": "aae17dcd122869047cc696406d1b4e198d628f98c5e4edcbbed837ab62bb38a0",
+   "compatibility": "368d9dccc74adcffd3c2f28e2eba4b8a5188f3831269a8899ca818592aef8fea",
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": "f5d4b5cf4a8ebfab827631db5a285c9f302c8e7b3070dbb642579a0f6574596e"
+  },
+  {
+   "edit": {
+    "drop": [
+     "Sun"
+    ]
+   },
+   "yogas": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "karakas7": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "karakas8": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "ashtakavarga": "d8f1f18c8cce8bfad5740aae436968f7f4f3c6612610f06c6290c8210772a478",
+   "argala": "ce4a91d5bfc7615e01506a4b1f6650bb435da1f08b0d5da53ce5311d3fc94c1b",
+   "arudhas": {
+    "refused": [
+     "hole",
+     ""
+    ]
+   },
+   "aspects": "29ab0ebc0eaa284b71291bf158cb5db6f5ab1072f35a75cd67d1c5756120757e",
+   "mangal": "aae17dcd122869047cc696406d1b4e198d628f98c5e4edcbbed837ab62bb38a0",
+   "compatibility": "368d9dccc74adcffd3c2f28e2eba4b8a5188f3831269a8899ca818592aef8fea",
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'house')"
+    ]
+   },
+   "kpSignificators": "efcbb94137c00afad766c2d91c7741d7cb22d9fc5297035d5a792c1899c89843"
+  },
+  {
+   "edit": {
+    "drop": [
+     "Moon"
+    ]
+   },
+   "yogas": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "karakas7": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "karakas8": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "ashtakavarga": "e5e1612b013797db4679df3c0ad70fc902f762fe971e298a557e1e79bb66f1b5",
+   "argala": "ad7ba22b92fb57f1bbb01aefb2b01570d294eaa56ceb1e1e13bf775108294ffd",
+   "arudhas": {
+    "refused": [
+     "hole",
+     ""
+    ]
+   },
+   "aspects": "e164dc92b2bda5d9937871172f6f8d2841be8c0b9fc52d8f1cb42ca331117a44",
+   "mangal": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "compatibility": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": "dd37a805f56530b6372454cc1f33b6265a27748b8c9b2648fede55d2214909ea"
+  },
+  {
+   "edit": {
+    "drop": [
+     "Mars"
+    ]
+   },
+   "yogas": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "karakas7": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "karakas8": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "ashtakavarga": "bb759e6cb014b3f11b88db364e6a79e6f99db0846a2187958529e7413d49af5e",
+   "argala": "ca9bc1b2f3747f6dd16cea6b158e1768e4441260d64f522d4b214f9a09da9c85",
+   "arudhas": {
+    "refused": [
+     "hole",
+     ""
+    ]
+   },
+   "aspects": "d9502759060381063106b6ceaade07776df9d3c4680d02dfd7f864c2f2e2380d",
+   "mangal": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "compatibility": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": "988196ff717f8b6c774940ff520518355a07695cee0db3e3f8d7d23e145a81a6"
+  },
+  {
+   "edit": {
+    "drop": [
+     "Mercury"
+    ]
+   },
+   "yogas": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "karakas7": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "karakas8": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "ashtakavarga": "26e8d8ce7ac326fedf8bd5f727212bab28ae36b3339c0df4e13e03e888bf2b96",
+   "argala": "20cb1bb9262ab2e8d0019a155d7089ef540283962f276ca42d07fd9acb7120d7",
+   "arudhas": {
+    "refused": [
+     "hole",
+     ""
+    ]
+   },
+   "aspects": "73603e4c26e328f60307776db388a829e9908e6a4240cce93d6b177b1a613ac8",
+   "mangal": "aae17dcd122869047cc696406d1b4e198d628f98c5e4edcbbed837ab62bb38a0",
+   "compatibility": "368d9dccc74adcffd3c2f28e2eba4b8a5188f3831269a8899ca818592aef8fea",
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'house')"
+    ]
+   },
+   "kpSignificators": "67514ce8612c9e3cdfdc9fada0e144e743fe6272c208ef91c5b0488472e924f3"
+  },
+  {
+   "edit": {
+    "drop": [
+     "Jupiter"
+    ]
+   },
+   "yogas": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "karakas7": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "karakas8": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "ashtakavarga": "6fc1277568fbd51cdd6b55bb30828469f8f8a98c60cdf4b29df3fd7c499617ce",
+   "argala": "febeaadd2b8c489021aaa6136f1f5b3cdeaefbf08c3de73e698c21fbd2ede01c",
+   "arudhas": {
+    "refused": [
+     "hole",
+     ""
+    ]
+   },
+   "aspects": "259afd4c666e5cd356f11e118f5ef44f256f49939b7c1ea1aee149d83fcdc131",
+   "mangal": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'house')"
+    ]
+   },
+   "compatibility": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'house')"
+    ]
+   },
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": "13ddec4a7f1bb817eaceddb9701e108c4e5c8e1a819ef7fc2d980ec9293d108c"
+  },
+  {
+   "edit": {
+    "drop": [
+     "Venus"
+    ]
+   },
+   "yogas": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "karakas7": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "karakas8": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "ashtakavarga": "11a1d4b9e327a005fcb9019a602f1b8eebf556740afe6c3fd02f49bca91d8757",
+   "argala": "dd6b30c21a8fd2fa99844d758a66a2cd9ae04751cee2599071a4b69795bf10fd",
+   "arudhas": {
+    "refused": [
+     "hole",
+     ""
+    ]
+   },
+   "aspects": "bae847c20e672fa1e33132a4e570cb8cdf282a62b7ce05f9d271c3dc924fd487",
+   "mangal": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "compatibility": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": "dd50d65696d996edce2bbc78f1eafea42df5b9b491f97109b3e69043cf845722"
+  },
+  {
+   "edit": {
+    "drop": [
+     "Saturn"
+    ]
+   },
+   "yogas": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "karakas7": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "karakas8": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "ashtakavarga": "dca737546b2768a3d6c3e1b6f7f379ca83c5918e185d7170cc7314169c7396a3",
+   "argala": "c40fcf739002f96371125ff5c0c1e348db2892d3a5bd810d19fa051a0e771cdf",
+   "arudhas": {
+    "refused": [
+     "hole",
+     ""
+    ]
+   },
+   "aspects": "e2161b7c738db12f5d0b7439bd1fda9216016440eee9330debb00f5bdb7e1233",
+   "mangal": "aae17dcd122869047cc696406d1b4e198d628f98c5e4edcbbed837ab62bb38a0",
+   "compatibility": "368d9dccc74adcffd3c2f28e2eba4b8a5188f3831269a8899ca818592aef8fea",
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'house')"
+    ]
+   },
+   "kpSignificators": "66512b2e8f20e9348e32406b251aad12984a6788cfb01bb819f4dfcb2a5c7a3b"
+  },
+  {
+   "edit": {
+    "drop": [
+     "Rahu"
+    ]
+   },
+   "yogas": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "karakas7": "2df01b0fbc651073c4206c93acc2e8f85fbf4467cbc64c623f2f3a41fe2b70dd",
+   "karakas8": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "ashtakavarga": "ba76e9c2b4d6dd5ce29c4f8e92c6f41c04d73875787a51b42c07e1d1d279ea19",
+   "argala": "e6c9f7b78069f15b8563568fd44061c06feef656be0b9b61c901129ddf7edc6f",
+   "arudhas": "0fe631b1482e75c7a400b861003287b16b62a9f97482258cb58d10a0d2d2ca53",
+   "aspects": "744cf47a5516349accda37d638dc581cadbeac2417777c143e9282db9ec2632c",
+   "mangal": "aae17dcd122869047cc696406d1b4e198d628f98c5e4edcbbed837ab62bb38a0",
+   "compatibility": "368d9dccc74adcffd3c2f28e2eba4b8a5188f3831269a8899ca818592aef8fea",
+   "kaalSarp": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'longitude')"
+    ]
+   },
+   "pitru": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'house')"
+    ]
+   },
+   "kpSignificators": "b2918a1224664f9956bba29f61fe0b6730cfec3f33b6751ee4fc9f91296ce53e"
+  },
+  {
+   "edit": {
+    "drop": [
+     "Ketu"
+    ]
+   },
+   "yogas": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "karakas7": "2df01b0fbc651073c4206c93acc2e8f85fbf4467cbc64c623f2f3a41fe2b70dd",
+   "karakas8": "b8df3bd0aed898ed8d1c41e71f59d04fe02bccd7c9edf79b2e5df048904de080",
+   "ashtakavarga": "ba76e9c2b4d6dd5ce29c4f8e92c6f41c04d73875787a51b42c07e1d1d279ea19",
+   "argala": "716f20a54254513cba91c60ff7a7cf90aaba5528e0d54cf8f5441bc640e5e927",
+   "arudhas": "0fe631b1482e75c7a400b861003287b16b62a9f97482258cb58d10a0d2d2ca53",
+   "aspects": "b85add50dbeef86a6e99e2cbd88927dd8306b4256fcf99fda9cad739e89cb48d",
+   "mangal": "aae17dcd122869047cc696406d1b4e198d628f98c5e4edcbbed837ab62bb38a0",
+   "compatibility": "368d9dccc74adcffd3c2f28e2eba4b8a5188f3831269a8899ca818592aef8fea",
+   "kaalSarp": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'house')"
+    ]
+   },
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": "68b87d8b5910ab1dee99ffe1d4c2e3583b345959d77fb330a03da46120fe2951"
+  },
+  {
+   "edit": {
+    "drop": [
+     "Sun",
+     "Moon",
+     "Mars",
+     "Mercury",
+     "Jupiter",
+     "Venus",
+     "Saturn",
+     "Rahu",
+     "Ketu"
+    ]
+   },
+   "yogas": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "karakas7": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "karakas8": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "ashtakavarga": "041a2a434537877e21635bd4881d60d6b6b4872b0048d6bf9cbfbd7df322acb9",
+   "argala": "f8b0b64967f66e240c9a65ed46206c7d5bb07d4f28bd4e426383e07fedb05f99",
+   "arudhas": {
+    "refused": [
+     "hole",
+     ""
+    ]
+   },
+   "aspects": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "mangal": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "compatibility": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "kaalSarp": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'longitude')"
+    ]
+   },
+   "pitru": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'house')"
+    ]
+   },
+   "kpSignificators": "e8d9252cce17cda3c2b39a5b2266fe37da96865e1d567368ac0ff173440726d2"
+  },
+  {
+   "edit": {
+    "drop": [
+     "Rahu",
+     "Ketu"
+    ]
+   },
+   "yogas": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'rashi')"
+    ]
+   },
+   "karakas7": "2df01b0fbc651073c4206c93acc2e8f85fbf4467cbc64c623f2f3a41fe2b70dd",
+   "karakas8": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'degreeInRashi')"
+    ]
+   },
+   "ashtakavarga": "ba76e9c2b4d6dd5ce29c4f8e92c6f41c04d73875787a51b42c07e1d1d279ea19",
+   "argala": "56800461bdf3e584b79cafaded889cadcf700e265b8764176627e02878e4208b",
+   "arudhas": "0fe631b1482e75c7a400b861003287b16b62a9f97482258cb58d10a0d2d2ca53",
+   "aspects": "f68440fbb17f3037c3cc931ac2dd13eaabb73652b734d39ab36a416696f52dbc",
+   "mangal": "aae17dcd122869047cc696406d1b4e198d628f98c5e4edcbbed837ab62bb38a0",
+   "compatibility": "368d9dccc74adcffd3c2f28e2eba4b8a5188f3831269a8899ca818592aef8fea",
+   "kaalSarp": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'longitude')"
+    ]
+   },
+   "pitru": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'house')"
+    ]
+   },
+   "kpSignificators": "1da2769d080191f30f7941d7b8d533be047e4711a64d9c4dd99527af67610519"
+  },
+  {
+   "edit": {
+    "lagna": -1
+   },
+   "yogas": {
+    "refused": [
+     "INVALID_INPUT",
+     "lagna rashi must be integer in [0, 11], got -1"
+    ]
+   },
+   "karakas7": "2df01b0fbc651073c4206c93acc2e8f85fbf4467cbc64c623f2f3a41fe2b70dd",
+   "karakas8": "b8df3bd0aed898ed8d1c41e71f59d04fe02bccd7c9edf79b2e5df048904de080",
+   "ashtakavarga": "bba764abfe05edae306742fab88dcfcf7a27752487fa55ebca4296c358e704e9",
+   "argala": "8cab1acb37d1b672ecde67647c2e0654c8b82fc8a2a7259822f6c01dcec7c937",
+   "arudhas": {
+    "refused": [
+     "INVALID_INPUT",
+     "lagna rashi must be a non-negative integer, got -1"
+    ]
+   },
+   "aspects": "a341e38117fb96561fc3751173fde6558085a1f112665bca1171f70f9135edba",
+   "mangal": "15d275b711718681170eee39663d00d3eff8451dc306c0852eeb3e89860f2c24",
+   "compatibility": "fe738797490242791220f6d1e92fee9388c81a5e9108c812d70159265b3f7d6c",
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": "9045728b6fcbaca07a55c772a1834b20badab527bfd3fc4928b84e536f6f2316"
+  },
+  {
+   "edit": {
+    "lagna": 12
+   },
+   "yogas": {
+    "refused": [
+     "INVALID_INPUT",
+     "lagna rashi must be integer in [0, 11], got 12"
+    ]
+   },
+   "karakas7": "2df01b0fbc651073c4206c93acc2e8f85fbf4467cbc64c623f2f3a41fe2b70dd",
+   "karakas8": "b8df3bd0aed898ed8d1c41e71f59d04fe02bccd7c9edf79b2e5df048904de080",
+   "ashtakavarga": "019f2773c9d9f8eeb0c6ba6ddc9c4c5af644c3d571fdd8c33730e59f55d0d44a",
+   "argala": "8cab1acb37d1b672ecde67647c2e0654c8b82fc8a2a7259822f6c01dcec7c937",
+   "arudhas": "e780e89f55293ef268acc6c3918fada10a46fe09aee5197642d175e83877cabd",
+   "aspects": "a341e38117fb96561fc3751173fde6558085a1f112665bca1171f70f9135edba",
+   "mangal": "f728346cfe46055ed6d703bf66d6c38253ce2218a7af1a759e9655ea58d2f378",
+   "compatibility": "ce961ec06e8903348528c45ee5147c9e33d74e1c71000bded8832a3d2b445b5c",
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": "af60cf183fd76e89c914404989807548363fc37bb10f754cfe789c133429dd49"
+  },
+  {
+   "edit": {
+    "lagna": 14
+   },
+   "yogas": {
+    "refused": [
+     "INVALID_INPUT",
+     "lagna rashi must be integer in [0, 11], got 14"
+    ]
+   },
+   "karakas7": "2df01b0fbc651073c4206c93acc2e8f85fbf4467cbc64c623f2f3a41fe2b70dd",
+   "karakas8": "b8df3bd0aed898ed8d1c41e71f59d04fe02bccd7c9edf79b2e5df048904de080",
+   "ashtakavarga": "170dd1090f0683dba3d444441b4afa4b55d1ad3a5be9d7300bf8b38eb4bbd553",
+   "argala": "8cab1acb37d1b672ecde67647c2e0654c8b82fc8a2a7259822f6c01dcec7c937",
+   "arudhas": "2d2f18f63230d59d95399d5d8e830d2aedbbd6ba057e6965b69ab05a4d9597a1",
+   "aspects": "a341e38117fb96561fc3751173fde6558085a1f112665bca1171f70f9135edba",
+   "mangal": "4b2ba1fab82c15c02580e026fec01545485774d5f05206ae7acb3f5fd9aa4a12",
+   "compatibility": "50810601bbe86e2286459205762a7e0cad167fd884751dd3c66b13371f2584df",
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'push')"
+    ]
+   }
+  },
+  {
+   "edit": {
+    "planet": "Sun",
+    "house": 0
+   },
+   "yogas": "571707ed48f5102b6efe866dd9bbf2444a5939971abcbde10f6e2c75f9f8b5ae",
+   "karakas7": "2df01b0fbc651073c4206c93acc2e8f85fbf4467cbc64c623f2f3a41fe2b70dd",
+   "karakas8": "b8df3bd0aed898ed8d1c41e71f59d04fe02bccd7c9edf79b2e5df048904de080",
+   "ashtakavarga": "ba76e9c2b4d6dd5ce29c4f8e92c6f41c04d73875787a51b42c07e1d1d279ea19",
+   "argala": "121310f55e35824a34cce2dce5815740013b39f3c69bf16db5c80f5cc295950f",
+   "arudhas": "0fe631b1482e75c7a400b861003287b16b62a9f97482258cb58d10a0d2d2ca53",
+   "aspects": "5c0631ef601efd7470ad2620708e9c5231a29433d49a76bcf921d5eb097909eb",
+   "mangal": "aae17dcd122869047cc696406d1b4e198d628f98c5e4edcbbed837ab62bb38a0",
+   "compatibility": "368d9dccc74adcffd3c2f28e2eba4b8a5188f3831269a8899ca818592aef8fea",
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'push')"
+    ]
+   }
+  },
+  {
+   "edit": {
+    "planet": "Moon",
+    "house": 13
+   },
+   "yogas": "571707ed48f5102b6efe866dd9bbf2444a5939971abcbde10f6e2c75f9f8b5ae",
+   "karakas7": "2df01b0fbc651073c4206c93acc2e8f85fbf4467cbc64c623f2f3a41fe2b70dd",
+   "karakas8": "b8df3bd0aed898ed8d1c41e71f59d04fe02bccd7c9edf79b2e5df048904de080",
+   "ashtakavarga": "ba76e9c2b4d6dd5ce29c4f8e92c6f41c04d73875787a51b42c07e1d1d279ea19",
+   "argala": "541237a2675b05d213440904f975559aafe8667085caeec2b0c065ba03f32509",
+   "arudhas": "0fe631b1482e75c7a400b861003287b16b62a9f97482258cb58d10a0d2d2ca53",
+   "aspects": "baea540629da1c45b1856469ccbc433291989ce64fc8fc22f034a817a916e23b",
+   "mangal": "aae17dcd122869047cc696406d1b4e198d628f98c5e4edcbbed837ab62bb38a0",
+   "compatibility": "368d9dccc74adcffd3c2f28e2eba4b8a5188f3831269a8899ca818592aef8fea",
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": {
+    "refused": [
+     "TypeError",
+     "Cannot read properties of undefined (reading 'push')"
+    ]
+   }
+  },
+  {
+   "edit": {
+    "planet": "Mars",
+    "rashi": 12
+   },
+   "yogas": {
+    "refused": [
+     "RangeError",
+     "rashi must be integer in [0, 11], got 12"
+    ]
+   },
+   "karakas7": "2df01b0fbc651073c4206c93acc2e8f85fbf4467cbc64c623f2f3a41fe2b70dd",
+   "karakas8": "b8df3bd0aed898ed8d1c41e71f59d04fe02bccd7c9edf79b2e5df048904de080",
+   "ashtakavarga": "5d872e9a595f8737d699e8c72294db3fd1e30f54a5c2a85cbcf6ec8308ed1911",
+   "argala": "eeb82bf611c30e97ea8ada24aba6892cd182490afe2f5eb677c77ae5b3ec4140",
+   "arudhas": "86ef6d94b93c93b0bed7e260eeb444d1b5a0181862aae01023e16f8307130cc5",
+   "aspects": "a341e38117fb96561fc3751173fde6558085a1f112665bca1171f70f9135edba",
+   "mangal": "ddb708845e887f66526b63c33d59658eef27e1c9fdd0cfc2f8a6c5ce9ffff1f6",
+   "compatibility": "ae182da2ec31cdf70cd4e491078b03eb67d964bf1054ee12c6c0516aa5e796e1",
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": "f5d4b5cf4a8ebfab827631db5a285c9f302c8e7b3070dbb642579a0f6574596e"
+  },
+  {
+   "edit": {
+    "planet": "Moon",
+    "rashi": -1
+   },
+   "yogas": {
+    "refused": [
+     "RangeError",
+     "rashi must be integer in [0, 11], got -1"
+    ]
+   },
+   "karakas7": "2df01b0fbc651073c4206c93acc2e8f85fbf4467cbc64c623f2f3a41fe2b70dd",
+   "karakas8": "b8df3bd0aed898ed8d1c41e71f59d04fe02bccd7c9edf79b2e5df048904de080",
+   "ashtakavarga": "6d37073d1e20a4c8e2bdc43b6a6c46039c26a06bebc45cbc9bba22e6d9799d41",
+   "argala": "c0d82c1db72c943c6b482b649db8b1d67e0b4fedbba3e7707302435bf3bb24f1",
+   "arudhas": "0fe631b1482e75c7a400b861003287b16b62a9f97482258cb58d10a0d2d2ca53",
+   "aspects": "a341e38117fb96561fc3751173fde6558085a1f112665bca1171f70f9135edba",
+   "mangal": "aae17dcd122869047cc696406d1b4e198d628f98c5e4edcbbed837ab62bb38a0",
+   "compatibility": "368d9dccc74adcffd3c2f28e2eba4b8a5188f3831269a8899ca818592aef8fea",
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": "f5d4b5cf4a8ebfab827631db5a285c9f302c8e7b3070dbb642579a0f6574596e"
+  },
+  {
+   "edit": {
+    "planet": "Rahu",
+    "rashi": 25
+   },
+   "yogas": {
+    "refused": [
+     "RangeError",
+     "rashi must be integer in [0, 11], got 25"
+    ]
+   },
+   "karakas7": "2df01b0fbc651073c4206c93acc2e8f85fbf4467cbc64c623f2f3a41fe2b70dd",
+   "karakas8": "b8df3bd0aed898ed8d1c41e71f59d04fe02bccd7c9edf79b2e5df048904de080",
+   "ashtakavarga": "ba76e9c2b4d6dd5ce29c4f8e92c6f41c04d73875787a51b42c07e1d1d279ea19",
+   "argala": "243e24cf501e1b9e873c6a52db3d95c17e85333304c326b69b485711927f7544",
+   "arudhas": "0fe631b1482e75c7a400b861003287b16b62a9f97482258cb58d10a0d2d2ca53",
+   "aspects": "a341e38117fb96561fc3751173fde6558085a1f112665bca1171f70f9135edba",
+   "mangal": "aae17dcd122869047cc696406d1b4e198d628f98c5e4edcbbed837ab62bb38a0",
+   "compatibility": "368d9dccc74adcffd3c2f28e2eba4b8a5188f3831269a8899ca818592aef8fea",
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": "f5d4b5cf4a8ebfab827631db5a285c9f302c8e7b3070dbb642579a0f6574596e"
+  },
+  {
+   "edit": {
+    "planet": "Sun",
+    "longitude": "NaN"
+   },
+   "yogas": "571707ed48f5102b6efe866dd9bbf2444a5939971abcbde10f6e2c75f9f8b5ae",
+   "karakas7": "2df01b0fbc651073c4206c93acc2e8f85fbf4467cbc64c623f2f3a41fe2b70dd",
+   "karakas8": "b8df3bd0aed898ed8d1c41e71f59d04fe02bccd7c9edf79b2e5df048904de080",
+   "ashtakavarga": "ba76e9c2b4d6dd5ce29c4f8e92c6f41c04d73875787a51b42c07e1d1d279ea19",
+   "argala": "9442e7714b3d6c5fc1affe4e19efce1444d1acdfba1e3323eeb8341596127eba",
+   "arudhas": "0fe631b1482e75c7a400b861003287b16b62a9f97482258cb58d10a0d2d2ca53",
+   "aspects": "a341e38117fb96561fc3751173fde6558085a1f112665bca1171f70f9135edba",
+   "mangal": "aae17dcd122869047cc696406d1b4e198d628f98c5e4edcbbed837ab62bb38a0",
+   "compatibility": "368d9dccc74adcffd3c2f28e2eba4b8a5188f3831269a8899ca818592aef8fea",
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": "879cf16f8f92abb50f56d86ae732b9e1a7073bc70fda25bd3ecf43512f2a1a6b"
+  },
+  {
+   "edit": {
+    "planet": "Venus",
+    "longitude": "Infinity"
+   },
+   "yogas": "571707ed48f5102b6efe866dd9bbf2444a5939971abcbde10f6e2c75f9f8b5ae",
+   "karakas7": "2df01b0fbc651073c4206c93acc2e8f85fbf4467cbc64c623f2f3a41fe2b70dd",
+   "karakas8": "b8df3bd0aed898ed8d1c41e71f59d04fe02bccd7c9edf79b2e5df048904de080",
+   "ashtakavarga": "ba76e9c2b4d6dd5ce29c4f8e92c6f41c04d73875787a51b42c07e1d1d279ea19",
+   "argala": "9f342128b8968738f8043ffbe466497d8841e980de2175e7bd5645b55e18ea6b",
+   "arudhas": "0fe631b1482e75c7a400b861003287b16b62a9f97482258cb58d10a0d2d2ca53",
+   "aspects": "a341e38117fb96561fc3751173fde6558085a1f112665bca1171f70f9135edba",
+   "mangal": "aae17dcd122869047cc696406d1b4e198d628f98c5e4edcbbed837ab62bb38a0",
+   "compatibility": "368d9dccc74adcffd3c2f28e2eba4b8a5188f3831269a8899ca818592aef8fea",
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": "a1ce6f1183cf65a6b843d917ee058bf4358ea058cb0dd47561b4fe713a529dff"
+  },
+  {
+   "edit": {
+    "planet": "Sun",
+    "longitude": -5
+   },
+   "yogas": "571707ed48f5102b6efe866dd9bbf2444a5939971abcbde10f6e2c75f9f8b5ae",
+   "karakas7": "2df01b0fbc651073c4206c93acc2e8f85fbf4467cbc64c623f2f3a41fe2b70dd",
+   "karakas8": "b8df3bd0aed898ed8d1c41e71f59d04fe02bccd7c9edf79b2e5df048904de080",
+   "ashtakavarga": "ba76e9c2b4d6dd5ce29c4f8e92c6f41c04d73875787a51b42c07e1d1d279ea19",
+   "argala": "ba9c7c471a5fefc78e30b9f92ac7f82d23d8b5668bec9b01b8b0f113ce43d8ea",
+   "arudhas": "0fe631b1482e75c7a400b861003287b16b62a9f97482258cb58d10a0d2d2ca53",
+   "aspects": "a341e38117fb96561fc3751173fde6558085a1f112665bca1171f70f9135edba",
+   "mangal": "aae17dcd122869047cc696406d1b4e198d628f98c5e4edcbbed837ab62bb38a0",
+   "compatibility": "368d9dccc74adcffd3c2f28e2eba4b8a5188f3831269a8899ca818592aef8fea",
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": "f5d4b5cf4a8ebfab827631db5a285c9f302c8e7b3070dbb642579a0f6574596e"
+  },
+  {
+   "edit": {
+    "planet": "Saturn",
+    "longitude": 365
+   },
+   "yogas": "571707ed48f5102b6efe866dd9bbf2444a5939971abcbde10f6e2c75f9f8b5ae",
+   "karakas7": "2df01b0fbc651073c4206c93acc2e8f85fbf4467cbc64c623f2f3a41fe2b70dd",
+   "karakas8": "b8df3bd0aed898ed8d1c41e71f59d04fe02bccd7c9edf79b2e5df048904de080",
+   "ashtakavarga": "ba76e9c2b4d6dd5ce29c4f8e92c6f41c04d73875787a51b42c07e1d1d279ea19",
+   "argala": "9164cbf897dbcb224e757bfa600a153803b8a61a4fd886c9ba4630b3e13039ea",
+   "arudhas": "0fe631b1482e75c7a400b861003287b16b62a9f97482258cb58d10a0d2d2ca53",
+   "aspects": "a341e38117fb96561fc3751173fde6558085a1f112665bca1171f70f9135edba",
+   "mangal": "aae17dcd122869047cc696406d1b4e198d628f98c5e4edcbbed837ab62bb38a0",
+   "compatibility": "368d9dccc74adcffd3c2f28e2eba4b8a5188f3831269a8899ca818592aef8fea",
+   "kaalSarp": "6840bdffdcfcccf996d9195532bd65b6c7bd38fe2cbe071b118e5da8175b4f93",
+   "pitru": "00e92ca93af320a31fe15e0ccb94279fca80549e8bfe225d8838f45b227392ad",
+   "kpSignificators": "202119aeac620acaf2b94940e94992a6dddae1dabf33fe462b124cb6b8d6137b"
+  }
+ ],
+ "ages": [
+  {
+   "age": 0,
+   "varshaphala": {
+    "refused": [
+     "INVALID_INPUT",
+     "Varshaphala yearAge must be a positive integer (1 = first solar return); got 0"
+    ]
+   },
+   "tithiPravesha": {
+    "refused": [
+     "INVALID_INPUT",
+     "Tithi-Pravesha yearAge must be a positive integer (1 = first cycle); got 0"
+    ]
+   }
+  },
+  {
+   "age": -1,
+   "varshaphala": {
+    "refused": [
+     "INVALID_INPUT",
+     "Varshaphala yearAge must be a positive integer (1 = first solar return); got -1"
+    ]
+   },
+   "tithiPravesha": {
+    "refused": [
+     "INVALID_INPUT",
+     "Tithi-Pravesha yearAge must be a positive integer (1 = first cycle); got -1"
+    ]
+   }
+  },
+  {
+   "age": 1,
+   "varshaphala": "35c371ff23347b55e93c74b7ec085915730d3cc76b79cae1a1e621006d934687",
+   "tithiPravesha": "e90d162897f0eb58498b6d9775b3dc3b58baae06bd5c9c86700fdc90f740674d"
+  },
+  {
+   "age": 60,
+   "varshaphala": "07c460a5cd942ca05466c0ce89712ddb5796d0fcbc158ada6849a0d3734b920b",
+   "tithiPravesha": "8c5783af9a99340cab58f7cf9c02cebcfc6b2eb99622ac66cdd729245c72842d"
+  },
+  {
+   "age": 100,
+   "varshaphala": "22e7b175e056b025c80bfb80d2971b156b7cb19674a4aa5a1af70e881a955c1a",
+   "tithiPravesha": "4f95e055013e27dc7f28b7e9d7f587240cba478aadd1bc13247754c3f58d2ff9"
+  },
+  {
+   "age": 200,
+   "varshaphala": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2195"
+    ]
+   },
+   "tithiPravesha": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 2195"
+    ]
+   }
+  },
+  {
+   "age": 100000,
+   "varshaphala": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 102001"
+    ]
+   },
+   "tithiPravesha": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   }
+  },
+  {
+   "age": 2147483647,
+   "varshaphala": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "tithiPravesha": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   }
+  },
+  {
+   "age": -2147483648,
+   "varshaphala": {
+    "refused": [
+     "INVALID_INPUT",
+     "Varshaphala yearAge must be a positive integer (1 = first solar return); got -2147483648"
+    ]
+   },
+   "tithiPravesha": {
+    "refused": [
+     "INVALID_INPUT",
+     "Tithi-Pravesha yearAge must be a positive integer (1 = first cycle); got -2147483648"
+    ]
+   }
+  }
+ ],
+ "dashas": [
+  {
+   "at": -628974720000,
+   "moon": -10,
+   "asOf": 1787443200000,
+   "vimshottari": "958b8c4ff8b07f2ea742aa682d6c4758e56b8537a4463bb8613c36a6b3c234df",
+   "ashtottari": "561dbbb23e23ed46aeab58fe23af74c76a04e7f083ea70482d90d52672392cd2",
+   "yogini": "1960e70809bcf7a9c97793486cd941a25aba31cc061b4be79fd49332c9636c07"
+  },
+  {
+   "at": -628974720000,
+   "moon": 0,
+   "asOf": 1787443200000,
+   "vimshottari": "e02414657948b8f079687f845570ccf245318f558249853f0e914e07fde801b0",
+   "ashtottari": "e88479e77ffa2e9772ee7e29575540cce9433eee1d8e74d356aad37f3878e49c",
+   "yogini": "91a0e87abd4a6b8fc968a00305b9acba14742dfa975cf72ccea695a823dadcfe"
+  },
+  {
+   "at": -628974720000,
+   "moon": 359.99999999999994,
+   "asOf": 1787443200000,
+   "vimshottari": "95b2ebca1c0d473361265a31636ce221c6636eada689f64ceb027c713c89f6d6",
+   "ashtottari": "da57dbc9c1895fccf829883b3aecb9a17a55d55f3b3dfa603aa02d71876fced3",
+   "yogini": "71f5100af14bbf1ec6a3d0cdd4b05ab97d66f698e4b3e55cf2cc157ec37c83c4"
+  },
+  {
+   "at": -628974720000,
+   "moon": 360,
+   "asOf": 1787443200000,
+   "vimshottari": "e02414657948b8f079687f845570ccf245318f558249853f0e914e07fde801b0",
+   "ashtottari": "e88479e77ffa2e9772ee7e29575540cce9433eee1d8e74d356aad37f3878e49c",
+   "yogini": "91a0e87abd4a6b8fc968a00305b9acba14742dfa975cf72ccea695a823dadcfe"
+  },
+  {
+   "at": -628974720000,
+   "moon": 725.5,
+   "asOf": 1787443200000,
+   "vimshottari": "4a731dfc16d3f235e807c71086a70421d943736f41cc28f811c66bcbb1dc0d7a",
+   "ashtottari": "9fcf2f09ff005df7bd714479037c5565ac7e48406cc37e102058c047b6b842a2",
+   "yogini": "f2796cd9a2a5f0001ed863461ddaa6e0de10cbabf32e41b10fcaaa88d06e7ae6"
+  },
+  {
+   "at": -628974720000,
+   "moon": 13.333333333333334,
+   "asOf": 1787443200000,
+   "vimshottari": "5ee573ff8d1b75d462fef77d64b578519b22962b7689c43f097da9554a86a420",
+   "ashtottari": "e82dd4f84b1def78ff2cc0d191664460d24e484bffc04995fb54b9c6c723fe2a",
+   "yogini": "25a501175372ab6d4915afb95321e47a6fd07146fd0bcb4c980d035680fa9ea2"
+  },
+  {
+   "at": -628974720000,
+   "moon": "NaN",
+   "asOf": 1787443200000,
+   "vimshottari": {
+    "refused": [
+     "INVALID_INPUT",
+     "moonSiderealLon must be a finite number, got NaN"
+    ]
+   },
+   "ashtottari": {
+    "refused": [
+     "INVALID_INPUT",
+     "moonSiderealLon must be a finite number, got NaN"
+    ]
+   },
+   "yogini": {
+    "refused": [
+     "INVALID_INPUT",
+     "moonSiderealLon must be a finite number, got NaN"
+    ]
+   }
+  },
+  {
+   "at": -628974720000,
+   "moon": "Infinity",
+   "asOf": 1787443200000,
+   "vimshottari": {
+    "refused": [
+     "INVALID_INPUT",
+     "moonSiderealLon must be a finite number, got Infinity"
+    ]
+   },
+   "ashtottari": {
+    "refused": [
+     "INVALID_INPUT",
+     "moonSiderealLon must be a finite number, got Infinity"
+    ]
+   },
+   "yogini": {
+    "refused": [
+     "INVALID_INPUT",
+     "moonSiderealLon must be a finite number, got Infinity"
+    ]
+   }
+  },
+  {
+   "at": -628974720000,
+   "moon": "-Infinity",
+   "asOf": 1787443200000,
+   "vimshottari": {
+    "refused": [
+     "INVALID_INPUT",
+     "moonSiderealLon must be a finite number, got -Infinity"
+    ]
+   },
+   "ashtottari": {
+    "refused": [
+     "INVALID_INPUT",
+     "moonSiderealLon must be a finite number, got -Infinity"
+    ]
+   },
+   "yogini": {
+    "refused": [
+     "INVALID_INPUT",
+     "moonSiderealLon must be a finite number, got -Infinity"
+    ]
+   }
+  },
+  {
+   "at": -628974720000,
+   "moon": 123.4,
+   "asOf": -628974720001,
+   "vimshottari": "c449cb20b6cdf6068626da960238155af7c1aa8a2aeddf3bc615afbf5f515dae",
+   "ashtottari": "174b25b8e2a5ba904d03d02dcdcc488895ec1d40c25bd233dc50ca492cc765b5",
+   "yogini": "75f1423cfe14ee61948eb49c2ecbcb8ab75aad756c40b2a923509e5fb6dab142"
+  },
+  {
+   "at": -628974720000,
+   "moon": 123.4,
+   "asOf": -628974720000,
+   "vimshottari": "c449cb20b6cdf6068626da960238155af7c1aa8a2aeddf3bc615afbf5f515dae",
+   "ashtottari": "174b25b8e2a5ba904d03d02dcdcc488895ec1d40c25bd233dc50ca492cc765b5",
+   "yogini": "75f1423cfe14ee61948eb49c2ecbcb8ab75aad756c40b2a923509e5fb6dab142"
+  },
+  {
+   "at": -628974720000,
+   "moon": 123.4,
+   "asOf": 8640000000000000,
+   "vimshottari": "c449cb20b6cdf6068626da960238155af7c1aa8a2aeddf3bc615afbf5f515dae",
+   "ashtottari": "174b25b8e2a5ba904d03d02dcdcc488895ec1d40c25bd233dc50ca492cc765b5",
+   "yogini": "75f1423cfe14ee61948eb49c2ecbcb8ab75aad756c40b2a923509e5fb6dab142"
+  },
+  {
+   "at": -628974720000,
+   "moon": 123.4,
+   "asOf": -8640000000000000,
+   "vimshottari": "c449cb20b6cdf6068626da960238155af7c1aa8a2aeddf3bc615afbf5f515dae",
+   "ashtottari": "174b25b8e2a5ba904d03d02dcdcc488895ec1d40c25bd233dc50ca492cc765b5",
+   "yogini": "75f1423cfe14ee61948eb49c2ecbcb8ab75aad756c40b2a923509e5fb6dab142"
+  },
+  {
+   "at": -628974720000,
+   "moon": 123.4,
+   "asOf": "NaN",
+   "vimshottari": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid asOfDate: Invalid Date"
+    ]
+   },
+   "ashtottari": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid asOfDate: Invalid Date"
+    ]
+   },
+   "yogini": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid asOfDate: Invalid Date"
+    ]
+   }
+  },
+  {
+   "at": "NaN",
+   "moon": 123.4,
+   "asOf": 1787443200000,
+   "vimshottari": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "ashtottari": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   },
+   "yogini": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   }
+  },
+  {
+   "at": -2209075200000,
+   "moon": 123.4,
+   "asOf": 1787443200000,
+   "vimshottari": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "ashtottari": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   },
+   "yogini": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+    ]
+   }
+  }
+ ],
+ "sadeSatis": [
+  {
+   "rashi": -1,
+   "asOf": 1787443200000,
+   "sadeSati": {
+    "refused": [
+     "RangeError",
+     "natalMoonRashi must be integer in [0, 11], got -1"
+    ]
+   }
+  },
+  {
+   "rashi": 12,
+   "asOf": 1787443200000,
+   "sadeSati": {
+    "refused": [
+     "RangeError",
+     "natalMoonRashi must be integer in [0, 11], got 12"
+    ]
+   }
+  },
+  {
+   "rashi": 0,
+   "asOf": -2208988800000,
+   "sadeSati": "b5ac31df51fd495aa714cf0da1ee96237bc8e97e2fd3e06c4e547783888ba9b4"
+  },
+  {
+   "rashi": 3,
+   "asOf": 4133980799999,
+   "sadeSati": "e9a47e82521aff33f98ff4ec29cd0e93f9d2ce33a2525a0b404121dcda6858ae"
+  },
+  {
+   "rashi": 5,
+   "asOf": -3786825600000,
+   "sadeSati": {
+    "refused": [
+     "INVALID_DATE",
+     "Date must be between 1900 and 2100 for astronomical accuracy, got year 1850"
+    ]
+   }
+  },
+  {
+   "rashi": 5,
+   "asOf": "NaN",
+   "sadeSati": {
+    "refused": [
+     "INVALID_DATE",
+     "Invalid Date: Invalid Date"
+    ]
+   }
+  },
+  {
+   "rashi": 11,
+   "asOf": -1,
+   "sadeSati": "92348bf63bbb0a2266f556c49b1c32bd3552d6e4dff56b0df3636a0316f96519"
+  }
+ ],
+ "moons": [
+  {
+   "boy": {
+    "rashi": -1,
+    "nakshatra": 0
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "boy.rashi must be integer in [0, 11], got -1"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "boy.rashi must be integer in [0, 11], got -1"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "girl": {
+    "rashi": -1,
+    "nakshatra": 0
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "girl.rashi must be integer in [0, 11], got -1"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "girl.rashi must be integer in [0, 11], got -1"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 12,
+    "nakshatra": 0
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "boy.rashi must be integer in [0, 11], got 12"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "boy.rashi must be integer in [0, 11], got 12"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "girl": {
+    "rashi": 12,
+    "nakshatra": 0
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "girl.rashi must be integer in [0, 11], got 12"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "girl.rashi must be integer in [0, 11], got 12"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 0,
+    "nakshatra": -1
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "boy.nakshatra must be integer in [0, 26], got -1"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "boy.nakshatra must be integer in [0, 26], got -1"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "girl": {
+    "rashi": 0,
+    "nakshatra": -1
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "girl.nakshatra must be integer in [0, 26], got -1"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "girl.nakshatra must be integer in [0, 26], got -1"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 0,
+    "nakshatra": 27
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "boy.nakshatra must be integer in [0, 26], got 27"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "boy.nakshatra must be integer in [0, 26], got 27"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "girl": {
+    "rashi": 0,
+    "nakshatra": 27
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "girl.nakshatra must be integer in [0, 26], got 27"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "girl.nakshatra must be integer in [0, 26], got 27"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8,
+    "lagnaRashi": 12
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "boy.lagnaRashi must be integer in [0, 11], got 12"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "boy.lagnaRashi must be integer in [0, 11], got 12"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8,
+    "lagnaRashi": 12
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "girl.lagnaRashi must be integer in [0, 11], got 12"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "girl.lagnaRashi must be integer in [0, 11], got 12"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8,
+    "lagnaRashi": -1
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "boy.lagnaRashi must be integer in [0, 11], got -1"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "boy.lagnaRashi must be integer in [0, 11], got -1"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8,
+    "lagnaRashi": -1
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "girl.lagnaRashi must be integer in [0, 11], got -1"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "girl.lagnaRashi must be integer in [0, 11], got -1"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8,
+    "navamsaRashi": 12
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "boy.navamsaRashi must be integer in [0, 11], got 12"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "boy.navamsaRashi must be integer in [0, 11], got 12"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8,
+    "navamsaRashi": 12
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "girl.navamsaRashi must be integer in [0, 11], got 12"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "girl.navamsaRashi must be integer in [0, 11], got 12"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8,
+    "navamsaRashi": -1
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "boy.navamsaRashi must be integer in [0, 11], got -1"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "boy.navamsaRashi must be integer in [0, 11], got -1"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8,
+    "navamsaRashi": -1
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "girl.navamsaRashi must be integer in [0, 11], got -1"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "girl.navamsaRashi must be integer in [0, 11], got -1"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8,
+    "nakshatraPada": 0
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "boy.nakshatraPada must be integer in [1, 4], got 0"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "boy.nakshatraPada must be integer in [1, 4], got 0"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8,
+    "nakshatraPada": 0
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "girl.nakshatraPada must be integer in [1, 4], got 0"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "girl.nakshatraPada must be integer in [1, 4], got 0"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8,
+    "nakshatraPada": 5
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "boy.nakshatraPada must be integer in [1, 4], got 5"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "boy.nakshatraPada must be integer in [1, 4], got 5"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8,
+    "nakshatraPada": 5
+   },
+   "ashtakoot": {
+    "refused": [
+     "RangeError",
+     "girl.nakshatraPada must be integer in [1, 4], got 5"
+    ]
+   },
+   "pathuPorutham": {
+    "refused": [
+     "RangeError",
+     "girl.nakshatraPada must be integer in [1, 4], got 5"
+    ]
+   }
+  },
+  {
+   "boy": {
+    "rashi": 0,
+    "nakshatra": 20
+   },
+   "girl": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "ashtakoot": "eb509a894cf772f5d0853b6f476257e2b922d6fc1107678eb776b37a43c7671e",
+   "pathuPorutham": "41327a0e1a4c3f84073fb39695f3f8a08c5536cbfec1f614338679b2db4f37c3"
+  },
+  {
+   "boy": {
+    "rashi": 3,
+    "nakshatra": 8
+   },
+   "girl": {
+    "rashi": 0,
+    "nakshatra": 20
+   },
+   "ashtakoot": "c4e62c58773196df907dd40f4f020957b7ac8e5b77025bd63528c0561ee572f1",
+   "pathuPorutham": "852cb482a6075a65071496e3caa9042efcce3878e91cb5a784f9c92273e8814c"
+  }
+ ],
+ "subLords": [
+  {
+   "longitude": "NaN",
+   "subLord": {
+    "refused": [
+     "hole",
+     ""
+    ]
+   }
+  },
+  {
+   "longitude": "Infinity",
+   "subLord": {
+    "refused": [
+     "hole",
+     ""
+    ]
+   }
+  },
+  {
+   "longitude": -5,
+   "subLord": "aa6007cc6c85b5082d2efa0b358a0776aa5ff14e5c84f0ebe2fe79833defe1ba"
+  },
+  {
+   "longitude": 360,
+   "subLord": "203fb5f2a80396571ba5c57e8cc09b8de616e1429eacc4646394152418ac35d6"
+  },
+  {
+   "longitude": 10000000000,
+   "subLord": "7480fffee3e57ad5071de6c9a35b1b43b07fa5d7109b169a7955edfe762ebcce"
+  },
+  {
+   "longitude": -1e-20,
+   "subLord": "203fb5f2a80396571ba5c57e8cc09b8de616e1429eacc4646394152418ac35d6"
+  }
+ ]
+}

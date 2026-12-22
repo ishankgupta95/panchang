@@ -3,18 +3,62 @@ package io.github.ishankgupta95.panchang.parity;
 import static io.github.ishankgupta95.panchang.internal.astronomy.Sunrise.DEFAULT_LIMIT_DAYS;
 
 import io.github.ishankgupta95.panchang.Session;
+import io.github.ishankgupta95.panchang.internal.astronomy.Ayanamsa;
 import io.github.ishankgupta95.panchang.internal.astronomy.Ephemeris;
+import io.github.ishankgupta95.panchang.internal.astronomy.Moon;
 import io.github.ishankgupta95.panchang.internal.astronomy.Moonrise;
+import io.github.ishankgupta95.panchang.internal.astronomy.Sun;
 import io.github.ishankgupta95.panchang.internal.astronomy.Sunrise;
 import io.github.ishankgupta95.panchang.internal.jsnum.JsNum;
 import io.github.ishankgupta95.panchang.internal.json.JsonValues;
 import io.github.ishankgupta95.panchang.internal.json.JsonWriter;
+import io.github.ishankgupta95.panchang.internal.jyotish.Argala;
+import io.github.ishankgupta95.panchang.internal.jyotish.Arudha;
+import io.github.ishankgupta95.panchang.internal.jyotish.Ashtakavarga;
+import io.github.ishankgupta95.panchang.internal.jyotish.Aspects;
+import io.github.ishankgupta95.panchang.internal.jyotish.Bhava;
+import io.github.ishankgupta95.panchang.internal.jyotish.Charts;
+import io.github.ishankgupta95.panchang.internal.jyotish.Dasha;
+import io.github.ishankgupta95.panchang.internal.jyotish.Divisionals;
+import io.github.ishankgupta95.panchang.internal.jyotish.Doshas;
+import io.github.ishankgupta95.panchang.internal.jyotish.Karakas;
+import io.github.ishankgupta95.panchang.internal.jyotish.KpSubLord;
+import io.github.ishankgupta95.panchang.internal.jyotish.Lagna;
+import io.github.ishankgupta95.panchang.internal.jyotish.Matching;
+import io.github.ishankgupta95.panchang.internal.jyotish.PathuPorutham;
+import io.github.ishankgupta95.panchang.internal.jyotish.Planets;
+import io.github.ishankgupta95.panchang.internal.jyotish.Prashna;
+import io.github.ishankgupta95.panchang.internal.jyotish.SadeSati;
+import io.github.ishankgupta95.panchang.internal.jyotish.Shadbala;
+import io.github.ishankgupta95.panchang.internal.jyotish.TithiPravesha;
+import io.github.ishankgupta95.panchang.internal.jyotish.Upagrahas;
+import io.github.ishankgupta95.panchang.internal.jyotish.Varshaphala;
+import io.github.ishankgupta95.panchang.internal.jyotish.Yogas;
+import io.github.ishankgupta95.panchang.testing.Golden;
 import io.github.ishankgupta95.panchang.types.GeoLocation;
+import io.github.ishankgupta95.panchang.types.Jyotish.AntarDasha;
+import io.github.ishankgupta95.panchang.types.Jyotish.ArgalaOptions;
+import io.github.ishankgupta95.panchang.types.Jyotish.AshtakavargaOptions;
+import io.github.ishankgupta95.panchang.types.Jyotish.AshtakootOptions;
+import io.github.ishankgupta95.panchang.types.Jyotish.AspectsOptions;
+import io.github.ishankgupta95.panchang.types.Jyotish.BirthChart;
+import io.github.ishankgupta95.panchang.types.Jyotish.ComputeYogasOptions;
+import io.github.ishankgupta95.panchang.types.Jyotish.Divisional;
+import io.github.ishankgupta95.panchang.types.Jyotish.DivisionalChart;
+import io.github.ishankgupta95.panchang.types.Jyotish.GrahaName;
+import io.github.ishankgupta95.panchang.types.Jyotish.MahaDasha;
+import io.github.ishankgupta95.panchang.types.Jyotish.NatalMoon;
+import io.github.ishankgupta95.panchang.types.Jyotish.NodeAspects;
+import io.github.ishankgupta95.panchang.types.Jyotish.VimshottariDashaResult;
+import io.github.ishankgupta95.panchang.types.Jyotish.YogaType;
 import io.github.ishankgupta95.panchang.types.Options.AyanamsaType;
+import io.github.ishankgupta95.panchang.types.Options.BirthChartOptions;
 import io.github.ishankgupta95.panchang.types.Options.FestivalRegion;
+import io.github.ishankgupta95.panchang.types.Options.HouseSystem;
 import io.github.ishankgupta95.panchang.types.Options.InstantPanchangOptions;
 import io.github.ishankgupta95.panchang.types.Options.Language;
 import io.github.ishankgupta95.panchang.types.Options.MasaSystem;
+import io.github.ishankgupta95.panchang.types.Options.NodeType;
 import io.github.ishankgupta95.panchang.types.Options.PanchangOptions;
 import io.github.ishankgupta95.panchang.types.Options.PanchangSection;
 import io.github.ishankgupta95.panchang.types.PanchangException;
@@ -23,9 +67,12 @@ import io.github.ishankgupta95.panchang.types.Timezone;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.OptionalLong;
+import java.util.Set;
 import java.util.function.BiConsumer;
+import java.util.function.IntFunction;
 import java.util.function.Supplier;
 import java.util.stream.LongStream;
 
@@ -89,6 +136,22 @@ public final class Dump {
     /** 23 August 2026. */
     private static final long PIN_MS = 1_787_443_200_000L;
     private static final String PINNED_GENERATED_AT = "2026-08-23T00:00:00.000Z";
+
+    private record ChartEvent(String name, long ms, GeoLocation loc) {
+        ChartEvent(String name, long ms, double latitude, double longitude) {
+            this(name, ms, new GeoLocation(latitude, longitude, null));
+        }
+    }
+
+    private static final List<ChartEvent> CHART_EVENTS = List.of(
+        new ChartEvent("e1-1912-pune", -1_816_115_870_000L, 18.5204, 73.8567),
+        new ChartEvent("e2-1976-newyork", 215_819_220_000L, 40.7128, -74.0060),
+        new ChartEvent("e3-1995-delhi", 808_464_600_000L, 28.6139, 77.2090),
+        new ChartEvent("e4-2039-sydney", 2_184_318_671_000L, -33.8688, 151.2093),
+        new ChartEvent("e5-2088-reykjavik", 3_738_506_733_000L, 64.1466, -21.9426));
+
+    private static final List<Divisional> DIVISIONALS = List.of(
+        Divisional.D2, Divisional.D3, Divisional.D7, Divisional.D10, Divisional.D12, Divisional.D30);
 
     private final JsonWriter out = JsonWriter.compact();
 
@@ -174,6 +237,18 @@ public final class Dump {
             text("mode", "PARITY_STAGE=meta: this header alone");
             text("note", "Nothing else is in the document. It is the first stage of a new port: "
                 + "it needs the numbers, the text and the JSON writer, and no astronomy.");
+        } else if (stage.equals("g3")) {
+            text("mode", "PARITY_STAGE=g3: G2 plus the jyotish chart sections");
+            texts("dailySections", SECTIONS.stream().map(PanchangSection::value).toList());
+            out.key("instantFestivalsBlanked");
+            out.bool(true);
+            texts("omittedSections", List.of("yearly", "muhurta", "convert", "constants", "helpers", "tables"));
+            text("note", "Adds charts, chartPairs and matching to the G2 document. The festival "
+                + "exclusion is unchanged: festivals.ts / dayFestivals.ts are Stage G4 "
+                + "in g3 too. `constants` and `helpers` are omitted deliberately rather "
+                + "than by oversight: they are pure tables and enum totality, already "
+                + "covered leaf-for-leaf by go/internal/**/testdata goldens, so emitting "
+                + "them here would add 2 MB of document and no new information.");
         } else {
             text("mode", "PARITY_G2=1: the reduced document Stage G2 can answer");
             texts("dailySections", SECTIONS.stream().map(PanchangSection::value).toList());
@@ -187,6 +262,22 @@ public final class Dump {
                 + "sections, including the eclipse block, is compared in full.");
         }
         out.endObject();
+
+        if (stage.equals("g3")) {
+            out.key("chartEvents");
+            out.beginArray();
+            for (ChartEvent event : CHART_EVENTS) {
+                out.beginObject();
+                text("name", event.name);
+                text("iso", JsNum.isoString(event.ms));
+                object("loc");
+                number("latitude", event.loc.latitude());
+                number("longitude", event.loc.longitude());
+                out.endObject();
+                out.endObject();
+            }
+            out.endArray();
+        }
 
         object("polar");
         object("location");
@@ -217,6 +308,10 @@ public final class Dump {
             out.endObject();
             return;
         }
+        value(key, value);
+    }
+
+    private void value(String key, Object value) {
         out.key(key);
         JsonValues.write(out, value);
     }
@@ -300,11 +395,157 @@ public final class Dump {
             object(window.name + "|" + isoDay(ms));
             put("daily", () -> session.dailyPanchang(Instant.ofEpochMilli(ms), geo, options));
             put("instant", () -> instant(session, ms, POLAR, InstantPanchangOptions.defaults()));
-            put("sunrise",
-                () -> Instant.ofEpochMilli(Sunrise.computeSunrise(ephemeris, ms, geo, DEFAULT_LIMIT_DAYS)));
-            put("sunset", () -> Instant.ofEpochMilli(Sunrise.computeSunset(ephemeris, ms, geo, DEFAULT_LIMIT_DAYS)));
-            put("moonrise", () -> orNull(Moonrise.getMoonrise(ephemeris, ms, geo, DEFAULT_LIMIT_DAYS)));
-            put("moonset", () -> orNull(Moonrise.getMoonset(ephemeris, ms, geo, DEFAULT_LIMIT_DAYS)));
+            putRiseAndSet(ephemeris, ms, geo);
+            out.endObject();
+        }
+    }
+
+    private void putRiseAndSet(Ephemeris ephemeris, long ms, GeoLocation geo) {
+        put("sunrise", () -> Instant.ofEpochMilli(Sunrise.computeSunrise(ephemeris, ms, geo, DEFAULT_LIMIT_DAYS)));
+        put("sunset", () -> Instant.ofEpochMilli(Sunrise.computeSunset(ephemeris, ms, geo, DEFAULT_LIMIT_DAYS)));
+        put("moonrise", () -> orNull(Moonrise.getMoonrise(ephemeris, ms, geo, DEFAULT_LIMIT_DAYS)));
+        put("moonset", () -> orNull(Moonrise.getMoonset(ephemeris, ms, geo, DEFAULT_LIMIT_DAYS)));
+    }
+
+    /** What is not in a {@code put} is outside the TypeScript's {@code safe} too: there an error would end the dump. */
+    private void writeChart(Ephemeris e, ChartEvent event) {
+        long ms = event.ms;
+        GeoLocation at = event.loc;
+        AyanamsaType lahiri = AyanamsaType.LAHIRI;
+        Language en = Language.EN;
+        BirthChartOptions defaults = BirthChartOptions.defaults();
+        object(event.name);
+
+        IntFunction<String> index = Integer::toString;
+        put("positionsMean", () -> Planets.computePlanetaryPositions(e, ms, lahiri, index, index, NodeType.MEAN));
+        put("positionsTrue", () -> Planets.computePlanetaryPositions(e, ms, lahiri, index, index, NodeType.TRUE));
+
+        put("lagna", () -> Lagna.computeLagna(e, ms, at, lahiri, en));
+        put("lagnaHi", () -> Lagna.computeLagna(e, ms, at, lahiri, Language.HI));
+        put("horaLagna", () -> Lagna.computeHoraLagna(e, ms, at, lahiri, en));
+        put("ghatiLagna", () -> Lagna.computeGhatiLagna(e, ms, at, lahiri, en));
+        put("bhavaLagna", () -> Lagna.computeBhavaLagna(e, ms, at, lahiri, en));
+        put("sripatiLagna", () -> Lagna.computeSripatiLagna(e, ms, at, lahiri, en));
+        put("sripatiCusps", () -> Lagna.computeSripatiLagnaWithCusps(e, ms, at, lahiri, en));
+
+        object("bhava");
+        for (HouseSystem system : List.of(HouseSystem.WHOLE_SIGN, HouseSystem.EQUAL, HouseSystem.PLACIDUS_KP)) {
+            put(system.value(), () -> Bhava.computeBhava(e, ms, at, defaults.withHouseSystem(system)));
+        }
+        out.endObject();
+
+        BirthChart chart = Charts.computeRashiChart(e, ms, at, defaults);
+        DivisionalChart navamsa = Charts.computeNavamsa(e, ms, at, defaults);
+        value("rashiChart", chart);
+        value("navamsa", navamsa);
+        object("divisionals");
+        for (Divisional divisional : DIVISIONALS) {
+            put(divisional.value(), () -> Divisionals.computeDivisionalChart(e, ms, at, divisional, defaults));
+        }
+        out.endObject();
+
+        put("shadbala", () -> Shadbala.computeShadbala(e, ms, at, defaults));
+        put("bhavaBala", () -> Shadbala.computeBhavaBala(e, ms, at, defaults));
+
+        put("ashtakavarga", () -> Ashtakavarga.computeAshtakavarga(chart, new AshtakavargaOptions(false)));
+        put("ashtakavargaReduced", () -> Ashtakavarga.computeAshtakavarga(chart, new AshtakavargaOptions(true)));
+
+        ComputeYogasOptions plain = ComputeYogasOptions.defaults();
+        put("yogas", () -> Yogas.computeYogas(chart, plain));
+        put("yogasWithNavamsa", () -> Yogas.computeYogas(chart, plain.withNavamsa(navamsa)));
+        put("yogasRaja", () -> Yogas.computeYogas(chart, plain.withTypes(Set.of(YogaType.RAJA))));
+
+        VimshottariDashaResult vimshottari = Dasha.computeVimshottariDashaFromBirth(e, ms, lahiri, PIN_MS);
+        value("vimshottari", vimshottari);
+        MahaDasha maha = vimshottari.mahaDashas().get(0);
+        AntarDasha antar = maha.antarDashas().get(0);
+        value("vimshottariPratyantar", Dasha.computeVimshottariPratyantar(antar));
+        value("vimshottariPratyantarIn", Dasha.computeVimshottariPratyantarIn(maha, antar));
+
+        double moon = Moon.getSiderealMoonLongitude(e, ms, lahiri);
+        value("ashtottari", Dasha.computeAshtottariDasha(ms, moon, PIN_MS));
+        value("yogini", Dasha.computeYoginiDasha(ms, moon, PIN_MS));
+        value("chara", Dasha.computeCharaDasha(e, ms, at, lahiri, PIN_MS));
+        value("narayanFixed", Dasha.computeNarayanDasha(e, ms, at, lahiri, PIN_MS));
+        value("narayanVariable", Dasha.computeNarayanDashaVariable(e, ms, at, lahiri, PIN_MS));
+
+        put("karakas7", () -> Karakas.computeJaiminiKarakas(chart));
+        put("karakas8", () -> Karakas.computeJaimini8Karakas(chart));
+
+        put("upagrahas", () -> Upagrahas.computeUpagrahas(e, ms, at, defaults));
+        put("arudhas", () -> Arudha.computeArudhas(chart, en));
+        put("argala", () -> Argala.computeArgala(chart, new ArgalaOptions(false)));
+        put("argalaTrikona", () -> Argala.computeArgala(chart, new ArgalaOptions(true)));
+        put("aspects7", () -> Aspects.computeAspects(chart, new AspectsOptions(NodeAspects.SEVEN_ONLY)));
+        put("aspects59", () -> Aspects.computeAspects(chart, new AspectsOptions(NodeAspects.FIVE_AND_NINE)));
+
+        put("mangal", () -> Doshas.computeMangalDosha(chart));
+        put("kaalSarp", () -> Doshas.computeKaalSarp(chart));
+        put("pitru", () -> Doshas.computePitruDosha(chart));
+        int moonRashi = chart.byPlanet().get(GrahaName.MOON).rashi().index();
+        put("sadeSati", () -> SadeSati.computeSadeSati(e, moonRashi, PIN_MS, lahiri));
+
+        put("varshaphalaAge30", () -> Varshaphala.computeVarshaphala(e, ms, 30, at, defaults));
+        put("varshaphalaAge5", () -> Varshaphala.computeVarshaphala(e, ms, 5, at, defaults));
+        put("tithiPraveshaAge30", () -> TithiPravesha.computeTithiPravesha(e, ms, 30, at, defaults));
+        put("tithiPraveshaAge5", () -> TithiPravesha.computeTithiPravesha(e, ms, 5, at, defaults));
+
+        put("kpCuspalSubLords", () -> KpSubLord.computeKpCuspalSubLords(e, ms, at, defaults));
+        put("kpSignificators", () -> KpSubLord.computeKpSignificators(chart));
+        put("prashnaChart", () -> Prashna.computePrashnaChart(e, ms, at, defaults));
+
+        number("siderealSun", Sun.getSiderealSunLongitude(e, ms, lahiri));
+        number("siderealMoon", moon);
+        object("ayanamsa");
+        for (AyanamsaType ayanamsa : AyanamsaType.values()) {
+            number(ayanamsa.value(), Ayanamsa.computeAyanamsa(ms, ayanamsa));
+        }
+        out.endObject();
+        putRiseAndSet(e, ms, at);
+        out.endObject();
+    }
+
+    /** Each event with the next one, and the last with the first. */
+    private void writeChartPairs(Ephemeris ephemeris) {
+        List<BirthChart> charts = CHART_EVENTS.stream()
+            .map(event -> Charts.computeRashiChart(ephemeris, event.ms, event.loc, BirthChartOptions.defaults()))
+            .toList();
+        for (int i = 0; i < charts.size(); i++) {
+            BirthChart a = charts.get(i);
+            int next = (i + 1) % charts.size();
+            BirthChart b = charts.get(next);
+            put(CHART_EVENTS.get(i).name + "|" + CHART_EVENTS.get(next).name,
+                () -> Doshas.computeMangalCompatibility(a, b));
+        }
+    }
+
+    private record Pair(String label, NatalMoon boy, NatalMoon girl) {
+    }
+
+    /** The pairs of the test data, then two with the optional fields, which none of those has. */
+    private static List<Pair> matchingPairs() {
+        List<Pair> pairs = new ArrayList<>();
+        for (Golden pair : Golden.testData("charts/ashtakoot-pairs.json").get("pairs").items()) {
+            pairs.add(new Pair(pair.get("label").str(), natalMoon(pair.get("boy")), natalMoon(pair.get("girl"))));
+        }
+        pairs.add(new Pair("synthetic-1-full-natal-moon",
+            new NatalMoon(0, 0, 0, 0, 1), new NatalMoon(6, 13, 6, 6, 4)));
+        pairs.add(new Pair("synthetic-2-shared-lords",
+            new NatalMoon(2, 6, 5, 8, 2), new NatalMoon(5, 12, 2, 11, 3)));
+        return pairs;
+    }
+
+    private static NatalMoon natalMoon(Golden json) {
+        return new NatalMoon((int) json.get("rashi").whole(), (int) json.get("nakshatra").whole());
+    }
+
+    private void writeMatching() {
+        AshtakootOptions plain = AshtakootOptions.defaults();
+        for (Pair p : matchingPairs()) {
+            object(p.label);
+            put("ashtakoot", () -> Matching.computeAshtakoot(p.boy, p.girl, plain));
+            put("ashtakootGana", () -> Matching.computeAshtakoot(p.boy, p.girl, plain.withGanaCancellation(true)));
+            put("pathuPorutham", () -> PathuPorutham.computePathuPorutham(p.boy, p.girl));
             out.endObject();
         }
     }
@@ -338,8 +579,8 @@ public final class Dump {
 
     public static void main(String[] args) {
         String stage = System.getenv("PARITY_STAGE");
-        if (!"meta".equals(stage) && !"g2".equals(stage)) {
-            System.err.println("dump: PARITY_STAGE must be meta or g2, got \"" + stage + "\"");
+        if (stage == null || !List.of("meta", "g2", "g3").contains(stage)) {
+            System.err.println("dump: PARITY_STAGE must be meta, g2 or g3, got \"" + stage + "\"");
             System.exit(1);
         }
         Dump dump = new Dump();
@@ -348,7 +589,7 @@ public final class Dump {
         dump.out.endObject();
         String header = dump.out.finish();
         print(System.out, header.substring(0, header.length() - 1));
-        if (stage.equals("g2")) {
+        if (!stage.equals("meta")) {
             Session session = new Session();
             List<Run> runs = LOCATIONS.stream()
                 .flatMap(location -> EPOCHS.stream().map(epoch -> new Run(location, epoch))).toList();
@@ -358,6 +599,15 @@ public final class Dump {
             printObject(System.out, runs, (part, run) -> part.writeInstant(session, run));
             print(System.out, ",\"polar\":");
             printObject(System.out, POLAR_WINDOWS, (part, window) -> part.writePolar(session, window));
+        }
+        if (stage.equals("g3")) {
+            Ephemeris ephemeris = new Ephemeris();
+            print(System.out, ",\"charts\":");
+            printObject(System.out, CHART_EVENTS, (part, event) -> part.writeChart(ephemeris, event));
+            print(System.out, ",\"chartPairs\":");
+            printObject(System.out, List.of(ephemeris), Dump::writeChartPairs);
+            print(System.out, ",\"matching\":");
+            printObject(System.out, List.of(stage), (part, all) -> part.writeMatching());
         }
         print(System.out, "}\n");
         System.out.flush();

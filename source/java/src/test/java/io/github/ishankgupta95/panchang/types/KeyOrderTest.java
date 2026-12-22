@@ -22,6 +22,7 @@ import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
@@ -29,31 +30,6 @@ import org.junit.jupiter.api.Test;
 class KeyOrderTest {
     private static final Sample FULL = new Sample(false);
     private static final Sample LEAST = new Sample(true);
-
-    /** Shapes not checked here: the port does not have them until the TypeScript file named is ported. */
-    private static final Map<String, String> WAITING = Map.ofEntries(
-        Map.entry("AshtakootResult", "jyotish/matching.ts"),
-        Map.entry("KootScore", "jyotish/matching.ts"),
-        Map.entry("PathuPoruthamResult", "jyotish/pathuPorutham.ts"),
-        Map.entry("PoruthamScore", "jyotish/pathuPorutham.ts"),
-        Map.entry("PoruthamScoreWithVeto", "jyotish/pathuPorutham.ts"),
-        Map.entry("YoginiDashaResult", "jyotish/dasha.ts"),
-        Map.entry("YoginiMahaDasha", "jyotish/dasha.ts"),
-        Map.entry("YoginiAntarDasha", "jyotish/dasha.ts"),
-        Map.entry("CharaDashaResult", "jyotish/dasha.ts"),
-        Map.entry("CharaMahaDasha", "jyotish/dasha.ts"),
-        Map.entry("NarayanDashaResult", "jyotish/dasha.ts"),
-        Map.entry("NarayanMahaDasha", "jyotish/dasha.ts"),
-        Map.entry("VarshaphalaChart", "jyotish/varshaphala.ts"),
-        Map.entry("MunthaInfo", "jyotish/varshaphala.ts"),
-        Map.entry("Sahams", "jyotish/varshaphala.ts"),
-        Map.entry("SahamPosition", "jyotish/varshaphala.ts"),
-        Map.entry("KpCuspalSubLords", "jyotish/kpSubLord.ts"),
-        Map.entry("KpSubLordInfo", "jyotish/kpSubLord.ts"),
-        Map.entry("KpSignificators", "jyotish/kpSubLord.ts"),
-        Map.entry("KpByPlanet", "jyotish/kpSubLord.ts"),
-        Map.entry("KpByHouse", "jyotish/kpSubLord.ts"),
-        Map.entry("TithiPraveshaChart", "jyotish/tithiPravesha.ts"));
 
     private static List<String> keys(Object value) {
         return new Golden(Json.parse(JsonValues.compact(value))).keys();
@@ -67,6 +43,14 @@ class KeyOrderTest {
             map.put(members[i], 0);
         }
         return keys(map);
+    }
+
+    private static Map<Integer, Integer> byHouse() {
+        Map<Integer, Integer> map = new TreeMap<>();
+        for (int house = 12; house >= 1; house--) {
+            map.put(house, 0);
+        }
+        return map;
     }
 
     private static Map<String, List<String>> shapes() {
@@ -167,6 +151,28 @@ class KeyOrderTest {
         out.put("SpecialYogaInfo", keys(FULL.of(Elements.SpecialYogaInfo.class)));
         out.put("ChandraBalamInfo", keys(FULL.of(Jyotish.ChandraBalamInfo.class)));
         out.put("TarabalaInfo", keys(FULL.of(Jyotish.TarabalaInfo.class)));
+        out.put("VarshaphalaChart", keys(FULL.of(Jyotish.VarshaphalaChart.class)));
+        out.put("MunthaInfo", keys(FULL.of(Jyotish.MunthaInfo.class)));
+        out.put("SahamPosition", keys(FULL.of(Jyotish.SahamPosition.class)));
+        out.put("KpCuspalSubLords", keys(FULL.of(Jyotish.KpCuspalSubLords.class)));
+        out.put("KpSubLordInfo", keys(FULL.of(Jyotish.KpSubLordInfo.class)));
+        out.put("KpSignificators", keys(FULL.of(Jyotish.KpSignificators.class)));
+        out.put("TithiPraveshaChart", keys(FULL.of(Jyotish.TithiPraveshaChart.class)));
+        out.put("KpByPlanet", byMember(GrahaName.class, 9));
+        out.put("KpByHouse", keys(byHouse()));
+        out.put("Sahams", byMember(Jyotish.SahamName.class, 27));
+        out.put("AshtakootResult", keys(FULL.of(Jyotish.AshtakootResult.class)));
+        out.put("KootScore", keys(FULL.of(Jyotish.KootScore.class)));
+        out.put("PathuPoruthamResult", keys(FULL.of(Jyotish.PathuPoruthamResult.class)));
+        out.put("PoruthamScore", keys(LEAST.of(Jyotish.PoruthamScore.class)));
+        out.put("PoruthamScoreWithVeto", keys(FULL.of(Jyotish.PoruthamScore.class)));
+        out.put("YoginiDashaResult", keys(FULL.of(Jyotish.YoginiDashaResult.class)));
+        out.put("YoginiMahaDasha", keys(FULL.of(Jyotish.YoginiMahaDasha.class)));
+        out.put("YoginiAntarDasha", keys(FULL.of(Jyotish.YoginiAntarDasha.class)));
+        out.put("CharaDashaResult", keys(FULL.of(Jyotish.CharaDashaResult.class)));
+        out.put("CharaMahaDasha", keys(FULL.of(Jyotish.CharaMahaDasha.class)));
+        out.put("NarayanDashaResult", keys(FULL.of(Jyotish.NarayanDashaResult.class)));
+        out.put("NarayanMahaDasha", keys(FULL.of(Jyotish.NarayanMahaDasha.class)));
         out.put("UnlocalizedChoghadiyaInfo", keys(FULL.of(Unlocalized.UnlocalizedInfo.class)));
         out.put("PlanetsByGraha", byMember(GrahaName.class, 9));
         out.put("BhinnashtakaByGraha", byMember(GrahaName.class, 7));
@@ -186,12 +192,8 @@ class KeyOrderTest {
             }
         }
         Map<String, List<String>> shapes = shapes();
-        assertEquals(wanted.size(), shapes.size() + WAITING.size());
+        assertEquals(wanted.size(), shapes.size());
         shapes.forEach((name, keys) -> assertEquals(wanted.get(name), keys, name));
-        WAITING.forEach((name, file) -> {
-            assertTrue(wanted.containsKey(name), name + " of " + file + " is not in the golden");
-            assertFalse(shapes.containsKey(name), name + " is here");
-        });
     }
 
     /** {@code export type Name = 'a' | 'b';}: the members, in order. */

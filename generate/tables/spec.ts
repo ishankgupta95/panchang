@@ -278,7 +278,16 @@ export const MODULES: readonly ModuleSpec[] = [
     rust: 'jyotish/sahams_tables',
     java: 'jyotish/SahamsTables',
     exports: sahams,
-    enums: { SahamName: null, SahamOperand: null },
+    enums: { SahamOperand: null },
+    borrowed: {
+      SahamName: {
+        name: 'SahamName',
+        source: 'jyotish/sahamsTables.ts',
+        members: sahams.ALL_SAHAM_NAMES,
+        rust: 'types',
+        java: 'types/Jyotish',
+      },
+    },
     structs: { SahamFormula: SAHAM_FORMULA },
     values: {
       SAHAM_FORMULAS: array(SAHAM_FORMULA),

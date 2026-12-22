@@ -1,5 +1,6 @@
 package io.github.ishankgupta95.panchang.internal.jyotish;
 
+import io.github.ishankgupta95.panchang.types.Jyotish.SahamName;
 import java.util.List;
 
 /**
@@ -12,52 +13,6 @@ import java.util.List;
  */
 public final class SahamsTables {
     private SahamsTables() {}
-
-    /**
-     * Tajik Sahams. Day/night swaps pin Neelakantha's *Tajika Neelakanthi* (1587);
-     * rows absent from the shorter published tables follow Sanjay Rath, *Crux of
-     * Vedic Astrology* (Tajik appendix).
-     */
-    public enum SahamName {
-        PUNYA("Punya"),
-        VIDYA("Vidya"),
-        YASAS("Yasas"),
-        MITRA("Mitra"),
-        KARMA("Karma"),
-        VIVAHA("Vivaha"),
-        PUTRA("Putra"),
-        ROGA("Roga"),
-        MARANA("Marana"),
-        RAJYA("Rajya"),
-        RAJA("Raja"),
-        BANDHU("Bandhu"),
-        DHARMA("Dharma"),
-        GNATI("Gnati"),
-        APAMRITYU("Apamrityu"),
-        BHRATRI("Bhratri"),
-        MATRI("Matri"),
-        PITRI("Pitri"),
-        SAMA("Sama"),
-        BANDHANA("Bandhana"),
-        KARYASIDDHI("Karyasiddhi"),
-        VYAPARA("Vyapara"),
-        SASTRA("Sastra"),
-        ASHA("Asha"),
-        LABHA("Labha"),
-        SUSHA("Susha"),
-        TAPAS("Tapas");
-
-        private final String value;
-
-        SahamName(String value) {
-            this.value = value;
-        }
-
-        /** The name used in results. */
-        public String value() {
-            return value;
-        }
-    }
 
     public enum SahamOperand {
         SUN("Sun"),

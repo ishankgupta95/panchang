@@ -603,30 +603,37 @@ function listing(): string {
   return `${out.sort().join('\n')}\n`;
 }
 
+/** The borrowed enums that one Rust module, or one Java class, holds. */
+function borrowedFrom(language: 'rust' | 'java'): [string, ReturnType<typeof borrowedEnums>][] {
+  const homes = new Map<string, ReturnType<typeof borrowedEnums>>();
+  for (const b of borrowedEnums()) homes.set(b[language], [...(homes.get(b[language]) ?? []), b]);
+  return [...homes];
+}
+
 /** The proof compiles without the hand-written types, so it has its own copy of what they lend. */
-const rustStandIn = (b: ReturnType<typeof borrowedEnums>[number]): string => `pub mod ${b.rust} {
-    #[derive(Clone, Copy, Debug, PartialEq)]
+const rustStandIn = ([home, enums]: ReturnType<typeof borrowedFrom>[number]): string => `pub mod ${home} {
+${enums.map((b) => `    #[derive(Clone, Copy, Debug, PartialEq)]
     pub enum ${b.name} { ${b.all.map(pascal).join(', ')} }
     impl ${b.name} {
         pub const ALL: &'static [${b.name}] = &[${b.all.map((m) => `${b.name}::${pascal(m)}`).join(', ')}];
         pub fn as_str(self) -> &'static str {
             match self { ${b.all.map((m) => `${b.name}::${pascal(m)} => "${m}"`).join(', ')} }
         }
-    }
+    }`).join('\n')}
 }
 `;
 
-function javaStandIn(b: ReturnType<typeof borrowedEnums>[number]): string {
-  const [pack, holder] = [javaBorrowed(b).split('.').slice(0, -2).join('.'), last(b.java.split('/'))];
+function javaStandIn([home, enums]: ReturnType<typeof borrowedFrom>[number]): string {
+  const [pack, holder] = [javaBorrowed(enums[0]!).split('.').slice(0, -2).join('.'), last(home.split('/'))];
   return `package ${pack};
 
 public final class ${holder} {
-    public enum ${b.name} {
+${enums.map((b) => `    public enum ${b.name} {
         ${b.all.map((m) => `${screaming(m)}("${m}")`).join(', ')};
         private final String value;
         ${b.name}(String value) { this.value = value; }
         public String value() { return value; }
-    }
+    }`).join('\n')}
 }
 `;
 }
@@ -652,7 +659,7 @@ function rustProgram(): string {
     return `fn m${i}() {\n    use crate::${spec.rust.replace(/\//g, '::')}::*;\n${indent([...values, ...functions].join('\n'))}\n}\n`;
   });
   const main = bodies.map((body, i) => (body === '' ? '' : `    m${i}();\n`)).join('');
-  return `${mods(tree)}\n\n${borrowedEnums().map((b) => `use crate::${b.rust}::${b.name};\n${rustStandIn(b)}`).join('\n')}\n${bodies.join('\n')}\nfn main() {\n${main}}\n`;
+  return `${mods(tree)}\n\n${borrowedEnums().map((b) => `#[allow(unused_imports)]\nuse crate::${b.rust}::${b.name};\n`).join('')}${borrowedFrom('rust').map(rustStandIn).join('\n')}\n${bodies.join('\n')}\nfn main() {\n${main}}\n`;
 }
 
 function javaProgram(): string {
@@ -714,7 +721,7 @@ for (const spec of MODULES) {
 if (mode === 'prove') {
   save('rust/main.rs', rustProgram());
   save('java/Main.java', javaProgram());
-  for (const b of borrowedEnums()) save(`stand-in/${b.java}.java`, javaStandIn(b));
+  for (const home of borrowedFrom('java')) save(`stand-in/${home[0]}.java`, javaStandIn(home));
   save('expected.txt', listing());
 }
 console.log(`tables: wrote ${MODULES.length} files a language`);

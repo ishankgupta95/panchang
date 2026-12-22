@@ -114,6 +114,33 @@ A function of `core/` takes `Ephemeris` and `Zones` only when it, or something i
 - **A day has about 200 local times in text.** A general number format made them half the time of a day
   already calculated. `formatInZone` writes its digits itself.
 
+## Charts and dashas
+
+- **The clock is an input.** The dasha functions and Sade Sati read "now" when `asOfDate` is missing. Inside a
+  port they always take the instant, and only the public entry point may read the clock.
+- **A running total is cut in some places and not in others.** A mahadasha starts at the published end
+  of the one before, a whole millisecond. The searches for a solar return and a tithi-pravesha keep
+  the fraction in their total and cut it only for the instant they sample. A Gulika segment is cut
+  before the next step uses it. The cut is towards zero, so a birth before 1970 shows a port that
+  rounds down.
+- **A limit in days may not be whole steps.** The forward scan of Sade Sati runs while the days are at
+  most 30 × 365, in steps of 7: that is one step more than the whole number division gives.
+- **One sunrise search serves the special lagnas, shadbala and the upagrahas.** It starts 30 hours back and goes on
+  to the last sunrise before the birth.
+- **Keys that are whole numbers come first and in rising order** in a JavaScript object, whatever the
+  order they were put in. `byHouse` of the KP significators is one.
+- **A sort by degree keeps the order of ties**, and has no place for NaN. Refuse NaN before sorting.
+- **Shadbala wants the rashi of a varga, not the whole chart** of it. Building the chart costs many times
+  the rest.
+- **Defaults differ by caller.** Prashna and the KP cusps default to Krishnamurti and Placidus, all
+  others to Lahiri and whole signs, so the options must keep "not given" apart from the default.
+- **Two tables of exaltation are both right.** The variable Narayan dasha has Rahu in Gemini, `dignity.ts`
+  has it in Taurus.
+- **A chart can come from the caller**, without a planet, or with an index that does not exist. Give what the
+  TypeScript gives, also for a negative index, where a remainder is negative and the result may still
+  be good. Where it crashes, or leaves a hole in the value, give `INVALID_INPUT`, and never crash.
+  `goldens/jyotish/edges-golden.json` has these charts, polar places and the ends of the years.
+
 ## The published JSON
 
 - Keys come in the order the TypeScript inserts them, which is the order of the object it returns
@@ -950,6 +977,8 @@ might be accumulated rounding".
   where they must be one.
 - A kept `double[]` is shared by everyone who asks. Never write to it.
 - `toLowerCase` turns the Kelvin sign into a plain `k`, so a name outside ASCII is refused first.
+- A class of `internal/jyotish` may have the name of a public record: `Dignity`, `Arudha`, `Upagrahas`. Inside that
+  package write the record as `Jyotish.Dignity`.
 - `utils/timezone.ts` is `Timezones`, because `Timezone` is the public type.
 - `utils/math.ts` is `OwnMath`, because a class named `Math` would hide `java.lang.Math`.
 - Code that is not public sits under `internal`, and `module-info.java` exports the public packages.

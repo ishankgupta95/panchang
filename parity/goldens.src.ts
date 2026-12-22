@@ -133,6 +133,7 @@ import * as ownMath from '../source/ts/src/utils/math';
 import { astronomyEdgesGolden } from './astronomyEdges.src';
 import { coreEdgesGolden } from './coreEdges.src';
 import { edgesGolden } from './edges.src';
+import { jyotishEdgesGolden } from './jyotishEdges.src';
 import { javascriptGolden } from './javascript.src';
 import { timezoneGolden } from './timezones.src';
 import {
@@ -1754,6 +1755,9 @@ function writeTimezoneAndEdgesGoldens(): void {
   write('edges-golden.json', 'src/core/panchang.ts and all it calls',
     'The labels of a day are the same JSON, and so are the first and last days, bad input and days that cannot be formed.',
     coreEdgesGolden(), 'core');
+  write('edges-golden.json', 'src/jyotish/*.ts',
+    'Polar places, the ends of the years, bad input and charts made by hand give the same JSON, or are refused.',
+    jyotishEdgesGolden(), 'jyotish');
 }
 
 function writeJavascriptGolden(): void {
