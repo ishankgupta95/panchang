@@ -19,6 +19,9 @@
     "         downgrades pin breaches to notices while you are doing that; CI",
     "         never passes it.",
     "",
+    "A stage with `identical: true` has no pins: the port's document must be the",
+    "TypeScript's, byte for byte, on every host. That is a BAND.",
+    "",
     "`numericAbs` is applied to every numeric leaf, including the shadbala virupa",
     "leaves (`*.total`, `*.sthana`, `*.dig`, `*.kala`) that have no row of their own.",
     "That is the strictest existing band read onto leaves nothing else covers,",
@@ -40,6 +43,9 @@
     "numericAbs": 1e-9
   },
   "stages": {
+    "meta": {
+      "identical": true
+    },
     "g2": {
       "bytes": {
         "darwin/arm64": 250801580,
@@ -162,6 +168,14 @@
           "worstAt": null
         }
       }
+    },
+    "java": {
+      "name": "Java",
+      "stages": {}
+    },
+    "rust": {
+      "name": "Rust",
+      "stages": {}
     }
   },
   "_hostNote": [

@@ -1,5 +1,6 @@
 {
   "language": "Go",
+  "stages": ["meta", "g2", "g3", "full", "api"],
   "dump": {
     "dir": "source/go",
     "run": [

@@ -1,6 +1,6 @@
 // Package treecheck enforces the file-for-file correspondence between
-// source/ts/src and source/go. The mapping rule and the exemptions, each with its
-// written reason, are data: parity/languages/go.json, one such file per language.
+// source/ts/src and each port. The mapping rule and the exemptions, each with its
+// written reason, are data: one file per language in parity/languages.
 package treecheck
 
 import (
@@ -12,12 +12,17 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
+	"unicode"
 )
 
-// MappingFile is where the Go mapping lives, relative to the repository root.
-const MappingFile = "parity/languages/go.json"
+// MappingDir holds one mapping file per language, relative to the repository root.
+const MappingDir = "parity/languages"
+
+// MappingFile is the Go port's.
+const MappingFile = MappingDir + "/go.json"
 
 const tsRoot = "source/ts/src/"
 
@@ -29,13 +34,22 @@ type Entry struct {
 
 // Mapping is the rule that takes a TypeScript path to its counterpart, and the exemptions from it.
 type Mapping struct {
+	// File is the mapping file itself, for the messages.
+	File       string
+	Language   string
 	Root       string
 	Extension  string
 	TestSuffix string
+	// Basename names the rule that takes a TypeScript file name to the port's. See basenames.
+	Basename string
 	// Directories are tried in order; the first whose TS prefix matches wins.
 	Directories []Directory
-	GoOnly      []Entry
-	TSOnly      []Entry
+	// Renamed holds the counterparts the rule does not give, by TypeScript path.
+	Renamed  map[string]string
+	PortOnly []Entry
+	TSOnly   []Entry
+	// ToPort holds the files that have no counterpart yet. It is empty once the port is complete.
+	ToPort []Entry
 	// SymbolsOnlyInTS holds the "file:symbol" exemptions internal/symcheck reads.
 	SymbolsOnlyInTS []Entry
 }
@@ -47,17 +61,17 @@ type Directory struct {
 }
 
 type Tree struct {
-	TS      []string
-	DTS     []string
-	Go      []string
-	GoTests []string
+	TS        []string
+	DTS       []string
+	Port      []string
+	PortTests []string
 }
 
-type Pair struct{ TS, Go string }
+type Pair struct{ TS, Port string }
 
 type Collision struct {
-	Go string
-	TS []string
+	Port string
+	TS   []string
 }
 
 type AllowedFile struct {
@@ -66,55 +80,95 @@ type AllowedFile struct {
 }
 
 type Report struct {
-	Tree  Tree
-	Pairs []Pair
+	Mapping Mapping
+	Tree    Tree
+	Pairs   []Pair
 
-	MissingGo  []Pair
-	Unallowed  []string
-	UnusedGo   []Entry
-	UnusedTS   []Entry
-	Collisions []Collision
-	Shadowed   []AllowedFile
+	MissingPort   []Pair
+	Unallowed     []string
+	UnusedPort    []Entry
+	UnusedTS      []Entry
+	UnusedRenames []string
+	Collisions    []Collision
+	Shadowed      []AllowedFile
 
-	AllowedGo []AllowedFile
-	AllowedTS []AllowedFile
+	AllowedPort []AllowedFile
+	AllowedTS   []AllowedFile
+	// ToPort holds the TypeScript files that wait for a counterpart.
+	ToPort []string
 }
 
 func (r *Report) OK() bool { return len(r.Problems()) == 0 }
 
 func (r *Report) Problems() []string {
 	var out []string
-	for _, p := range r.MissingGo {
+	file, lang := r.Mapping.File, r.Mapping.Language
+	for _, p := range r.MissingPort {
 		out = append(out, fmt.Sprintf(
-			"%s has no Go counterpart: expected %s (port it, or add `%s` to files.noCounterpart in "+MappingFile+")",
-			p.TS, p.Go, strings.TrimPrefix(p.TS, tsRoot)))
+			"%s has no %s counterpart: expected %s (port it, or add `%s` to files.noCounterpart in %s)",
+			p.TS, lang, p.Port, strings.TrimPrefix(p.TS, tsRoot), file))
 	}
 	for _, g := range r.Unallowed {
 		out = append(out, fmt.Sprintf(
-			"%s mirrors no TypeScript file and is not exempt: add it to files.noTypeScript in "+MappingFile+", with its reason, in this same change",
-			g))
+			"%s mirrors no TypeScript file and is not exempt: add it to files.noTypeScript in %s, with its reason, in this same change",
+			g, file))
 	}
-	for _, e := range r.UnusedGo {
+	for _, e := range r.UnusedPort {
 		out = append(out, fmt.Sprintf(
-			MappingFile+" exempts `%s`, which matches no Go file on disk; delete the entry",
-			e.Pattern))
+			"%s exempts `%s`, which matches no %s file on disk; delete the entry",
+			file, e.Pattern, lang))
 	}
 	for _, e := range r.UnusedTS {
 		out = append(out, fmt.Sprintf(
-			MappingFile+" exempts `%s`, which matches no TypeScript file on disk; delete the entry",
-			e.Pattern))
+			"%s exempts `%s`, which matches no TypeScript file on disk; delete the entry",
+			file, e.Pattern))
+	}
+	for _, ts := range r.UnusedRenames {
+		out = append(out, fmt.Sprintf("%s renames `%s`, which is not on disk; delete the entry", file, ts))
 	}
 	for _, c := range r.Collisions {
 		out = append(out, fmt.Sprintf(
 			"%s is the mapped path of %d TypeScript files that differ only in case: %s",
-			c.Go, len(c.TS), strings.Join(c.TS, ", ")))
+			c.Port, len(c.TS), strings.Join(c.TS, ", ")))
 	}
 	for _, s := range r.Shadowed {
 		out = append(out, fmt.Sprintf(
-			MappingFile+" exempts `%s` as having no counterpart, but %s does have one; delete the entry",
-			s.Entry.Pattern, s.Path))
+			"%s lists `%s` as having no counterpart, but %s does have one; delete the entry",
+			file, s.Entry.Pattern, s.Path))
 	}
 	return out
+}
+
+// basenames are the rules a language file can name: what a TypeScript file name becomes in the port.
+var basenames = map[string]func(string) string{
+	// kpSubLord -> kpsublord
+	"lowercase": strings.ToLower,
+	// kpSubLord -> kp_sub_lord, elp2000-82b -> elp2000_82b
+	"snake": func(s string) string {
+		var b strings.Builder
+		for _, r := range s {
+			switch {
+			case r == '-':
+				b.WriteByte('_')
+			case unicode.IsUpper(r):
+				b.WriteByte('_')
+				b.WriteRune(unicode.ToLower(r))
+			default:
+				b.WriteRune(r)
+			}
+		}
+		return b.String()
+	},
+	// kpSubLord -> KpSubLord, nutation-iau2000 -> NutationIau2000
+	"pascal": func(s string) string {
+		var b strings.Builder
+		for _, part := range strings.Split(s, "-") {
+			if part != "" {
+				b.WriteString(strings.ToUpper(part[:1]) + part[1:])
+			}
+		}
+		return b.String()
+	},
 }
 
 // PathFor returns the counterpart of a TypeScript source file.
@@ -125,37 +179,47 @@ func (m Mapping) PathFor(ts string) (string, error) {
 	if !strings.HasSuffix(ts, ".ts") || strings.HasSuffix(ts, ".d.ts") {
 		return "", fmt.Errorf("treecheck: %q is not a portable .ts file", ts)
 	}
+	if to, ok := m.Renamed[ts]; ok {
+		return to, nil
+	}
+	rename, ok := basenames[m.Basename]
+	if !ok {
+		return "", fmt.Errorf("treecheck: no basename rule %q", m.Basename)
+	}
 	dir, base := path.Split(strings.TrimPrefix(ts, tsRoot))
 	for _, d := range m.Directories {
 		if rest, ok := strings.CutPrefix(dir, d.TS); ok {
-			return path.Join(m.Root, d.To, rest, strings.ToLower(strings.TrimSuffix(base, ".ts"))+m.Extension), nil
+			return path.Join(m.Root, d.To, rest, rename(strings.TrimSuffix(base, ".ts"))+m.Extension), nil
 		}
 	}
-	return "", fmt.Errorf("treecheck: no directory rule in %s covers %q", MappingFile, ts)
+	return "", fmt.Errorf("treecheck: no directory rule in %s covers %q", m.File, ts)
 }
 
 func Scan(t Tree, a Mapping) (*Report, error) {
 	switch {
 	case len(t.TS) == 0:
 		return nil, errors.New("treecheck: no TypeScript sources in the census: the walk found nothing, so every check below would pass vacuously")
-	case len(t.Go) == 0:
-		return nil, errors.New("treecheck: no Go sources in the census: the walk found nothing, so every check below would pass vacuously")
-	case len(a.GoOnly) == 0:
-		return nil, errors.New("treecheck: no noTypeScript exemptions: " + MappingFile + " was not read")
+	case len(t.Port) == 0:
+		return nil, errors.New("treecheck: no port sources in the census: the walk found nothing, so every check below would pass vacuously")
+	case len(a.PortOnly) == 0:
+		return nil, errors.New("treecheck: no noTypeScript exemptions: " + a.File + " was not read")
 	case len(a.TSOnly) == 0:
-		return nil, errors.New("treecheck: no noCounterpart exemptions: " + MappingFile + " was not read")
+		return nil, errors.New("treecheck: no noCounterpart exemptions: " + a.File + " was not read")
 	}
 
-	r := &Report{Tree: t}
+	r := &Report{Mapping: a, Tree: t}
 
-	goSet := make(map[string]bool, len(t.Go))
-	for _, g := range t.Go {
+	goSet := make(map[string]bool, len(t.Port))
+	for _, g := range t.Port {
 		goSet[g] = true
 	}
 
 	mappedFrom := map[string][]string{}
 	usedTS := make([]bool, len(a.TSOnly))
+	usedToPort := make([]bool, len(a.ToPort))
+	onDisk := map[string]bool{}
 	for _, ts := range t.TS {
+		onDisk[ts] = true
 		g, err := a.PathFor(ts)
 		if err != nil {
 			return nil, err
@@ -166,10 +230,17 @@ func Scan(t Tree, a Mapping) (*Report, error) {
 		if allowed {
 			usedTS[i] = true
 		}
+		j, waits := matchIndex(a.ToPort, ts)
+		if waits {
+			usedToPort[j] = true
+		}
 		if goSet[g] {
-			r.Pairs = append(r.Pairs, Pair{TS: ts, Go: g})
+			r.Pairs = append(r.Pairs, Pair{TS: ts, Port: g})
 			if allowed {
 				r.Shadowed = append(r.Shadowed, AllowedFile{Path: ts, Entry: a.TSOnly[i]})
+			}
+			if waits {
+				r.Shadowed = append(r.Shadowed, AllowedFile{Path: ts, Entry: a.ToPort[j]})
 			}
 			continue
 		}
@@ -177,30 +248,34 @@ func Scan(t Tree, a Mapping) (*Report, error) {
 			r.AllowedTS = append(r.AllowedTS, AllowedFile{Path: ts, Entry: a.TSOnly[i]})
 			continue
 		}
-		r.MissingGo = append(r.MissingGo, Pair{TS: ts, Go: g})
+		if waits {
+			r.ToPort = append(r.ToPort, ts)
+			continue
+		}
+		r.MissingPort = append(r.MissingPort, Pair{TS: ts, Port: g})
 	}
 	for g, srcs := range mappedFrom {
 		if len(srcs) > 1 {
 			sort.Strings(srcs)
-			r.Collisions = append(r.Collisions, Collision{Go: g, TS: srcs})
+			r.Collisions = append(r.Collisions, Collision{Port: g, TS: srcs})
 		}
 	}
-	sort.Slice(r.Collisions, func(i, j int) bool { return r.Collisions[i].Go < r.Collisions[j].Go })
+	sort.Slice(r.Collisions, func(i, j int) bool { return r.Collisions[i].Port < r.Collisions[j].Port })
 
-	usedGo := make([]bool, len(a.GoOnly))
-	for _, g := range t.Go {
-		i, allowed := matchIndex(a.GoOnly, g)
+	usedGo := make([]bool, len(a.PortOnly))
+	for _, g := range t.Port {
+		i, allowed := matchIndex(a.PortOnly, g)
 		if allowed {
 			usedGo[i] = true
 		}
 		if len(mappedFrom[g]) > 0 {
 			if allowed {
-				r.Shadowed = append(r.Shadowed, AllowedFile{Path: g, Entry: a.GoOnly[i]})
+				r.Shadowed = append(r.Shadowed, AllowedFile{Path: g, Entry: a.PortOnly[i]})
 			}
 			continue
 		}
 		if allowed {
-			r.AllowedGo = append(r.AllowedGo, AllowedFile{Path: g, Entry: a.GoOnly[i]})
+			r.AllowedPort = append(r.AllowedPort, AllowedFile{Path: g, Entry: a.PortOnly[i]})
 			continue
 		}
 		r.Unallowed = append(r.Unallowed, g)
@@ -208,7 +283,7 @@ func Scan(t Tree, a Mapping) (*Report, error) {
 
 	for i, used := range usedGo {
 		if !used {
-			r.UnusedGo = append(r.UnusedGo, a.GoOnly[i])
+			r.UnusedPort = append(r.UnusedPort, a.PortOnly[i])
 		}
 	}
 	for i, used := range usedTS {
@@ -216,6 +291,17 @@ func Scan(t Tree, a Mapping) (*Report, error) {
 			r.UnusedTS = append(r.UnusedTS, a.TSOnly[i])
 		}
 	}
+	for i, used := range usedToPort {
+		if !used {
+			r.UnusedTS = append(r.UnusedTS, a.ToPort[i])
+		}
+	}
+	for ts := range a.Renamed {
+		if !onDisk[ts] {
+			r.UnusedRenames = append(r.UnusedRenames, ts)
+		}
+	}
+	sort.Strings(r.UnusedRenames)
 	return r, nil
 }
 
@@ -257,17 +343,21 @@ func matchSegments(pat, seg []string) bool {
 // wireFile is parity/languages/<name>.json. Unknown keys are an error, so a misspelt one cannot
 // drop an exemption list in silence.
 type wireFile struct {
-	Language string      `json:"language"`
-	Dump     wireCommand `json:"dump"`
-	API      wireCommand `json:"api"`
+	Language string       `json:"language"`
+	Stages   []string     `json:"stages"`
+	Build    *wireCommand `json:"build"`
+	Dump     *wireCommand `json:"dump"`
+	API      *wireCommand `json:"api"`
 	Files    struct {
-		Root          string      `json:"root"`
-		Extension     string      `json:"extension"`
-		TestSuffix    string      `json:"testSuffix"`
-		Basename      string      `json:"basename"`
-		Directories   []Directory `json:"directories"`
-		NoTypeScript  []wireEntry `json:"noTypeScript"`
-		NoCounterpart []wireEntry `json:"noCounterpart"`
+		Root          string       `json:"root"`
+		Extension     string       `json:"extension"`
+		TestSuffix    string       `json:"testSuffix"`
+		Basename      string       `json:"basename"`
+		Directories   []Directory  `json:"directories"`
+		Renamed       []wireRename `json:"renamed"`
+		ToPort        []string     `json:"toPort"`
+		NoTypeScript  []wireEntry  `json:"noTypeScript"`
+		NoCounterpart []wireEntry  `json:"noCounterpart"`
 	} `json:"files"`
 	Symbols struct {
 		NoCounterpart []wireEntry `json:"noCounterpart"`
@@ -279,6 +369,12 @@ type wireCommand struct {
 	Run []string `json:"run"`
 }
 
+type wireRename struct {
+	TS  string `json:"ts"`
+	To  string `json:"to"`
+	Why string `json:"why"`
+}
+
 type wireEntry struct {
 	File   string `json:"file"`
 	Symbol string `json:"symbol"`
@@ -286,7 +382,8 @@ type wireEntry struct {
 }
 
 // ParseMapping reads a language file and checks that every rule and exemption in it is usable.
-func ParseMapping(b []byte) (Mapping, error) {
+// file is its name in the messages.
+func ParseMapping(file string, b []byte) (Mapping, error) {
 	var w wireFile
 	dec := json.NewDecoder(bytes.NewReader(b))
 	dec.DisallowUnknownFields()
@@ -297,12 +394,43 @@ func ParseMapping(b []byte) (Mapping, error) {
 	if !strings.HasSuffix(f.Root, "/") || !strings.HasPrefix(f.Extension, ".") || f.TestSuffix == "" || len(f.Directories) == 0 {
 		return Mapping{}, errors.New("files needs a root ending in /, an extension, a testSuffix and directories")
 	}
-	if f.Basename != "lowercase" {
-		return Mapping{}, fmt.Errorf("files.basename is %q; only \"lowercase\" is implemented", f.Basename)
+	if basenames[f.Basename] == nil {
+		return Mapping{}, fmt.Errorf("files.basename is %q; it is one of \"lowercase\", \"snake\" and \"pascal\"", f.Basename)
 	}
-	m := Mapping{Root: f.Root, Extension: f.Extension, TestSuffix: f.TestSuffix, Directories: f.Directories}
+	if w.Language == "" || w.Dump == nil {
+		return Mapping{}, errors.New("a language needs a name and a dump command")
+	}
+	if len(w.Stages) == 0 {
+		return Mapping{}, errors.New("stages is empty; it lists the parity stages the port has reached")
+	}
+	// Otherwise a stage could be dropped from the list and nobody would hear of it.
+	if slices.Contains(w.Stages, "api") != (w.API != nil) {
+		return Mapping{}, errors.New("an api command and the stage \"api\" go together")
+	}
+	if slices.Contains(w.Stages, "full") && len(f.ToPort) > 0 {
+		return Mapping{}, fmt.Errorf("the port has reached stage full, but files.toPort lists %d entries", len(f.ToPort))
+	}
+	m := Mapping{
+		File: file, Language: w.Language, Basename: f.Basename, Renamed: map[string]string{},
+		Root: f.Root, Extension: f.Extension, TestSuffix: f.TestSuffix, Directories: f.Directories,
+	}
+	for i, r := range f.Renamed {
+		switch {
+		case r.TS == "" || r.To == "" || strings.TrimSpace(r.Why) == "":
+			return Mapping{}, fmt.Errorf("files.renamed[%d] needs ts, to and why: %+v", i, r)
+		case m.Renamed[tsRoot+r.TS] != "":
+			return Mapping{}, fmt.Errorf("files.renamed[%d]: %q is listed twice", i, r.TS)
+		}
+		m.Renamed[tsRoot+r.TS] = f.Root + r.To
+	}
+	for i, pattern := range f.ToPort {
+		if pattern == "" || strings.HasPrefix(pattern, "/") || strings.HasPrefix(pattern, "source/") {
+			return Mapping{}, fmt.Errorf("files.toPort[%d]: %q must be relative to %s", i, pattern, tsRoot)
+		}
+		m.ToPort = append(m.ToPort, Entry{Pattern: tsRoot + pattern, Reason: "not ported yet"})
+	}
 	var err error
-	if m.GoOnly, err = entries("files.noTypeScript", f.NoTypeScript, f.Root, false); err != nil {
+	if m.PortOnly, err = entries("files.noTypeScript", f.NoTypeScript, f.Root, false); err != nil {
 		return Mapping{}, err
 	}
 	if m.TSOnly, err = entries("files.noCounterpart", f.NoCounterpart, tsRoot, false); err != nil {
@@ -315,11 +443,12 @@ func ParseMapping(b []byte) (Mapping, error) {
 }
 
 func entries(list string, in []wireEntry, root string, symbols bool) ([]Entry, error) {
-	if len(in) == 0 {
+	// A port with no symbol to exempt yet writes an empty list; a missing one is a mistake.
+	if len(in) == 0 && (in == nil || !symbols) {
 		return nil, fmt.Errorf("%s is empty", list)
 	}
 	seen := map[string]bool{}
-	var out []Entry
+	out := []Entry{}
 	for i, e := range in {
 		pattern, other := e.File, e.Symbol
 		if symbols {
@@ -341,17 +470,32 @@ func entries(list string, in []wireEntry, root string, symbols bool) ([]Entry, e
 	return out, nil
 }
 
-// LoadMapping reads MappingFile from a repository.
-func LoadMapping(root string) (Mapping, error) {
-	b, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(MappingFile)))
+// LoadMapping reads one language's mapping file from a repository.
+func LoadMapping(root, file string) (Mapping, error) {
+	b, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(file)))
 	if err != nil {
 		return Mapping{}, err
 	}
-	m, err := ParseMapping(b)
+	m, err := ParseMapping(file, b)
 	if err != nil {
-		return Mapping{}, fmt.Errorf("%s: %w", MappingFile, err)
+		return Mapping{}, fmt.Errorf("%s: %w", file, err)
 	}
 	return m, nil
+}
+
+// MappingFiles lists the mapping file of every port, sorted.
+func MappingFiles(root string) ([]string, error) {
+	found, err := filepath.Glob(filepath.Join(root, filepath.FromSlash(MappingDir), "*.json"))
+	if err != nil {
+		return nil, err
+	}
+	if len(found) == 0 {
+		return nil, fmt.Errorf("treecheck: no language file in %s", MappingDir)
+	}
+	for i, f := range found {
+		found[i] = MappingDir + "/" + filepath.Base(f)
+	}
+	return found, nil
 }
 
 // WalkRepo lists the source files of both trees.
@@ -390,23 +534,23 @@ func WalkRepo(root string, m Mapping) (Tree, error) {
 	if err := collect(strings.TrimSuffix(m.Root, "/"), func(rel string) {
 		switch lower := strings.ToLower(rel); {
 		case strings.HasSuffix(lower, m.TestSuffix):
-			t.GoTests = append(t.GoTests, rel)
+			t.PortTests = append(t.PortTests, rel)
 		case strings.HasSuffix(lower, m.Extension):
-			t.Go = append(t.Go, rel)
+			t.Port = append(t.Port, rel)
 		}
 	}); err != nil {
 		return Tree{}, err
 	}
 	sort.Strings(t.TS)
 	sort.Strings(t.DTS)
-	sort.Strings(t.Go)
-	sort.Strings(t.GoTests)
+	sort.Strings(t.Port)
+	sort.Strings(t.PortTests)
 	return t, nil
 }
 
-// CheckRepo compares the two trees of a repository.
-func CheckRepo(root string) (*Report, error) {
-	m, err := LoadMapping(root)
+// CheckRepo compares the TypeScript tree of a repository with the port a mapping file describes.
+func CheckRepo(root, file string) (*Report, error) {
+	m, err := LoadMapping(root, file)
 	if err != nil {
 		return nil, err
 	}

@@ -303,5 +303,5 @@ export const MODULES: readonly ModuleSpec[] = [
   },
 ];
 
-/** The one place that names the Java package. */
-export const JAVA_PACKAGE = 'io.github.ishankgupta95.panchang';
+/** The one place that names the Java package. `internal` because none of these tables is public. */
+export const JAVA_PACKAGE = 'io.github.ishankgupta95.panchang.internal';

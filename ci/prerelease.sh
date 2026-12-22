@@ -28,17 +28,24 @@ npm --prefix source/ts run test:run
 npm --prefix source/ts run test:coverage
 
 # Nothing below measures time, so it runs side by side. The goldens come first in their chain because
-# they rewrite files that the Go tests and the parity stages read.
+# they rewrite files that every port's tests and the parity stages read. Java comes before parity
+# because both build into source/java/target.
 LOGS="$(mktemp -d)"
 trap 'rm -rf "$LOGS"' EXIT
 
 against_goldens() {
   step "goldens: the TypeScript still produces the pinned answers"
   bash ci/goldens.sh
+  step "rust: fmt, clippy, tests"
+  bash ci/rust.sh
+  step "java: compile, lint, tests"
+  bash ci/java.sh
   step "go: fmt, vet, full suite, full race"
   local unformatted; unformatted="$(gofmt -l source/go)"
   if [ -n "$unformatted" ]; then printf 'gofmt -l:\n%s\n' "$unformatted"; return 1; fi
-  (cd source/go && go vet ./... && go test ./... && go test ./... -race)
+  # -count=1: Go's test cache does not see testdata/, which is outside the module, so without it a
+  # changed golden still reports ok.
+  (cd source/go && go vet ./... && go test ./... -count=1 && go test ./... -race -count=1)
   step "festivals: each once-a-year festival falls once, 1900 to 2100"
   (cd source/go && FESTIVALS_FULL=1 go test ./internal/calendar/ -run TestOnceAYearFestivalsFallOnce -count=1)
   step "parity: all stages"
@@ -57,7 +64,7 @@ ts_series() {
   diff -r source/ts/src/astronomy/series "$LOGS/series"
 }
 
-step "goldens, go, parity, tables and generators, side by side; each prints when it is done"
+step "goldens, rust, java, go, parity, tables and generators, side by side; each prints when it is done"
 chains=(against_goldens go_series ts_series)
 pids=()
 for chain in "${chains[@]}"; do

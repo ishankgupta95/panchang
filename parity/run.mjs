@@ -2,7 +2,8 @@
  *   node parity/run.mjs [stage...] [--lang <name>|all] [--allow-pin-drift]
  *
  * One TypeScript dump per stage, compared with the dump of every language asked for. A language is
- * a file in `languages/`: its `dump` and `api` commands write their document to stdout.
+ * a file in `languages/`: its `stages` are those the port has reached, and its `dump` and `api`
+ * commands write their document to stdout. A `build` command, when there is one, runs once before.
  *
  * Exit codes: 0 clean, 1 a gate failed, 2 the run could not start or a dump crashed.
  */
@@ -10,37 +11,13 @@ import { spawn } from 'node:child_process';
 import { closeSync, mkdirSync, openSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Stop, checkLanguages, plan } from './stages.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = dirname(HERE);
 const OUT = join(HERE, 'out');
 
-class Stop extends Error {
-  constructor(code, message) { super(message); this.code = code; }
-}
-
-const LANGUAGES = readdirSync(join(HERE, 'languages'))
-  .filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -'.json'.length)).sort();
-const DUMP_STAGES = Object.keys(JSON.parse(readFileSync(join(HERE, 'bands.json'), 'utf8')).stages);
-const STAGES = [...DUMP_STAGES, 'api'];
-
-function parseArgs(argv) {
-  const stages = [];
-  const flags = [];
-  let lang = 'all';
-  for (let i = 0; i < argv.length; i++) {
-    const a = argv[i];
-    if (a === '--lang') lang = argv[++i] ?? '';
-    else if (a.startsWith('--lang=')) lang = a.slice('--lang='.length);
-    else if (a === '--allow-pin-drift') flags.push(a);
-    else if (STAGES.includes(a)) stages.push(a);
-    else throw new Stop(2, `unknown argument ${a}; stages are ${STAGES.join(', ')}`);
-  }
-  if (lang !== 'all' && !LANGUAGES.includes(lang)) {
-    throw new Stop(2, `no language "${lang}" in parity/languages; have ${LANGUAGES.join(', ')}`);
-  }
-  return { stages: stages.length ? stages : STAGES, flags, langs: lang === 'all' ? LANGUAGES : [lang] };
-}
+const readJson = (...path) => JSON.parse(readFileSync(join(HERE, ...path), 'utf8'));
 
 /** Resolves with the exit code. `stdoutPath` sends the child's stdout to a file. */
 function run(command, args, { cwd = REPO, env = {}, stdoutPath } = {}) {
@@ -60,12 +37,20 @@ async function must(what, exitCode, promise) {
   if (code !== 0) throw new Stop(exitCode, `${what} failed with exit code ${code}`);
 }
 
-const configs = new Map(LANGUAGES.map((l) => [l, JSON.parse(readFileSync(join(HERE, 'languages', `${l}.json`), 'utf8'))]));
+const configs = new Map(readdirSync(join(HERE, 'languages'))
+  .filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -'.json'.length)).sort()
+  .map((l) => [l, readJson('languages', `${l}.json`)]));
+
+async function build(lang) {
+  const spec = configs.get(lang).build;
+  if (!spec) return;
+  const [command, ...args] = spec.run;
+  await must(`${lang}: ${spec.run.join(' ')}`, 2, run(command, args, { cwd: join(REPO, spec.dir) }));
+}
 
 /** Runs a language's `dump` or `api` command into `out/`, and returns the file. */
 async function produce(lang, kind, name, env = {}) {
   const spec = configs.get(lang)[kind];
-  if (!spec) throw new Stop(2, `parity/languages/${lang}.json has no "${kind}" command`);
   const stdoutPath = join(OUT, name);
   const [command, ...args] = spec.run;
   await must(`${lang}: ${spec.run.join(' ')}`, 2, run(command, args, {
@@ -104,13 +89,19 @@ async function apiStage(langs) {
 }
 
 try {
-  const { stages, flags, langs } = parseArgs(process.argv.slice(2));
+  const bands = readJson('bands.json');
+  checkLanguages(configs, bands);
+  const { stages, flags, langs } = plan(process.argv.slice(2), configs, bands);
   mkdirSync(OUT, { recursive: true });
-  for (const stage of stages) {
-    if (stage === 'api') await apiStage(langs);
-    else await dumpStage(stage, langs, flags);
+  await Promise.all(langs.filter((l) => stages.some((s) => s.langs.includes(l))).map(build));
+  for (const s of stages) {
+    if (s.stage === 'api') await apiStage(s.langs);
+    else await dumpStage(s.stage, s.langs, flags);
   }
-  console.log(`\nparity: passed: ${stages.join(' ')}, for ${langs.join(' ')}`);
+  console.log('\nparity: passed');
+  for (const s of stages) {
+    console.log(`  ${s.stage}: ${s.langs.join(', ')}${s.skipped.length ? `; not reached yet: ${s.skipped.join(', ')}` : ''}`);
+  }
 } catch (e) {
   if (!(e instanceof Stop)) throw e;
   console.error(`\nparity: ${e.message}`);

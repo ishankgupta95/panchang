@@ -5,6 +5,8 @@
  * inside the band, and breaches fatally too unless `--allow-pin-drift`, which CI
  * never passes. Pins are keyed by language and by `platform/arch`; a pair with no pins is
  * held to the bands and told what to pin.
+ *
+ * A stage marked `identical` needs no pins: the two documents must be the same bytes on every host.
  */
 import { readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -46,13 +48,21 @@ try {
   process.exit(2);
 }
 
-const tsBytes = BANDS.stages[stage].bytes[HOST] ?? null;
+const tsBytes = BANDS.stages[stage].bytes?.[HOST] ?? null;
 const p = BANDS.languages[lang].stages[stage]?.[HOST] ?? null;
+
+const identical = BANDS.stages[stage].identical === true;
+if (identical) {
+  const [a, b] = [readFileSync(tsPath), readFileSync(portPath)];
+  let at = 0;
+  while (at < a.length && a[at] === b[at]) at++;
+  band(a.equals(b), 'identical documents', a.equals(b) ? `${tsSize} bytes` : `byte ${at} is the first to differ, of ${tsSize} and ${portSize}`);
+}
 
 // Document size is pinned because a leaf-by-leaf diff can be clean while the
 // document is the wrong length, as when the harness blanks an array on one side.
 if (tsBytes !== null) pin(tsSize === tsBytes, `TS document bytes on ${HOST}`, `${tsSize} vs pinned ${tsBytes}`);
-else notice(`TS document bytes have no pin on ${HOST}`, `under stages.${stage}.bytes: "${HOST}": ${tsSize}`);
+else if (!identical) notice(`TS document bytes have no pin on ${HOST}`, `under stages.${stage}.bytes: "${HOST}": ${tsSize}`);
 if (p) pin(portSize === p.bytes, `${NAME} document bytes on ${HOST}`, `${portSize} vs pinned ${p.bytes}`);
 
 const before = JSON.parse(readFileSync(tsPath, 'utf8'));
@@ -90,7 +100,7 @@ if (p) {
     `${worstNum ? worstNum.leaf : '(none)'} vs ${p.worstNumericLeaf}`);
   pin(!worstNum || worstNum.worstPath === p.worstNumericPath, 'worst numeric path',
     `${worstNum ? worstNum.worstPath : '(none)'} vs ${p.worstNumericPath}`);
-} else {
+} else if (!identical) {
   notice(`${NAME} on ${HOST} has no pin block; bands asserted, pins only reported`,
     `paste this under languages.${lang}.stages.${stage}:\n` +
     `          "${HOST}": {\n` +

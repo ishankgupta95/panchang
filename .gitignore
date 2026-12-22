@@ -53,3 +53,7 @@ source/go/treecheck
 
 # Internal working documents. Kept on disk, never published.
 docs/internal/
+
+# Rust and Java build output.
+source/rust/target/
+source/java/target/

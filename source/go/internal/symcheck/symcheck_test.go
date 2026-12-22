@@ -1,6 +1,8 @@
 package symcheck
 
 import (
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -9,18 +11,28 @@ import (
 )
 
 func TestSymbolCorrespondence(t *testing.T) {
-	r, err := CheckRepo(repopath.Root())
+	files, err := treecheck.MappingFiles(repopath.Root())
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, p := range r.Problems() {
-		t.Error(p)
+	for _, file := range files {
+		r, err := CheckRepo(repopath.Root(), file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, p := range r.Problems() {
+			t.Error(p)
+		}
+		t.Logf("%s: checked %d symbols: %d matched, %d allowlisted",
+			r.Mapping.Language, r.Checked, r.Matched, len(r.Allowed))
+		if r.Checked < 100 {
+			t.Errorf("%s: only %d symbols were checked", file, r.Checked)
+		}
 	}
-	t.Logf("checked %d symbols: %d matched, %d allowlisted", r.Checked, r.Matched, len(r.Allowed))
 }
 
 func TestSymbolCensusIsPinned(t *testing.T) {
-	r, err := CheckRepo(repopath.Root())
+	r, err := CheckRepo(repopath.Root(), treecheck.MappingFile)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -83,6 +95,74 @@ function notExported() {}
 	}
 }
 
+func TestPortDeclNames(t *testing.T) {
+	for _, c := range []struct {
+		file, src string
+		want      []string
+	}{
+		{"a.rs", `
+/// fn inAComment() {}
+pub static TABLE_A: [f64; 2] = [
+    1.0, 2.0,
+];
+pub const fn to_28(n: i32) -> i32 {
+    const INSIDE: i32 = 1;
+    n
+}
+fn private_one() {}
+pub(crate) struct Widget {
+    field: i32,
+}
+
+#[cfg(test)]
+mod tests {
+}
+fn in_the_tests() {}
+`, []string{"tablea", "to28", "privateone", "widget"}},
+		{"B.java", `
+/**
+ * int inAComment = 1;
+ */
+public final class Rules {
+    public static final double[] EAR_L = EarL.VALUES;
+    private static final Map<Integer, List<Integer>> TABLE = table();
+    int plain;
+
+    private Rules() {
+    }
+
+    public static double sinPi(double x) {
+        double inside = x;
+        return call(inside);
+    }
+
+    private record Range(int from) {
+    }
+}
+`, []string{"rules", "earl", "table", "plain", "sinpi", "range"}},
+	} {
+		file := filepath.Join(t.TempDir(), c.file)
+		if err := os.WriteFile(file, []byte(c.src), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		got, err := PortDeclNames(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, n := range c.want {
+			if !got[n] {
+				t.Errorf("%s: %s was not found in %v", c.file, n, got)
+			}
+		}
+		if len(got) != len(c.want) {
+			t.Errorf("%s: %v, want only %v", c.file, got, c.want)
+		}
+	}
+	if _, err := PortDeclNames("a.py"); err == nil {
+		t.Error("a language without patterns must be an error")
+	}
+}
+
 func TestNormalize(t *testing.T) {
 	for _, c := range [][2]string{
 		{"AMRIT_SIDDHI_TABLE", "amritsiddhitable"},
@@ -98,6 +178,7 @@ func TestNormalize(t *testing.T) {
 }
 
 var goMapping = treecheck.Mapping{
+	File: treecheck.MappingFile, Language: "Go", Basename: "lowercase",
 	Root: "source/go/", Extension: ".go", TestSuffix: "_test.go",
 	Directories: []treecheck.Directory{{TS: "types/", To: "types/"}, {TS: "", To: "internal/"}},
 }

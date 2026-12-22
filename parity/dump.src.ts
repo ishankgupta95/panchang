@@ -62,7 +62,7 @@ const LABEL = process.env['PARITY_LABEL'] ?? 'unlabeled';
  * baseline, so `_meta.g2` keeps its key under g3 as well; read the key name as
  * "the reduced-document descriptor".
  */
-type ParityStage = 'g2' | 'g3' | 'full';
+type ParityStage = 'meta' | 'g2' | 'g3' | 'full';
 
 function resolveStage(): ParityStage {
   const raw = process.env['PARITY_STAGE'] ?? '';
@@ -71,8 +71,8 @@ function resolveStage(): ParityStage {
   if (legacy && raw !== 'g2') {
     throw new Error(`PARITY_G2=1 and PARITY_STAGE=${raw} disagree; set one`);
   }
-  if (raw !== 'g2' && raw !== 'g3' && raw !== 'full') {
-    throw new Error(`PARITY_STAGE must be g2 | g3 | full, got ${JSON.stringify(raw)}`);
+  if (raw !== 'meta' && raw !== 'g2' && raw !== 'g3' && raw !== 'full') {
+    throw new Error(`PARITY_STAGE must be meta | g2 | g3 | full, got ${JSON.stringify(raw)}`);
   }
   return raw;
 }
@@ -324,6 +324,12 @@ function writeMeta(doc: Obj): void {
         'than by oversight: they are pure tables and enum totality, already ' +
         'covered leaf-for-leaf by go/internal/**/testdata goldens, so emitting ' +
         'them here would add 2 MB of document and no new information.',
+    }
+    : STAGE === 'meta' ? {
+      mode: 'PARITY_STAGE=meta: this header alone',
+      note:
+        'Nothing else is in the document. It is the first stage of a new port: ' +
+        'it needs the numbers, the text and the JSON writer, and no astronomy.',
     }
     : null);
   if (CHARTS_IN) {
@@ -839,6 +845,13 @@ function writeTables(doc: Obj): void {
 function main(): void {
   const doc = new Obj();
   writeMeta(doc);
+  if (STAGE !== 'meta') writeSections(doc);
+  doc.end();
+  raw('\n');
+  flush();
+}
+
+function writeSections(doc: Obj): void {
   writeDaily(doc);
   writeInstant(doc);
   // Section order is part of the contract, so sections are gated here in place.
@@ -856,9 +869,6 @@ function main(): void {
     writeHelpers(doc);
     writeTables(doc);
   }
-  doc.end();
-  raw('\n');
-  flush();
 }
 
 main();

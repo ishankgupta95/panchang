@@ -6,13 +6,13 @@ against the TypeScript package as an oracle, through the dump in `parity/`;
 
 | file | what it is |
 |---|---|
-| `run.mjs` | runs the stages; `ci/parity.sh` calls it |
-| `languages/<language>.json` | the commands and the file mapping of one language |
+| `run.mjs`, `stages.mjs` | run the stages; `ci/parity.sh` calls the first |
+| `languages/<language>.json` | the commands, the stages reached and the file mapping of one language |
 | `bands.json` | the bands, and the pins of each language |
 | `dump.src.ts`, `dump.sh` | the oracle: the TypeScript's document |
 | `gate.mjs`, `tables-gate.mjs`, `difflib.mjs` | the comparison with a port's document and tables |
 | `api.src.ts`, `api.sh`, `api-gate.mjs` | the public API stage |
-| `goldens.src.ts`, `goldens.sh` | the generator of `testdata/goldens/` |
+| `goldens.src.ts`, `javascript.src.ts`, `goldens.sh` | the generator of `testdata/goldens/` |
 | `diff.mjs` | a readable diff of any two documents |
 
 ## Running
@@ -21,6 +21,19 @@ against the TypeScript package as an oracle, through the dump in `parity/`;
 bash ci/parity.sh                     # every stage, every language
 bash ci/parity.sh full --lang go      # one stage, one language
 ```
+
+| stage | the document holds | reached by |
+|---|---|---|
+| `meta` | `_meta` alone: numbers, text and the JSON writer | Go, Java, Rust |
+| `g2` | `_meta`, `daily`, `instant`, `polar`, without festivals | Go |
+| `g3` | the same and the charts and matching | Go |
+| `full` | everything, and the twelve tables | Go |
+| `api` | no document: the public API replayed | Go |
+
+A port lists the stages it has reached in its language file. A run skips the others and says so at
+the end; asking one language for a stage it has not reached is an error. Leaving a stage out of the
+list by mistake is one too, as long as `bands.json` has pins for it. `meta` has no
+tolerance and no pins: the bytes must be the same on every host.
 
 To look at a difference by hand, compare the two documents a run leaves behind:
 
