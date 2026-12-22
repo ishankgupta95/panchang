@@ -359,6 +359,29 @@ public final class Elements {
         @OmittedWhenNull String description) {
     }
 
+    /** The four principal lunar phases: precise instants, not the ~24 h tithi windows. */
+    public enum MoonPhaseName implements StringEnum {
+        NEW("new"),
+        FIRST_QUARTER("first_quarter"),
+        FULL("full"),
+        LAST_QUARTER("last_quarter");
+
+        private final String value;
+
+        MoonPhaseName(String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String value() {
+            return value;
+        }
+    }
+
+    /** @param time UTC instant; only the calendar date it lands on is local */
+    public record MoonPhaseEvent(MoonPhaseName phase, Instant time) {
+    }
+
     public enum EclipseKind implements StringEnum {
         SOLAR("solar"),
         LUNAR("lunar");

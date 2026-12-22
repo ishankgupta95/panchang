@@ -28,6 +28,9 @@ rounded on its own. Most of these mistakes give no error, only another number.
 | `Math.floor(a / b)` on integers | integer division truncates towards zero, so it differs below zero |
 | `new Date(t)` | truncates a fraction towards zero. NaN and anything past 8.64e15 is an invalid date, not 0 |
 | `x.toFixed(n)` | an exact tie goes to the larger magnitude, not to even |
+| `Math.max(a, b)`, `Math.min(a, b)` | NaN if either is NaN. Some platforms give the other one |
+| `for (const term of series) sum += …` | the order of a sum is part of the answer: add in the order of the table, one after the other |
+| `d.getTime() - J2000_MS` | near the ends of a 64-bit integer the difference overflows. Subtract as doubles |
 | `String(x)` | the shortest text that reads back as `x`: a plain decimal from 1e-6 up to 1e21, an exponent outside |
 
 Instants are whole milliseconds since 1970 in UTC. A search between two instants stays in doubles
@@ -62,6 +65,25 @@ the goldens test the functions without the machine's zone data.
   zero.
 - `EST`, `MST` and `HST` are links to Panama, Phoenix and Honolulu, not fixed offsets.
 - A date can be missing: Apia had no 30 December 2011. A clock can change by half an hour: Lord Howe.
+
+## Caches
+
+The TypeScript keeps its caches in module-level variables. A port has no globals: they belong to the
+session, in `Ephemeris` in Rust and Java, which every function of `astronomy/` takes first.
+
+- The value must be a function of the key and of nothing else, and the key the exact input. Two starts
+  a millisecond apart can end a millisecond apart, so a rounded key makes an answer depend on what was
+  asked before.
+- Keep the TypeScript's limits, but not because they matter: emptying a cache changes no answer.
+- Threads can share a session. Calculate a value outside the lock; two threads may then calculate it
+  twice, and get the same bits. Never change a value that is kept.
+- A key of rise and set takes -0 for 0, as the TypeScript's text key does. The key of a solar eclipse
+  keeps them apart.
+- **`NewMoonCache` is the exception.** It answers by containment, so it can move a new moon by up to
+  2 ms. It lives as long as one call of the TypeScript's and never in a session. `LongitudeCache` is
+  per call too, because its counters are.
+- Searches near the ends of the range of `Date` work with instants outside it. The TypeScript gets an
+  Invalid Date there and then NaN; a port gives NaN for a longitude and "none" for a result.
 
 ## The published JSON
 
@@ -125,7 +147,7 @@ was a generator, and its series files have one of their own in `internal/gen`.
 ## Checking a port
 
 1. **Astronomy against outside sources.** Read the files under `testdata/reference/`. This shows
-   that the numbers are right.
+   that the numbers are right. Every language has the same bounds and the same row counts.
 2. **Everything against the TypeScript.** The digests and values in `testdata/goldens/`, compared
    for equality. This shows that they are the same numbers.
 3. **The whole document.** `bash ci/parity.sh --lang <language>` compares one TypeScript dump with
@@ -864,6 +886,13 @@ might be accumulated rounding".
   only offsets work and a name gives `TIMEZONE_RESOLUTION_FAILED`. Debian and Ubuntu keep old names
   such as `US/Eastern` in the package `tzdata-legacy`.
 - A Rust string cannot hold half of a surrogate pair, so the JSON reader refuses one.
+- **`f64::max` and `f64::min` drop a NaN** that JavaScript would return. Compare instead, or use
+  `clamp`, which keeps it.
+- A limit in days can be a fraction or negative: count with an `f64` up to it, as the TypeScript does.
+- **One lock per cache makes threads slower than one thread**, also a lock for many readers: they all write
+  to its cache line. `Store` has stripes with a lock each, as Go's does. A new cache should be a `Store`.
+- A cache that counts its hits behind `&self` needs a `Cell`, so `LongitudeCache` is not `Sync`.
+  `Ephemeris` is.
 - Everything is private. The feature `internals` opens the modules to the programs in
   `source/rust/parity`, which is a crate of its own and never published.
 
@@ -880,6 +909,12 @@ might be accumulated rounding".
 - **`ZoneId` is not `Intl`.** It takes `UTC+5` and `Z`, minds the letter case, stops at 18 hours, has 13
   `SystemV/` names of its own and lacks `EST`, `MST`, `HST`, `ROC`, `GMT+0` and `GMT-0`. `Zones` looks
   names up in a list of its own. Its data is the JDK's, not the system's.
+- **`34 / 60` is 0**, and `1 / 85` too. Write one side as a double.
+- `ConcurrentHashMap` takes no `null`. A search that can find nothing is kept as an `OptionalLong` or an
+  `Optional`. It can pass its limit by a few entries when several threads add at once.
+- A record that is a key compares its doubles by their bits, so -0 and 0 are two keys. Add `0.0` first
+  where they must be one.
+- A kept `double[]` is shared by everyone who asks. Never write to it.
 - `toLowerCase` turns the Kelvin sign into a plain `k`, so a name outside ASCII is refused first.
 - `utils/timezone.ts` is `Timezones`, because `Timezone` is the public type.
 - `utils/math.ts` is `OwnMath`, because a class named `Math` would hide `java.lang.Math`.

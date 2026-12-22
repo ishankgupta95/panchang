@@ -106,6 +106,10 @@ was re-pinned.
 
 ## Current baselines
 
+The values are the TypeScript's. Go, Rust and Java read the same files in `testdata/reference/` in tests of
+their own, with the same bounds, and measure the same errors: `tier0_*_test.go`, `reference_test.rs` and
+`ReferenceTest.java`.
+
 | what | where | value |
 |---|---|---|
 | **baseline**: `astronomy-engine` vs DE441, 1900-2100 | `tier0-horizons.test.ts` | Sun 1.61″, Moon 3.75″, Mercury 6.50″, Venus 19.59″, Mars 11.10″, Jupiter 9.66″, Saturn 11.15″ (max) |

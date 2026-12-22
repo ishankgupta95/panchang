@@ -1,0 +1,7792 @@
+{
+ "_meta": {
+  "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
+  "source": "src/astronomy/{topocentric,sun,moon,sunrise,moonrise,lunation,newMoon,moonPhase,eclipse}.ts",
+  "claim": "Bad input is refused with the same code and text, and what the searches find in their corners is the same."
+ },
+ "instants": [
+  -2208988800000,
+  -1,
+  1741935524172,
+  4133894400000,
+  8640000000000000,
+  -8640000000000000
+ ],
+ "trueObliquityRadians": [
+  0.40930855480625017,
+  0.4092014309377736,
+  0.40908278804077314,
+  0.40889913006193895,
+  -32312.38055487246,
+  32025.75841672421
+ ],
+ "sidereal": {
+  "lahiri": {
+   "sun": [
+    257.68612216749676,
+    256.71149901724397,
+    329.7292927668432,
+    254.07089576545238,
+    174.68436089308398,
+    314.6576297812753
+   ],
+   "moon": [
+    249.94925600235118,
+    167.25432631692877,
+    149.7607956218904,
+    254.10509549241962,
+    null,
+    null
+   ]
+  },
+  "raman": {
+   "sun": [
+    259.13913216749677,
+    258.164509017244,
+    331.1823027668432,
+    255.52390576545238,
+    176.13737089308415,
+    316.11063978127527
+   ],
+   "moon": [
+    251.40226600235118,
+    168.70733631692877,
+    151.2138056218904,
+    255.55810549241963,
+    null,
+    null
+   ]
+  },
+  "krishnamurti": {
+   "sun": [
+    257.7896831674967,
+    256.815060017244,
+    329.8328537668432,
+    254.17445676545236,
+    174.78792189308479,
+    314.7611907812752
+   ],
+   "moon": [
+    250.0528170023512,
+    167.35788731692878,
+    149.8643566218904,
+    254.2086564924196,
+    null,
+    null
+   ]
+  },
+  "true-chitra": {
+   "sun": [
+    257.70729738095775,
+    256.73356208395563,
+    329.7520569262984,
+    254.09462401593743,
+    154.3997657457203,
+    355.8305800223052
+   ],
+   "moon": [
+    249.97043121581223,
+    167.27638938364043,
+    149.78355978134564,
+    254.12882374290467,
+    null,
+    null
+   ]
+  },
+  "thirukanitham": {
+   "sun": [
+    257.66766616749675,
+    256.693043017244,
+    329.71083676684316,
+    254.0524397654524,
+    174.6659048930842,
+    314.6391737812753
+   ],
+   "moon": [
+    249.9308000023512,
+    167.23587031692878,
+    149.7423396218904,
+    254.08663949241964,
+    null,
+    null
+   ]
+  }
+ },
+ "searches": [
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": 0,
+   "refused": [
+    "NO_SUNRISE",
+    "No sunrise found within 0 days for (18.52°, 73.86°) near 2025-06-21T00:00:01.234Z. This location may be experiencing midnight sun or polar night."
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": 0.3,
+   "value": 1750465743922
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": 0.75,
+   "value": 1750465743922
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": 1.5,
+   "value": 1750465743922
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": -0.5,
+   "refused": [
+    "NO_SUNRISE",
+    "No sunrise found within -0.5 days for (18.52°, 73.86°) near 2025-06-21T00:00:01.234Z. This location may be experiencing midnight sun or polar night."
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": -1,
+   "refused": [
+    "NO_SUNRISE",
+    "No sunrise found within -1 days for (18.52°, 73.86°) near 2025-06-21T00:00:01.234Z. This location may be experiencing midnight sun or polar night."
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": -2,
+   "refused": [
+    "NO_SUNRISE",
+    "No sunrise found within -2 days for (18.52°, 73.86°) near 2025-06-21T00:00:01.234Z. This location may be experiencing midnight sun or polar night."
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "refused": [
+    "NO_SUNRISE",
+    "No sunrise found within 2 days for (69.6492°, 18.9553°) near 2025-06-21T00:00:00.000Z. This location may be experiencing midnight sun or polar night."
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 0.5,
+   "refused": [
+    "NO_SUNRISE",
+    "No sunrise found within 0.5 days for (69.6492°, 18.9553°) near 2025-06-21T00:00:00.000Z. This location may be experiencing midnight sun or polar night."
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 60,
+   "value": 1753485234066
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1766275200000,
+   "limit": 2,
+   "refused": [
+    "NO_SUNRISE",
+    "No sunrise found within 2 days for (69.6492°, 18.9553°) near 2025-12-21T00:00:00.000Z. This location may be experiencing midnight sun or polar night."
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1766275200000,
+   "limit": 60,
+   "value": 1768472946102
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    90,
+    0,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 3,
+   "refused": [
+    "NO_SUNRISE",
+    "No sunrise found within 3 days for (90°, 0°) near 2025-06-21T00:00:00.000Z. This location may be experiencing midnight sun or polar night."
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    90,
+    0,
+    null
+   ],
+   "from": 1766275200000,
+   "limit": 3,
+   "refused": [
+    "NO_SUNRISE",
+    "No sunrise found within 3 days for (90°, 0°) near 2025-12-21T00:00:00.000Z. This location may be experiencing midnight sun or polar night."
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    -90,
+    180,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 3,
+   "refused": [
+    "NO_SUNRISE",
+    "No sunrise found within 3 days for (-90°, 180°) near 2025-06-21T00:00:00.000Z. This location may be experiencing midnight sun or polar night."
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    91,
+    0,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_LATITUDE",
+    "Latitude must be a finite number between -90 and 90, got 91"
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    0,
+    -180.5,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_LONGITUDE",
+    "Longitude must be a finite number between -180 and 180, got -180.5"
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    0,
+    0,
+    -501
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_ELEVATION",
+    "Elevation must be >= -500 meters, got -501"
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    0,
+    0,
+    8848
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "value": 1750485491960
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 2039474821263,
+   "limit": 0.5,
+   "value": 2039474821264
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 2039474821264,
+   "limit": 0.5,
+   "value": 2039474821264
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 2039474821265,
+   "limit": 0.5,
+   "refused": [
+    "NO_SUNRISE",
+    "No sunrise found within 0.5 days for (18.52°, 73.86°) near 2034-08-18T00:47:01.265Z. This location may be experiencing midnight sun or polar night."
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 2039453221264,
+   "limit": 0.25,
+   "value": 2039474821264
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 4503599368170496,
+   "limit": 0,
+   "refused": [
+    "NO_SUNRISE",
+    "No sunrise found within 0 days for (18.52°, 73.86°) near +144683-05-20T16:29:30.496Z. This location may be experiencing midnight sun or polar night."
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 4503599368170496,
+   "limit": 2,
+   "value": 4503599414007888
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": -4503599368170496,
+   "limit": 2,
+   "value": -4503599284606229
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": -4503599627370496,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be within 2^52 ms of 1970 for the rise and set solver, got -140744-08-10T07:30:29.504Z"
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 8640000000000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be within 2^52 ms of 1970 for the rise and set solver, got +275760-09-13T00:00:00.000Z"
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": -8640000000000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be within 2^52 ms of 1970 for the rise and set solver, got -271821-04-20T00:00:00.000Z"
+   ]
+  },
+  {
+   "fn": "computeSunrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 8640000000000001,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Invalid Date: Invalid Date"
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": 0,
+   "refused": [
+    "NO_SUNSET",
+    "No sunset found within 0 days for (18.52°, 73.86°) near 2025-06-21T00:00:01.234Z."
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": 0.3,
+   "refused": [
+    "NO_SUNSET",
+    "No sunset found within 0.3 days for (18.52°, 73.86°) near 2025-06-21T00:00:01.234Z."
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": 0.75,
+   "value": 1750513420751
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": 1.5,
+   "value": 1750513420751
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": -0.5,
+   "refused": [
+    "NO_SUNSET",
+    "No sunset found within -0.5 days for (18.52°, 73.86°) near 2025-06-21T00:00:01.234Z."
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": -1,
+   "refused": [
+    "NO_SUNSET",
+    "No sunset found within -1 days for (18.52°, 73.86°) near 2025-06-21T00:00:01.234Z."
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": -2,
+   "refused": [
+    "NO_SUNSET",
+    "No sunset found within -2 days for (18.52°, 73.86°) near 2025-06-21T00:00:01.234Z."
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "refused": [
+    "NO_SUNSET",
+    "No sunset found within 2 days for (69.6492°, 18.9553°) near 2025-06-21T00:00:00.000Z."
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 0.5,
+   "refused": [
+    "NO_SUNSET",
+    "No sunset found within 0.5 days for (69.6492°, 18.9553°) near 2025-06-21T00:00:00.000Z."
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 60,
+   "value": 1753482506754
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1766275200000,
+   "limit": 2,
+   "refused": [
+    "NO_SUNSET",
+    "No sunset found within 2 days for (69.6492°, 18.9553°) near 2025-12-21T00:00:00.000Z."
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1766275200000,
+   "limit": 60,
+   "value": 1768475924302
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    90,
+    0,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 3,
+   "refused": [
+    "NO_SUNSET",
+    "No sunset found within 3 days for (90°, 0°) near 2025-06-21T00:00:00.000Z."
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    90,
+    0,
+    null
+   ],
+   "from": 1766275200000,
+   "limit": 3,
+   "refused": [
+    "NO_SUNSET",
+    "No sunset found within 3 days for (90°, 0°) near 2025-12-21T00:00:00.000Z."
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    -90,
+    180,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 3,
+   "refused": [
+    "NO_SUNSET",
+    "No sunset found within 3 days for (-90°, 180°) near 2025-06-21T00:00:00.000Z."
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    91,
+    0,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_LATITUDE",
+    "Latitude must be a finite number between -90 and 90, got 91"
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    0,
+    -180.5,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_LONGITUDE",
+    "Longitude must be a finite number between -180 and 180, got -180.5"
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    0,
+    0,
+    -501
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_ELEVATION",
+    "Elevation must be >= -500 meters, got -501"
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    0,
+    0,
+    8848
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "value": 1750529130973
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 2039474821263,
+   "limit": 0.5,
+   "refused": [
+    "NO_SUNSET",
+    "No sunset found within 0.5 days for (18.52°, 73.86°) near 2034-08-18T00:47:01.263Z."
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 2039474821264,
+   "limit": 0.5,
+   "refused": [
+    "NO_SUNSET",
+    "No sunset found within 0.5 days for (18.52°, 73.86°) near 2034-08-18T00:47:01.264Z."
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 2039474821265,
+   "limit": 0.5,
+   "refused": [
+    "NO_SUNSET",
+    "No sunset found within 0.5 days for (18.52°, 73.86°) near 2034-08-18T00:47:01.265Z."
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 2039453221264,
+   "limit": 0.25,
+   "refused": [
+    "NO_SUNSET",
+    "No sunset found within 0.25 days for (18.52°, 73.86°) near 2034-08-17T18:47:01.264Z."
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 4503599368170496,
+   "limit": 0,
+   "refused": [
+    "NO_SUNSET",
+    "No sunset found within 0 days for (18.52°, 73.86°) near +144683-05-20T16:29:30.496Z."
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 4503599368170496,
+   "limit": 2,
+   "value": 4503599369781120
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": -4503599368170496,
+   "limit": 2,
+   "value": -4503599332561973
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": -4503599627370496,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be within 2^52 ms of 1970 for the rise and set solver, got -140744-08-10T07:30:29.504Z"
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 8640000000000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be within 2^52 ms of 1970 for the rise and set solver, got +275760-09-13T00:00:00.000Z"
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": -8640000000000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be within 2^52 ms of 1970 for the rise and set solver, got -271821-04-20T00:00:00.000Z"
+   ]
+  },
+  {
+   "fn": "computeSunset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 8640000000000001,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Invalid Date: Invalid Date"
+   ]
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": 0,
+   "value": null
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": 0.3,
+   "value": null
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": 0.75,
+   "value": null
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": 1.5,
+   "value": 1750540178674
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": -0.5,
+   "value": null
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": -1,
+   "value": null
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": -2,
+   "value": null
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "value": 1750538967441
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 0.5,
+   "value": null
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 60,
+   "value": 1750538967441
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1766275200000,
+   "limit": 2,
+   "value": null
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1766275200000,
+   "limit": 60,
+   "value": 1766494291098
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    90,
+    0,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 3,
+   "value": null
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    90,
+    0,
+    null
+   ],
+   "from": 1766275200000,
+   "limit": 3,
+   "value": null
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    -90,
+    180,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 3,
+   "value": null
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    91,
+    0,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_LATITUDE",
+    "Latitude must be a finite number between -90 and 90, got 91"
+   ]
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    0,
+    -180.5,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_LONGITUDE",
+    "Longitude must be a finite number between -180 and 180, got -180.5"
+   ]
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    0,
+    0,
+    -501
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_ELEVATION",
+    "Elevation must be >= -500 meters, got -501"
+   ]
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    0,
+    0,
+    8848
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "value": 1750470577595
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 2039474821263,
+   "limit": 0.5,
+   "value": 2039487206679
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 2039474821264,
+   "limit": 0.5,
+   "value": 2039487206679
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 2039474821265,
+   "limit": 0.5,
+   "value": 2039487206679
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 2039453221264,
+   "limit": 0.25,
+   "value": null
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 4503599368170496,
+   "limit": 0,
+   "value": null
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 4503599368170496,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be within 2^52 ms of 1970 for the rise and set solver, got +144683-05-20T16:29:30.496Z"
+   ]
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": -4503599368170496,
+   "limit": 2,
+   "value": null
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": -4503599627370496,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be within 2^52 ms of 1970 for the rise and set solver, got -140744-08-10T07:30:29.504Z"
+   ]
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 8640000000000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be within 2^52 ms of 1970 for the rise and set solver, got +275760-09-13T00:00:00.000Z"
+   ]
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": -8640000000000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be within 2^52 ms of 1970 for the rise and set solver, got -271821-04-20T00:00:00.000Z"
+   ]
+  },
+  {
+   "fn": "getMoonrise",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 8640000000000001,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Invalid Date: Invalid Date"
+   ]
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": 0,
+   "value": null
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": 0.3,
+   "value": null
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": 0.75,
+   "value": 1750498295423
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": 1.5,
+   "value": 1750498295423
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": -0.5,
+   "value": null
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": -1,
+   "value": null
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 1750464001234,
+   "limit": -2,
+   "value": null
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "value": 1750525703825
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 0.5,
+   "value": null
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 60,
+   "value": 1750525703825
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1766275200000,
+   "limit": 2,
+   "value": null
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "from": 1766275200000,
+   "limit": 60,
+   "value": 1766500310099
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    90,
+    0,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 3,
+   "value": null
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    90,
+    0,
+    null
+   ],
+   "from": 1766275200000,
+   "limit": 3,
+   "value": null
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    -90,
+    180,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 3,
+   "value": null
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    91,
+    0,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_LATITUDE",
+    "Latitude must be a finite number between -90 and 90, got 91"
+   ]
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    0,
+    -180.5,
+    null
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_LONGITUDE",
+    "Longitude must be a finite number between -180 and 180, got -180.5"
+   ]
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    0,
+    0,
+    -501
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_ELEVATION",
+    "Elevation must be >= -500 meters, got -501"
+   ]
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    0,
+    0,
+    8848
+   ],
+   "from": 1750464000000,
+   "limit": 2,
+   "value": 1750515291652
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 2039474821263,
+   "limit": 0.5,
+   "value": null
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 2039474821264,
+   "limit": 0.5,
+   "value": null
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 2039474821265,
+   "limit": 0.5,
+   "value": null
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 2039453221264,
+   "limit": 0.25,
+   "value": null
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 4503599368170496,
+   "limit": 0,
+   "value": null
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 4503599368170496,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be within 2^52 ms of 1970 for the rise and set solver, got +144683-05-20T16:29:30.496Z"
+   ]
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": -4503599368170496,
+   "limit": 2,
+   "value": null
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": -4503599627370496,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be within 2^52 ms of 1970 for the rise and set solver, got -140744-08-10T07:30:29.504Z"
+   ]
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 8640000000000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be within 2^52 ms of 1970 for the rise and set solver, got +275760-09-13T00:00:00.000Z"
+   ]
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": -8640000000000000,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be within 2^52 ms of 1970 for the rise and set solver, got -271821-04-20T00:00:00.000Z"
+   ]
+  },
+  {
+   "fn": "getMoonset",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "from": 8640000000000001,
+   "limit": 2,
+   "refused": [
+    "INVALID_DATE",
+    "Invalid Date: Invalid Date"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "target": 0,
+   "from": 1736467200000,
+   "limit": 19.524983229166665,
+   "value": null
+  },
+  {
+   "target": 0,
+   "from": 1736467200000,
+   "limit": 19.52498324074074,
+   "value": null
+  },
+  {
+   "target": 0,
+   "from": 1736467200000,
+   "limit": 19.52498324652778,
+   "value": null
+  },
+  {
+   "target": 0,
+   "from": 1736467200000,
+   "limit": 19.524983252314815,
+   "value": null
+  },
+  {
+   "target": 0,
+   "from": 1736467200000,
+   "limit": 19.52498325810185,
+   "value": 1738154158553
+  },
+  {
+   "target": 0,
+   "from": 1736467200000,
+   "limit": 19.52498326388889,
+   "value": 1738154158553
+  },
+  {
+   "target": 0,
+   "from": 1736467200000,
+   "limit": 19.52498327546296,
+   "value": 1738154158553
+  },
+  {
+   "target": 0,
+   "from": 1738154158551,
+   "limit": 45,
+   "value": 1738154158553
+  },
+  {
+   "target": 0,
+   "from": 1738154158552,
+   "limit": 45,
+   "value": 1738154158553
+  },
+  {
+   "target": 0,
+   "from": 1738154158553,
+   "limit": 45,
+   "value": 1740703489103
+  },
+  {
+   "target": 0,
+   "from": 1738154158554,
+   "limit": 45,
+   "value": 1740703489103
+  },
+  {
+   "target": 0,
+   "from": 1738154158555,
+   "limit": 45,
+   "value": 1740703489104
+  },
+  {
+   "target": 0,
+   "from": 1738154158556,
+   "limit": 45,
+   "value": 1740703489104
+  },
+  {
+   "target": 0,
+   "from": 0,
+   "limit": 45,
+   "value": 592527778
+  },
+  {
+   "target": 0,
+   "from": 0,
+   "limit": 12,
+   "value": 592527778
+  },
+  {
+   "target": 0,
+   "from": 0,
+   "limit": 3.5,
+   "value": null
+  },
+  {
+   "target": 0,
+   "from": 0,
+   "limit": 0,
+   "value": null
+  },
+  {
+   "target": 90,
+   "from": 0,
+   "limit": 45,
+   "value": 1171089972
+  },
+  {
+   "target": 90,
+   "from": 0,
+   "limit": 12,
+   "value": null
+  },
+  {
+   "target": 90,
+   "from": 0,
+   "limit": 3.5,
+   "value": null
+  },
+  {
+   "target": 90,
+   "from": 0,
+   "limit": 0,
+   "value": null
+  },
+  {
+   "target": 180,
+   "from": 0,
+   "limit": 45,
+   "value": 1860919344
+  },
+  {
+   "target": 180,
+   "from": 0,
+   "limit": 12,
+   "value": null
+  },
+  {
+   "target": 180,
+   "from": 0,
+   "limit": 3.5,
+   "value": null
+  },
+  {
+   "target": 180,
+   "from": 0,
+   "limit": 0,
+   "value": null
+  },
+  {
+   "target": 359.5,
+   "from": 0,
+   "limit": 45,
+   "value": 589495166
+  },
+  {
+   "target": 359.5,
+   "from": 0,
+   "limit": 12,
+   "value": 589495166
+  },
+  {
+   "target": 359.5,
+   "from": 0,
+   "limit": 3.5,
+   "value": null
+  },
+  {
+   "target": 359.5,
+   "from": 0,
+   "limit": 0,
+   "value": null
+  },
+  {
+   "target": -10,
+   "from": 0,
+   "limit": 45,
+   "value": 531718115
+  },
+  {
+   "target": -10,
+   "from": 0,
+   "limit": 12,
+   "value": 531718115
+  },
+  {
+   "target": -10,
+   "from": 0,
+   "limit": 3.5,
+   "value": null
+  },
+  {
+   "target": -10,
+   "from": 0,
+   "limit": 0,
+   "value": null
+  },
+  {
+   "target": 400,
+   "from": 0,
+   "limit": 45,
+   "value": 837624501
+  },
+  {
+   "target": 400,
+   "from": 0,
+   "limit": 12,
+   "value": 837624501
+  },
+  {
+   "target": 400,
+   "from": 0,
+   "limit": 3.5,
+   "value": null
+  },
+  {
+   "target": 400,
+   "from": 0,
+   "limit": 0,
+   "value": null
+  },
+  {
+   "target": 0,
+   "from": 8640000000000000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 180,
+   "from": 8640000000000000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 0,
+   "from": 8639999999999999,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 180,
+   "from": 8639999999999999,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 0,
+   "from": 8639999913600000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 180,
+   "from": 8639999913600000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 0,
+   "from": 8639999740800000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 180,
+   "from": 8639999740800000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 0,
+   "from": 8639998272000000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 180,
+   "from": 8639998272000000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 0,
+   "from": 8639995680000000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 180,
+   "from": 8639995680000000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 0,
+   "from": 8639991360000000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 180,
+   "from": 8639991360000000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 0,
+   "from": -8640000000000000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 180,
+   "from": -8640000000000000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 0,
+   "from": -8639999999999999,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 180,
+   "from": -8639999999999999,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 0,
+   "from": -8639999913600000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 180,
+   "from": -8639999913600000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 0,
+   "from": -8639999740800000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 180,
+   "from": -8639999740800000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 0,
+   "from": -8639998272000000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 180,
+   "from": -8639998272000000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 0,
+   "from": -8639995680000000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 180,
+   "from": -8639995680000000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 0,
+   "from": -8639991360000000,
+   "limit": 45,
+   "value": "invalid"
+  },
+  {
+   "target": 180,
+   "from": -8639991360000000,
+   "limit": 45,
+   "value": "invalid"
+  }
+ ],
+ "bounds": [
+  {
+   "at": 8640000000000000,
+   "value": [
+    "invalid",
+    "invalid"
+   ]
+  },
+  {
+   "at": 8639999999999999,
+   "value": [
+    "invalid",
+    "invalid"
+   ]
+  },
+  {
+   "at": 8639999913600000,
+   "value": [
+    "invalid",
+    "invalid"
+   ]
+  },
+  {
+   "at": 8639999740800000,
+   "value": [
+    "invalid",
+    "invalid"
+   ]
+  },
+  {
+   "at": 8639998272000000,
+   "value": [
+    "invalid",
+    "invalid"
+   ]
+  },
+  {
+   "at": 8639995680000000,
+   "value": [
+    "invalid",
+    "invalid"
+   ]
+  },
+  {
+   "at": 8639991360000000,
+   "value": [
+    "invalid",
+    "invalid"
+   ]
+  },
+  {
+   "at": -8640000000000000,
+   "value": [
+    "invalid",
+    "invalid"
+   ]
+  },
+  {
+   "at": -8639999999999999,
+   "value": [
+    "invalid",
+    "invalid"
+   ]
+  },
+  {
+   "at": -8639999913600000,
+   "value": [
+    "invalid",
+    "invalid"
+   ]
+  },
+  {
+   "at": -8639999740800000,
+   "value": [
+    "invalid",
+    "invalid"
+   ]
+  },
+  {
+   "at": -8639998272000000,
+   "value": [
+    "invalid",
+    "invalid"
+   ]
+  },
+  {
+   "at": -8639995680000000,
+   "value": [
+    "invalid",
+    "invalid"
+   ]
+  },
+  {
+   "at": -8639991360000000,
+   "value": [
+    "invalid",
+    "invalid"
+   ]
+  }
+ ],
+ "cachedBounds": [
+  {
+   "at": 1736812800000,
+   "value": [
+    1735597607644,
+    1738154158553
+   ],
+   "hits": 0
+  },
+  {
+   "at": 1738154158549,
+   "value": [
+    1735597607644,
+    1738154158553
+   ],
+   "hits": 1
+  },
+  {
+   "at": 1738154158550,
+   "value": [
+    1735597607644,
+    1738154158553
+   ],
+   "hits": 2
+  },
+  {
+   "at": 1738154158551,
+   "value": [
+    1735597607645,
+    1738154158553
+   ],
+   "hits": 2
+  },
+  {
+   "at": 1738154158552,
+   "value": [
+    1735597607645,
+    1738154158553
+   ],
+   "hits": 2
+  },
+  {
+   "at": 1738154158553,
+   "value": [
+    1738154158553,
+    1740703489104
+   ],
+   "hits": 2
+  },
+  {
+   "at": 1738154158554,
+   "value": [
+    1738154158553,
+    1740703489104
+   ],
+   "hits": 2
+  },
+  {
+   "at": 1738154158555,
+   "value": [
+    1738154158553,
+    1740703489104
+   ],
+   "hits": 2
+  },
+  {
+   "at": 1738154158556,
+   "value": [
+    1738154158553,
+    1740703489104
+   ],
+   "hits": 3
+  },
+  {
+   "at": 1738154158557,
+   "value": [
+    1738154158553,
+    1740703489104
+   ],
+   "hits": 4
+  },
+  {
+   "at": 1736812800000,
+   "value": [
+    1735597607645,
+    1738154158553
+   ],
+   "hits": 5
+  },
+  {
+   "at": 1739361600000,
+   "value": [
+    1738154158553,
+    1740703489104
+   ],
+   "hits": 6
+  },
+  {
+   "at": 1740703489100,
+   "value": [
+    1738154158553,
+    1740703489104
+   ],
+   "hits": 7
+  },
+  {
+   "at": 1740703489101,
+   "value": [
+    1738154158553,
+    1740703489104
+   ],
+   "hits": 8
+  },
+  {
+   "at": 1740703489102,
+   "value": [
+    1738154158553,
+    1740703489104
+   ],
+   "hits": 8
+  },
+  {
+   "at": 1740703489103,
+   "value": [
+    1740703489103,
+    1743245869504
+   ],
+   "hits": 8
+  },
+  {
+   "at": 1740703489104,
+   "value": [
+    1740703489103,
+    1743245869504
+   ],
+   "hits": 8
+  },
+  {
+   "at": 1740703489105,
+   "value": [
+    1740703489103,
+    1743245869504
+   ],
+   "hits": 8
+  },
+  {
+   "at": 1740703489106,
+   "value": [
+    1740703489103,
+    1743245869504
+   ],
+   "hits": 9
+  },
+  {
+   "at": 1740703489107,
+   "value": [
+    1740703489103,
+    1743245869504
+   ],
+   "hits": 10
+  },
+  {
+   "at": 1740703489108,
+   "value": [
+    1740703489103,
+    1743245869504
+   ],
+   "hits": 11
+  },
+  {
+   "at": 1739361600000,
+   "value": [
+    1738154158553,
+    1740703489104
+   ],
+   "hits": 12
+  },
+  {
+   "at": 1741910400000,
+   "value": [
+    1740703489103,
+    1743245869504
+   ],
+   "hits": 13
+  },
+  {
+   "at": 1743245869500,
+   "value": [
+    1740703489103,
+    1743245869504
+   ],
+   "hits": 14
+  },
+  {
+   "at": 1743245869501,
+   "value": [
+    1740703489103,
+    1743245869504
+   ],
+   "hits": 15
+  },
+  {
+   "at": 1743245869502,
+   "value": [
+    1740703489104,
+    1743245869504
+   ],
+   "hits": 15
+  },
+  {
+   "at": 1743245869503,
+   "value": [
+    1740703489104,
+    1743245869504
+   ],
+   "hits": 15
+  },
+  {
+   "at": 1743245869504,
+   "value": [
+    1743245869504,
+    1745782268610
+   ],
+   "hits": 15
+  },
+  {
+   "at": 1743245869505,
+   "value": [
+    1743245869504,
+    1745782268610
+   ],
+   "hits": 15
+  },
+  {
+   "at": 1743245869506,
+   "value": [
+    1743245869504,
+    1745782268610
+   ],
+   "hits": 15
+  },
+  {
+   "at": 1743245869507,
+   "value": [
+    1743245869504,
+    1745782268610
+   ],
+   "hits": 16
+  },
+  {
+   "at": 1743245869508,
+   "value": [
+    1743245869504,
+    1745782268610
+   ],
+   "hits": 17
+  },
+  {
+   "at": 1741910400000,
+   "value": [
+    1740703489104,
+    1743245869504
+   ],
+   "hits": 18
+  },
+  {
+   "at": 1744459200000,
+   "value": [
+    1743245869504,
+    1745782268610
+   ],
+   "hits": 19
+  },
+  {
+   "at": 1745782268606,
+   "value": [
+    1743245869504,
+    1745782268610
+   ],
+   "hits": 20
+  },
+  {
+   "at": 1745782268607,
+   "value": [
+    1743245869504,
+    1745782268610
+   ],
+   "hits": 21
+  },
+  {
+   "at": 1745782268608,
+   "value": [
+    1743245869504,
+    1745782268610
+   ],
+   "hits": 21
+  },
+  {
+   "at": 1745782268609,
+   "value": [
+    1743245869504,
+    1745782268610
+   ],
+   "hits": 21
+  },
+  {
+   "at": 1745782268610,
+   "value": [
+    1745782268610,
+    1748314940371
+   ],
+   "hits": 21
+  },
+  {
+   "at": 1745782268611,
+   "value": [
+    1745782268610,
+    1748314940371
+   ],
+   "hits": 21
+  },
+  {
+   "at": 1745782268612,
+   "value": [
+    1745782268610,
+    1748314940371
+   ],
+   "hits": 21
+  },
+  {
+   "at": 1745782268613,
+   "value": [
+    1745782268610,
+    1748314940371
+   ],
+   "hits": 22
+  },
+  {
+   "at": 1745782268614,
+   "value": [
+    1745782268610,
+    1748314940371
+   ],
+   "hits": 23
+  },
+  {
+   "at": 1744459200000,
+   "value": [
+    1743245869504,
+    1745782268610
+   ],
+   "hits": 24
+  },
+  {
+   "at": 1747008000000,
+   "value": [
+    1745782268610,
+    1748314940371
+   ],
+   "hits": 25
+  },
+  {
+   "at": 1748314940367,
+   "value": [
+    1745782268610,
+    1748314940371
+   ],
+   "hits": 26
+  },
+  {
+   "at": 1748314940368,
+   "value": [
+    1745782268610,
+    1748314940371
+   ],
+   "hits": 27
+  },
+  {
+   "at": 1748314940369,
+   "value": [
+    1745782268610,
+    1748314940371
+   ],
+   "hits": 27
+  },
+  {
+   "at": 1748314940370,
+   "value": [
+    1748314940370,
+    1750847496301
+   ],
+   "hits": 27
+  },
+  {
+   "at": 1748314940371,
+   "value": [
+    1748314940370,
+    1750847496301
+   ],
+   "hits": 27
+  },
+  {
+   "at": 1748314940372,
+   "value": [
+    1748314940370,
+    1750847496301
+   ],
+   "hits": 27
+  },
+  {
+   "at": 1748314940373,
+   "value": [
+    1748314940370,
+    1750847496301
+   ],
+   "hits": 28
+  },
+  {
+   "at": 1748314940374,
+   "value": [
+    1748314940370,
+    1750847496301
+   ],
+   "hits": 29
+  },
+  {
+   "at": 1748314940375,
+   "value": [
+    1748314940370,
+    1750847496301
+   ],
+   "hits": 30
+  },
+  {
+   "at": 1747008000000,
+   "value": [
+    1745782268610,
+    1748314940371
+   ],
+   "hits": 31
+  },
+  {
+   "at": 1749556800000,
+   "value": [
+    1748314940370,
+    1750847496301
+   ],
+   "hits": 32
+  },
+  {
+   "at": 1750847496297,
+   "value": [
+    1748314940370,
+    1750847496301
+   ],
+   "hits": 33
+  },
+  {
+   "at": 1750847496298,
+   "value": [
+    1748314940370,
+    1750847496301
+   ],
+   "hits": 34
+  },
+  {
+   "at": 1750847496299,
+   "value": [
+    1748314940371,
+    1750847496301
+   ],
+   "hits": 34
+  },
+  {
+   "at": 1750847496300,
+   "value": [
+    1748314940371,
+    1750847496301
+   ],
+   "hits": 34
+  },
+  {
+   "at": 1750847496301,
+   "value": [
+    1750847496301,
+    1753384271102
+   ],
+   "hits": 34
+  },
+  {
+   "at": 1750847496302,
+   "value": [
+    1750847496302,
+    1753384271103
+   ],
+   "hits": 34
+  },
+  {
+   "at": 1750847496303,
+   "value": [
+    1750847496302,
+    1753384271103
+   ],
+   "hits": 34
+  },
+  {
+   "at": 1750847496304,
+   "value": [
+    1750847496301,
+    1753384271102
+   ],
+   "hits": 35
+  },
+  {
+   "at": 1750847496305,
+   "value": [
+    1750847496301,
+    1753384271102
+   ],
+   "hits": 36
+  },
+  {
+   "at": 1749556800000,
+   "value": [
+    1748314940371,
+    1750847496301
+   ],
+   "hits": 37
+  }
+ ],
+ "phaseLists": [
+  {
+   "start": 1738154158553,
+   "end": 1739368403608,
+   "value": [
+    [
+     "new",
+     1738154158553
+    ],
+    [
+     "first_quarter",
+     1738742528964
+    ],
+    [
+     "full",
+     1739368403608
+    ]
+   ]
+  },
+  {
+   "start": 1738154158554,
+   "end": 1739368403607,
+   "value": [
+    [
+     "first_quarter",
+     1738742528964
+    ]
+   ]
+  },
+  {
+   "start": 5,
+   "end": 4,
+   "refused": [
+    "RangeError",
+    "start (1970-01-01T00:00:00.005Z) must be ≤ end (1970-01-01T00:00:00.004Z)"
+   ]
+  },
+  {
+   "start": -2208988800001,
+   "end": -2208988800000,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be between 1900 and 2100 for astronomical accuracy, got year 1899"
+   ]
+  },
+  {
+   "start": 4133980799999,
+   "end": 4133980800000,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+   ]
+  },
+  {
+   "start": -2208988800000,
+   "end": -2207260800000,
+   "value": [
+    [
+     "new",
+     -2208938883177
+    ],
+    [
+     "first_quarter",
+     -2208363612170
+    ],
+    [
+     "full",
+     -2207710353214
+    ]
+   ]
+  },
+  {
+   "start": 4132252799999,
+   "end": 4133980799999,
+   "value": [
+    [
+     "full",
+     4132659586295
+    ],
+    [
+     "last_quarter",
+     4133321150790
+    ],
+    [
+     "new",
+     4133894184604
+    ]
+   ]
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "value": []
+  },
+  {
+   "year": 1899,
+   "timezone": 330,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be between 1900 and 2100 for astronomical accuracy, got year 1898"
+   ]
+  },
+  {
+   "year": 1900,
+   "timezone": 840,
+   "value": [
+    [
+     "new",
+     -2208938883177
+    ],
+    [
+     "first_quarter",
+     -2208363612170
+    ],
+    [
+     "full",
+     -2207710353214
+    ],
+    [
+     "last_quarter",
+     -2207002028766
+    ],
+    [
+     "new",
+     -2206391843372
+    ],
+    [
+     "first_quarter",
+     -2205819423770
+    ],
+    [
+     "full",
+     -2205137387927
+    ],
+    [
+     "last_quarter",
+     -2204435750957
+    ],
+    [
+     "new",
+     -2203850085307
+    ],
+    [
+     "first_quarter",
+     -2203266346328
+    ],
+    [
+     "full",
+     -2202565694202
+    ],
+    [
+     "last_quarter",
+     -2201883808094
+    ],
+    [
+     "new",
+     -2201311777193
+    ],
+    [
+     "first_quarter",
+     -2200705526658
+    ],
+    [
+     "full",
+     -2199999478679
+    ],
+    [
+     "last_quarter",
+     -2199345996328
+    ],
+    [
+     "new",
+     -2198774206855
+    ],
+    [
+     "first_quarter",
+     -2198139676352
+    ],
+    [
+     "full",
+     -2197441406364
+    ],
+    [
+     "last_quarter",
+     -2196818943790
+    ],
+    [
+     "new",
+     -2196234617120
+    ],
+    [
+     "first_quarter",
+     -2195571685205
+    ],
+    [
+     "full",
+     -2194892486351
+    ],
+    [
+     "last_quarter",
+     -2194297357998
+    ],
+    [
+     "new",
+     -2193690762311
+    ],
+    [
+     "first_quarter",
+     -2193003995839
+    ],
+    [
+     "full",
+     -2192351888298
+    ],
+    [
+     "last_quarter",
+     -2191775316335
+    ],
+    [
+     "new",
+     -2191141034510
+    ],
+    [
+     "first_quarter",
+     -2190438870159
+    ],
+    [
+     "full",
+     -2189817006500
+    ],
+    [
+     "last_quarter",
+     -2189247227902
+    ],
+    [
+     "new",
+     -2188584449957
+    ],
+    [
+     "first_quarter",
+     -2187878660781
+    ],
+    [
+     "full",
+     -2187284032688
+    ],
+    [
+     "last_quarter",
+     -2186708576702
+    ],
+    [
+     "new",
+     -2186020984324
+    ],
+    [
+     "first_quarter",
+     -2185325372866
+    ],
+    [
+     "full",
+     -2184748916661
+    ],
+    [
+     "last_quarter",
+     -2184156554214
+    ],
+    [
+     "new",
+     -2183452369673
+    ],
+    [
+     "first_quarter",
+     -2182779749884
+    ],
+    [
+     "full",
+     -2182208423261
+    ],
+    [
+     "last_quarter",
+     -2181590561156
+    ],
+    [
+     "new",
+     -2180882575405
+    ],
+    [
+     "first_quarter",
+     -2180240699267
+    ],
+    [
+     "full",
+     -2179660915452
+    ],
+    [
+     "last_quarter",
+     -2179012673727
+    ],
+    [
+     "new",
+     -2178316726915
+    ],
+    [
+     "first_quarter",
+     -2177705532658
+    ]
+   ]
+  },
+  {
+   "year": 1900,
+   "timezone": -720,
+   "value": [
+    [
+     "new",
+     -2208938883177
+    ],
+    [
+     "first_quarter",
+     -2208363612170
+    ],
+    [
+     "full",
+     -2207710353214
+    ],
+    [
+     "last_quarter",
+     -2207002028766
+    ],
+    [
+     "new",
+     -2206391843372
+    ],
+    [
+     "first_quarter",
+     -2205819423770
+    ],
+    [
+     "full",
+     -2205137387927
+    ],
+    [
+     "last_quarter",
+     -2204435750957
+    ],
+    [
+     "new",
+     -2203850085307
+    ],
+    [
+     "first_quarter",
+     -2203266346328
+    ],
+    [
+     "full",
+     -2202565694202
+    ],
+    [
+     "last_quarter",
+     -2201883808094
+    ],
+    [
+     "new",
+     -2201311777193
+    ],
+    [
+     "first_quarter",
+     -2200705526658
+    ],
+    [
+     "full",
+     -2199999478679
+    ],
+    [
+     "last_quarter",
+     -2199345996328
+    ],
+    [
+     "new",
+     -2198774206855
+    ],
+    [
+     "first_quarter",
+     -2198139676352
+    ],
+    [
+     "full",
+     -2197441406364
+    ],
+    [
+     "last_quarter",
+     -2196818943790
+    ],
+    [
+     "new",
+     -2196234617120
+    ],
+    [
+     "first_quarter",
+     -2195571685205
+    ],
+    [
+     "full",
+     -2194892486351
+    ],
+    [
+     "last_quarter",
+     -2194297357998
+    ],
+    [
+     "new",
+     -2193690762311
+    ],
+    [
+     "first_quarter",
+     -2193003995839
+    ],
+    [
+     "full",
+     -2192351888298
+    ],
+    [
+     "last_quarter",
+     -2191775316335
+    ],
+    [
+     "new",
+     -2191141034510
+    ],
+    [
+     "first_quarter",
+     -2190438870159
+    ],
+    [
+     "full",
+     -2189817006500
+    ],
+    [
+     "last_quarter",
+     -2189247227902
+    ],
+    [
+     "new",
+     -2188584449957
+    ],
+    [
+     "first_quarter",
+     -2187878660781
+    ],
+    [
+     "full",
+     -2187284032688
+    ],
+    [
+     "last_quarter",
+     -2186708576702
+    ],
+    [
+     "new",
+     -2186020984324
+    ],
+    [
+     "first_quarter",
+     -2185325372866
+    ],
+    [
+     "full",
+     -2184748916661
+    ],
+    [
+     "last_quarter",
+     -2184156554214
+    ],
+    [
+     "new",
+     -2183452369673
+    ],
+    [
+     "first_quarter",
+     -2182779749884
+    ],
+    [
+     "full",
+     -2182208423261
+    ],
+    [
+     "last_quarter",
+     -2181590561156
+    ],
+    [
+     "new",
+     -2180882575405
+    ],
+    [
+     "first_quarter",
+     -2180240699267
+    ],
+    [
+     "full",
+     -2179660915452
+    ],
+    [
+     "last_quarter",
+     -2179012673727
+    ],
+    [
+     "new",
+     -2178316726915
+    ],
+    [
+     "first_quarter",
+     -2177705532658
+    ]
+   ]
+  },
+  {
+   "year": 2100,
+   "timezone": "Asia/Kolkata",
+   "value": [
+    [
+     "last_quarter",
+     4102664596710
+    ],
+    [
+     "new",
+     4103268937036
+    ],
+    [
+     "first_quarter",
+     4103958820235
+    ],
+    [
+     "full",
+     4104614972992
+    ],
+    [
+     "last_quarter",
+     4105199752393
+    ],
+    [
+     "new",
+     4105832087039
+    ],
+    [
+     "first_quarter",
+     4106539306325
+    ],
+    [
+     "full",
+     4107163884257
+    ],
+    [
+     "last_quarter",
+     4107737464945
+    ],
+    [
+     "new",
+     4108400912394
+    ],
+    [
+     "first_quarter",
+     4109108303451
+    ],
+    [
+     "full",
+     4109706286474
+    ],
+    [
+     "last_quarter",
+     4110280525846
+    ],
+    [
+     "new",
+     4110970582610
+    ],
+    [
+     "first_quarter",
+     4111663317618
+    ],
+    [
+     "full",
+     4112243006407
+    ],
+    [
+     "last_quarter",
+     4112830873337
+    ],
+    [
+     "new",
+     4113536009983
+    ],
+    [
+     "first_quarter",
+     4114204927273
+    ],
+    [
+     "full",
+     4114776313817
+    ],
+    [
+     "last_quarter",
+     4115388879318
+    ],
+    [
+     "new",
+     4116094285573
+    ],
+    [
+     "first_quarter",
+     4116735653809
+    ],
+    [
+     "full",
+     4117309873775
+    ],
+    [
+     "last_quarter",
+     4117953111499
+    ],
+    [
+     "new",
+     4118645175825
+    ],
+    [
+     "first_quarter",
+     4119259370888
+    ],
+    [
+     "full",
+     4119847947984
+    ],
+    [
+     "last_quarter",
+     4120520907871
+    ],
+    [
+     "new",
+     4121190094767
+    ],
+    [
+     "first_quarter",
+     4121780997558
+    ],
+    [
+     "full",
+     4122394175564
+    ],
+    [
+     "last_quarter",
+     4123089384842
+    ],
+    [
+     "new",
+     4123730973052
+    ],
+    [
+     "first_quarter",
+     4124306128195
+    ],
+    [
+     "full",
+     4124950319666
+    ],
+    [
+     "last_quarter",
+     4125655994598
+    ],
+    [
+     "new",
+     4126269757699
+    ],
+    [
+     "first_quarter",
+     4126840365110
+    ],
+    [
+     "full",
+     4127515547464
+    ],
+    [
+     "last_quarter",
+     4128218336618
+    ],
+    [
+     "new",
+     4128808454067
+    ],
+    [
+     "first_quarter",
+     4129388122534
+    ],
+    [
+     "full",
+     4130086746957
+    ],
+    [
+     "last_quarter",
+     4130773979494
+    ],
+    [
+     "new",
+     4131349232282
+    ],
+    [
+     "first_quarter",
+     4131950957346
+    ],
+    [
+     "full",
+     4132659586295
+    ],
+    [
+     "last_quarter",
+     4133321150790
+    ],
+    [
+     "new",
+     4133894184604
+    ]
+   ]
+  },
+  {
+   "year": 2101,
+   "timezone": 0,
+   "refused": [
+    "INVALID_DATE",
+    "Date must be between 1900 and 2100 for astronomical accuracy, got year 2101"
+   ]
+  },
+  {
+   "year": 2025,
+   "timezone": 841,
+   "refused": [
+    "INVALID_TIMEZONE",
+    "UTC offset must be an integer between -720 and 840, got 841"
+   ]
+  }
+ ],
+ "eclipses": [
+  {
+   "fn": "solar",
+   "from": -489602853792,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": -489322053792,
+    "peak": -489318947179,
+    "end": -489316058794,
+    "visibleFromLocation": false,
+    "obscuration": 0.8009650642477362,
+    "magnitude": 0.8388030719974362,
+    "sutakStart": -489365253792,
+    "sutakEnd": -489316058794,
+    "description": "Partial solar eclipse: 47% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 574365853643,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 574646653643,
+    "peak": 574649229302,
+    "end": 574651996265,
+    "visibleFromLocation": false,
+    "obscuration": 0.31112502167457123,
+    "magnitude": 0.42316369408604776,
+    "sutakStart": 574603453643,
+    "sutakEnd": 574651996265,
+    "description": "आंशिक सूर्य ग्रहण: 17% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 903461732129,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 903742532129,
+    "peak": 903745072265,
+    "end": 903747823359,
+    "visibleFromLocation": false,
+    "obscuration": 0.21003732244378256,
+    "magnitude": 0.32645869531267946,
+    "sutakStart": 903699332129,
+    "sutakEnd": 903747823359,
+    "description": "Partial solar eclipse: 7% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 2072021106059,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 2072301906059,
+    "peak": 2072304476814,
+    "end": 2072307248833,
+    "visibleFromLocation": false,
+    "obscuration": 0.3330609117481415,
+    "magnitude": 0.44515076301627793,
+    "sutakStart": 2072258706059,
+    "sutakEnd": 2072307248833,
+    "description": "आंशिक सूर्य ग्रहण: 1% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 2250658269087,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 2250939069087,
+    "peak": 2250941622535,
+    "end": 2250943997079,
+    "visibleFromLocation": false,
+    "obscuration": 0.18799166496612787,
+    "magnitude": 0.2996700856448509,
+    "sutakStart": 2250895869087,
+    "sutakEnd": 2250943997079,
+    "description": "Partial solar eclipse: 17% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 2296573715158,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 2296854515158,
+    "peak": 2296857919757,
+    "end": 2296861652665,
+    "visibleFromLocation": false,
+    "obscuration": 0.6658138283566069,
+    "magnitude": 0.7533377395989723,
+    "sutakStart": 2296811315158,
+    "sutakEnd": 2296861652665,
+    "description": "आंशिक सूर्य ग्रहण: 5% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 2115426569687,
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 2115707369687,
+    "peak": 2115712005652,
+    "end": 2115716726929,
+    "visibleFromLocation": false,
+    "obscuration": 0.6095382573117303,
+    "magnitude": 0.7048344095306968,
+    "sutakStart": 2115664169687,
+    "sutakEnd": 2115716726929,
+    "description": "Partial solar eclipse: 26% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 2551760769587,
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 2552041569587,
+    "peak": 2552046059955,
+    "end": 2552050359413,
+    "visibleFromLocation": false,
+    "obscuration": 0.8164944498465367,
+    "magnitude": 0.8737244088693638,
+    "sutakStart": 2551998369587,
+    "sutakEnd": 2552050359413,
+    "description": "आंशिक सूर्य ग्रहण: 1% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 3539150188031,
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 3539430988031,
+    "peak": 3539434396970,
+    "end": 3539437680896,
+    "visibleFromLocation": false,
+    "obscuration": 0.282439577065544,
+    "magnitude": 0.40512448715446003,
+    "sutakStart": 3539387788031,
+    "sutakEnd": 3539437680896,
+    "description": "Partial solar eclipse: 9% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 3809585028118,
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 3809865828118,
+    "peak": 3809869095252,
+    "end": 3809872257102,
+    "visibleFromLocation": false,
+    "obscuration": 0.8492939877482407,
+    "magnitude": 0.8718635357267326,
+    "sutakStart": 3809822628118,
+    "sutakEnd": 3809872257102,
+    "description": "आंशिक सूर्य ग्रहण: 53% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 5559876575940,
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 5560157375940,
+    "peak": 5560160410241,
+    "end": 5560163346933,
+    "visibleFromLocation": false,
+    "obscuration": 0.3344396679380197,
+    "magnitude": 0.4491961867545687,
+    "sutakStart": 5560114175940,
+    "sutakEnd": 5560163346933,
+    "description": "Partial solar eclipse: 11% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 7103546860553,
+   "place": [
+    69.6492,
+    18.9553,
+    null
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 7103827660553,
+    "peak": 7103831949443,
+    "end": 7103836440949,
+    "visibleFromLocation": false,
+    "obscuration": 0.8444592400904936,
+    "magnitude": 0.9453545056913215,
+    "sutakStart": 7103784460553,
+    "sutakEnd": 7103836440949,
+    "description": "आंशिक सूर्य ग्रहण: 6% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": -594215352195,
+   "place": [
+    -33.87,
+    151.21,
+    null
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": -593934552195,
+    "peak": -593931344046,
+    "end": -593927875089,
+    "visibleFromLocation": false,
+    "obscuration": 0.7020073952929927,
+    "magnitude": 0.7691461587161983,
+    "sutakStart": -593977752195,
+    "sutakEnd": -593927875089,
+    "description": "Partial solar eclipse: 10% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": -308441516811,
+   "place": [
+    -33.87,
+    151.21,
+    null
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": -308160716811,
+    "peak": -308158053145,
+    "end": -308155562563,
+    "visibleFromLocation": false,
+    "obscuration": 0.1939267548615534,
+    "magnitude": 0.30848912730817896,
+    "sutakStart": -308203916811,
+    "sutakEnd": -308155562563,
+    "description": "आंशिक सूर्य ग्रहण: 3% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 1038708728796,
+   "place": [
+    -33.87,
+    151.21,
+    null
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1038989528796,
+    "peak": 1038992679074,
+    "end": 1038995618595,
+    "visibleFromLocation": false,
+    "obscuration": 0.7209980811703595,
+    "magnitude": 0.7776899496909625,
+    "sutakStart": 1038946328796,
+    "sutakEnd": 1038995618595,
+    "description": "Partial solar eclipse: 59% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 1758196708150,
+   "place": [
+    -33.87,
+    151.21,
+    null
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1758477508150,
+    "peak": 1758480747670,
+    "end": 1758484250336,
+    "visibleFromLocation": false,
+    "obscuration": 0.5453085898387166,
+    "magnitude": 0.6437936729929615,
+    "sutakStart": 1758434308150,
+    "sutakEnd": 1758484250336,
+    "description": "आंशिक सूर्य ग्रहण: 2% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 2625787758586,
+   "place": [
+    -33.87,
+    151.21,
+    null
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 2626068558586,
+    "peak": 2626071340911,
+    "end": 2626073925055,
+    "visibleFromLocation": false,
+    "obscuration": 0.20842160002724575,
+    "magnitude": 0.3234105046074665,
+    "sutakStart": 2626025358586,
+    "sutakEnd": 2626073925055,
+    "description": "Partial solar eclipse: 19% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 2939595379008,
+   "place": [
+    -33.87,
+    151.21,
+    null
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 2939876179008,
+    "peak": 2939877312263,
+    "end": 2939878402753,
+    "visibleFromLocation": false,
+    "obscuration": 0.009376362756684154,
+    "magnitude": 0.04012688270984447,
+    "sutakStart": 2939832979008,
+    "sutakEnd": 2939878402753,
+    "description": "आंशिक सूर्य ग्रहण: 1% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": -323726776541,
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": -323445976541,
+    "peak": -323442661442,
+    "end": -323439071585,
+    "visibleFromLocation": false,
+    "obscuration": 0.9400345535267154,
+    "magnitude": 0.9490954235003916,
+    "sutakStart": -323489176541,
+    "sutakEnd": -323439071585,
+    "description": "Partial solar eclipse: 88% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 934080157309,
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 934360957309,
+    "peak": 934363996085,
+    "end": 934367241402,
+    "visibleFromLocation": false,
+    "obscuration": 0.9434970981413063,
+    "magnitude": 0.9524071542115048,
+    "sutakStart": 934317757309,
+    "sutakEnd": 934367241402,
+    "description": "आंशिक सूर्य ग्रहण: 32% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 1008083601968,
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1008364401968,
+    "peak": 1008367762950,
+    "end": 1008370823131,
+    "visibleFromLocation": false,
+    "obscuration": 0.2460371750088068,
+    "magnitude": 0.36482999477811584,
+    "sutakStart": 1008321201968,
+    "sutakEnd": 1008370823131,
+    "description": "Partial solar eclipse: 6% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 1383192952456,
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1383473752456,
+    "peak": 1383477065000,
+    "end": 1383480665415,
+    "visibleFromLocation": false,
+    "obscuration": 0.6535708337437496,
+    "magnitude": 0.7245678384968854,
+    "sutakStart": 1383430552456,
+    "sutakEnd": 1383480665415,
+    "description": "आंशिक सूर्य ग्रहण: 48% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 1413820165444,
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1414100965444,
+    "peak": 1414104427474,
+    "end": 1414107602660,
+    "visibleFromLocation": false,
+    "obscuration": 0.3597376080955466,
+    "magnitude": 0.47682549545305625,
+    "sutakStart": 1414057765444,
+    "sutakEnd": 1414107602660,
+    "description": "Partial solar eclipse: 7% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 1742959427011,
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1743240227011,
+    "peak": 1743243174232,
+    "end": 1743246294317,
+    "visibleFromLocation": false,
+    "obscuration": 0.7750135279635966,
+    "magnitude": 0.8152322479452961,
+    "sutakStart": 1743197027011,
+    "sutakEnd": 1743246294317,
+    "description": "आंशिक सूर्य ग्रहण: 24% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 5400371191,
+   "place": [
+    64.15,
+    -21.94,
+    null
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 5681171191,
+    "peak": 5684556799,
+    "end": 5687810316,
+    "visibleFromLocation": false,
+    "obscuration": 0.6997098013391315,
+    "magnitude": 0.757386731035959,
+    "sutakStart": 5637971191,
+    "sutakEnd": 5687810316,
+    "description": "Partial solar eclipse: 70% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 125313154691,
+   "place": [
+    64.15,
+    -21.94,
+    null
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 125593954691,
+    "peak": 125596317493,
+    "end": 125598601738,
+    "visibleFromLocation": false,
+    "obscuration": 0.04114085214562411,
+    "magnitude": 0.10859383885885485,
+    "sutakStart": 125550754691,
+    "sutakEnd": 125598601738,
+    "description": "आंशिक सूर्य ग्रहण: 2% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 528465496335,
+   "place": [
+    64.15,
+    -21.94,
+    null
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 528746296335,
+    "peak": 528750005152,
+    "end": 528753544463,
+    "visibleFromLocation": false,
+    "obscuration": 0.9932125366022881,
+    "magnitude": 0.9949477808569422,
+    "sutakStart": 528703096335,
+    "sutakEnd": 528753544463,
+    "description": "Partial solar eclipse: 75% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 888236433582,
+   "place": [
+    64.15,
+    -21.94,
+    null
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 888517233582,
+    "peak": 888518344430,
+    "end": 888519433972,
+    "visibleFromLocation": false,
+    "obscuration": 0.01417459785377356,
+    "magnitude": 0.05188951915416695,
+    "sutakStart": 888474033582,
+    "sutakEnd": 888519433972,
+    "description": "आंशिक सूर्य ग्रहण: 1% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 2760973747742,
+   "place": [
+    64.15,
+    -21.94,
+    null
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 2761254547742,
+    "peak": 2761257605280,
+    "end": 2761260615901,
+    "visibleFromLocation": false,
+    "obscuration": 0.45819587307755766,
+    "magnitude": 0.5681856426981676,
+    "sutakStart": 2761211347742,
+    "sutakEnd": 2761260615901,
+    "description": "Partial solar eclipse: 41% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 3000768220374,
+   "place": [
+    64.15,
+    -21.94,
+    null
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 3001049020374,
+    "peak": 3001053228789,
+    "end": 3001057665496,
+    "visibleFromLocation": false,
+    "obscuration": 0.8674756038834942,
+    "magnitude": 0.9117689899179495,
+    "sutakStart": 3001005820374,
+    "sutakEnd": 3001057665496,
+    "description": "आंशिक सूर्य ग्रहण: 85% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": -55842622304,
+   "place": [
+    -53.16,
+    -70.91,
+    34
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": -55561822304,
+    "peak": -55557835696,
+    "end": -55554120146,
+    "visibleFromLocation": false,
+    "obscuration": 0.8096134409019761,
+    "magnitude": 0.8702896827270107,
+    "sutakStart": -55605022304,
+    "sutakEnd": -55554120146,
+    "description": "Partial solar eclipse: 23% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 1278596586224,
+   "place": [
+    -53.16,
+    -70.91,
+    34
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1278877386224,
+    "peak": 1278881265496,
+    "end": 1278884880384,
+    "visibleFromLocation": false,
+    "obscuration": 0.975428269267894,
+    "magnitude": 0.9734393283759978,
+    "sutakStart": 1278834186224,
+    "sutakEnd": 1278884880384,
+    "description": "आंशिक सूर्य ग्रहण: 93% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 1967433179374,
+   "place": [
+    -53.16,
+    -70.91,
+    34
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1967713979374,
+    "peak": 1967717522203,
+    "end": 1967721341617,
+    "visibleFromLocation": false,
+    "obscuration": 0.5029304851614186,
+    "magnitude": 0.5996755474646278,
+    "sutakStart": 1967670779374,
+    "sutakEnd": 1967721341617,
+    "description": "Partial solar eclipse: 50% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 2056814178715,
+   "place": [
+    -53.16,
+    -70.91,
+    34
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 2057094978715,
+    "peak": 2057096397803,
+    "end": 2057097775536,
+    "visibleFromLocation": false,
+    "obscuration": 0.02854141203329914,
+    "magnitude": 0.08371858155313641,
+    "sutakStart": 2057051778715,
+    "sutakEnd": 2057097775536,
+    "description": "आंशिक सूर्य ग्रहण: 1% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 2536410309456,
+   "place": [
+    -53.16,
+    -70.91,
+    34
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 2536691109456,
+    "peak": 2536695242373,
+    "end": 2536699045069,
+    "visibleFromLocation": false,
+    "obscuration": 0.9890464876496451,
+    "magnitude": 0.9946769204136291,
+    "sutakStart": 2536647909456,
+    "sutakEnd": 2536699045069,
+    "description": "Partial solar eclipse: 20% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 3028841879154,
+   "place": [
+    -53.16,
+    -70.91,
+    34
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 3029122679154,
+    "peak": 3029125189803,
+    "end": 3029127775456,
+    "visibleFromLocation": false,
+    "obscuration": 0.47570796735220156,
+    "magnitude": 0.572452662229831,
+    "sutakStart": 3029079479154,
+    "sutakEnd": 3029127775456,
+    "description": "आंशिक सूर्य ग्रहण: 2% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": -474254162585,
+   "place": [
+    0,
+    0,
+    null
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": -473973362585,
+    "peak": -473970463032,
+    "end": -473967240177,
+    "visibleFromLocation": false,
+    "obscuration": 0.267964927421697,
+    "magnitude": 0.3903431827026473,
+    "sutakStart": -474016562585,
+    "sutakEnd": -473967240177,
+    "description": "Partial solar eclipse: 17% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": -443668869114,
+   "place": [
+    0,
+    0,
+    null
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": -443388069114,
+    "peak": -443385931711,
+    "end": -443383628359,
+    "visibleFromLocation": false,
+    "obscuration": 0.08701004594163911,
+    "magnitude": 0.18041779380672976,
+    "sutakStart": -443431269114,
+    "sutakEnd": -443383628359,
+    "description": "आंशिक सूर्य ग्रहण: 0% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 1038696960156,
+   "place": [
+    0,
+    0,
+    null
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1038977760156,
+    "peak": 1038980847755,
+    "end": 1038984229078,
+    "visibleFromLocation": false,
+    "obscuration": 0.8497354955286265,
+    "magnitude": 0.8796559404635043,
+    "sutakStart": 1038934560156,
+    "sutakEnd": 1038984229078,
+    "description": "Partial solar eclipse: 85% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 1263248489178,
+   "place": [
+    0,
+    0,
+    null
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1263529289178,
+    "peak": 1263532641386,
+    "end": 1263536409400,
+    "visibleFromLocation": false,
+    "obscuration": 0.491338388384323,
+    "magnitude": 0.6032838646433928,
+    "sutakStart": 1263486089178,
+    "sutakEnd": 1263536409400,
+    "description": "आंशिक सूर्य ग्रहण: 7% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 1607686229185,
+   "place": [
+    0,
+    0,
+    null
+   ],
+   "within": 5,
+   "lang": "en",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1607967029185,
+    "peak": 1607969171139,
+    "end": 1607971165619,
+    "visibleFromLocation": false,
+    "obscuration": 0.10983023777964003,
+    "magnitude": 0.2071463190584568,
+    "sutakStart": 1607923829185,
+    "sutakEnd": 1607971165619,
+    "description": "Partial solar eclipse: 10% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 1921530173280,
+   "place": [
+    0,
+    0,
+    null
+   ],
+   "within": 5,
+   "lang": "hi",
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1921810973280,
+    "peak": 1921813593900,
+    "end": 1921816414957,
+    "visibleFromLocation": false,
+    "obscuration": 0.4799664199150623,
+    "magnitude": 0.5753741417012926,
+    "sutakStart": 1921767773280,
+    "sutakEnd": 1921816414957,
+    "description": "आंशिक सूर्य ग्रहण: 7% ग्रस्त, इस स्थान से दृश्य।"
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "lunar",
+   "from": 1741751820000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 0,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 1741751820000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 0.5,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 1741751820000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 2,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 1741751820000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 2.1,
+   "lang": "en",
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   },
+   "anyPhase": false
+  },
+  {
+   "fn": "lunar",
+   "from": 1741751820000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 400,
+   "lang": "en",
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   },
+   "anyPhase": false
+  },
+  {
+   "fn": "lunar",
+   "from": 1741924620000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 0,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 1741924620000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 0.5,
+   "lang": "en",
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   },
+   "anyPhase": false
+  },
+  {
+   "fn": "lunar",
+   "from": 1741924620000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 2,
+   "lang": "en",
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   },
+   "anyPhase": false
+  },
+  {
+   "fn": "lunar",
+   "from": 1741924620000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 2.1,
+   "lang": "en",
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   },
+   "anyPhase": false
+  },
+  {
+   "fn": "lunar",
+   "from": 1741924620000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 400,
+   "lang": "en",
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   },
+   "anyPhase": false
+  },
+  {
+   "fn": "lunar",
+   "from": 1741935420000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 0,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 1741935420000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 0.5,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 1741935420000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 2,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 1741935420000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 2.1,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 1741935420000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 400,
+   "lang": "en",
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1757258904700,
+    "peak": 1757268708389,
+    "end": 1757278507573,
+    "visibleFromLocation": true,
+    "obscuration": 1,
+    "magnitude": 1.3621799606665859,
+    "sutakStart": 1757230025498,
+    "sutakEnd": 1757274993726,
+    "description": "Total lunar eclipse: 100% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "lunar",
+   "from": 1741949820000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 0,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 1741949820000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 0.5,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 1741949820000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 2,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 1741949820000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 2.1,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 1741949820000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 400,
+   "lang": "en",
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1757258904700,
+    "peak": 1757268708389,
+    "end": 1757278507573,
+    "visibleFromLocation": true,
+    "obscuration": 1,
+    "magnitude": 1.3621799606665859,
+    "sutakStart": 1757230025498,
+    "sutakEnd": 1757274993726,
+    "description": "Total lunar eclipse: 100% obscuration, visible from location."
+   },
+   "anyPhase": true
+  },
+  {
+   "fn": "solar",
+   "from": 8640000000000000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 8640000000000000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "solar",
+   "from": 8639999999999999,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 8639999999999999,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "solar",
+   "from": 8639999913600000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 8639999913600000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "solar",
+   "from": 8639999740800000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 8639999740800000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "solar",
+   "from": 8639998272000000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 8639998272000000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "solar",
+   "from": 8639995680000000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 8639995680000000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "solar",
+   "from": 8639991360000000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 8639991360000000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "solar",
+   "from": -8640000000000000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": -8640000000000000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "solar",
+   "from": -8639999999999999,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": -8639999999999999,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "solar",
+   "from": -8639999913600000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": -8639999913600000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "solar",
+   "from": -8639999740800000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": -8639999740800000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "solar",
+   "from": -8639998272000000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": -8639998272000000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "solar",
+   "from": -8639995680000000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": -8639995680000000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "solar",
+   "from": -8639991360000000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": -8639991360000000,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 60,
+   "lang": "en",
+   "value": null,
+   "anyPhase": null
+  },
+  {
+   "fn": "solar",
+   "from": 8640000000000001,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 5,
+   "lang": "en",
+   "refused": [
+    "INVALID_DATE",
+    "Invalid Date: Invalid Date"
+   ],
+   "anyPhase": null
+  },
+  {
+   "fn": "lunar",
+   "from": 8640000000000001,
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "within": 5,
+   "lang": "en",
+   "refused": [
+    "INVALID_DATE",
+    "Invalid Date: Invalid Date"
+   ],
+   "anyPhase": null
+  }
+ ],
+ "days": [
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712430720000,
+   "next": 1712517120000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712473920000,
+   "next": 1712560320000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712517120000,
+   "next": 1712603520000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712538720000,
+   "next": 1712625120000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712560320000,
+   "next": 1712646720000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712603520000,
+   "next": 1712689920000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741806720000,
+   "next": 1741893120000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741849920000,
+   "next": 1741936320000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741893120000,
+   "next": 1741979520000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741914720000,
+   "next": 1742001120000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741936320000,
+   "next": 1742022720000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741979520000,
+   "next": 1742065920000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743102720000,
+   "next": 1743189120000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743145920000,
+   "next": 1743232320000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743189120000,
+   "next": 1743275520000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743210720000,
+   "next": 1743297120000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743232320000,
+   "next": 1743318720000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743275520000,
+   "next": 1743361920000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757099520000,
+   "next": 1757185920000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757142720000,
+   "next": 1757229120000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757185920000,
+   "next": 1757272320000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1757258904700,
+    "peak": 1757268708389,
+    "end": 1757278507573,
+    "visibleFromLocation": true,
+    "obscuration": 1,
+    "magnitude": 1.3621799606665859,
+    "sutakStart": 1757230025498,
+    "sutakEnd": 1757274993726,
+    "description": "Total lunar eclipse: 100% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757207520000,
+   "next": 1757293920000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1757258904700,
+    "peak": 1757268708389,
+    "end": 1757278507573,
+    "visibleFromLocation": true,
+    "obscuration": 1,
+    "magnitude": 1.3621799606665859,
+    "sutakStart": 1757230025498,
+    "sutakEnd": 1757274993726,
+    "description": "Total lunar eclipse: 100% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757229120000,
+   "next": 1757315520000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1757258904700,
+    "peak": 1757268708389,
+    "end": 1757278507573,
+    "visibleFromLocation": true,
+    "obscuration": 1,
+    "magnitude": 1.3621799606665859,
+    "sutakStart": 1757230025498,
+    "sutakEnd": 1757274993726,
+    "description": "Total lunar eclipse: 100% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757272320000,
+   "next": 1757358720000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 8639999913600000,
+   "next": 8640000000000000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": -8640000000000000,
+   "next": -8639999913600000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 8640000000000000,
+   "next": 8640000086400000,
+   "refused": [
+    "INVALID_DATE",
+    "Invalid Date: Invalid Date"
+   ]
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712430720000,
+   "next": 1712517120000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712473920000,
+   "next": 1712560320000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712517120000,
+   "next": 1712603520000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712538720000,
+   "next": 1712625120000,
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1712599836154,
+    "peak": 1712604334876,
+    "end": 1712608582929,
+    "visibleFromLocation": true,
+    "obscuration": 0.8999373550506488,
+    "magnitude": 0.9111542810789228,
+    "sutakStart": 1712556636154,
+    "sutakEnd": 1712608582929,
+    "description": "Partial solar eclipse: 90% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712560320000,
+   "next": 1712646720000,
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1712599836154,
+    "peak": 1712604334876,
+    "end": 1712608582929,
+    "visibleFromLocation": true,
+    "obscuration": 0.8999373550506488,
+    "magnitude": 0.9111542810789228,
+    "sutakStart": 1712556636154,
+    "sutakEnd": 1712608582929,
+    "description": "Partial solar eclipse: 90% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712603520000,
+   "next": 1712689920000,
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1712599836154,
+    "peak": 1712604334876,
+    "end": 1712608582929,
+    "visibleFromLocation": true,
+    "obscuration": 0.8999373550506488,
+    "magnitude": 0.9111542810789228,
+    "sutakStart": 1712556636154,
+    "sutakEnd": 1712608582929,
+    "description": "Partial solar eclipse: 90% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741806720000,
+   "next": 1741893120000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741849920000,
+   "next": 1741936320000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": true,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741893120000,
+   "next": 1741979520000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": true,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741914720000,
+   "next": 1742001120000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": true,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741936320000,
+   "next": 1742022720000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741979520000,
+   "next": 1742065920000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743102720000,
+   "next": 1743189120000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743145920000,
+   "next": 1743232320000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743189120000,
+   "next": 1743275520000,
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1743240227011,
+    "peak": 1743243174232,
+    "end": 1743246294317,
+    "visibleFromLocation": false,
+    "obscuration": 0.7750135279635966,
+    "magnitude": 0.8152322479452961,
+    "sutakStart": 1743197027011,
+    "sutakEnd": 1743246294317,
+    "description": "Partial solar eclipse: 24% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743210720000,
+   "next": 1743297120000,
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1743240227011,
+    "peak": 1743243174232,
+    "end": 1743246294317,
+    "visibleFromLocation": false,
+    "obscuration": 0.7750135279635966,
+    "magnitude": 0.8152322479452961,
+    "sutakStart": 1743197027011,
+    "sutakEnd": 1743246294317,
+    "description": "Partial solar eclipse: 24% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743232320000,
+   "next": 1743318720000,
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1743240227011,
+    "peak": 1743243174232,
+    "end": 1743246294317,
+    "visibleFromLocation": false,
+    "obscuration": 0.7750135279635966,
+    "magnitude": 0.8152322479452961,
+    "sutakStart": 1743197027011,
+    "sutakEnd": 1743246294317,
+    "description": "Partial solar eclipse: 24% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743275520000,
+   "next": 1743361920000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757099520000,
+   "next": 1757185920000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757142720000,
+   "next": 1757229120000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757185920000,
+   "next": 1757272320000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1757258904700,
+    "peak": 1757268708389,
+    "end": 1757278507573,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.3621799606665859,
+    "sutakStart": 1757230025498,
+    "sutakEnd": 1757274993726,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757207520000,
+   "next": 1757293920000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1757258904700,
+    "peak": 1757268708389,
+    "end": 1757278507573,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.3621799606665859,
+    "sutakStart": 1757230025498,
+    "sutakEnd": 1757274993726,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757229120000,
+   "next": 1757315520000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1757258904700,
+    "peak": 1757268708389,
+    "end": 1757278507573,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.3621799606665859,
+    "sutakStart": 1757230025498,
+    "sutakEnd": 1757274993726,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   }
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757272320000,
+   "next": 1757358720000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 8639999913600000,
+   "next": 8640000000000000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": -8640000000000000,
+   "next": -8639999913600000,
+   "value": null
+  },
+  {
+   "longitudes": "direct",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 8640000000000000,
+   "next": 8640000086400000,
+   "refused": [
+    "INVALID_DATE",
+    "Invalid Date: Invalid Date"
+   ]
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712430720000,
+   "next": 1712517120000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712473920000,
+   "next": 1712560320000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712517120000,
+   "next": 1712603520000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712538720000,
+   "next": 1712625120000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712560320000,
+   "next": 1712646720000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712603520000,
+   "next": 1712689920000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741806720000,
+   "next": 1741893120000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741849920000,
+   "next": 1741936320000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741893120000,
+   "next": 1741979520000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741914720000,
+   "next": 1742001120000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741936320000,
+   "next": 1742022720000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741979520000,
+   "next": 1742065920000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743102720000,
+   "next": 1743189120000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743145920000,
+   "next": 1743232320000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743189120000,
+   "next": 1743275520000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743210720000,
+   "next": 1743297120000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743232320000,
+   "next": 1743318720000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743275520000,
+   "next": 1743361920000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757099520000,
+   "next": 1757185920000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757142720000,
+   "next": 1757229120000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757185920000,
+   "next": 1757272320000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1757258904700,
+    "peak": 1757268708389,
+    "end": 1757278507573,
+    "visibleFromLocation": true,
+    "obscuration": 1,
+    "magnitude": 1.3621799606665859,
+    "sutakStart": 1757230025498,
+    "sutakEnd": 1757274993726,
+    "description": "Total lunar eclipse: 100% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757207520000,
+   "next": 1757293920000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1757258904700,
+    "peak": 1757268708389,
+    "end": 1757278507573,
+    "visibleFromLocation": true,
+    "obscuration": 1,
+    "magnitude": 1.3621799606665859,
+    "sutakStart": 1757230025498,
+    "sutakEnd": 1757274993726,
+    "description": "Total lunar eclipse: 100% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757229120000,
+   "next": 1757315520000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1757258904700,
+    "peak": 1757268708389,
+    "end": 1757278507573,
+    "visibleFromLocation": true,
+    "obscuration": 1,
+    "magnitude": 1.3621799606665859,
+    "sutakStart": 1757230025498,
+    "sutakEnd": 1757274993726,
+    "description": "Total lunar eclipse: 100% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757272320000,
+   "next": 1757358720000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712430720000,
+   "next": 1712517120000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712473920000,
+   "next": 1712560320000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712517120000,
+   "next": 1712603520000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712538720000,
+   "next": 1712625120000,
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1712599836154,
+    "peak": 1712604334876,
+    "end": 1712608582929,
+    "visibleFromLocation": true,
+    "obscuration": 0.8999373550506488,
+    "magnitude": 0.9111542810789228,
+    "sutakStart": 1712556636154,
+    "sutakEnd": 1712608582929,
+    "description": "Partial solar eclipse: 90% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712560320000,
+   "next": 1712646720000,
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1712599836154,
+    "peak": 1712604334876,
+    "end": 1712608582929,
+    "visibleFromLocation": true,
+    "obscuration": 0.8999373550506488,
+    "magnitude": 0.9111542810789228,
+    "sutakStart": 1712556636154,
+    "sutakEnd": 1712608582929,
+    "description": "Partial solar eclipse: 90% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712603520000,
+   "next": 1712689920000,
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1712599836154,
+    "peak": 1712604334876,
+    "end": 1712608582929,
+    "visibleFromLocation": true,
+    "obscuration": 0.8999373550506488,
+    "magnitude": 0.9111542810789228,
+    "sutakStart": 1712556636154,
+    "sutakEnd": 1712608582929,
+    "description": "Partial solar eclipse: 90% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741806720000,
+   "next": 1741893120000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741849920000,
+   "next": 1741936320000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": true,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741893120000,
+   "next": 1741979520000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": true,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741914720000,
+   "next": 1742001120000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1741924648018,
+    "peak": 1741935526409,
+    "end": 1741946408174,
+    "visibleFromLocation": true,
+    "obscuration": 1,
+    "magnitude": 1.1787389234818788,
+    "sutakStart": 1741896575698,
+    "sutakEnd": 1741942075034,
+    "description": "Total lunar eclipse: 100% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741936320000,
+   "next": 1742022720000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741979520000,
+   "next": 1742065920000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743102720000,
+   "next": 1743189120000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743145920000,
+   "next": 1743232320000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743189120000,
+   "next": 1743275520000,
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1743240227011,
+    "peak": 1743243174232,
+    "end": 1743246294317,
+    "visibleFromLocation": false,
+    "obscuration": 0.7750135279635966,
+    "magnitude": 0.8152322479452961,
+    "sutakStart": 1743197027011,
+    "sutakEnd": 1743246294317,
+    "description": "Partial solar eclipse: 24% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743210720000,
+   "next": 1743297120000,
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1743240227011,
+    "peak": 1743243174232,
+    "end": 1743246294317,
+    "visibleFromLocation": false,
+    "obscuration": 0.7750135279635966,
+    "magnitude": 0.8152322479452961,
+    "sutakStart": 1743197027011,
+    "sutakEnd": 1743246294317,
+    "description": "Partial solar eclipse: 24% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743232320000,
+   "next": 1743318720000,
+   "value": {
+    "kind": "solar",
+    "subtype": "partial",
+    "start": 1743240227011,
+    "peak": 1743243174232,
+    "end": 1743246294317,
+    "visibleFromLocation": false,
+    "obscuration": 0.7750135279635966,
+    "magnitude": 0.8152322479452961,
+    "sutakStart": 1743197027011,
+    "sutakEnd": 1743246294317,
+    "description": "Partial solar eclipse: 24% obscuration, visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743275520000,
+   "next": 1743361920000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757099520000,
+   "next": 1757185920000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757142720000,
+   "next": 1757229120000,
+   "value": null
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757185920000,
+   "next": 1757272320000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1757258904700,
+    "peak": 1757268708389,
+    "end": 1757278507573,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.3621799606665859,
+    "sutakStart": 1757230025498,
+    "sutakEnd": 1757274993726,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757207520000,
+   "next": 1757293920000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1757258904700,
+    "peak": 1757268708389,
+    "end": 1757278507573,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.3621799606665859,
+    "sutakStart": 1757230025498,
+    "sutakEnd": 1757274993726,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757229120000,
+   "next": 1757315520000,
+   "value": {
+    "kind": "lunar",
+    "subtype": "total",
+    "start": 1757258904700,
+    "peak": 1757268708389,
+    "end": 1757278507573,
+    "visibleFromLocation": false,
+    "obscuration": 1,
+    "magnitude": 1.3621799606665859,
+    "sutakStart": 1757230025498,
+    "sutakEnd": 1757274993726,
+    "description": "Total lunar eclipse: 100% obscuration, not visible from location."
+   }
+  },
+  {
+   "longitudes": "interpolated",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757272320000,
+   "next": 1757358720000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712430720000,
+   "next": 1712517120000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712473920000,
+   "next": 1712560320000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712517120000,
+   "next": 1712603520000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712538720000,
+   "next": 1712625120000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712560320000,
+   "next": 1712646720000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712603520000,
+   "next": 1712689920000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741806720000,
+   "next": 1741893120000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741849920000,
+   "next": 1741936320000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741893120000,
+   "next": 1741979520000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741914720000,
+   "next": 1742001120000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741936320000,
+   "next": 1742022720000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741979520000,
+   "next": 1742065920000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743102720000,
+   "next": 1743189120000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743145920000,
+   "next": 1743232320000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743189120000,
+   "next": 1743275520000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743210720000,
+   "next": 1743297120000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743232320000,
+   "next": 1743318720000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743275520000,
+   "next": 1743361920000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757099520000,
+   "next": 1757185920000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757142720000,
+   "next": 1757229120000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757185920000,
+   "next": 1757272320000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757207520000,
+   "next": 1757293920000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757229120000,
+   "next": 1757315520000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757272320000,
+   "next": 1757358720000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712430720000,
+   "next": 1712517120000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712473920000,
+   "next": 1712560320000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712517120000,
+   "next": 1712603520000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712538720000,
+   "next": 1712625120000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712560320000,
+   "next": 1712646720000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712603520000,
+   "next": 1712689920000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741806720000,
+   "next": 1741893120000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741849920000,
+   "next": 1741936320000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741893120000,
+   "next": 1741979520000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741914720000,
+   "next": 1742001120000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741936320000,
+   "next": 1742022720000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741979520000,
+   "next": 1742065920000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743102720000,
+   "next": 1743189120000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743145920000,
+   "next": 1743232320000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743189120000,
+   "next": 1743275520000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743210720000,
+   "next": 1743297120000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743232320000,
+   "next": 1743318720000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743275520000,
+   "next": 1743361920000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757099520000,
+   "next": 1757185920000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757142720000,
+   "next": 1757229120000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757185920000,
+   "next": 1757272320000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757207520000,
+   "next": 1757293920000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757229120000,
+   "next": 1757315520000,
+   "value": null
+  },
+  {
+   "longitudes": "never",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757272320000,
+   "next": 1757358720000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712430720000,
+   "next": 1712517120000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712473920000,
+   "next": 1712560320000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712517120000,
+   "next": 1712603520000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712538720000,
+   "next": 1712625120000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712560320000,
+   "next": 1712646720000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1712603520000,
+   "next": 1712689920000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741806720000,
+   "next": 1741893120000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741849920000,
+   "next": 1741936320000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741893120000,
+   "next": 1741979520000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741914720000,
+   "next": 1742001120000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741936320000,
+   "next": 1742022720000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1741979520000,
+   "next": 1742065920000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743102720000,
+   "next": 1743189120000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743145920000,
+   "next": 1743232320000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743189120000,
+   "next": 1743275520000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743210720000,
+   "next": 1743297120000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743232320000,
+   "next": 1743318720000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1743275520000,
+   "next": 1743361920000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757099520000,
+   "next": 1757185920000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757142720000,
+   "next": 1757229120000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757185920000,
+   "next": 1757272320000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757207520000,
+   "next": 1757293920000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757229120000,
+   "next": 1757315520000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    18.52,
+    73.86,
+    560
+   ],
+   "sunrise": 1757272320000,
+   "next": 1757358720000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712430720000,
+   "next": 1712517120000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712473920000,
+   "next": 1712560320000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712517120000,
+   "next": 1712603520000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712538720000,
+   "next": 1712625120000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712560320000,
+   "next": 1712646720000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1712603520000,
+   "next": 1712689920000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741806720000,
+   "next": 1741893120000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741849920000,
+   "next": 1741936320000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741893120000,
+   "next": 1741979520000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741914720000,
+   "next": 1742001120000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741936320000,
+   "next": 1742022720000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1741979520000,
+   "next": 1742065920000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743102720000,
+   "next": 1743189120000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743145920000,
+   "next": 1743232320000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743189120000,
+   "next": 1743275520000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743210720000,
+   "next": 1743297120000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743232320000,
+   "next": 1743318720000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1743275520000,
+   "next": 1743361920000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757099520000,
+   "next": 1757185920000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757142720000,
+   "next": 1757229120000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757185920000,
+   "next": 1757272320000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757207520000,
+   "next": 1757293920000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757229120000,
+   "next": 1757315520000,
+   "value": null
+  },
+  {
+   "longitudes": "opposite",
+   "place": [
+    40.71,
+    -74.01,
+    null
+   ],
+   "sunrise": 1757272320000,
+   "next": 1757358720000,
+   "value": null
+  }
+ ]
+}
