@@ -12,20 +12,23 @@ its Go counterpart and nothing would have said so.** That is not hypothetical:
 the `MasaSystem` / `GetBounds` drift was found by hand, because no gate could see
 it.
 
-Five pieces, in the order they should run and roughly in order of what they
+Eight pieces, in the order they should run and roughly in order of what they
 cost:
 
 | | what it answers | where | runs |
 |---|---|---|---|
 | **hygiene** | did a rule that regresses silently regress? em/en dashes, absolute developer paths, links to documents that do not ship, the vendor name. First step of the `typescript` job, since it needs no toolchain and takes a second | `hygiene.sh` | every PR |
 | **tree correspondence** | did a `source/ts/src/` file arrive without a Go counterpart, or a Go file without a justification? | `tree.sh` → `internal/cmd/treecheck` → `internal/treecheck` | every PR, as `TestTreeCorrespondence` inside `go test` |
-| **parity** | do the two implementations still agree, leaf for leaf, inside the parity bands? | `parity.sh` → `parity/gate.mjs` + `parity/tables-gate.mjs` over `parity/bands.json` | every PR, stage `full` |
+| **parity** | does each port still agree with the TypeScript, leaf for leaf, inside the parity bands? | `parity.sh` → `parity/run.mjs` → `parity/gate.mjs` + `parity/tables-gate.mjs` over `parity/bands.json` | every PR, stage `full` |
+| **public API** | does every public function pass its arguments and options on? | `parity.sh api` → `parity/api-gate.mjs` over `testdata/goldens/api/` | every PR, and as `TestPublicAPIGolden` inside `go test` |
+| **data tables** | are the Rust and Java data tables still what the generator writes, and do they read back as the TypeScript's values? | `tables.sh` → `generate/tables/tables.sh`, then `rustc` and `javac` | every PR, in the `parity` job |
 | **goldens** | did `source/ts/src/` behaviour move without the pinned answers moving with it? | `goldens.sh` → `parity/goldens.sh` | **release only**, §2.2 |
 | **generators** | does each language's generated coefficient series still match the generator that writes it? | `GEN_FULL=1 go test ./internal/gen/` and `generate/notes/ephemeris-generate.sh` | **release only** |
+| **festival years** | does each once-a-year festival fall exactly once a year from 1900 to 2100, in six cities? The ordinary suites run the same test on 14 sampled years | `FESTIVALS_FULL=1 go test ./internal/calendar/ -run TestOnceAYearFestivalsFallOnce` | **release only** |
 
-The last two run in `ci/prerelease.sh` on `darwin/arm64` and **not** on any runner. Both compare
-bytes that V8's own `Math` produced on the pinning host, so a runner can only ever disagree with
-them; §2.2 has the measurement.
+**Goldens** and **generators** run in `ci/prerelease.sh` on `darwin/arm64` and **not** on any runner. The
+generators still compute with V8's own `Math`, so a runner can disagree with them in the last digit.
+The goldens no longer do, but that has not been measured off the pinning host; see §2.2.
 
 **Know what that costs, because generators is the one gate with no substitute on the PR path.**
 Both languages ship a truncated copy of the same published coefficient tables, and each copy is
@@ -50,7 +53,7 @@ One file, `.github/workflows/ci.yml`, with three gate jobs and nothing else:
 |---|---|---|
 | `typescript` | hygiene, then the npm package: typecheck, lint, the suite, the Hermes syntax check, and that `dist/` packs | 7 min |
 | `go` | the Go module: gofmt, vet, the full suite, and `-race` on the three packages that start goroutines | 6 min |
-| `parity` | the two implementations agreeing, leaf for leaf, inside the bands | 5 min |
+| `parity` | the two implementations agreeing, leaf for leaf, inside the bands, and the Rust and Java data tables | 5 min |
 
 They run concurrently, so a pull request settles in about seven minutes.
 
@@ -99,15 +102,12 @@ The highest-value piece here, and the cheapest: **50 ms**.
 
 `source/ts/src/a/b/cName.ts` must have `source/go/internal/a/b/cname.go` (`source/ts/src/types/*.ts`
 maps to the public `source/go/types/*.go` instead), and vice versa. The
-exceptions in both directions are the two markdown tables in `docs/porting.md` §3,
-which `internal/treecheck` **parses** rather than duplicating. §3's list was
-missing six of its twenty-three entries until 2026-08-24, which is exactly the
-drift this catches, and a second copy inside the checker would be a second thing
-to forget. Four conditions fail the build:
+mapping and the exceptions in both directions are data, in
+`parity/languages/go.json`, with a reason for each. Four conditions fail the build:
 
-- a `source/ts/src/` file with no Go counterpart and no row;
-- a Go file mirroring nothing, with no row;
-- a row matching no file on disk (a justification outliving its file);
+- a `source/ts/src/` file with no Go counterpart and no entry;
+- a Go file mirroring nothing, with no entry;
+- an entry matching no file on disk (a justification outliving its file);
 - two `source/ts/src/` files whose names differ only in case, which the lowercasing rule
   would send to one Go path.
 
@@ -118,27 +118,43 @@ the four conditions to a failure on synthetic trees, and
 only ever run on a passing tree has never been observed to do anything.
 
 Exit codes: **0** clean, **1** drift, **2** the checker could not run. CI must
-not collapse 2 into 0; a `docs/porting.md` the parser cannot read would otherwise
-disable the gate in silence.
+not collapse 2 into 0; a mapping file the parser cannot read would otherwise disable
+the gate in silence.
+
+### Data tables: `bash ci/tables.sh`
+
+Rust and Java take their data from the TypeScript: the three coefficient series, the two
+languages, the matching, porutham, ashtakavarga and saham tables, the special yoga sets and the
+stock muhurta rules. `generate/tables/tables.sh` writes them, and `generate/tables/spec.ts` says
+which export takes which shape. The script checks two things:
+
+- the committed files are exactly what the generator writes now;
+- compiled by `rustc` and `javac` and read back, they hold the TypeScript's values, every double
+  bit for bit. The expected listing comes from walking the TypeScript's exports and not from
+  `spec.ts`, so a table the generator drops is a missing line.
+
+The generator stops on an export or an exported type that `spec.ts` does not list. Run
+`bash ci/tables.sh files` for the first check alone, which needs only Node. It takes 2 s in all.
 
 ### 2.2 Goldens: `bash ci/goldens.sh`, and why it is not in CI
 
-`source/go/parity/goldens.sh` regenerates all **34** `testdata/goldens/**/*-golden.json` from
+`parity/goldens.sh` regenerates all **35** `testdata/goldens/**/*-golden.json` from
 the *TypeScript* tree. Rerunning it must be a no-op; this asserts that by
 checksum, so it works on a tree where `go/` is not yet tracked by git.
 
 **It runs in `ci/prerelease.sh` on the pinning host, not on a runner.** The first
 real CI run put four goldens on the diff (`jyotish/sadesati`, `shadbala`,
 `upagrahas`, `varshaphala`) while the same script on `darwin/arm64` reported all
-34 byte-identical. The goldens are the TypeScript's own answers, and `src/` calls
-V8's native `Math` in about 124 places outside the hand-rolled trig kernel, so
-they carry the host's last ULP with them. §4 already measured this: TS arm64
-against TS amd64 is 1 leaf and 14 changed values. Whichever host pins them, the
-other one goes red, and no rewrite of the script changes that.
+34 of that time byte-identical. The goldens are the TypeScript's own answers, and `src/` then
+called V8's native `Math` in about 120 places, so they carried the host's last ULP
+with them. Since 2026-12-22 `src/` uses only its own functions
+(`docs/porting.md` §1.4), so the goldens should come out the same on every host.
+The parity document does, on linux/x64. The goldens themselves have not been regenerated
+there yet, and until they have, this stays here.
 
 Dropping it from CI is safe by transitivity, because `parity` is still on the
 pull-request path: parity says the TypeScript equals the Go leaf for leaf inside
-the bands, and `go test ./...` says the Go equals all 34 committed goldens, so the
+the bands, and `go test ./...` says the Go equals every committed golden, so the
 TypeScript equals the goldens within band for everything the dump samples. And
 `dump.src.ts` does sample all four of the goldens that moved. The byte-exact
 snapshot was the weaker of two overlapping gates and the only one that cannot run
@@ -147,14 +163,17 @@ off the host that pinned it.
 A golden that changes is a review event, never a re-pin: predict the delta and
 its cause first (`docs/validation-tiers.md`).
 
-### 2.3 Parity: `bash ci/parity.sh [stages…] [--allow-pin-drift]`
+### 2.3 Parity: `bash ci/parity.sh [stages…] [--lang <name>|all] [--allow-pin-drift]`
 
-TS dump, Go dump, band assertion, per stage; then the table byte gate. All three
-stages plus the tables: **44 s** end to end.
+One TypeScript dump per stage, compared with the dump of every language asked for;
+then the table byte gate. The languages are the files in `parity/languages/`, and all
+of them run unless `--lang` names one. With no stage named, `g2`, `g3`, `full` and
+`api` all run.
 
 Everything about a stage (labels, the environment each side needs, the bands,
-the pins) comes out of **`source/go/parity/bands.json`**, which is the only place those
-numbers live. Two severities, and the difference is the design:
+the pins) comes out of **`parity/bands.json`**, which is the only place those
+numbers live. The bands are shared; the pins are kept per language and host, so a new
+language never inherits Go's. Two severities, and the difference is the design:
 
 - **BAND**: the bands in `docs/parity.md`. Zero tolerance on invariants, 1 ms on
   published instants, 1e-9 on published degrees. A breach is a defect, always
@@ -168,15 +187,27 @@ numbers live. Two severities, and the difference is the design:
   notices so an investigation is not blocked by its own gate, and CI never passes
   it. A result *tighter* than a pin is a loud NOTICE, never a failure.
 
-`node --test source/go/parity/gate.test.mjs` drives all twenty-six of those checks to a
+`node --test parity/gate.test.mjs` drives those checks to a
 failure on documents small enough to read, including that `--allow-pin-drift`
 waives a pin and never a band.
 
-**The eclipse tables.** Nine of the twelve table files are byte-identical; the
-three eclipse tables take the amended band row, and `tables-gate.mjs` implements
-that row's own wording rather than something looser: a masked comparison of every byte
-but `obscuration` and `magnitude`, plus the numeric band on those digits. A
-changed `description`, a reordered key or a dropped entry still fails.
+**The tables.** All twelve files are byte-identical. The three eclipse tables were
+not until 2026-12-22, so `tables-gate.mjs` also has a masked comparison: every byte
+but the digits of `obscuration` and `magnitude`, which take the numeric band. No
+file uses it now; it stays for a port that needs it.
+
+**The public API stage.** The dump calls internal packages, so it cannot see a public
+function that swaps two arguments or drops an option. The `api` stage can.
+`parity/api.src.ts` lists calls to every public function, most of them more than once
+with other options, and `testdata/goldens/api/api-golden.json` holds the calls with the
+results the TypeScript gives. Each language replays that file through its public API
+only, and every result has to match byte for byte. There is no band and no pin. The
+generator fails if an export has no call, or if a changed option does not change the
+answer.
+
+Measured on 2026-12-22 with 562 one-line breakages of `panchang.go` that still compile
+(two arguments swapped, one dropped, the wrong function called): the tests of the public
+package caught 213 and the replay catches 507. The other 55 return the same results.
 
 ---
 
@@ -201,7 +232,7 @@ and read these as a floor.
 | **`parity.sh` (all three + tables)** | **44.1 s** | 2.5 GB |
 | `npm run test:run` | 57.5 s | n/a |
 
-Disk: **1.41 GB** for the six dumps, in `source/go/parity/out/`, which is gitignored and
+Disk: **1.41 GB** for the six dumps, in `parity/out/`, which is gitignored and
 must stay that way.
 
 **The gate needs 2.5 GB, not 12.** `--max-old-space-size=12000` appears in every
@@ -232,18 +263,26 @@ job's `timeout-minutes: 20` and prints a goroutine dump naming the hung test, wh
 kills the runner with no diagnostic. No explicit `-timeout` is set, because setting one to its own
 default would be noise; revisit if a single package passes roughly 400 s on the runner.
 
-**CI runs `parity.sh full` only, not all three stages.** g2's document is contained
+**CI runs `parity.sh full api`, not every stage.** g2's document is contained
 in g3's and g3's in full's, full's numeric leaves cover both, and `tables-gate.mjs`
 only runs on `full` anyway, so one stage buys back two thirds of the dump work and
-two of the three 2.5 GB gate passes. `ci/prerelease.sh` still runs all three.
+two of the three 2.5 GB gate passes. `ci/prerelease.sh` still runs them all.
 
 ---
 
 ## 4. Which runner, and what the two hosts actually do
 
-**The bands are host-independent, the pins are not.** That is why `pins` is keyed
-by `platform/arch`, and why a host with no block is not a failure: the gate
+**The bands hold on every host, and a pin may only be a measured value.** That is why
+the pins are keyed by `platform/arch`, and why a host with no block is not a failure: the gate
 asserts the bands, prints the block to paste, and says so.
+
+**Everything measured below predates 2026-12-22**, when both languages stopped using
+the platform's math. On darwin/arm64 the two documents are now the same bytes, with
+every numeric pin at 0. linux/x64 was measured the same day, with the images named in
+`parity/bands.json`: both documents at every stage, the twelve tables and the public API
+results are the same bytes as on darwin/arm64, and the pins are now equal on the two
+hosts. That was x86-64 translated on Apple silicon; the first CI run will be the first
+native one.
 
 The two hosts were measured at G5.2 and the comparison below is kept because its
 *shape* is the finding, even though the numbers moved on 2026-08-30:
@@ -301,16 +340,17 @@ obvious suspect (gc contracts `a + b*c` on arm64 and not on amd64 at
 one a naive reading of that predicts. Left as a follow-up rather than guessed at
 here.
 
-**The runner.** The blocking `parity` job runs on `ubuntu-latest`. The `linux/x64`
-pin block above was taken under Docker with `--platform linux/amd64` on Apple
+**The runner.** The blocking `parity` job runs on `ubuntu-latest`. The old `linux/x64`
+pin block was taken under Docker with `--platform linux/amd64` on Apple
 silicon, that is, **Rosetta-translated x86-64**, and no native run was ever made.
 
-**Both of those blocks are now stale, and the `linux/x64` one has been deleted.**
+**That block went stale on 2026-08-30 and was deleted.** The one there now is from
+2026-12-22.
 Two things moved underneath them on 2026-08-30. First, the Chebyshev abscissae in
 `cache.ts` and `cache.go` are now frozen to V8's literal values rather than
 computed through each platform's cosine (see below), which shifts the Go side's
 Moon leaves by an ULP on every host. Second, deleting a stale block is better than
-carrying it: `gate.mjs` reads `spec.pins[HOST] ?? null` and treats a missing host
+carrying it: `gate.mjs` treats a missing host
 as bands-only, printing the exact JSON to paste, so a host with no block harvests
 its own replacement on a green run instead of failing on a pin nobody has
 re-measured.
@@ -337,7 +377,10 @@ Everything, in the order it should run:
 bash ci/prerelease.sh
 ```
 
-That is also the release gate, and it is strictly sequential on purpose.
+That is also the release gate. The npm suite and its coverage run come first and alone, on purpose.
+The rest measures no time, so it runs side by side in three chains: goldens, Go, parity and tables;
+the Go series generator; the TypeScript series generator. One after the other they took about 15
+minutes on 2026-12-22.
 `source/ts/tests/perf/perf.test.ts` makes ratio assertions and its own docblock
 puts the contention failure rate at "half of all full-suite runs". Running the npm
 suite alongside the Go race suite cost the G4.6 session a false red and cost the
@@ -356,9 +399,11 @@ The individual pieces, when a single one is what you want:
 bash ci/hygiene.sh                                          # 1 s
 bash ci/tree.sh                                             # 0.05 s
 bash ci/goldens.sh                                          # 149 s, pinning host only
-node --test source/go/parity/gate.test.mjs                  # 0.6 s
-bash ci/parity.sh                                           # 44 s, all stages
-npm --prefix source/ts run typecheck                        # covers src, tests and the parity harness
+node --test parity/gate.test.mjs                            # 0.6 s
+bash ci/parity.sh                                           # 20 s, all stages
+bash ci/parity.sh api --lang go                             # 2 s, the public API only
+bash ci/tables.sh                                           # 2 s, needs rustc and a JDK, 17 or later
+npm --prefix source/ts run typecheck                        # covers src, tests, the parity harness and the table generator
 npm --prefix source/ts run test:run                         # 57 s, NOT while the Go race suite runs
 cd source/go && gofmt -l . && go vet ./... && go test ./... -race
 ```

@@ -5,7 +5,7 @@ import {
   type VsopBody,
 } from '../../source/ts/tests/reference/catalog';
 
-const OUT_DIR = 'src/astronomy/series';
+const OUT_DIR = process.env['SERIES_OUT'] ?? 'src/astronomy/series';
 
 /** Julian centuries from J2000; 1.5 covers 1850-2150, past the supported 1900-2100. */
 const T_MAX = 1.5;
@@ -222,11 +222,7 @@ ${extra}
  */
 `;
 
-function main(): void {
-  mkdirSync(OUT_DIR, { recursive: true });
-  const ts = probes(20260806);
-  const report: string[] = [];
-
+function writeElp(ts: number[], report: string[]): void {
   const canonical = canonicalElp();
   const moonParts: string[] = [];
   const COORD = [
@@ -298,6 +294,9 @@ function main(): void {
     floatArray(ELP_CONST.w[1]!.slice(1), [1e-13, 1e-13, 1e-13, 1e-16, 1e-18])}\n]);\n\n`
     + moonParts.join('\n\n') + '\n');
 
+}
+
+function writeVsop(ts: number[], report: string[]): void {
   const bodies: VsopBody[] = ['ear', 'mer', 'ven', 'mar', 'jup', 'sat'];
   const vsopParts: string[] = [];
   const vsop = readVsop87d();
@@ -383,6 +382,9 @@ function main(): void {
     + ` * τ in Julian millennia TT from J2000, VSOP87's own argument, not centuries.`,
   ) + '\n' + vsopParts.join('\n\n') + '\n');
 
+}
+
+function writeNutation(ts: number[], report: string[]): void {
   const { psi, eps } = readNutation();
   const nutParts: string[] = [];
   /** `frame.ts` sizes its sin/cos tables by this, so a hardcoded bound would index past their end. */
@@ -435,6 +437,16 @@ function main(): void {
     + `export const NUTATION_MAX_MULTIPLIER = ${maxMultiplier};\n`);
   report.push(`Nutation max |multiplier| ${maxMultiplier}`);
 
+}
+
+/** One file a run, so `ephemeris-generate.sh` can write the three side by side. */
+function main(): void {
+  const parts = { elp: writeElp, vsop: writeVsop, nutation: writeNutation };
+  const write = parts[process.argv[2] as keyof typeof parts];
+  if (write === undefined) throw new Error(`usage: ephemeris-generate ${Object.keys(parts).join('|')}`);
+  mkdirSync(OUT_DIR, { recursive: true });
+  const report: string[] = [];
+  write(probes(20260806), report);
   console.error(report.join('\n'));
 }
 

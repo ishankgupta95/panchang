@@ -6,6 +6,7 @@ import { computeAyanamsa } from './ayanamsa';
 import { normalize360 } from '../utils/angle';
 import { validateDate } from '../utils/validation';
 import type { AyanamsaType } from '../types/options';
+import * as math from '../utils/math';
 
 const RAD_TO_DEG = 180 / Math.PI;
 const DEG_TO_RAD = Math.PI / 180;
@@ -43,7 +44,7 @@ export function getSunPosition(date: Date): SunPosition {
   const lat = -earthLatitude(retarded) * RAD_TO_DEG;
   return {
     longitude: normalize360(lon + (nutation(ttDays / 36525).dpsi + VSOP_TO_FK5_ARCSEC) / 3600),
-    latitude: lat + (VSOP_TO_FK5_LAT_ARCSEC / 3600) * (Math.cos(lon * DEG_TO_RAD) - Math.sin(lon * DEG_TO_RAD)),
+    latitude: lat + (VSOP_TO_FK5_LAT_ARCSEC / 3600) * (math.cos(lon * DEG_TO_RAD) - math.sin(lon * DEG_TO_RAD)),
     distance: earthRadius(retarded),
   };
 }

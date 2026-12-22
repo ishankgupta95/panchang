@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "JavaScript Date built-ins, this golden has no src/ counterpart",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the uncommitted fixes in src/core/nakshatra.ts, src/core/panchang.ts, src/jyotish/lagna.ts",
     "claim": "types.JSDate reproduces Date.prototype.toISOString, getUTCFullYear, getUTCDay, Date.UTC and JSON.stringify(date) exactly, including the expanded-year form, negative epoch milliseconds, component rollover and Date.UTC's 1900+year mapping for a year in [0, 99].",

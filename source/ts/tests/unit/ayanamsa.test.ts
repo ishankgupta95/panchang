@@ -45,20 +45,13 @@ describe('computeAyanamsa', () => {
     expect(() => computeAyanamsa(new Date(), 'unknown' as any)).toThrow();
   });
 
-  it('True Chitrapaksha at J2000 ≈ Lahiri − 0.0006°', () => {
-    const date = new Date('2000-01-01T12:00:00Z');
-    const lahiri = computeAyanamsa(date, 'lahiri');
-    const trueChitra = computeAyanamsa(date, 'true-chitra');
-    expect(trueChitra).toBeCloseTo(lahiri - 0.0006, 4);
-  });
-
-  it('Thirukanitham at J2000 = Lahiri + 1′ 6.4″ (Tamil Vakya tradition)', () => {
+  it('Thirukanitham at J2000 = Lahiri + 1′ 6.4″ (no outside source found)', () => {
     const date = new Date('2000-01-01T12:00:00Z');
     expect(computeAyanamsa(date, 'thirukanitham'))
       .toBeCloseTo(computeAyanamsa(date, 'lahiri') + 0.018456, 5);
   });
 
-  it('All five ayanamsas advance with the same precession rate', () => {
+  it('the ayanamsas advance with the general precession in longitude', () => {
     const t0 = new Date('2000-01-01T00:00:00Z');
     const t1 = new Date('2050-01-01T00:00:00Z');
     const dy = 50;
@@ -70,15 +63,14 @@ describe('computeAyanamsa', () => {
   });
 
   /**
-   * No external ground truth exists for the non-Lahiri systems: this pins their
-   * offsets from Lahiri only, never their absolute correctness.
+   * Pins the offsets only. `raman-ayanamsa-sweph.test.ts` checks Raman and KP against an
+   * outside source; none is known for Thirukanitham.
    */
   it('non-Lahiri systems keep their documented offsets from Lahiri', () => {
     const date = new Date('2000-01-01T12:00:00Z');
     const lahiri = computeAyanamsa(date, 'lahiri');
     const OFFSETS: [Parameters<typeof computeAyanamsa>[1], number][] = [
-      ['true-chitra', -0.0006],
-      ['krishnamurti', -0.079605],
+      ['krishnamurti', -0.103561],
       ['thirukanitham', +0.018456],
       ['raman', -1.453010],
     ];

@@ -71,7 +71,7 @@ func loadRiseSetGolden(t *testing.T) riseSetGolden {
 	t.Helper()
 	b, err := repopath.ReadTestData("goldens", "astronomy", "riseset-golden.json")
 	if err != nil {
-		t.Fatalf("read golden: %v (regenerate with `bash go/parity/goldens.sh`)", err)
+		t.Fatalf("read golden: %v (regenerate with `bash parity/goldens.sh`)", err)
 	}
 	var g riseSetGolden
 	if err := json.Unmarshal(b, &g); err != nil {

@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/jyotish/{tithiPravesha,kpSubLord,prashna}.ts",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the later uncommitted fixes",
-    "claim": "KP sub-lords, sign lords and star lords: bit-identical over 360,000 longitudes and all 243 sub-boundaries. Tithi-pravesha instants: exact int64. The charts they carry: bounded by the lagna bound.",
+    "claim": "KP sub-lords, sign lords and star lords: bit-identical over 360,000 longitudes and all 243 sub-boundaries. Tithi-pravesha instants: exact int64. The charts they carry: bit-identical.",
     "why": "byHouse is keyed by a NUMBER, which JavaScript emits in ascending numeric order and Go would emit as strings; the sub-lord is a float comparison against a running cumulative sum; and prashna.ts is 105 lines whose entire content is which defaults apply."
   },
   "sweepStep": 0.001,
@@ -3670,7 +3670,7 @@
       "cuspal": {
         "cusps": [
           {
-            "longitude": 98.63190375193433,
+            "longitude": 98.65609616801221,
             "rashi": 3,
             "nakshatra": 7,
             "signLord": "Moon",
@@ -3678,7 +3678,7 @@
             "subLord": "Venus"
           },
           {
-            "longitude": 124.52135541242225,
+            "longitude": 124.54516100549938,
             "rashi": 4,
             "nakshatra": 9,
             "signLord": "Sun",
@@ -3686,7 +3686,7 @@
             "subLord": "Moon"
           },
           {
-            "longitude": 153.75635918482743,
+            "longitude": 153.78027140475484,
             "rashi": 5,
             "nakshatra": 11,
             "signLord": "Mercury",
@@ -3694,7 +3694,7 @@
             "subLord": "Saturn"
           },
           {
-            "longitude": 185.91682268205045,
+            "longitude": 185.94118321237445,
             "rashi": 6,
             "nakshatra": 13,
             "signLord": "Venus",
@@ -3702,7 +3702,7 @@
             "subLord": "Moon"
           },
           {
-            "longitude": 218.41911020957485,
+            "longitude": 218.443725842361,
             "rashi": 7,
             "nakshatra": 16,
             "signLord": "Mars",
@@ -3710,7 +3710,7 @@
             "subLord": "Venus"
           },
           {
-            "longitude": 249.29596825792063,
+            "longitude": 249.32043828093205,
             "rashi": 8,
             "nakshatra": 18,
             "signLord": "Jupiter",
@@ -3718,7 +3718,7 @@
             "subLord": "Jupiter"
           },
           {
-            "longitude": 278.6319037519343,
+            "longitude": 278.6560961680122,
             "rashi": 9,
             "nakshatra": 20,
             "signLord": "Saturn",
@@ -3726,7 +3726,7 @@
             "subLord": "Venus"
           },
           {
-            "longitude": 304.5213554124222,
+            "longitude": 304.5451610054993,
             "rashi": 10,
             "nakshatra": 22,
             "signLord": "Saturn",
@@ -3734,7 +3734,7 @@
             "subLord": "Venus"
           },
           {
-            "longitude": 333.75635918482743,
+            "longitude": 333.78027140475484,
             "rashi": 11,
             "nakshatra": 25,
             "signLord": "Jupiter",
@@ -3742,7 +3742,7 @@
             "subLord": "Saturn"
           },
           {
-            "longitude": 5.9168226820504515,
+            "longitude": 5.941183212374465,
             "rashi": 0,
             "nakshatra": 0,
             "signLord": "Mars",
@@ -3750,7 +3750,7 @@
             "subLord": "Rahu"
           },
           {
-            "longitude": 38.41911020957485,
+            "longitude": 38.443725842361005,
             "rashi": 1,
             "nakshatra": 2,
             "signLord": "Venus",
@@ -3758,7 +3758,7 @@
             "subLord": "Venus"
           },
           {
-            "longitude": 69.2959682579206,
+            "longitude": 69.32043828093208,
             "rashi": 2,
             "nakshatra": 5,
             "signLord": "Mercury",
@@ -3910,7 +3910,7 @@
       "cuspal": {
         "cusps": [
           {
-            "longitude": 17.411277165790978,
+            "longitude": 17.4327679438479,
             "rashi": 0,
             "nakshatra": 1,
             "signLord": "Mars",
@@ -3918,7 +3918,7 @@
             "subLord": "Mars"
           },
           {
-            "longitude": 46.74726224132219,
+            "longitude": 46.76943810047008,
             "rashi": 1,
             "nakshatra": 3,
             "signLord": "Venus",
@@ -3926,7 +3926,7 @@
             "subLord": "Saturn"
           },
           {
-            "longitude": 68.67586448166838,
+            "longitude": 68.699145184731,
             "rashi": 2,
             "nakshatra": 5,
             "signLord": "Mercury",
@@ -3934,7 +3934,7 @@
             "subLord": "Jupiter"
           },
           {
-            "longitude": 89.73153987450492,
+            "longitude": 89.75582838186052,
             "rashi": 2,
             "nakshatra": 6,
             "signLord": "Mercury",
@@ -3942,7 +3942,7 @@
             "subLord": "Moon"
           },
           {
-            "longitude": 114.54937589909493,
+            "longitude": 114.57432038747852,
             "rashi": 3,
             "nakshatra": 8,
             "signLord": "Moon",
@@ -3950,7 +3950,7 @@
             "subLord": "Rahu"
           },
           {
-            "longitude": 149.34161159183856,
+            "longitude": 149.36592202737705,
             "rashi": 4,
             "nakshatra": 11,
             "signLord": "Sun",
@@ -3958,7 +3958,7 @@
             "subLord": "Rahu"
           },
           {
-            "longitude": 197.41127716579098,
+            "longitude": 197.43276794384792,
             "rashi": 6,
             "nakshatra": 14,
             "signLord": "Venus",
@@ -3966,7 +3966,7 @@
             "subLord": "Venus"
           },
           {
-            "longitude": 226.74726224132218,
+            "longitude": 226.7694381004701,
             "rashi": 7,
             "nakshatra": 17,
             "signLord": "Mars",
@@ -3974,7 +3974,7 @@
             "subLord": "Mercury"
           },
           {
-            "longitude": 248.67586448166838,
+            "longitude": 248.69914518473098,
             "rashi": 8,
             "nakshatra": 18,
             "signLord": "Jupiter",
@@ -3982,7 +3982,7 @@
             "subLord": "Jupiter"
           },
           {
-            "longitude": 269.7315398745049,
+            "longitude": 269.7558283818605,
             "rashi": 8,
             "nakshatra": 20,
             "signLord": "Jupiter",
@@ -3990,7 +3990,7 @@
             "subLord": "Rahu"
           },
           {
-            "longitude": 294.5493758990949,
+            "longitude": 294.5743203874785,
             "rashi": 9,
             "nakshatra": 22,
             "signLord": "Saturn",
@@ -3998,7 +3998,7 @@
             "subLord": "Rahu"
           },
           {
-            "longitude": 329.34161159183856,
+            "longitude": 329.36592202737705,
             "rashi": 10,
             "nakshatra": 24,
             "signLord": "Saturn",
@@ -4130,7 +4130,7 @@
       "cuspal": {
         "cusps": [
           {
-            "longitude": 185.06747077449674,
+            "longitude": 185.091582612786,
             "rashi": 6,
             "nakshatra": 13,
             "signLord": "Venus",
@@ -4138,7 +4138,7 @@
             "subLord": "Sun"
           },
           {
-            "longitude": 213.93289317910737,
+            "longitude": 213.95712350124896,
             "rashi": 7,
             "nakshatra": 16,
             "signLord": "Mars",
@@ -4146,7 +4146,7 @@
             "subLord": "Saturn"
           },
           {
-            "longitude": 244.72725597556948,
+            "longitude": 244.75163201726022,
             "rashi": 8,
             "nakshatra": 18,
             "signLord": "Jupiter",
@@ -4154,7 +4154,7 @@
             "subLord": "Moon"
           },
           {
-            "longitude": 276.93852090049216,
+            "longitude": 276.96289358640445,
             "rashi": 9,
             "nakshatra": 20,
             "signLord": "Saturn",
@@ -4162,7 +4162,7 @@
             "subLord": "Mercury"
           },
           {
-            "longitude": 309.12031815032776,
+            "longitude": 309.1444606680654,
             "rashi": 10,
             "nakshatra": 23,
             "signLord": "Saturn",
@@ -4170,7 +4170,7 @@
             "subLord": "Jupiter"
           },
           {
-            "longitude": 338.9783054811126,
+            "longitude": 339.0022553001279,
             "rashi": 11,
             "nakshatra": 25,
             "signLord": "Jupiter",
@@ -4178,7 +4178,7 @@
             "subLord": "Venus"
           },
           {
-            "longitude": 5.067470774496744,
+            "longitude": 5.091582612785974,
             "rashi": 0,
             "nakshatra": 0,
             "signLord": "Mars",
@@ -4186,7 +4186,7 @@
             "subLord": "Mars"
           },
           {
-            "longitude": 33.93289317910737,
+            "longitude": 33.95712350124896,
             "rashi": 1,
             "nakshatra": 2,
             "signLord": "Venus",
@@ -4194,7 +4194,7 @@
             "subLord": "Saturn"
           },
           {
-            "longitude": 64.72725597556948,
+            "longitude": 64.75163201726022,
             "rashi": 2,
             "nakshatra": 4,
             "signLord": "Mercury",
@@ -4202,7 +4202,7 @@
             "subLord": "Venus"
           },
           {
-            "longitude": 96.93852090049215,
+            "longitude": 96.9628935864044,
             "rashi": 3,
             "nakshatra": 7,
             "signLord": "Moon",
@@ -4210,7 +4210,7 @@
             "subLord": "Mercury"
           },
           {
-            "longitude": 129.12031815032773,
+            "longitude": 129.14446066806536,
             "rashi": 4,
             "nakshatra": 9,
             "signLord": "Sun",
@@ -4218,7 +4218,7 @@
             "subLord": "Jupiter"
           },
           {
-            "longitude": 158.97830548111256,
+            "longitude": 159.00225530012787,
             "rashi": 5,
             "nakshatra": 11,
             "signLord": "Mercury",
@@ -4366,7 +4366,7 @@
       "cuspal": {
         "cusps": [
           {
-            "longitude": 220.46278872464288,
+            "longitude": 220.48706436947523,
             "rashi": 7,
             "nakshatra": 16,
             "signLord": "Mars",
@@ -4374,7 +4374,7 @@
             "subLord": "Sun"
           },
           {
-            "longitude": 244.85592687026437,
+            "longitude": 244.8800525242332,
             "rashi": 8,
             "nakshatra": 18,
             "signLord": "Jupiter",
@@ -4382,7 +4382,7 @@
             "subLord": "Mars"
           },
           {
-            "longitude": 266.96388208712705,
+            "longitude": 266.98786529858717,
             "rashi": 8,
             "nakshatra": 20,
             "signLord": "Jupiter",
@@ -4390,7 +4390,7 @@
             "subLord": "Sun"
           },
           {
-            "longitude": 291.0474268045989,
+            "longitude": 291.0713117503404,
             "rashi": 9,
             "nakshatra": 21,
             "signLord": "Saturn",
@@ -4398,7 +4398,7 @@
             "subLord": "Venus"
           },
           {
-            "longitude": 321.055698752043,
+            "longitude": 321.07959584701376,
             "rashi": 10,
             "nakshatra": 24,
             "signLord": "Saturn",
@@ -4406,7 +4406,7 @@
             "subLord": "Jupiter"
           },
           {
-            "longitude": 359.4496758467035,
+            "longitude": 359.4737694866564,
             "rashi": 11,
             "nakshatra": 26,
             "signLord": "Jupiter",
@@ -4414,7 +4414,7 @@
             "subLord": "Saturn"
           },
           {
-            "longitude": 40.46278872464288,
+            "longitude": 40.487064369475235,
             "rashi": 1,
             "nakshatra": 3,
             "signLord": "Venus",
@@ -4422,7 +4422,7 @@
             "subLord": "Moon"
           },
           {
-            "longitude": 64.85592687026437,
+            "longitude": 64.88005252423321,
             "rashi": 2,
             "nakshatra": 4,
             "signLord": "Mercury",
@@ -4430,7 +4430,7 @@
             "subLord": "Venus"
           },
           {
-            "longitude": 86.96388208712702,
+            "longitude": 86.98786529858714,
             "rashi": 2,
             "nakshatra": 6,
             "signLord": "Mercury",
@@ -4438,7 +4438,7 @@
             "subLord": "Venus"
           },
           {
-            "longitude": 111.0474268045989,
+            "longitude": 111.07131175034036,
             "rashi": 3,
             "nakshatra": 8,
             "signLord": "Moon",
@@ -4446,7 +4446,7 @@
             "subLord": "Venus"
           },
           {
-            "longitude": 141.05569875204293,
+            "longitude": 141.07959584701374,
             "rashi": 4,
             "nakshatra": 10,
             "signLord": "Sun",
@@ -4454,7 +4454,7 @@
             "subLord": "Jupiter"
           },
           {
-            "longitude": 179.44967584670346,
+            "longitude": 179.47376948665638,
             "rashi": 5,
             "nakshatra": 13,
             "signLord": "Mercury",
@@ -4590,7 +4590,7 @@
       "cuspal": {
         "cusps": [
           {
-            "longitude": 193.73225863077653,
+            "longitude": 193.75792986034588,
             "rashi": 6,
             "nakshatra": 14,
             "signLord": "Venus",
@@ -4598,7 +4598,7 @@
             "subLord": "Mercury"
           },
           {
-            "longitude": 220.04159563410536,
+            "longitude": 220.06885521446452,
             "rashi": 7,
             "nakshatra": 16,
             "signLord": "Mars",
@@ -4606,7 +4606,7 @@
             "subLord": "Venus"
           },
           {
-            "longitude": 262.6891033375921,
+            "longitude": 262.71718625064835,
             "rashi": 8,
             "nakshatra": 19,
             "signLord": "Jupiter",
@@ -4614,7 +4614,7 @@
             "subLord": "Saturn"
           },
           {
-            "longitude": 311.63547356771494,
+            "longitude": 311.6597967660523,
             "rashi": 10,
             "nakshatra": 23,
             "signLord": "Saturn",
@@ -4622,7 +4622,7 @@
             "subLord": "Saturn"
           },
           {
-            "longitude": 342.02412657802824,
+            "longitude": 342.0481403031881,
             "rashi": 11,
             "nakshatra": 25,
             "signLord": "Jupiter",
@@ -4630,7 +4630,7 @@
             "subLord": "Moon"
           },
           {
-            "longitude": 0.9819590656338875,
+            "longitude": 1.0066314253413253,
             "rashi": 0,
             "nakshatra": 0,
             "signLord": "Mars",
@@ -4638,7 +4638,7 @@
             "subLord": "Venus"
           },
           {
-            "longitude": 13.732258630776542,
+            "longitude": 13.757929860345897,
             "rashi": 0,
             "nakshatra": 1,
             "signLord": "Mars",
@@ -4646,7 +4646,7 @@
             "subLord": "Venus"
           },
           {
-            "longitude": 40.04159563410538,
+            "longitude": 40.068855214464534,
             "rashi": 1,
             "nakshatra": 3,
             "signLord": "Venus",
@@ -4654,7 +4654,7 @@
             "subLord": "Moon"
           },
           {
-            "longitude": 82.6891033375921,
+            "longitude": 82.71718625064837,
             "rashi": 2,
             "nakshatra": 6,
             "signLord": "Mercury",
@@ -4662,7 +4662,7 @@
             "subLord": "Saturn"
           },
           {
-            "longitude": 131.63547356771494,
+            "longitude": 131.6597967660523,
             "rashi": 4,
             "nakshatra": 9,
             "signLord": "Sun",
@@ -4670,7 +4670,7 @@
             "subLord": "Mercury"
           },
           {
-            "longitude": 162.02412657802824,
+            "longitude": 162.04814030318818,
             "rashi": 5,
             "nakshatra": 12,
             "signLord": "Mercury",
@@ -4678,7 +4678,7 @@
             "subLord": "Rahu"
           },
           {
-            "longitude": 180.98195906563393,
+            "longitude": 181.00663142534137,
             "rashi": 6,
             "nakshatra": 13,
             "signLord": "Venus",
@@ -4803,7 +4803,7 @@
     "bare": {
       "cusps": [
         {
-          "longitude": 98.63190375193433,
+          "longitude": 98.65609616801221,
           "rashi": 3,
           "nakshatra": 7,
           "signLord": "Moon",
@@ -4811,7 +4811,7 @@
           "subLord": "Venus"
         },
         {
-          "longitude": 124.52135541242225,
+          "longitude": 124.54516100549938,
           "rashi": 4,
           "nakshatra": 9,
           "signLord": "Sun",
@@ -4819,7 +4819,7 @@
           "subLord": "Moon"
         },
         {
-          "longitude": 153.75635918482743,
+          "longitude": 153.78027140475484,
           "rashi": 5,
           "nakshatra": 11,
           "signLord": "Mercury",
@@ -4827,7 +4827,7 @@
           "subLord": "Saturn"
         },
         {
-          "longitude": 185.91682268205045,
+          "longitude": 185.94118321237445,
           "rashi": 6,
           "nakshatra": 13,
           "signLord": "Venus",
@@ -4835,7 +4835,7 @@
           "subLord": "Moon"
         },
         {
-          "longitude": 218.41911020957485,
+          "longitude": 218.443725842361,
           "rashi": 7,
           "nakshatra": 16,
           "signLord": "Mars",
@@ -4843,7 +4843,7 @@
           "subLord": "Venus"
         },
         {
-          "longitude": 249.29596825792063,
+          "longitude": 249.32043828093205,
           "rashi": 8,
           "nakshatra": 18,
           "signLord": "Jupiter",
@@ -4851,7 +4851,7 @@
           "subLord": "Jupiter"
         },
         {
-          "longitude": 278.6319037519343,
+          "longitude": 278.6560961680122,
           "rashi": 9,
           "nakshatra": 20,
           "signLord": "Saturn",
@@ -4859,7 +4859,7 @@
           "subLord": "Venus"
         },
         {
-          "longitude": 304.5213554124222,
+          "longitude": 304.5451610054993,
           "rashi": 10,
           "nakshatra": 22,
           "signLord": "Saturn",
@@ -4867,7 +4867,7 @@
           "subLord": "Venus"
         },
         {
-          "longitude": 333.75635918482743,
+          "longitude": 333.78027140475484,
           "rashi": 11,
           "nakshatra": 25,
           "signLord": "Jupiter",
@@ -4875,7 +4875,7 @@
           "subLord": "Saturn"
         },
         {
-          "longitude": 5.9168226820504515,
+          "longitude": 5.941183212374465,
           "rashi": 0,
           "nakshatra": 0,
           "signLord": "Mars",
@@ -4883,7 +4883,7 @@
           "subLord": "Rahu"
         },
         {
-          "longitude": 38.41911020957485,
+          "longitude": 38.443725842361005,
           "rashi": 1,
           "nakshatra": 2,
           "signLord": "Venus",
@@ -4891,7 +4891,7 @@
           "subLord": "Venus"
         },
         {
-          "longitude": 69.2959682579206,
+          "longitude": 69.32043828093208,
           "rashi": 2,
           "nakshatra": 5,
           "signLord": "Mercury",
@@ -4903,7 +4903,7 @@
     "wholeSignRequested": {
       "cusps": [
         {
-          "longitude": 98.63190375193433,
+          "longitude": 98.65609616801221,
           "rashi": 3,
           "nakshatra": 7,
           "signLord": "Moon",
@@ -4911,7 +4911,7 @@
           "subLord": "Venus"
         },
         {
-          "longitude": 124.52135541242225,
+          "longitude": 124.54516100549938,
           "rashi": 4,
           "nakshatra": 9,
           "signLord": "Sun",
@@ -4919,7 +4919,7 @@
           "subLord": "Moon"
         },
         {
-          "longitude": 153.75635918482743,
+          "longitude": 153.78027140475484,
           "rashi": 5,
           "nakshatra": 11,
           "signLord": "Mercury",
@@ -4927,7 +4927,7 @@
           "subLord": "Saturn"
         },
         {
-          "longitude": 185.91682268205045,
+          "longitude": 185.94118321237445,
           "rashi": 6,
           "nakshatra": 13,
           "signLord": "Venus",
@@ -4935,7 +4935,7 @@
           "subLord": "Moon"
         },
         {
-          "longitude": 218.41911020957485,
+          "longitude": 218.443725842361,
           "rashi": 7,
           "nakshatra": 16,
           "signLord": "Mars",
@@ -4943,7 +4943,7 @@
           "subLord": "Venus"
         },
         {
-          "longitude": 249.29596825792063,
+          "longitude": 249.32043828093205,
           "rashi": 8,
           "nakshatra": 18,
           "signLord": "Jupiter",
@@ -4951,7 +4951,7 @@
           "subLord": "Jupiter"
         },
         {
-          "longitude": 278.6319037519343,
+          "longitude": 278.6560961680122,
           "rashi": 9,
           "nakshatra": 20,
           "signLord": "Saturn",
@@ -4959,7 +4959,7 @@
           "subLord": "Venus"
         },
         {
-          "longitude": 304.5213554124222,
+          "longitude": 304.5451610054993,
           "rashi": 10,
           "nakshatra": 22,
           "signLord": "Saturn",
@@ -4967,7 +4967,7 @@
           "subLord": "Venus"
         },
         {
-          "longitude": 333.75635918482743,
+          "longitude": 333.78027140475484,
           "rashi": 11,
           "nakshatra": 25,
           "signLord": "Jupiter",
@@ -4975,7 +4975,7 @@
           "subLord": "Saturn"
         },
         {
-          "longitude": 5.9168226820504515,
+          "longitude": 5.941183212374465,
           "rashi": 0,
           "nakshatra": 0,
           "signLord": "Mars",
@@ -4983,7 +4983,7 @@
           "subLord": "Rahu"
         },
         {
-          "longitude": 38.41911020957485,
+          "longitude": 38.443725842361005,
           "rashi": 1,
           "nakshatra": 2,
           "signLord": "Venus",
@@ -4991,7 +4991,7 @@
           "subLord": "Venus"
         },
         {
-          "longitude": 69.2959682579206,
+          "longitude": 69.32043828093208,
           "rashi": 2,
           "nakshatra": 5,
           "signLord": "Mercury",
@@ -5003,7 +5003,7 @@
     "lahiriRequested": {
       "cusps": [
         {
-          "longitude": 98.55229875193433,
+          "longitude": 98.55253516801221,
           "rashi": 3,
           "nakshatra": 7,
           "signLord": "Moon",
@@ -5011,7 +5011,7 @@
           "subLord": "Venus"
         },
         {
-          "longitude": 124.44175041242225,
+          "longitude": 124.44160000549938,
           "rashi": 4,
           "nakshatra": 9,
           "signLord": "Sun",
@@ -5019,7 +5019,7 @@
           "subLord": "Moon"
         },
         {
-          "longitude": 153.67675418482742,
+          "longitude": 153.67671040475483,
           "rashi": 5,
           "nakshatra": 11,
           "signLord": "Mercury",
@@ -5027,7 +5027,7 @@
           "subLord": "Saturn"
         },
         {
-          "longitude": 185.83721768205044,
+          "longitude": 185.83762221237444,
           "rashi": 6,
           "nakshatra": 13,
           "signLord": "Venus",
@@ -5035,7 +5035,7 @@
           "subLord": "Moon"
         },
         {
-          "longitude": 218.33950520957484,
+          "longitude": 218.340164842361,
           "rashi": 7,
           "nakshatra": 16,
           "signLord": "Mars",
@@ -5043,7 +5043,7 @@
           "subLord": "Venus"
         },
         {
-          "longitude": 249.21636325792062,
+          "longitude": 249.21687728093204,
           "rashi": 8,
           "nakshatra": 18,
           "signLord": "Jupiter",
@@ -5051,7 +5051,7 @@
           "subLord": "Jupiter"
         },
         {
-          "longitude": 278.55229875193436,
+          "longitude": 278.55253516801224,
           "rashi": 9,
           "nakshatra": 20,
           "signLord": "Saturn",
@@ -5059,7 +5059,7 @@
           "subLord": "Venus"
         },
         {
-          "longitude": 304.44175041242227,
+          "longitude": 304.44160000549937,
           "rashi": 10,
           "nakshatra": 22,
           "signLord": "Saturn",
@@ -5067,7 +5067,7 @@
           "subLord": "Venus"
         },
         {
-          "longitude": 333.6767541848275,
+          "longitude": 333.6767104047549,
           "rashi": 11,
           "nakshatra": 25,
           "signLord": "Jupiter",
@@ -5075,7 +5075,7 @@
           "subLord": "Saturn"
         },
         {
-          "longitude": 5.837217682050451,
+          "longitude": 5.837622212374466,
           "rashi": 0,
           "nakshatra": 0,
           "signLord": "Mars",
@@ -5083,7 +5083,7 @@
           "subLord": "Rahu"
         },
         {
-          "longitude": 38.33950520957485,
+          "longitude": 38.340164842361006,
           "rashi": 1,
           "nakshatra": 2,
           "signLord": "Venus",
@@ -5091,7 +5091,7 @@
           "subLord": "Venus"
         },
         {
-          "longitude": 69.2163632579206,
+          "longitude": 69.21687728093208,
           "rashi": 2,
           "nakshatra": 5,
           "signLord": "Mercury",
@@ -5156,12 +5156,12 @@
         "natalTithi": 27,
         "praveshTithi": 27,
         "varshaLagna": {
-          "siderealLongitude": 138.27613814833015,
+          "siderealLongitude": 138.27613382222785,
           "rashi": {
             "index": 4,
             "name": "Simha"
           },
-          "degreeInRashi": 18.276138148330148,
+          "degreeInRashi": 18.276133822227848,
           "nakshatra": {
             "index": 10,
             "name": "Purva Phalguni"
@@ -5381,8 +5381,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 138.27613814833015,
-          "mcLongitude": 48.768762897517064
+          "ascendantLongitude": 138.27613382222785,
+          "mcLongitude": 48.768789801998935
         }
       }
     },
@@ -5395,12 +5395,12 @@
         "natalTithi": 27,
         "praveshTithi": 27,
         "varshaLagna": {
-          "siderealLongitude": 63.08790501131761,
+          "siderealLongitude": 63.08738041097458,
           "rashi": {
             "index": 2,
             "name": "Mithuna"
           },
-          "degreeInRashi": 3.087905011317609,
+          "degreeInRashi": 3.087380410974582,
           "nakshatra": {
             "index": 4,
             "name": "Mrigashira"
@@ -5620,8 +5620,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 63.08790501131761,
-          "mcLongitude": 323.4028092208395
+          "ascendantLongitude": 63.08738041097458,
+          "mcLongitude": 323.4029352741987
         }
       }
     },
@@ -5634,12 +5634,12 @@
         "natalTithi": 27,
         "praveshTithi": 27,
         "varshaLagna": {
-          "siderealLongitude": 204.6926862627097,
+          "siderealLongitude": 204.6925847402031,
           "rashi": {
             "index": 6,
             "name": "Tula"
           },
-          "degreeInRashi": 24.692686262709714,
+          "degreeInRashi": 24.692584740203102,
           "nakshatra": {
             "index": 15,
             "name": "Vishakha"
@@ -5859,8 +5859,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 204.6926862627097,
-          "mcLongitude": 115.83541488389909
+          "ascendantLongitude": 204.6925847402031,
+          "mcLongitude": 115.8349347509164
         }
       }
     },
@@ -5873,12 +5873,12 @@
         "natalTithi": 4,
         "praveshTithi": 4,
         "varshaLagna": {
-          "siderealLongitude": 141.73326005808866,
+          "siderealLongitude": 141.733313026493,
           "rashi": {
             "index": 4,
             "name": "Simha"
           },
-          "degreeInRashi": 21.73326005808866,
+          "degreeInRashi": 21.733313026492993,
           "nakshatra": {
             "index": 10,
             "name": "Purva Phalguni"
@@ -6098,8 +6098,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 141.73326005808866,
-          "mcLongitude": 51.0436695285552
+          "ascendantLongitude": 141.733313026493,
+          "mcLongitude": 51.043889720482866
         }
       }
     },
@@ -6112,12 +6112,12 @@
         "natalTithi": 4,
         "praveshTithi": 4,
         "varshaLagna": {
-          "siderealLongitude": 96.39903292904253,
+          "siderealLongitude": 96.39830818892806,
           "rashi": {
             "index": 3,
             "name": "Karka"
           },
-          "degreeInRashi": 6.399032929042534,
+          "degreeInRashi": 6.3983081889280555,
           "nakshatra": {
             "index": 7,
             "name": "Pushya"
@@ -6337,8 +6337,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 96.39903292904253,
-          "mcLongitude": 358.7687583857358
+          "ascendantLongitude": 96.39830818892806,
+          "mcLongitude": 358.768369587798
         }
       }
     },
@@ -6351,12 +6351,12 @@
         "natalTithi": 4,
         "praveshTithi": 4,
         "varshaLagna": {
-          "siderealLongitude": 22.48022979984991,
+          "siderealLongitude": 22.4820420812623,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 22.48022979984991,
+          "degreeInRashi": 22.4820420812623,
           "nakshatra": {
             "index": 1,
             "name": "Bharani"
@@ -6576,8 +6576,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 22.48022979984991,
-          "mcLongitude": 278.2448504744299
+          "ascendantLongitude": 22.4820420812623,
+          "mcLongitude": 278.24438777881227
         }
       }
     },
@@ -6590,12 +6590,12 @@
         "natalTithi": 26,
         "praveshTithi": 26,
         "varshaLagna": {
-          "siderealLongitude": 80.66718752819527,
+          "siderealLongitude": 80.66784431853866,
           "rashi": {
             "index": 2,
             "name": "Mithuna"
           },
-          "degreeInRashi": 20.66718752819527,
+          "degreeInRashi": 20.667844318538656,
           "nakshatra": {
             "index": 6,
             "name": "Punarvasu"
@@ -6815,8 +6815,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 80.66718752819527,
-          "mcLongitude": 330.17229311361143
+          "ascendantLongitude": 80.66784431853866,
+          "mcLongitude": 330.17225125988773
         }
       }
     },
@@ -6829,12 +6829,12 @@
         "natalTithi": 26,
         "praveshTithi": 26,
         "varshaLagna": {
-          "siderealLongitude": 359.5735817283787,
+          "siderealLongitude": 359.57219383914406,
           "rashi": {
             "index": 11,
             "name": "Meena"
           },
-          "degreeInRashi": 29.573581728378713,
+          "degreeInRashi": 29.572193839144063,
           "nakshatra": {
             "index": 26,
             "name": "Revati"
@@ -7054,8 +7054,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 359.5735817283787,
-          "mcLongitude": 259.0562964247162
+          "ascendantLongitude": 359.57219383914406,
+          "mcLongitude": 259.05646050708606
         }
       }
     },
@@ -7068,12 +7068,12 @@
         "natalTithi": 26,
         "praveshTithi": 26,
         "varshaLagna": {
-          "siderealLongitude": 284.04476558419,
+          "siderealLongitude": 284.0416262401476,
           "rashi": {
             "index": 9,
             "name": "Makara"
           },
-          "degreeInRashi": 14.044765584189975,
+          "degreeInRashi": 14.041626240147593,
           "nakshatra": {
             "index": 21,
             "name": "Shravana"
@@ -7293,8 +7293,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 284.04476558419,
-          "mcLongitude": 215.25396487730015
+          "ascendantLongitude": 284.0416262401476,
+          "mcLongitude": 215.25443532888625
         }
       }
     },
@@ -7307,12 +7307,12 @@
         "natalTithi": 10,
         "praveshTithi": 10,
         "varshaLagna": {
-          "siderealLongitude": 34.30448058860216,
+          "siderealLongitude": 34.30363808031491,
           "rashi": {
             "index": 1,
             "name": "Vrishabha"
           },
-          "degreeInRashi": 4.304480588602161,
+          "degreeInRashi": 4.3036380803149115,
           "nakshatra": {
             "index": 2,
             "name": "Krittika"
@@ -7532,8 +7532,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 34.30448058860216,
-          "mcLongitude": 314.22490474989803
+          "ascendantLongitude": 34.30363808031491,
+          "mcLongitude": 314.22455091968067
         }
       }
     },
@@ -7546,12 +7546,12 @@
         "natalTithi": 10,
         "praveshTithi": 10,
         "varshaLagna": {
-          "siderealLongitude": 77.80374125919785,
+          "siderealLongitude": 77.80604279327275,
           "rashi": {
             "index": 2,
             "name": "Mithuna"
           },
-          "degreeInRashi": 17.80374125919785,
+          "degreeInRashi": 17.806042793272752,
           "nakshatra": {
             "index": 5,
             "name": "Ardra"
@@ -7771,8 +7771,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 77.80374125919785,
-          "mcLongitude": 7.44689344531529
+          "ascendantLongitude": 77.80604279327275,
+          "mcLongitude": 7.446396489370798
         }
       }
     },
@@ -7785,12 +7785,12 @@
         "natalTithi": 10,
         "praveshTithi": 10,
         "varshaLagna": {
-          "siderealLongitude": 76.28819045796035,
+          "siderealLongitude": 76.28643044441621,
           "rashi": {
             "index": 2,
             "name": "Mithuna"
           },
-          "degreeInRashi": 16.288190457960354,
+          "degreeInRashi": 16.28643044441621,
           "nakshatra": {
             "index": 5,
             "name": "Ardra"
@@ -8010,8 +8010,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 76.28819045796035,
-          "mcLongitude": 5.858079962996737
+          "ascendantLongitude": 76.28643044441621,
+          "mcLongitude": 5.858455724857052
         }
       }
     },
@@ -8024,12 +8024,12 @@
         "natalTithi": 17,
         "praveshTithi": 17,
         "varshaLagna": {
-          "siderealLongitude": 88.7871172908266,
+          "siderealLongitude": 88.78700894080063,
           "rashi": {
             "index": 2,
             "name": "Mithuna"
           },
-          "degreeInRashi": 28.7871172908266,
+          "degreeInRashi": 28.787008940800632,
           "nakshatra": {
             "index": 6,
             "name": "Punarvasu"
@@ -8249,8 +8249,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 88.7871172908266,
-          "mcLongitude": 354.2573101892501
+          "ascendantLongitude": 88.78700894080063,
+          "mcLongitude": 354.25723460618053
         }
       }
     },
@@ -8263,12 +8263,12 @@
         "natalTithi": 17,
         "praveshTithi": 17,
         "varshaLagna": {
-          "siderealLongitude": 330.352896956483,
+          "siderealLongitude": 330.3530031257006,
           "rashi": {
             "index": 11,
             "name": "Meena"
           },
-          "degreeInRashi": 0.3528969564829936,
+          "degreeInRashi": 0.3530031257005817,
           "nakshatra": {
             "index": 24,
             "name": "Purva Bhadrapada"
@@ -8488,8 +8488,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 330.352896956483,
-          "mcLongitude": 242.14021159648388
+          "ascendantLongitude": 330.3530031257006,
+          "mcLongitude": 242.14017465209383
         }
       }
     },
@@ -8502,12 +8502,12 @@
         "natalTithi": 17,
         "praveshTithi": 17,
         "varshaLagna": {
-          "siderealLongitude": 322.3358484852962,
+          "siderealLongitude": 322.33551228753964,
           "rashi": {
             "index": 10,
             "name": "Kumbha"
           },
-          "degreeInRashi": 22.335848485296196,
+          "degreeInRashi": 22.335512287539643,
           "nakshatra": {
             "index": 24,
             "name": "Purva Bhadrapada"
@@ -8727,8 +8727,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 322.3358484852962,
-          "mcLongitude": 236.1987378511259
+          "ascendantLongitude": 322.33551228753964,
+          "mcLongitude": 236.1988561664676
         }
       }
     },
@@ -8741,12 +8741,12 @@
         "natalTithi": 16,
         "praveshTithi": 16,
         "varshaLagna": {
-          "siderealLongitude": 273.05718846428834,
+          "siderealLongitude": 273.0577162405761,
           "rashi": {
             "index": 9,
             "name": "Makara"
           },
-          "degreeInRashi": 3.0571884642883447,
+          "degreeInRashi": 3.0577162405760987,
           "nakshatra": {
             "index": 20,
             "name": "Uttara Ashadha"
@@ -8966,8 +8966,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 273.05718846428834,
-          "mcLongitude": 199.5218997343256
+          "ascendantLongitude": 273.0577162405761,
+          "mcLongitude": 199.52175699456026
         }
       }
     },
@@ -8980,12 +8980,12 @@
         "natalTithi": 16,
         "praveshTithi": 16,
         "varshaLagna": {
-          "siderealLongitude": 159.5823725739996,
+          "siderealLongitude": 159.58236416903222,
           "rashi": {
             "index": 5,
             "name": "Kanya"
           },
-          "degreeInRashi": 9.582372573999606,
+          "degreeInRashi": 9.582364169032218,
           "nakshatra": {
             "index": 11,
             "name": "Uttara Phalguni"
@@ -9205,8 +9205,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 159.5823725739996,
-          "mcLongitude": 69.71592613989803
+          "ascendantLongitude": 159.58236416903222,
+          "mcLongitude": 69.71588462668831
         }
       }
     },
@@ -9219,12 +9219,12 @@
         "natalTithi": 16,
         "praveshTithi": 16,
         "varshaLagna": {
-          "siderealLongitude": 107.32147004023282,
+          "siderealLongitude": 107.32100163157499,
           "rashi": {
             "index": 3,
             "name": "Karka"
           },
-          "degreeInRashi": 17.321470040232825,
+          "degreeInRashi": 17.321001631574987,
           "nakshatra": {
             "index": 8,
             "name": "Ashlesha"
@@ -9444,8 +9444,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 107.32147004023282,
-          "mcLongitude": 12.281157700216639
+          "ascendantLongitude": 107.32100163157499,
+          "mcLongitude": 12.28064426961187
         }
       }
     },
@@ -9458,12 +9458,12 @@
         "natalTithi": 0,
         "praveshTithi": 0,
         "varshaLagna": {
-          "siderealLongitude": 176.14751616089177,
+          "siderealLongitude": 176.1477270558021,
           "rashi": {
             "index": 5,
             "name": "Kanya"
           },
-          "degreeInRashi": 26.14751616089177,
+          "degreeInRashi": 26.147727055802108,
           "nakshatra": {
             "index": 13,
             "name": "Chitra"
@@ -9683,8 +9683,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 176.14751616089177,
-          "mcLongitude": 89.43430069125716
+          "ascendantLongitude": 176.1477270558021,
+          "mcLongitude": 89.43458665127892
         }
       }
     },
@@ -9697,12 +9697,12 @@
         "natalTithi": 0,
         "praveshTithi": 0,
         "varshaLagna": {
-          "siderealLongitude": 318.9036636553338,
+          "siderealLongitude": 318.9022065549632,
           "rashi": {
             "index": 10,
             "name": "Kumbha"
           },
-          "degreeInRashi": 18.903663655333787,
+          "degreeInRashi": 18.902206554963186,
           "nakshatra": {
             "index": 23,
             "name": "Shatabhisha"
@@ -9922,8 +9922,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 318.9036636553338,
-          "mcLongitude": 237.12416773852837
+          "ascendantLongitude": 318.9022065549632,
+          "mcLongitude": 237.12433563391747
         }
       }
     },
@@ -9936,12 +9936,12 @@
         "natalTithi": 0,
         "praveshTithi": 0,
         "varshaLagna": {
-          "siderealLongitude": 271.58411846730445,
+          "siderealLongitude": 271.58743395790003,
           "rashi": {
             "index": 9,
             "name": "Makara"
           },
-          "degreeInRashi": 1.5841184673044495,
+          "degreeInRashi": 1.587433957900032,
           "nakshatra": {
             "index": 20,
             "name": "Uttara Ashadha"
@@ -10161,8 +10161,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 271.58411846730445,
-          "mcLongitude": 205.34938915637056
+          "ascendantLongitude": 271.58743395790003,
+          "mcLongitude": 205.34883549315268
         }
       }
     },
@@ -10175,12 +10175,12 @@
         "natalTithi": 8,
         "praveshTithi": 8,
         "varshaLagna": {
-          "siderealLongitude": 18.45332853229661,
+          "siderealLongitude": 18.452841302998394,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 18.45332853229661,
+          "degreeInRashi": 18.452841302998394,
           "nakshatra": {
             "index": 1,
             "name": "Bharani"
@@ -10400,8 +10400,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 18.45332853229661,
-          "mcLongitude": 294.22404981673617
+          "ascendantLongitude": 18.452841302998394,
+          "mcLongitude": 294.2235475232841
         }
       }
     },
@@ -10414,12 +10414,12 @@
         "natalTithi": 8,
         "praveshTithi": 8,
         "varshaLagna": {
-          "siderealLongitude": 110.34865297489314,
+          "siderealLongitude": 110.35106481685587,
           "rashi": {
             "index": 3,
             "name": "Karka"
           },
-          "degreeInRashi": 20.34865297489314,
+          "degreeInRashi": 20.351064816855867,
           "nakshatra": {
             "index": 8,
             "name": "Ashlesha"
@@ -10639,8 +10639,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 110.34865297489314,
-          "mcLongitude": 36.57069725053769
+          "ascendantLongitude": 110.35106481685587,
+          "mcLongitude": 36.57021294675491
         }
       }
     },
@@ -10653,12 +10653,12 @@
         "natalTithi": 8,
         "praveshTithi": 8,
         "varshaLagna": {
-          "siderealLongitude": 336.06545523296563,
+          "siderealLongitude": 336.0654549484092,
           "rashi": {
             "index": 11,
             "name": "Meena"
           },
-          "degreeInRashi": 6.065455232965633,
+          "degreeInRashi": 6.065454948409183,
           "nakshatra": {
             "index": 25,
             "name": "Uttara Bhadrapada"
@@ -10878,8 +10878,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 336.06545523296563,
-          "mcLongitude": 246.06964948678572
+          "ascendantLongitude": 336.0654549484092,
+          "mcLongitude": 246.06964875843263
         }
       }
     },
@@ -10892,12 +10892,12 @@
         "natalTithi": 12,
         "praveshTithi": 12,
         "varshaLagna": {
-          "siderealLongitude": 239.07762591580547,
+          "siderealLongitude": 239.07819673623675,
           "rashi": {
             "index": 7,
             "name": "Vrischika"
           },
-          "degreeInRashi": 29.07762591580547,
+          "degreeInRashi": 29.078196736236748,
           "nakshatra": {
             "index": 17,
             "name": "Jyeshtha"
@@ -11117,8 +11117,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 239.07762591580547,
-          "mcLongitude": 156.6155433029626
+          "ascendantLongitude": 239.07819673623675,
+          "mcLongitude": 156.61554782917977
         }
       }
     },
@@ -11131,12 +11131,12 @@
         "natalTithi": 12,
         "praveshTithi": 12,
         "varshaLagna": {
-          "siderealLongitude": 81.07759719846646,
+          "siderealLongitude": 81.0778593454228,
           "rashi": {
             "index": 2,
             "name": "Mithuna"
           },
-          "degreeInRashi": 21.077597198466464,
+          "degreeInRashi": 21.077859345422794,
           "nakshatra": {
             "index": 6,
             "name": "Punarvasu"
@@ -11356,8 +11356,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 81.07759719846646,
-          "mcLongitude": 344.92316689559806
+          "ascendantLongitude": 81.0778593454228,
+          "mcLongitude": 344.92323280549584
         }
       }
     },
@@ -11370,12 +11370,12 @@
         "natalTithi": 12,
         "praveshTithi": 12,
         "varshaLagna": {
-          "siderealLongitude": 35.84185176338836,
+          "siderealLongitude": 35.8419653869761,
           "rashi": {
             "index": 1,
             "name": "Vrishabha"
           },
-          "degreeInRashi": 5.841851763388362,
+          "degreeInRashi": 5.841965386976099,
           "nakshatra": {
             "index": 2,
             "name": "Krittika"
@@ -11595,8 +11595,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 35.84185176338836,
-          "mcLongitude": 294.17794394693107
+          "ascendantLongitude": 35.8419653869761,
+          "mcLongitude": 294.1778987227457
         }
       }
     },
@@ -11609,12 +11609,12 @@
         "natalTithi": 4,
         "praveshTithi": 4,
         "varshaLagna": {
-          "siderealLongitude": 116.45982974055826,
+          "siderealLongitude": 116.45980996409449,
           "rashi": {
             "index": 3,
             "name": "Karka"
           },
-          "degreeInRashi": 26.459829740558263,
+          "degreeInRashi": 26.45980996409449,
           "nakshatra": {
             "index": 8,
             "name": "Ashlesha"
@@ -11834,8 +11834,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 116.45982974055826,
-          "mcLongitude": 23.01015831824842
+          "ascendantLongitude": 116.45980996409449,
+          "mcLongitude": 23.010125307056658
         }
       }
     },
@@ -11848,12 +11848,12 @@
         "natalTithi": 4,
         "praveshTithi": 4,
         "varshaLagna": {
-          "siderealLongitude": 24.94852166299676,
+          "siderealLongitude": 24.947785736585757,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 24.94852166299676,
+          "degreeInRashi": 24.947785736585757,
           "nakshatra": {
             "index": 1,
             "name": "Bharani"
@@ -12073,8 +12073,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 24.94852166299676,
-          "mcLongitude": 280.37085080414346
+          "ascendantLongitude": 24.947785736585757,
+          "mcLongitude": 280.37104034603493
         }
       }
     },
@@ -12087,12 +12087,12 @@
         "natalTithi": 4,
         "praveshTithi": 4,
         "varshaLagna": {
-          "siderealLongitude": 334.0882532389665,
+          "siderealLongitude": 334.0881645869337,
           "rashi": {
             "index": 11,
             "name": "Meena"
           },
-          "degreeInRashi": 4.088253238966502,
+          "degreeInRashi": 4.088164586933715,
           "nakshatra": {
             "index": 25,
             "name": "Uttara Bhadrapada"
@@ -12312,8 +12312,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 334.0882532389665,
-          "mcLongitude": 244.79869912374778
+          "ascendantLongitude": 334.0881645869337,
+          "mcLongitude": 244.7987183926275
         }
       }
     },
@@ -12326,12 +12326,12 @@
         "natalTithi": 6,
         "praveshTithi": 6,
         "varshaLagna": {
-          "siderealLongitude": 49.09617086487687,
+          "siderealLongitude": 49.09890243501766,
           "rashi": {
             "index": 1,
             "name": "Vrishabha"
           },
-          "degreeInRashi": 19.096170864876868,
+          "degreeInRashi": 19.098902435017663,
           "nakshatra": {
             "index": 3,
             "name": "Rohini"
@@ -12551,8 +12551,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 49.09617086487687,
-          "mcLongitude": 294.51110901227275
+          "ascendantLongitude": 49.09890243501766,
+          "mcLongitude": 294.5106302911983
         }
       }
     },
@@ -12565,12 +12565,12 @@
         "natalTithi": 6,
         "praveshTithi": 6,
         "varshaLagna": {
-          "siderealLongitude": 237.77264160970984,
+          "siderealLongitude": 237.7740932347991,
           "rashi": {
             "index": 7,
             "name": "Vrischika"
           },
-          "degreeInRashi": 27.772641609709837,
+          "degreeInRashi": 27.774093234799096,
           "nakshatra": {
             "index": 17,
             "name": "Jyeshtha"
@@ -12790,8 +12790,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 237.77264160970984,
-          "mcLongitude": 169.73351152457494
+          "ascendantLongitude": 237.7740932347991,
+          "mcLongitude": 169.73334774666066
         }
       }
     },
@@ -12804,12 +12804,12 @@
         "natalTithi": 6,
         "praveshTithi": 6,
         "varshaLagna": {
-          "siderealLongitude": 187.10702368786778,
+          "siderealLongitude": 187.10689214028585,
           "rashi": {
             "index": 6,
             "name": "Tula"
           },
-          "degreeInRashi": 7.10702368786778,
+          "degreeInRashi": 7.106892140285851,
           "nakshatra": {
             "index": 14,
             "name": "Swati"
@@ -13029,8 +13029,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 187.10702368786778,
-          "mcLongitude": 103.05013246945504
+          "ascendantLongitude": 187.10689214028585,
+          "mcLongitude": 103.04999844423652
         }
       }
     },
@@ -13043,12 +13043,12 @@
         "natalTithi": 25,
         "praveshTithi": 25,
         "varshaLagna": {
-          "siderealLongitude": 135.3751606458022,
+          "siderealLongitude": 135.3754496972723,
           "rashi": {
             "index": 4,
             "name": "Simha"
           },
-          "degreeInRashi": 15.375160645802197,
+          "degreeInRashi": 15.375449697272302,
           "nakshatra": {
             "index": 10,
             "name": "Purva Phalguni"
@@ -13268,8 +13268,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 135.3751606458022,
-          "mcLongitude": 53.8235611607414
+          "ascendantLongitude": 135.3754496972723,
+          "mcLongitude": 53.823510859562795
         }
       }
     },
@@ -13282,12 +13282,12 @@
         "natalTithi": 25,
         "praveshTithi": 25,
         "varshaLagna": {
-          "siderealLongitude": 12.2068739594216,
+          "siderealLongitude": 12.206973855583726,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 12.2068739594216,
+          "degreeInRashi": 12.206973855583726,
           "nakshatra": {
             "index": 0,
             "name": "Ashwini"
@@ -13507,8 +13507,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 12.2068739594216,
-          "mcLongitude": 286.6255350474513
+          "ascendantLongitude": 12.206973855583726,
+          "mcLongitude": 286.62566764945984
         }
       }
     },
@@ -13521,12 +13521,12 @@
         "natalTithi": 25,
         "praveshTithi": 25,
         "varshaLagna": {
-          "siderealLongitude": 117.65548918505647,
+          "siderealLongitude": 117.65413915861146,
           "rashi": {
             "index": 3,
             "name": "Karka"
           },
-          "degreeInRashi": 27.655489185056467,
+          "degreeInRashi": 27.654139158611457,
           "nakshatra": {
             "index": 8,
             "name": "Ashlesha"
@@ -13746,8 +13746,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 117.65548918505647,
-          "mcLongitude": 41.87336182005274
+          "ascendantLongitude": 117.65413915861146,
+          "mcLongitude": 41.87361999897116
         }
       }
     },
@@ -13760,12 +13760,12 @@
         "natalTithi": 10,
         "praveshTithi": 10,
         "varshaLagna": {
-          "siderealLongitude": 294.90142992852316,
+          "siderealLongitude": 294.9027106925493,
           "rashi": {
             "index": 9,
             "name": "Makara"
           },
-          "degreeInRashi": 24.901429928523157,
+          "degreeInRashi": 24.902710692549306,
           "nakshatra": {
             "index": 22,
             "name": "Dhanishtha"
@@ -13985,8 +13985,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 294.90142992852316,
-          "mcLongitude": 214.79595764926628
+          "ascendantLongitude": 294.9027106925493,
+          "mcLongitude": 214.79546579336903
         }
       }
     },
@@ -13999,12 +13999,12 @@
         "natalTithi": 10,
         "praveshTithi": 10,
         "varshaLagna": {
-          "siderealLongitude": 92.92871696443562,
+          "siderealLongitude": 92.92903673082375,
           "rashi": {
             "index": 3,
             "name": "Karka"
           },
-          "degreeInRashi": 2.9287169644356226,
+          "degreeInRashi": 2.9290367308237535,
           "nakshatra": {
             "index": 6,
             "name": "Punarvasu"
@@ -14224,8 +14224,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 92.92871696443562,
-          "mcLongitude": 359.41000659044914
+          "ascendantLongitude": 92.92903673082375,
+          "mcLongitude": 359.4103736485504
         }
       }
     },
@@ -14238,12 +14238,12 @@
         "natalTithi": 10,
         "praveshTithi": 10,
         "varshaLagna": {
-          "siderealLongitude": 178.34841925941677,
+          "siderealLongitude": 178.348371311424,
           "rashi": {
             "index": 5,
             "name": "Kanya"
           },
-          "degreeInRashi": 28.348419259416772,
+          "degreeInRashi": 28.34837131142399,
           "nakshatra": {
             "index": 13,
             "name": "Chitra"
@@ -14319,12 +14319,12 @@
           },
           {
             "planet": "Saturn",
-            "longitude": 113.45075320991685,
+            "longitude": 113.45075320991683,
             "rashi": {
               "index": 3,
               "name": "Karka"
             },
-            "degreeInRashi": 23.450753209916854,
+            "degreeInRashi": 23.450753209916826,
             "house": 11,
             "isRetrograde": true
           },
@@ -14463,8 +14463,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 178.34841925941677,
-          "mcLongitude": 87.84934323234224
+          "ascendantLongitude": 178.348371311424,
+          "mcLongitude": 87.84969781649627
         }
       }
     },
@@ -14477,12 +14477,12 @@
         "natalTithi": 23,
         "praveshTithi": 23,
         "varshaLagna": {
-          "siderealLongitude": 185.06974436286248,
+          "siderealLongitude": 185.06988086773924,
           "rashi": {
             "index": 6,
             "name": "Tula"
           },
-          "degreeInRashi": 5.06974436286248,
+          "degreeInRashi": 5.0698808677392435,
           "nakshatra": {
             "index": 13,
             "name": "Chitra"
@@ -14702,8 +14702,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 185.06974436286248,
-          "mcLongitude": 96.86858519163249
+          "ascendantLongitude": 185.06988086773924,
+          "mcLongitude": 96.8689594760439
         }
       }
     },
@@ -14716,12 +14716,12 @@
         "natalTithi": 23,
         "praveshTithi": 23,
         "varshaLagna": {
-          "siderealLongitude": 303.2087425883182,
+          "siderealLongitude": 303.20807276642876,
           "rashi": {
             "index": 10,
             "name": "Kumbha"
           },
-          "degreeInRashi": 3.2087425883182163,
+          "degreeInRashi": 3.2080727664287565,
           "nakshatra": {
             "index": 22,
             "name": "Dhanishtha"
@@ -14941,8 +14941,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 303.2087425883182,
-          "mcLongitude": 224.30697083838447
+          "ascendantLongitude": 303.20807276642876,
+          "mcLongitude": 224.3071306064009
         }
       }
     },
@@ -14955,12 +14955,12 @@
         "natalTithi": 23,
         "praveshTithi": 23,
         "varshaLagna": {
-          "siderealLongitude": 176.89734002201035,
+          "siderealLongitude": 176.89733501323926,
           "rashi": {
             "index": 5,
             "name": "Kanya"
           },
-          "degreeInRashi": 26.897340022010354,
+          "degreeInRashi": 26.897335013239257,
           "nakshatra": {
             "index": 13,
             "name": "Chitra"
@@ -15180,8 +15180,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 176.89734002201035,
-          "mcLongitude": 87.99258440703291
+          "ascendantLongitude": 176.89733501323926,
+          "mcLongitude": 87.99256667260771
         }
       }
     },
@@ -15194,12 +15194,12 @@
         "natalTithi": 18,
         "praveshTithi": 18,
         "varshaLagna": {
-          "siderealLongitude": 33.92192802948828,
+          "siderealLongitude": 33.924167419546436,
           "rashi": {
             "index": 1,
             "name": "Vrishabha"
           },
-          "degreeInRashi": 3.921928029488278,
+          "degreeInRashi": 3.9241674195464356,
           "nakshatra": {
             "index": 2,
             "name": "Krittika"
@@ -15419,8 +15419,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 33.92192802948828,
-          "mcLongitude": 281.5381451179876
+          "ascendantLongitude": 33.924167419546436,
+          "mcLongitude": 281.537794233132
         }
       }
     },
@@ -15433,12 +15433,12 @@
         "natalTithi": 18,
         "praveshTithi": 18,
         "varshaLagna": {
-          "siderealLongitude": 18.008896250679786,
+          "siderealLongitude": 18.00577943280759,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 18.008896250679786,
+          "degreeInRashi": 18.00577943280759,
           "nakshatra": {
             "index": 1,
             "name": "Bharani"
@@ -15658,8 +15658,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 18.008896250679786,
-          "mcLongitude": 270.1759517421208
+          "ascendantLongitude": 18.00577943280759,
+          "mcLongitude": 270.1763737238019
         }
       }
     },
@@ -15672,12 +15672,12 @@
         "natalTithi": 18,
         "praveshTithi": 18,
         "varshaLagna": {
-          "siderealLongitude": 73.35611510729986,
+          "siderealLongitude": 73.35820336080128,
           "rashi": {
             "index": 2,
             "name": "Mithuna"
           },
-          "degreeInRashi": 13.356115107299857,
+          "degreeInRashi": 13.358203360801284,
           "nakshatra": {
             "index": 5,
             "name": "Ardra"
@@ -15897,8 +15897,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 73.35611510729986,
-          "mcLongitude": 321.0785880950769
+          "ascendantLongitude": 73.35820336080128,
+          "mcLongitude": 321.07833302323274
         }
       }
     },
@@ -15911,12 +15911,12 @@
         "natalTithi": 18,
         "praveshTithi": 18,
         "varshaLagna": {
-          "siderealLongitude": 283.4903883718513,
+          "siderealLongitude": 283.48959652246265,
           "rashi": {
             "index": 9,
             "name": "Makara"
           },
-          "degreeInRashi": 13.490388371851282,
+          "degreeInRashi": 13.489596522462648,
           "nakshatra": {
             "index": 21,
             "name": "Shravana"
@@ -16136,8 +16136,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 283.4903883718513,
-          "mcLongitude": 184.77765001198551
+          "ascendantLongitude": 283.48959652246265,
+          "mcLongitude": 184.7772033182366
         }
       }
     },
@@ -16150,12 +16150,12 @@
         "natalTithi": 18,
         "praveshTithi": 18,
         "varshaLagna": {
-          "siderealLongitude": 227.80084942368367,
+          "siderealLongitude": 227.80296495827145,
           "rashi": {
             "index": 7,
             "name": "Vrischika"
           },
-          "degreeInRashi": 17.800849423683673,
+          "degreeInRashi": 17.802964958271446,
           "nakshatra": {
             "index": 17,
             "name": "Jyeshtha"
@@ -16375,8 +16375,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 227.80084942368367,
-          "mcLongitude": 118.02951574283912
+          "ascendantLongitude": 227.80296495827145,
+          "mcLongitude": 118.02904218663667
         }
       }
     },
@@ -16389,12 +16389,12 @@
         "natalTithi": 18,
         "praveshTithi": 18,
         "varshaLagna": {
-          "siderealLongitude": 5.505561663112541,
+          "siderealLongitude": 5.50573906501285,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 5.505561663112541,
+          "degreeInRashi": 5.50573906501285,
           "nakshatra": {
             "index": 0,
             "name": "Ashwini"
@@ -16614,8 +16614,8 @@
               "degreeInRashi": 0
             }
           ],
-          "ascendantLongitude": 5.505561663112541,
-          "mcLongitude": 278.79249612952077
+          "ascendantLongitude": 5.50573906501285,
+          "mcLongitude": 278.7927859285253
         }
       }
     }
@@ -18744,12 +18744,12 @@
     "bare": {
       "divisional": "D1",
       "lagna": {
-        "siderealLongitude": 218.23776572649538,
+        "siderealLongitude": 218.26139888561462,
         "rashi": {
           "index": 7,
           "name": "Vrischika"
         },
-        "degreeInRashi": 8.237765726495383,
+        "degreeInRashi": 8.261398885614625,
         "nakshatra": {
           "index": 16,
           "name": "Anuradha"
@@ -18761,213 +18761,213 @@
         "houses": [
           {
             "house": 1,
-            "cuspLongitude": 218.2377657264954,
+            "cuspLongitude": 218.26139888561465,
             "rashi": {
               "index": 7,
               "name": "Vrischika"
             },
-            "degreeInRashi": 8.237765726495411
+            "degreeInRashi": 8.261398885614653
           },
           {
             "house": 2,
-            "cuspLongitude": 247.73289639027237,
+            "cuspLongitude": 247.75623871452163,
             "rashi": {
               "index": 8,
               "name": "Dhanus"
             },
-            "degreeInRashi": 7.732896390272373
+            "degreeInRashi": 7.756238714521629
           },
           {
             "house": 3,
-            "cuspLongitude": 279.01232453375405,
+            "cuspLongitude": 279.0355722744977,
             "rashi": {
               "index": 9,
               "name": "Makara"
             },
-            "degreeInRashi": 9.012324533754054
+            "degreeInRashi": 9.035572274497724
           },
           {
             "house": 4,
-            "cuspLongitude": 311.86723056764663,
+            "cuspLongitude": 311.89081959673837,
             "rashi": {
               "index": 10,
               "name": "Kumbha"
             },
-            "degreeInRashi": 11.86723056764663
+            "degreeInRashi": 11.890819596738368
           },
           {
             "house": 5,
-            "cuspLongitude": 343.93533494663325,
+            "cuspLongitude": 343.9593868104843,
             "rashi": {
               "index": 11,
               "name": "Meena"
             },
-            "degreeInRashi": 13.935334946633247
+            "degreeInRashi": 13.959386810484318
           },
           {
             "house": 6,
-            "cuspLongitude": 12.732377632271746,
+            "cuspLongitude": 12.756470717411414,
             "rashi": {
               "index": 0,
               "name": "Mesha"
             },
-            "degreeInRashi": 12.732377632271746
+            "degreeInRashi": 12.756470717411414
           },
           {
             "house": 7,
-            "cuspLongitude": 38.23776572649544,
+            "cuspLongitude": 38.261398885614625,
             "rashi": {
               "index": 1,
               "name": "Vrishabha"
             },
-            "degreeInRashi": 8.23776572649544
+            "degreeInRashi": 8.261398885614625
           },
           {
             "house": 8,
-            "cuspLongitude": 67.73289639027237,
+            "cuspLongitude": 67.75623871452163,
             "rashi": {
               "index": 2,
               "name": "Mithuna"
             },
-            "degreeInRashi": 7.732896390272373
+            "degreeInRashi": 7.756238714521629
           },
           {
             "house": 9,
-            "cuspLongitude": 99.01232453375408,
+            "cuspLongitude": 99.03557227449775,
             "rashi": {
               "index": 3,
               "name": "Karka"
             },
-            "degreeInRashi": 9.012324533754082
+            "degreeInRashi": 9.035572274497753
           },
           {
             "house": 10,
-            "cuspLongitude": 131.86723056764666,
+            "cuspLongitude": 131.8908195967384,
             "rashi": {
               "index": 4,
               "name": "Simha"
             },
-            "degreeInRashi": 11.867230567646658
+            "degreeInRashi": 11.890819596738396
           },
           {
             "house": 11,
-            "cuspLongitude": 163.93533494663328,
+            "cuspLongitude": 163.95938681048438,
             "rashi": {
               "index": 5,
               "name": "Kanya"
             },
-            "degreeInRashi": 13.935334946633276
+            "degreeInRashi": 13.959386810484375
           },
           {
             "house": 12,
-            "cuspLongitude": 192.73237763227172,
+            "cuspLongitude": 192.75647071741142,
             "rashi": {
               "index": 6,
               "name": "Tula"
             },
-            "degreeInRashi": 12.73237763227172
+            "degreeInRashi": 12.756470717411418
           }
         ],
-        "ascendantLongitude": 218.23776572649538,
-        "mcLongitude": 131.86723056764666
+        "ascendantLongitude": 218.26139888561462,
+        "mcLongitude": 131.8908195967384
       },
       "planets": [
         {
           "planet": "Sun",
-          "longitude": 24.827298783924757,
+          "longitude": 24.851254783924755,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 24.827298783924757,
+          "degreeInRashi": 24.851254783924755,
           "house": 6,
           "isRetrograde": false
         },
         {
           "planet": "Moon",
-          "longitude": 291.6439581606954,
+          "longitude": 291.6679141606954,
           "rashi": {
             "index": 9,
             "name": "Makara"
           },
-          "degreeInRashi": 21.643958160695377,
+          "degreeInRashi": 21.667914160695375,
           "house": 3,
           "isRetrograde": false
         },
         {
           "planet": "Mars",
-          "longitude": 358.78823687189873,
+          "longitude": 358.81219287189873,
           "rashi": {
             "index": 11,
             "name": "Meena"
           },
-          "degreeInRashi": 28.788236871898732,
+          "degreeInRashi": 28.81219287189873,
           "house": 5,
           "isRetrograde": false
         },
         {
           "planet": "Mercury",
-          "longitude": 18.92641515325567,
+          "longitude": 18.95037115325567,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 18.92641515325567,
+          "degreeInRashi": 18.95037115325567,
           "house": 6,
           "isRetrograde": false
         },
         {
           "planet": "Jupiter",
-          "longitude": 86.03292265050023,
+          "longitude": 86.05687865050022,
           "rashi": {
             "index": 2,
             "name": "Mithuna"
           },
-          "degreeInRashi": 26.032922650500225,
+          "degreeInRashi": 26.056878650500224,
           "house": 8,
           "isRetrograde": false
         },
         {
           "planet": "Venus",
-          "longitude": 54.52230441890919,
+          "longitude": 54.546260418909185,
           "rashi": {
             "index": 1,
             "name": "Vrishabha"
           },
-          "degreeInRashi": 24.522304418909187,
+          "degreeInRashi": 24.546260418909185,
           "house": 7,
           "isRetrograde": false
         },
         {
           "planet": "Saturn",
-          "longitude": 345.93849072696094,
+          "longitude": 345.96244672696093,
           "rashi": {
             "index": 11,
             "name": "Meena"
           },
-          "degreeInRashi": 15.938490726960936,
+          "degreeInRashi": 15.962446726960934,
           "house": 5,
           "isRetrograde": false
         },
         {
           "planet": "Rahu",
-          "longitude": 311.2068332922828,
+          "longitude": 311.2307892922828,
           "rashi": {
             "index": 10,
             "name": "Kumbha"
           },
-          "degreeInRashi": 11.206833292282795,
+          "degreeInRashi": 11.230789292282793,
           "house": 3,
           "isRetrograde": true
         },
         {
           "planet": "Ketu",
-          "longitude": 131.20683329228288,
+          "longitude": 131.23078929228288,
           "rashi": {
             "index": 4,
             "name": "Simha"
           },
-          "degreeInRashi": 11.20683329228288,
+          "degreeInRashi": 11.230789292282878,
           "house": 9,
           "isRetrograde": true
         }
@@ -18975,100 +18975,100 @@
       "byPlanet": {
         "Sun": {
           "planet": "Sun",
-          "longitude": 24.827298783924757,
+          "longitude": 24.851254783924755,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 24.827298783924757,
+          "degreeInRashi": 24.851254783924755,
           "house": 6,
           "isRetrograde": false
         },
         "Moon": {
           "planet": "Moon",
-          "longitude": 291.6439581606954,
+          "longitude": 291.6679141606954,
           "rashi": {
             "index": 9,
             "name": "Makara"
           },
-          "degreeInRashi": 21.643958160695377,
+          "degreeInRashi": 21.667914160695375,
           "house": 3,
           "isRetrograde": false
         },
         "Mars": {
           "planet": "Mars",
-          "longitude": 358.78823687189873,
+          "longitude": 358.81219287189873,
           "rashi": {
             "index": 11,
             "name": "Meena"
           },
-          "degreeInRashi": 28.788236871898732,
+          "degreeInRashi": 28.81219287189873,
           "house": 5,
           "isRetrograde": false
         },
         "Mercury": {
           "planet": "Mercury",
-          "longitude": 18.92641515325567,
+          "longitude": 18.95037115325567,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 18.92641515325567,
+          "degreeInRashi": 18.95037115325567,
           "house": 6,
           "isRetrograde": false
         },
         "Jupiter": {
           "planet": "Jupiter",
-          "longitude": 86.03292265050023,
+          "longitude": 86.05687865050022,
           "rashi": {
             "index": 2,
             "name": "Mithuna"
           },
-          "degreeInRashi": 26.032922650500225,
+          "degreeInRashi": 26.056878650500224,
           "house": 8,
           "isRetrograde": false
         },
         "Venus": {
           "planet": "Venus",
-          "longitude": 54.52230441890919,
+          "longitude": 54.546260418909185,
           "rashi": {
             "index": 1,
             "name": "Vrishabha"
           },
-          "degreeInRashi": 24.522304418909187,
+          "degreeInRashi": 24.546260418909185,
           "house": 7,
           "isRetrograde": false
         },
         "Saturn": {
           "planet": "Saturn",
-          "longitude": 345.93849072696094,
+          "longitude": 345.96244672696093,
           "rashi": {
             "index": 11,
             "name": "Meena"
           },
-          "degreeInRashi": 15.938490726960936,
+          "degreeInRashi": 15.962446726960934,
           "house": 5,
           "isRetrograde": false
         },
         "Rahu": {
           "planet": "Rahu",
-          "longitude": 311.2068332922828,
+          "longitude": 311.2307892922828,
           "rashi": {
             "index": 10,
             "name": "Kumbha"
           },
-          "degreeInRashi": 11.206833292282795,
+          "degreeInRashi": 11.230789292282793,
           "house": 3,
           "isRetrograde": true
         },
         "Ketu": {
           "planet": "Ketu",
-          "longitude": 131.20683329228288,
+          "longitude": 131.23078929228288,
           "rashi": {
             "index": 4,
             "name": "Simha"
           },
-          "degreeInRashi": 11.20683329228288,
+          "degreeInRashi": 11.230789292282878,
           "house": 9,
           "isRetrograde": true
         }
@@ -19077,12 +19077,12 @@
     "wholeSign": {
       "divisional": "D1",
       "lagna": {
-        "siderealLongitude": 218.23776572649538,
+        "siderealLongitude": 218.26139888561462,
         "rashi": {
           "index": 7,
           "name": "Vrischika"
         },
-        "degreeInRashi": 8.237765726495383,
+        "degreeInRashi": 8.261398885614625,
         "nakshatra": {
           "index": 16,
           "name": "Anuradha"
@@ -19201,106 +19201,106 @@
             "degreeInRashi": 0
           }
         ],
-        "ascendantLongitude": 218.23776572649538,
-        "mcLongitude": 131.86723056764666
+        "ascendantLongitude": 218.26139888561462,
+        "mcLongitude": 131.8908195967384
       },
       "planets": [
         {
           "planet": "Sun",
-          "longitude": 24.827298783924757,
+          "longitude": 24.851254783924755,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 24.827298783924757,
+          "degreeInRashi": 24.851254783924755,
           "house": 6,
           "isRetrograde": false
         },
         {
           "planet": "Moon",
-          "longitude": 291.6439581606954,
+          "longitude": 291.6679141606954,
           "rashi": {
             "index": 9,
             "name": "Makara"
           },
-          "degreeInRashi": 21.643958160695377,
+          "degreeInRashi": 21.667914160695375,
           "house": 3,
           "isRetrograde": false
         },
         {
           "planet": "Mars",
-          "longitude": 358.78823687189873,
+          "longitude": 358.81219287189873,
           "rashi": {
             "index": 11,
             "name": "Meena"
           },
-          "degreeInRashi": 28.788236871898732,
+          "degreeInRashi": 28.81219287189873,
           "house": 5,
           "isRetrograde": false
         },
         {
           "planet": "Mercury",
-          "longitude": 18.92641515325567,
+          "longitude": 18.95037115325567,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 18.92641515325567,
+          "degreeInRashi": 18.95037115325567,
           "house": 6,
           "isRetrograde": false
         },
         {
           "planet": "Jupiter",
-          "longitude": 86.03292265050023,
+          "longitude": 86.05687865050022,
           "rashi": {
             "index": 2,
             "name": "Mithuna"
           },
-          "degreeInRashi": 26.032922650500225,
+          "degreeInRashi": 26.056878650500224,
           "house": 8,
           "isRetrograde": false
         },
         {
           "planet": "Venus",
-          "longitude": 54.52230441890919,
+          "longitude": 54.546260418909185,
           "rashi": {
             "index": 1,
             "name": "Vrishabha"
           },
-          "degreeInRashi": 24.522304418909187,
+          "degreeInRashi": 24.546260418909185,
           "house": 7,
           "isRetrograde": false
         },
         {
           "planet": "Saturn",
-          "longitude": 345.93849072696094,
+          "longitude": 345.96244672696093,
           "rashi": {
             "index": 11,
             "name": "Meena"
           },
-          "degreeInRashi": 15.938490726960936,
+          "degreeInRashi": 15.962446726960934,
           "house": 5,
           "isRetrograde": false
         },
         {
           "planet": "Rahu",
-          "longitude": 311.2068332922828,
+          "longitude": 311.2307892922828,
           "rashi": {
             "index": 10,
             "name": "Kumbha"
           },
-          "degreeInRashi": 11.206833292282795,
+          "degreeInRashi": 11.230789292282793,
           "house": 4,
           "isRetrograde": true
         },
         {
           "planet": "Ketu",
-          "longitude": 131.20683329228288,
+          "longitude": 131.23078929228288,
           "rashi": {
             "index": 4,
             "name": "Simha"
           },
-          "degreeInRashi": 11.20683329228288,
+          "degreeInRashi": 11.230789292282878,
           "house": 10,
           "isRetrograde": true
         }
@@ -19308,100 +19308,100 @@
       "byPlanet": {
         "Sun": {
           "planet": "Sun",
-          "longitude": 24.827298783924757,
+          "longitude": 24.851254783924755,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 24.827298783924757,
+          "degreeInRashi": 24.851254783924755,
           "house": 6,
           "isRetrograde": false
         },
         "Moon": {
           "planet": "Moon",
-          "longitude": 291.6439581606954,
+          "longitude": 291.6679141606954,
           "rashi": {
             "index": 9,
             "name": "Makara"
           },
-          "degreeInRashi": 21.643958160695377,
+          "degreeInRashi": 21.667914160695375,
           "house": 3,
           "isRetrograde": false
         },
         "Mars": {
           "planet": "Mars",
-          "longitude": 358.78823687189873,
+          "longitude": 358.81219287189873,
           "rashi": {
             "index": 11,
             "name": "Meena"
           },
-          "degreeInRashi": 28.788236871898732,
+          "degreeInRashi": 28.81219287189873,
           "house": 5,
           "isRetrograde": false
         },
         "Mercury": {
           "planet": "Mercury",
-          "longitude": 18.92641515325567,
+          "longitude": 18.95037115325567,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 18.92641515325567,
+          "degreeInRashi": 18.95037115325567,
           "house": 6,
           "isRetrograde": false
         },
         "Jupiter": {
           "planet": "Jupiter",
-          "longitude": 86.03292265050023,
+          "longitude": 86.05687865050022,
           "rashi": {
             "index": 2,
             "name": "Mithuna"
           },
-          "degreeInRashi": 26.032922650500225,
+          "degreeInRashi": 26.056878650500224,
           "house": 8,
           "isRetrograde": false
         },
         "Venus": {
           "planet": "Venus",
-          "longitude": 54.52230441890919,
+          "longitude": 54.546260418909185,
           "rashi": {
             "index": 1,
             "name": "Vrishabha"
           },
-          "degreeInRashi": 24.522304418909187,
+          "degreeInRashi": 24.546260418909185,
           "house": 7,
           "isRetrograde": false
         },
         "Saturn": {
           "planet": "Saturn",
-          "longitude": 345.93849072696094,
+          "longitude": 345.96244672696093,
           "rashi": {
             "index": 11,
             "name": "Meena"
           },
-          "degreeInRashi": 15.938490726960936,
+          "degreeInRashi": 15.962446726960934,
           "house": 5,
           "isRetrograde": false
         },
         "Rahu": {
           "planet": "Rahu",
-          "longitude": 311.2068332922828,
+          "longitude": 311.2307892922828,
           "rashi": {
             "index": 10,
             "name": "Kumbha"
           },
-          "degreeInRashi": 11.206833292282795,
+          "degreeInRashi": 11.230789292282793,
           "house": 4,
           "isRetrograde": true
         },
         "Ketu": {
           "planet": "Ketu",
-          "longitude": 131.20683329228288,
+          "longitude": 131.23078929228288,
           "rashi": {
             "index": 4,
             "name": "Simha"
           },
-          "degreeInRashi": 11.20683329228288,
+          "degreeInRashi": 11.230789292282878,
           "house": 10,
           "isRetrograde": true
         }
@@ -19410,12 +19410,12 @@
     "lahiri": {
       "divisional": "D1",
       "lagna": {
-        "siderealLongitude": 218.15816072649537,
+        "siderealLongitude": 218.1578378856146,
         "rashi": {
           "index": 7,
           "name": "Vrischika"
         },
-        "degreeInRashi": 8.158160726495367,
+        "degreeInRashi": 8.157837885614612,
         "nakshatra": {
           "index": 16,
           "name": "Anuradha"
@@ -19427,115 +19427,115 @@
         "houses": [
           {
             "house": 1,
-            "cuspLongitude": 218.1581607264954,
+            "cuspLongitude": 218.15783788561464,
             "rashi": {
               "index": 7,
               "name": "Vrischika"
             },
-            "degreeInRashi": 8.158160726495396
+            "degreeInRashi": 8.15783788561464
           },
           {
             "house": 2,
-            "cuspLongitude": 247.65329139027236,
+            "cuspLongitude": 247.65267771452162,
             "rashi": {
               "index": 8,
               "name": "Dhanus"
             },
-            "degreeInRashi": 7.653291390272358
+            "degreeInRashi": 7.652677714521616
           },
           {
             "house": 3,
-            "cuspLongitude": 278.9327195337541,
+            "cuspLongitude": 278.93201127449777,
             "rashi": {
               "index": 9,
               "name": "Makara"
             },
-            "degreeInRashi": 8.932719533754096
+            "degreeInRashi": 8.932011274497768
           },
           {
             "house": 4,
-            "cuspLongitude": 311.78762556764667,
+            "cuspLongitude": 311.7872585967384,
             "rashi": {
               "index": 10,
               "name": "Kumbha"
             },
-            "degreeInRashi": 11.787625567646671
+            "degreeInRashi": 11.787258596738411
           },
           {
             "house": 5,
-            "cuspLongitude": 343.8557299466333,
+            "cuspLongitude": 343.85582581048436,
             "rashi": {
               "index": 11,
               "name": "Meena"
             },
-            "degreeInRashi": 13.85572994663329
+            "degreeInRashi": 13.855825810484362
           },
           {
             "house": 6,
-            "cuspLongitude": 12.652772632271745,
+            "cuspLongitude": 12.652909717411415,
             "rashi": {
               "index": 0,
               "name": "Mesha"
             },
-            "degreeInRashi": 12.652772632271745
+            "degreeInRashi": 12.652909717411415
           },
           {
             "house": 7,
-            "cuspLongitude": 38.15816072649544,
+            "cuspLongitude": 38.157837885614626,
             "rashi": {
               "index": 1,
               "name": "Vrishabha"
             },
-            "degreeInRashi": 8.158160726495439
+            "degreeInRashi": 8.157837885614626
           },
           {
             "house": 8,
-            "cuspLongitude": 67.65329139027237,
+            "cuspLongitude": 67.65267771452163,
             "rashi": {
               "index": 2,
               "name": "Mithuna"
             },
-            "degreeInRashi": 7.653291390272372
+            "degreeInRashi": 7.65267771452163
           },
           {
             "house": 9,
-            "cuspLongitude": 98.93271953375408,
+            "cuspLongitude": 98.93201127449775,
             "rashi": {
               "index": 3,
               "name": "Karka"
             },
-            "degreeInRashi": 8.932719533754081
+            "degreeInRashi": 8.932011274497754
           },
           {
             "house": 10,
-            "cuspLongitude": 131.78762556764664,
+            "cuspLongitude": 131.78725859673838,
             "rashi": {
               "index": 4,
               "name": "Simha"
             },
-            "degreeInRashi": 11.787625567646643
+            "degreeInRashi": 11.787258596738383
           },
           {
             "house": 11,
-            "cuspLongitude": 163.85572994663326,
+            "cuspLongitude": 163.85582581048436,
             "rashi": {
               "index": 5,
               "name": "Kanya"
             },
-            "degreeInRashi": 13.85572994663326
+            "degreeInRashi": 13.855825810484362
           },
           {
             "house": 12,
-            "cuspLongitude": 192.6527726322717,
+            "cuspLongitude": 192.6529097174114,
             "rashi": {
               "index": 6,
               "name": "Tula"
             },
-            "degreeInRashi": 12.652772632271706
+            "degreeInRashi": 12.652909717411404
           }
         ],
-        "ascendantLongitude": 218.15816072649537,
-        "mcLongitude": 131.78762556764664
+        "ascendantLongitude": 218.1578378856146,
+        "mcLongitude": 131.78725859673838
       },
       "planets": [
         {
@@ -19743,12 +19743,12 @@
     "equivalent": {
       "divisional": "D1",
       "lagna": {
-        "siderealLongitude": 218.23776572649538,
+        "siderealLongitude": 218.26139888561462,
         "rashi": {
           "index": 7,
           "name": "Vrischika"
         },
-        "degreeInRashi": 8.237765726495383,
+        "degreeInRashi": 8.261398885614625,
         "nakshatra": {
           "index": 16,
           "name": "Anuradha"
@@ -19760,213 +19760,213 @@
         "houses": [
           {
             "house": 1,
-            "cuspLongitude": 218.2377657264954,
+            "cuspLongitude": 218.26139888561465,
             "rashi": {
               "index": 7,
               "name": "Vrischika"
             },
-            "degreeInRashi": 8.237765726495411
+            "degreeInRashi": 8.261398885614653
           },
           {
             "house": 2,
-            "cuspLongitude": 247.73289639027237,
+            "cuspLongitude": 247.75623871452163,
             "rashi": {
               "index": 8,
               "name": "Dhanus"
             },
-            "degreeInRashi": 7.732896390272373
+            "degreeInRashi": 7.756238714521629
           },
           {
             "house": 3,
-            "cuspLongitude": 279.01232453375405,
+            "cuspLongitude": 279.0355722744977,
             "rashi": {
               "index": 9,
               "name": "Makara"
             },
-            "degreeInRashi": 9.012324533754054
+            "degreeInRashi": 9.035572274497724
           },
           {
             "house": 4,
-            "cuspLongitude": 311.86723056764663,
+            "cuspLongitude": 311.89081959673837,
             "rashi": {
               "index": 10,
               "name": "Kumbha"
             },
-            "degreeInRashi": 11.86723056764663
+            "degreeInRashi": 11.890819596738368
           },
           {
             "house": 5,
-            "cuspLongitude": 343.93533494663325,
+            "cuspLongitude": 343.9593868104843,
             "rashi": {
               "index": 11,
               "name": "Meena"
             },
-            "degreeInRashi": 13.935334946633247
+            "degreeInRashi": 13.959386810484318
           },
           {
             "house": 6,
-            "cuspLongitude": 12.732377632271746,
+            "cuspLongitude": 12.756470717411414,
             "rashi": {
               "index": 0,
               "name": "Mesha"
             },
-            "degreeInRashi": 12.732377632271746
+            "degreeInRashi": 12.756470717411414
           },
           {
             "house": 7,
-            "cuspLongitude": 38.23776572649544,
+            "cuspLongitude": 38.261398885614625,
             "rashi": {
               "index": 1,
               "name": "Vrishabha"
             },
-            "degreeInRashi": 8.23776572649544
+            "degreeInRashi": 8.261398885614625
           },
           {
             "house": 8,
-            "cuspLongitude": 67.73289639027237,
+            "cuspLongitude": 67.75623871452163,
             "rashi": {
               "index": 2,
               "name": "Mithuna"
             },
-            "degreeInRashi": 7.732896390272373
+            "degreeInRashi": 7.756238714521629
           },
           {
             "house": 9,
-            "cuspLongitude": 99.01232453375408,
+            "cuspLongitude": 99.03557227449775,
             "rashi": {
               "index": 3,
               "name": "Karka"
             },
-            "degreeInRashi": 9.012324533754082
+            "degreeInRashi": 9.035572274497753
           },
           {
             "house": 10,
-            "cuspLongitude": 131.86723056764666,
+            "cuspLongitude": 131.8908195967384,
             "rashi": {
               "index": 4,
               "name": "Simha"
             },
-            "degreeInRashi": 11.867230567646658
+            "degreeInRashi": 11.890819596738396
           },
           {
             "house": 11,
-            "cuspLongitude": 163.93533494663328,
+            "cuspLongitude": 163.95938681048438,
             "rashi": {
               "index": 5,
               "name": "Kanya"
             },
-            "degreeInRashi": 13.935334946633276
+            "degreeInRashi": 13.959386810484375
           },
           {
             "house": 12,
-            "cuspLongitude": 192.73237763227172,
+            "cuspLongitude": 192.75647071741142,
             "rashi": {
               "index": 6,
               "name": "Tula"
             },
-            "degreeInRashi": 12.73237763227172
+            "degreeInRashi": 12.756470717411418
           }
         ],
-        "ascendantLongitude": 218.23776572649538,
-        "mcLongitude": 131.86723056764666
+        "ascendantLongitude": 218.26139888561462,
+        "mcLongitude": 131.8908195967384
       },
       "planets": [
         {
           "planet": "Sun",
-          "longitude": 24.827298783924757,
+          "longitude": 24.851254783924755,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 24.827298783924757,
+          "degreeInRashi": 24.851254783924755,
           "house": 6,
           "isRetrograde": false
         },
         {
           "planet": "Moon",
-          "longitude": 291.6439581606954,
+          "longitude": 291.6679141606954,
           "rashi": {
             "index": 9,
             "name": "Makara"
           },
-          "degreeInRashi": 21.643958160695377,
+          "degreeInRashi": 21.667914160695375,
           "house": 3,
           "isRetrograde": false
         },
         {
           "planet": "Mars",
-          "longitude": 358.78823687189873,
+          "longitude": 358.81219287189873,
           "rashi": {
             "index": 11,
             "name": "Meena"
           },
-          "degreeInRashi": 28.788236871898732,
+          "degreeInRashi": 28.81219287189873,
           "house": 5,
           "isRetrograde": false
         },
         {
           "planet": "Mercury",
-          "longitude": 18.92641515325567,
+          "longitude": 18.95037115325567,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 18.92641515325567,
+          "degreeInRashi": 18.95037115325567,
           "house": 6,
           "isRetrograde": false
         },
         {
           "planet": "Jupiter",
-          "longitude": 86.03292265050023,
+          "longitude": 86.05687865050022,
           "rashi": {
             "index": 2,
             "name": "Mithuna"
           },
-          "degreeInRashi": 26.032922650500225,
+          "degreeInRashi": 26.056878650500224,
           "house": 8,
           "isRetrograde": false
         },
         {
           "planet": "Venus",
-          "longitude": 54.52230441890919,
+          "longitude": 54.546260418909185,
           "rashi": {
             "index": 1,
             "name": "Vrishabha"
           },
-          "degreeInRashi": 24.522304418909187,
+          "degreeInRashi": 24.546260418909185,
           "house": 7,
           "isRetrograde": false
         },
         {
           "planet": "Saturn",
-          "longitude": 345.93849072696094,
+          "longitude": 345.96244672696093,
           "rashi": {
             "index": 11,
             "name": "Meena"
           },
-          "degreeInRashi": 15.938490726960936,
+          "degreeInRashi": 15.962446726960934,
           "house": 5,
           "isRetrograde": false
         },
         {
           "planet": "Rahu",
-          "longitude": 311.2068332922828,
+          "longitude": 311.2307892922828,
           "rashi": {
             "index": 10,
             "name": "Kumbha"
           },
-          "degreeInRashi": 11.206833292282795,
+          "degreeInRashi": 11.230789292282793,
           "house": 3,
           "isRetrograde": true
         },
         {
           "planet": "Ketu",
-          "longitude": 131.20683329228288,
+          "longitude": 131.23078929228288,
           "rashi": {
             "index": 4,
             "name": "Simha"
           },
-          "degreeInRashi": 11.20683329228288,
+          "degreeInRashi": 11.230789292282878,
           "house": 9,
           "isRetrograde": true
         }
@@ -19974,100 +19974,100 @@
       "byPlanet": {
         "Sun": {
           "planet": "Sun",
-          "longitude": 24.827298783924757,
+          "longitude": 24.851254783924755,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 24.827298783924757,
+          "degreeInRashi": 24.851254783924755,
           "house": 6,
           "isRetrograde": false
         },
         "Moon": {
           "planet": "Moon",
-          "longitude": 291.6439581606954,
+          "longitude": 291.6679141606954,
           "rashi": {
             "index": 9,
             "name": "Makara"
           },
-          "degreeInRashi": 21.643958160695377,
+          "degreeInRashi": 21.667914160695375,
           "house": 3,
           "isRetrograde": false
         },
         "Mars": {
           "planet": "Mars",
-          "longitude": 358.78823687189873,
+          "longitude": 358.81219287189873,
           "rashi": {
             "index": 11,
             "name": "Meena"
           },
-          "degreeInRashi": 28.788236871898732,
+          "degreeInRashi": 28.81219287189873,
           "house": 5,
           "isRetrograde": false
         },
         "Mercury": {
           "planet": "Mercury",
-          "longitude": 18.92641515325567,
+          "longitude": 18.95037115325567,
           "rashi": {
             "index": 0,
             "name": "Mesha"
           },
-          "degreeInRashi": 18.92641515325567,
+          "degreeInRashi": 18.95037115325567,
           "house": 6,
           "isRetrograde": false
         },
         "Jupiter": {
           "planet": "Jupiter",
-          "longitude": 86.03292265050023,
+          "longitude": 86.05687865050022,
           "rashi": {
             "index": 2,
             "name": "Mithuna"
           },
-          "degreeInRashi": 26.032922650500225,
+          "degreeInRashi": 26.056878650500224,
           "house": 8,
           "isRetrograde": false
         },
         "Venus": {
           "planet": "Venus",
-          "longitude": 54.52230441890919,
+          "longitude": 54.546260418909185,
           "rashi": {
             "index": 1,
             "name": "Vrishabha"
           },
-          "degreeInRashi": 24.522304418909187,
+          "degreeInRashi": 24.546260418909185,
           "house": 7,
           "isRetrograde": false
         },
         "Saturn": {
           "planet": "Saturn",
-          "longitude": 345.93849072696094,
+          "longitude": 345.96244672696093,
           "rashi": {
             "index": 11,
             "name": "Meena"
           },
-          "degreeInRashi": 15.938490726960936,
+          "degreeInRashi": 15.962446726960934,
           "house": 5,
           "isRetrograde": false
         },
         "Rahu": {
           "planet": "Rahu",
-          "longitude": 311.2068332922828,
+          "longitude": 311.2307892922828,
           "rashi": {
             "index": 10,
             "name": "Kumbha"
           },
-          "degreeInRashi": 11.206833292282795,
+          "degreeInRashi": 11.230789292282793,
           "house": 3,
           "isRetrograde": true
         },
         "Ketu": {
           "planet": "Ketu",
-          "longitude": 131.20683329228288,
+          "longitude": 131.23078929228288,
           "rashi": {
             "index": 4,
             "name": "Simha"
           },
-          "degreeInRashi": 11.20683329228288,
+          "degreeInRashi": 11.230789292282878,
           "house": 9,
           "isRetrograde": true
         }

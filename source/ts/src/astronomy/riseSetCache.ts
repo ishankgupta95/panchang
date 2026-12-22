@@ -6,7 +6,7 @@ import type { GeoLocation } from '../types/location';
 const DAY_MS = 86_400_000;
 
 /** Past 2^52 ms from 1970 a float64 cannot split a millisecond, so the root refinement could never reach its tolerance. */
-const MAX_SOLVABLE_MS = 2 ** 52;
+const MAX_SOLVABLE_MS = 4_503_599_627_370_496;
 
 /** Keyed per UTC day, always searched from that day's 00:00 UTC. The caller's search
  * start is deliberately *not* in the key: a solver refines to its own tolerance, so

@@ -1,6 +1,7 @@
 /** Deliberately not `Math.sin` / `Math.cos`, which are not specified to be correctly
  * rounded and so differ across V8, JavaScriptCore and Hermes: a tithi boundary
- * root-found on them would come out per-engine. */
+ * root-found on them would come out per-engine. Less exact than `utils/math.ts` (6e-12) but
+ * faster, for the series' hundreds of terms. */
 
 /** π as three ≤29-bit doubles; `Math.PI`'s 53-bit truncation is the error this avoids. */
 const PI_1 = 3.141592651605606;

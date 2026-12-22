@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/core/{inauspicious,durMuhurta,gandaMula,anandadiYoga,panchaka,panchakaRahita}.ts",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the uncommitted fixes in src/core/nakshatra.ts, src/core/panchang.ts, src/jyotish/lagna.ts",
     "claim": "The table-and-arithmetic windows are bit-identical. The two ephemeris-backed instants (panchaka onset, panchaka-rahita crossings) are asserted against the parity gate's 1 ms published-instant band; the prediction is that they measure as equalities, because every probe is evaluated at a whole millisecond.",

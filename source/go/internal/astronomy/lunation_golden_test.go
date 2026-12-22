@@ -75,7 +75,7 @@ func loadLunationGolden(t *testing.T) lunationGolden {
 	t.Helper()
 	b, err := repopath.ReadTestData("goldens", "astronomy", "lunation-golden.json")
 	if err != nil {
-		t.Fatalf("read golden: %v (regenerate with `bash go/parity/goldens.sh`)", err)
+		t.Fatalf("read golden: %v (regenerate with `bash parity/goldens.sh`)", err)
 	}
 	var g lunationGolden
 	if err := json.Unmarshal(b, &g); err != nil {
@@ -84,8 +84,7 @@ func loadLunationGolden(t *testing.T) lunationGolden {
 	return g
 }
 
-func TestMoonSunElongationWithinBound(t *testing.T) {
-	const bound = 1e-11
+func TestMoonSunElongationMatchesTypeScript(t *testing.T) {
 	g := loadLunationGolden(t)
 	ctx := NewEphemerisCtx()
 	worst, worstAt := 0.0, int64(0)
@@ -94,8 +93,8 @@ func TestMoonSunElongationWithinBound(t *testing.T) {
 			worst, worstAt = d, ms
 		}
 	}
-	if worst > bound {
-		t.Errorf("worst |Δ| %.4e deg at ms=%d, bound %.0e", worst, worstAt, bound)
+	if worst != 0 {
+		t.Errorf("worst |Δ| %.4e deg at ms=%d, want none", worst, worstAt)
 	}
 	t.Logf("elongation over %d instants: worst |Δ| %.4e deg at ms=%d, and every "+
 		"instant derived from it below is exact", len(g.Instants), worst, worstAt)

@@ -15,7 +15,7 @@ if [ "$count" -eq 0 ]; then
   exit 2
 fi
 
-bash source/go/parity/goldens.sh
+bash parity/goldens.sh
 snapshot > "$after"
 
 if diff -u "$before" "$after"; then

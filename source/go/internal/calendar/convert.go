@@ -200,7 +200,8 @@ func GetHinduNewYear(
 		region == types.RegionPunjab ||
 		region == types.LegacyRegionBengal || region == types.RegionWestBengal ||
 		region == types.RegionAssam ||
-		region == types.RegionOdisha
+		region == types.RegionOdisha ||
+		region == types.RegionNepal
 
 	if useSolarAnchor {
 		return findMeshaSankranti(ctx, gregorianYear, region, location, options)
@@ -283,7 +284,7 @@ const panaNightCutoffPerMille int64 = 315
 
 func meshaDayRuleFor(region types.FestivalRegion) meshaDayRule {
 	switch region {
-	case types.RegionPunjab:
+	case types.RegionPunjab, types.RegionNepal:
 		return meshaCivilDay
 	case types.RegionKerala:
 		return meshaNextSunrise

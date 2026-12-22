@@ -22,13 +22,6 @@ var GrahaAbbr = [types.GrahaCount]string{
 	types.GrahaKetu:    "Ke",
 }
 
-func MeanObliquity(t float64) float64 {
-	return 23.439291111 -
-		float64(0.013004167*t) -
-		float64(0.000000164*t*t) +
-		float64(0.000000504*t*t*t)
-}
-
 func isRetrograde(ctx *astronomy.EphemerisCtx, body astronomy.PlanetBody, ms int64) bool {
 	const dt = 3600_000
 	lon0 := astronomy.GetTropicalPlanetLongitude(ctx, body, ms-dt)
@@ -88,7 +81,7 @@ func getTrueRahuLongitudeTropical(ms int64) float64 {
 		(t*t*t*t)/863310000
 
 	argRad := ((float64(2*d) - float64(2*f)) * jsnum.PI) / 180
-	correction := -1.4979 * math.Sin(argRad) // math.Sin, not the Cody-Waite astronomy.Sin
+	correction := float64(-1.4979 * utils.Sin(argRad)) // not astronomy.Sin, the faster pair for summing series
 	return utils.Normalize360(meanOmega + correction)
 }
 

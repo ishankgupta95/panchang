@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getDailyPanchang } from '../../src/core/panchang';
+import { getDailyPanchang, getInstantPanchang } from '../../src/core/panchang';
 import { computeEkadashiDatesForYear, computeFestivalsForYear } from '../../src/calendar/yearly';
 
 const SYDNEY = { latitude: -33.8688, longitude: 151.2093 };
@@ -56,4 +56,90 @@ describe('festivals that no day used to claim', () => {
     expect(r.festivals.map((f) => f.key)).toContain('onam');
     expect(countInYear(2012, KOCHI, 330, 'onam', 'kerala')).toBe(1);
   });
+});
+
+/**
+ * External: the Kanchi Kamakoti Peetham article "Hindu Calendars". Magha was lost in 1983; Jan 15 to Feb 12
+ * was Pausha kshaya, and a lost month's festival is observed on the same tithi of the kshaya month, its
+ * example being Maha Shivaratri 1983 (Magha Krishna Chaturdashi).
+ */
+describe('festivals of the month lost in 1983', () => {
+  const CITIES: Array<[string, { latitude: number; longitude: number }, number | string]> = [
+    ['Delhi', DELHI, 330], ['Chennai', CHENNAI, 330], ['Kochi', KOCHI, 330],
+    ['Sydney', SYDNEY, 'Australia/Sydney'],
+    ['New York', { latitude: 40.7128, longitude: -74.006 }, 'America/New_York'],
+    ['London', { latitude: 51.5074, longitude: -0.1278 }, 'Europe/London'],
+  ];
+  const localDay = (d: Date, timeZone: number | string): string =>
+    typeof timeZone === 'number'
+      ? new Date(d.getTime() + timeZone * 60_000).toISOString().slice(0, 10)
+      : new Intl.DateTimeFormat('en-CA', { timeZone }).format(d);
+
+  for (const [city, loc, timezone] of CITIES) {
+    it(`${city}: Vasant Panchami and Maha Shivaratri fall once, inside Pausha kshaya`, () => {
+      const year = computeFestivalsForYear(1983, loc, { timezone });
+      const on = (key: string): string[] =>
+        year.filter((f) => f.festival.key === key).map((f) => localDay(f.date, timezone));
+      for (const key of ['vasant_panchami', 'maha_shivaratri']) {
+        const days = on(key);
+        expect(days).toHaveLength(1);
+        expect(days[0]! >= '1983-01-15' && days[0]! <= '1983-02-12').toBe(true);
+      }
+      expect(on('masik_shivaratri')).not.toContain(on('maha_shivaratri')[0]);
+    });
+  }
+
+  it('keeps the published month name, and the instant view agrees on the festival', () => {
+    const r = getDailyPanchang(new Date(Date.UTC(1983, 1, 11, 12)), DELHI, { timezone: 330, masaSystem: 'amanta' })!;
+    expect(r.calendar.chandramasa.amantaIndex).toBe(9);
+    expect(r.calendar.chandramasa.isAdhika).toBe(false);
+    const instant = getInstantPanchang(new Date(Date.UTC(1983, 1, 11, 12)), DELHI)!;
+    const keys = instant.festivals.map((f) => f.key);
+    expect(keys).toContain('maha_shivaratri');
+    expect(keys).not.toContain('masik_shivaratri');
+  });
+});
+
+/**
+ * Every festival that is not a recurring observance falls exactly once in a civil year. The hard years are in
+ * the sample: 1963 and 2088 (Ashtami between two nishitas), 1983 (a lost month), 2002 (Hasta between two
+ * aparahnas). The Go twin walks 1900 to 2100 when FESTIVALS_FULL=1.
+ */
+describe('once-a-year festivals', () => {
+  const RECURRING = new Set([
+    'shravan_somvar', 'mangala_gauri', 'kartik_somvar', 'magha_shanivar', 'bonalu',
+    'smarta_ekadashi', 'vaishnava_ekadashi', 'ekadashi', 'sankashti_chaturthi', 'vinayaka_chaturthi',
+    'masik_shivaratri', 'masik_karthigai', 'pradosha', 'ravi_pushya', 'guru_pushya',
+    'sankranti', 'surya_grahan', 'chandra_grahan',
+  ]);
+  /** Known gap: a sunrise-Purnima rule that skips or doubles some years. No Himachal source for the real rule yet. */
+  const KNOWN_EXCEPTIONS = new Set(['phagli']);
+  const YEARS = [1963, 1983, 2002, 2088, ...Array.from({ length: 10 }, (_, i) => 2024 + i)];
+  const CITIES: Array<[string, { latitude: number; longitude: number }, number | string]> = [
+    ['Delhi', DELHI, 330],
+    ['Mumbai', { latitude: 19.076, longitude: 72.8777 }, 330],
+    ['Kolkata', { latitude: 22.5726, longitude: 88.3639 }, 330],
+    ['Guwahati', { latitude: 26.1445, longitude: 91.7362 }, 330],
+    ['New York', { latitude: 40.7128, longitude: -74.006 }, 'America/New_York'],
+    ['Singapore', { latitude: 1.3521, longitude: 103.8198 }, 480],
+  ];
+
+  for (const [city, loc, timezone] of CITIES) {
+    it(`${city}: each falls exactly once in every sampled year`, () => {
+      const perYear = YEARS.map((year) => {
+        const counts = new Map<string, number>();
+        for (const f of computeFestivalsForYear(year, loc, { timezone })) {
+          counts.set(f.festival.key, (counts.get(f.festival.key) ?? 0) + 1);
+        }
+        return { year, counts };
+      });
+      const keys = new Set(perYear.flatMap(({ counts }) => [...counts.keys()]).filter((k) => !RECURRING.has(k)));
+      expect(keys.size).toBe(69);
+      const wrong = perYear.flatMap(({ year, counts }) =>
+        [...keys]
+          .filter((k) => !KNOWN_EXCEPTIONS.has(k) && counts.get(k) !== 1)
+          .map((k) => `${k} ${year} x${counts.get(k) ?? 0}`));
+      expect(wrong).toEqual([]);
+    });
+  }
 });

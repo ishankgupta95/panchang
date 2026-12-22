@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+  "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
   "source": "src/core/festivals.ts",
   "claim": "computeFestivals emits the same festivals for the same context. Each grid varies exactly the fields one matcher arm reads, so a rule filed under the wrong D8 Kind fires under the wrong grid or not at all. ks pins the kshaya containing-day fallback and ksa the same fallback on the last day of an adhika month, kl the last-day kala tie-break, cf the chandrodaya ladder Sankashti and Karva Chauth share, nku and nkk the nakshatra arm, mvs the masaSystem month of the vara rules, sno the solar-month nakshatra arm and kt the Karthigai day. FESTIVAL_REGISTRY is module-private and cannot be pinned directly; this pins the dispatch over it.",
   "cases": 4757,

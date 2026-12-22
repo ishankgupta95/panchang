@@ -16,8 +16,8 @@ import (
 )
 
 const (
-	chartAngleBound = 1e-10
-	chartNodeBound  = 1e-11
+	chartAngleBound = 0.0
+	chartNodeBound  = 0.0
 )
 
 type chartsGolden struct {
@@ -48,8 +48,6 @@ type chartsGolden struct {
 		} `json:"loc"`
 	} `json:"events"`
 	GrahaAbbr         map[string]string            `json:"grahaAbbr"`
-	ObliquityT        []float64                    `json:"obliquityT"`
-	ObliquityValues   []float64                    `json:"obliquityValues"`
 	NodeDigests       map[string]string            `json:"nodeDigests"`
 	NodeDigestsShort  map[string]string            `json:"nodeDigestsShort"`
 	LagnaDigests      map[string]map[string]string `json:"lagnaDigests"`
@@ -116,7 +114,7 @@ func loadChartsGolden(t *testing.T) chartsGolden {
 	if err := json.Unmarshal(b, &g); err != nil {
 		t.Fatalf("parse golden: %v", err)
 	}
-	if len(g.ObliquityT) == 0 || len(g.Positions) == 0 || len(g.Basis) == 0 {
+	if len(g.Positions) == 0 || len(g.Basis) == 0 {
 		t.Fatal("golden is empty")
 	}
 	return g
@@ -160,65 +158,6 @@ const (
 	chartSaltLagna   = 0x1A61
 	chartSaltSpecial = 0x5EC1
 )
-
-func TestMeanObliquityIsBitIdentical(t *testing.T) {
-	g := loadChartsGolden(t)
-	if len(g.ObliquityT) != len(g.ObliquityValues) {
-		t.Fatalf("golden has %d T values and %d results", len(g.ObliquityT), len(g.ObliquityValues))
-	}
-	bad := 0
-	for i, tt := range g.ObliquityT {
-		got := MeanObliquity(tt)
-		if got != g.ObliquityValues[i] {
-			bad++
-			if bad <= 5 {
-				t.Errorf("MeanObliquity(%v) = %v, TypeScript %v (Δ %g)",
-					tt, got, g.ObliquityValues[i], got-g.ObliquityValues[i])
-			}
-		}
-	}
-	if bad > 0 {
-		t.Errorf("%d of %d obliquity values diverged; this path has no transcendental "+
-			"in it, so a divergence is a lost anti-FMA barrier or a mistyped constant, "+
-			"not rounding", bad, len(g.ObliquityT))
-	}
-	t.Logf("%d T values bit-identical over T in [-1, +1]", len(g.ObliquityT))
-}
-
-func TestMeanObliquityHighOrderTermsArePresent(t *testing.T) {
-	const base = 23.439291111
-	if MeanObliquity(0) != base {
-		t.Errorf("MeanObliquity(0) = %v, want the constant term %v exactly", MeanObliquity(0), base)
-	}
-	for _, c := range []struct {
-		name string
-		tt   float64
-		want float64
-	}{
-		{"linear", 1, base - 0.013004167 - 0.000000164 + 0.000000504},
-		{"negative T", -1, base + 0.013004167 - 0.000000164 - 0.000000504},
-	} {
-		if got := MeanObliquity(c.tt); math.Abs(got-c.want) > 1e-15 {
-			t.Errorf("%s: MeanObliquity(%v) = %v, want %v", c.name, c.tt, got, c.want)
-		}
-	}
-	const isolationTol = 1e-14
-	quad := MeanObliquity(1) + MeanObliquity(-1) - 2*base
-	if want := 2 * -0.000000164; math.Abs(quad-want) > isolationTol {
-		t.Errorf("isolated quadratic term = %g, want %g (residual %g, budget %g)",
-			quad, want, math.Abs(quad-want), isolationTol)
-	}
-	oddPart := MeanObliquity(1) - MeanObliquity(-1)
-	cubic := oddPart/2 - -0.013004167
-	if want := 0.000000504; math.Abs(cubic-want) > isolationTol {
-		t.Errorf("isolated cubic term = %g, want %g: a dropped T³ term leaves the "+
-			"obliquity looking entirely reasonable and moves the ascendant", cubic, want)
-	}
-	if 0.000000504 <= isolationTol {
-		t.Fatal("the isolation budget is as large as the term it is isolating; a " +
-			"dropped cubic would pass")
-	}
-}
 
 func TestGrahaAbbrMatchesTypeScript(t *testing.T) {
 	g := loadChartsGolden(t)
@@ -282,10 +221,10 @@ func TestMeanNodeIsBitIdentical(t *testing.T) {
 				"must be bit-identical over %d instants", name, got, want, samples)
 		}
 	}
-	t.Logf("mean node bit-identical over %d instants; true node bounded separately", samples)
+	t.Logf("mean node bit-identical over %d instants; true node checked separately", samples)
 }
 
-func TestTrueNodeWithinSinBound(t *testing.T) {
+func TestTrueNodeMatchesTypeScript(t *testing.T) {
 	g := loadChartsGolden(t)
 	if len(g.NodeCases) == 0 {
 		t.Fatal("the golden carries no explicit node cases")
@@ -326,12 +265,12 @@ func TestTrueNodeWithinSinBound(t *testing.T) {
 		t.Errorf("true node worst |Δ| = %g deg at %s, bound %g", worstTrue,
 			types.Date(worstMs).ISOString(), chartNodeBound)
 	}
-	t.Logf("true node: %d of %d values differ, worst |Δ| = %g deg (predicted <= 1e-14, "+
+	t.Logf("true node: %d of %d values differ, worst |Δ| = %g deg ("+
 		"bound %g); mean node exact on all %d", differTrue, len(g.NodeCases)*2, worstTrue,
 		chartNodeBound, len(g.NodeCases)*2)
 }
 
-func TestLagnaIndicesAreExactAndValuesAreBounded(t *testing.T) {
+func TestLagnaIsBitIdentical(t *testing.T) {
 	g := loadChartsGolden(t)
 	samples, digests := g.LagnaSamples, g.LagnaDigests
 	if os.Getenv("GEN_FULL") == "" {
@@ -339,11 +278,7 @@ func TestLagnaIndicesAreExactAndValuesAreBounded(t *testing.T) {
 	}
 	gen := func(n int, yield func(int64)) { chartInstants(g, chartSaltLagna, n, yield) }
 
-	exactByName := map[string]bool{
-		"rashiIndex": true, "nakshatraIndex": true, "pada": true,
-		"siderealLongitude": false, "degreeInRashi": false,
-	}
-	checkedExact, checkedBounded := 0, 0
+	checked := 0
 
 	for _, loc := range g.Locations {
 		geo := types.GeoLocation{Latitude: loc.Latitude, Longitude: loc.Longitude}
@@ -376,31 +311,15 @@ func TestLagnaIndicesAreExactAndValuesAreBounded(t *testing.T) {
 		sort.Strings(names)
 		for _, name := range names {
 			got := chartDigest(samples, gen, accessors[name])
-			if !exactByName[name] {
-				checkedBounded++
-				if got == want[name] {
-					t.Errorf("%s/%s: bit-identical to the TypeScript over %d instants. "+
-						"This path ends in math.Atan2 over math.Sin/Cos/Tan, none of "+
-						"which can agree with V8's everywhere: an exact match means "+
-						"the port stopped using them", loc.Name, name, samples)
-				}
-				continue
-			}
-			checkedExact++
+			checked++
 			if got != want[name] {
-				t.Errorf("%s/%s: digest %s, golden %s: an INDEX diverged over %d "+
-					"instants. docs/validation-tiers.md makes this an invariant with zero "+
-					"tolerance: it is a port defect, not a boundary coincidence "+
-					"(expected rate ~1e-8 over this sweep)", loc.Name, name, got, want[name], samples)
+				t.Errorf("%s/%s: digest %s, golden %s over %d instants", loc.Name, name, got, want[name], samples)
 			}
 		}
 	}
-	if checkedExact != 3*len(g.Locations) || checkedBounded != 2*len(g.Locations) {
-		t.Errorf("checked %d exact and %d bounded accessors; expected %d and %d",
-			checkedExact, checkedBounded, 3*len(g.Locations), 2*len(g.Locations))
+	if want := 5 * len(g.Locations); checked != want {
+		t.Errorf("checked %d accessors, want %d", checked, want)
 	}
-	t.Logf("%d index accessors exact, %d value accessors confirmed divergent, over "+
-		"%d instants at %d locations", checkedExact, checkedBounded, samples, len(g.Locations))
 }
 
 func TestLagnaCasesMatchTypeScript(t *testing.T) {

@@ -25,6 +25,7 @@ type DayFestivalInputs struct {
 	VaraIndex             int
 	Chandramasa           types.ChandraMasaInfo
 	NextDayMasa           func() (index int, isAdhika bool)
+	LostMasaIndex         func() (index int, ok bool)
 	Lang                  types.Language
 	T                     i18n.PanchangTranslations
 	Region                types.FestivalRegion
@@ -165,6 +166,15 @@ func ComputeDayFestivals(ctx *astronomy.EphemerisCtx, in DayFestivalInputs) ([]t
 	}
 	priorDayTithiByRuleStart := map[FestivalDateRule]int{
 		RuleAparahna: tithiAt(y.AparahnaStart),
+	}
+	priorDayNakshatraByRule := func() (start, end map[FestivalDateRule]int) {
+		return map[FestivalDateRule]int{
+				RuleMadhyahna: nakshatraAt(y.MadhyahnaStart),
+				RuleAparahna:  nakshatraAt(y.AparahnaStart),
+			}, map[FestivalDateRule]int{
+				RuleMadhyahna: nakshatraAt(y.Madhyahna),
+				RuleAparahna:  nakshatraAt(y.Aparahna),
+			}
 	}
 	if chandrodaya, ok := tithiByRule[RuleChandrodaya]; (ok && chandrodaya == 18) ||
 		in.TithiIndexAtSunrise == 18 {
@@ -495,13 +505,15 @@ func ComputeDayFestivals(ctx *astronomy.EphemerisCtx, in DayFestivalInputs) ([]t
 		rohiniAtNishita := windowHas(wToday, func(ms int64) bool { return nakshatraAt(ms) == rohini })
 		nextDayClaims := false
 		prevDayClaimed := false
+		ashtamiBetweenNishitas := false
 		if in.TithiIndexAtSunrise == krishnaAshtami {
+			wYesterday := nishitaWindow(yesterdaySunsetMs, sunriseMs)
+			ashtamiLastNight := windowHas(wYesterday, func(ms int64) bool { return tithiAt(ms) == krishnaAshtami })
 			if tithiAt(yesterdaySunriseMs) == krishnaAshtami {
-				wYesterday := nishitaWindow(yesterdaySunsetMs, sunriseMs)
-				prevDayClaimed =
-					windowHas(wYesterday, func(ms int64) bool { return tithiAt(ms) == krishnaAshtami }) ||
-						windowHas(wYesterday, func(ms int64) bool { return nakshatraAt(ms) == rohini })
+				prevDayClaimed = ashtamiLastNight ||
+					windowHas(wYesterday, func(ms int64) bool { return nakshatraAt(ms) == rohini })
 			}
+			ashtamiBetweenNishitas = !ashtamiAtNishita && !ashtamiLastNight
 		} else if ashtamiAtNishita && tithiAtNextSunrise == krishnaAshtami {
 			tomorrowSunsetMs, dayAfterSunriseMs, err := tomorrowNight(ctx, nextSunriseMs, location)
 			switch {
@@ -515,10 +527,11 @@ func ComputeDayFestivals(ctx *astronomy.EphemerisCtx, in DayFestivalInputs) ([]t
 			}
 		}
 		janmashtamiNishita = &JanmashtamiNishita{
-			AshtamiAtNishita: ashtamiAtNishita,
-			RohiniAtNishita:  rohiniAtNishita,
-			NextDayClaims:    nextDayClaims,
-			PrevDayClaimed:   prevDayClaimed,
+			AshtamiAtNishita:       ashtamiAtNishita,
+			RohiniAtNishita:        rohiniAtNishita,
+			NextDayClaims:          nextDayClaims,
+			PrevDayClaimed:         prevDayClaimed,
+			AshtamiBetweenNishitas: ashtamiBetweenNishitas,
 		}
 	}
 
@@ -558,9 +571,11 @@ func ComputeDayFestivals(ctx *astronomy.EphemerisCtx, in DayFestivalInputs) ([]t
 			NakshatraLaterInSolarMonth:       nakshatraLaterInSolarMonth,
 			RemainingPakshaSunriseNakshatras: remainingPakshaSunriseNakshatras,
 			NextDayNakshatraByRule:           nextDayNakshatraByRule,
+			PriorDayNakshatraByRule:          priorDayNakshatraByRule,
 			NextDayTithiByRule:               nextDayTithiByRule,
 			KshayaTithiIndices:               kshayaTithiIndices,
 			NextDayMasa:                      in.NextDayMasa,
+			LostMasaIndex:                    in.LostMasaIndex,
 			DayGeometry:                      dayGeometry,
 			NextDayMasaIndex:                 nextDayMasaIndex,
 			NextDayIsAdhika:                  nextDayIsAdhika,

@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/jyotish/{bhava,charts,divisionals}.ts",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the uncommitted fixes in src/core/nakshatra.ts, src/core/panchang.ts, src/jyotish/lagna.ts",
-    "claim": "The seven varga longitude transforms are BIT-IDENTICAL over a dense sweep: no ephemeris input, no transcendental, only floor/mod/compare and exactly-representable constants. The charts built from them are bounded, because their input is the natal longitude; their rashi indices and house numbers are invariants again.",
+    "claim": "The seven varga longitude transforms are BIT-IDENTICAL over a dense sweep: no ephemeris input, no transcendental, only floor/mod/compare and exactly-representable constants. The charts built from them are bit-identical too.",
     "why": "The sweep includes every varga segment boundary in every sign plus both ULP neighbours, because 30/9, 30/7 and 30/12 are integer division in Go (docs/porting.md 1.7) and all three failures are silent: a plausible chart with the wrong signs, not an error."
   },
   "seed": 3520701008,
@@ -20119,8 +20119,8 @@
                 "degreeInRashi": 0
               }
             ],
-            "ascendantLongitude": 98.55229875193433,
-            "mcLongitude": 5.837217682050451
+            "ascendantLongitude": 98.55253516801221,
+            "mcLongitude": 5.837622212374466
           }
         },
         "equal": {
@@ -20130,115 +20130,115 @@
             "houses": [
               {
                 "house": 1,
-                "cuspLongitude": 98.55229875193433,
+                "cuspLongitude": 98.55253516801221,
                 "rashi": {
                   "index": 3,
                   "name": "Karka"
                 },
-                "degreeInRashi": 8.55229875193433
+                "degreeInRashi": 8.552535168012213
               },
               {
                 "house": 2,
-                "cuspLongitude": 128.55229875193433,
+                "cuspLongitude": 128.5525351680122,
                 "rashi": {
                   "index": 4,
                   "name": "Simha"
                 },
-                "degreeInRashi": 8.55229875193433
+                "degreeInRashi": 8.552535168012213
               },
               {
                 "house": 3,
-                "cuspLongitude": 158.55229875193433,
+                "cuspLongitude": 158.5525351680122,
                 "rashi": {
                   "index": 5,
                   "name": "Kanya"
                 },
-                "degreeInRashi": 8.55229875193433
+                "degreeInRashi": 8.552535168012213
               },
               {
                 "house": 4,
-                "cuspLongitude": 188.55229875193433,
+                "cuspLongitude": 188.5525351680122,
                 "rashi": {
                   "index": 6,
                   "name": "Tula"
                 },
-                "degreeInRashi": 8.55229875193433
+                "degreeInRashi": 8.552535168012213
               },
               {
                 "house": 5,
-                "cuspLongitude": 218.55229875193433,
+                "cuspLongitude": 218.5525351680122,
                 "rashi": {
                   "index": 7,
                   "name": "Vrischika"
                 },
-                "degreeInRashi": 8.55229875193433
+                "degreeInRashi": 8.552535168012213
               },
               {
                 "house": 6,
-                "cuspLongitude": 248.55229875193433,
+                "cuspLongitude": 248.5525351680122,
                 "rashi": {
                   "index": 8,
                   "name": "Dhanus"
                 },
-                "degreeInRashi": 8.55229875193433
+                "degreeInRashi": 8.552535168012213
               },
               {
                 "house": 7,
-                "cuspLongitude": 278.55229875193436,
+                "cuspLongitude": 278.55253516801224,
                 "rashi": {
                   "index": 9,
                   "name": "Makara"
                 },
-                "degreeInRashi": 8.552298751934359
+                "degreeInRashi": 8.552535168012241
               },
               {
                 "house": 8,
-                "cuspLongitude": 308.55229875193436,
+                "cuspLongitude": 308.55253516801224,
                 "rashi": {
                   "index": 10,
                   "name": "Kumbha"
                 },
-                "degreeInRashi": 8.552298751934359
+                "degreeInRashi": 8.552535168012241
               },
               {
                 "house": 9,
-                "cuspLongitude": 338.55229875193436,
+                "cuspLongitude": 338.55253516801224,
                 "rashi": {
                   "index": 11,
                   "name": "Meena"
                 },
-                "degreeInRashi": 8.552298751934359
+                "degreeInRashi": 8.552535168012241
               },
               {
                 "house": 10,
-                "cuspLongitude": 8.552298751934359,
+                "cuspLongitude": 8.552535168012241,
                 "rashi": {
                   "index": 0,
                   "name": "Mesha"
                 },
-                "degreeInRashi": 8.552298751934359
+                "degreeInRashi": 8.552535168012241
               },
               {
                 "house": 11,
-                "cuspLongitude": 38.55229875193436,
+                "cuspLongitude": 38.55253516801224,
                 "rashi": {
                   "index": 1,
                   "name": "Vrishabha"
                 },
-                "degreeInRashi": 8.552298751934359
+                "degreeInRashi": 8.552535168012241
               },
               {
                 "house": 12,
-                "cuspLongitude": 68.55229875193436,
+                "cuspLongitude": 68.55253516801224,
                 "rashi": {
                   "index": 2,
                   "name": "Mithuna"
                 },
-                "degreeInRashi": 8.552298751934359
+                "degreeInRashi": 8.552535168012241
               }
             ],
-            "ascendantLongitude": 98.55229875193433,
-            "mcLongitude": 5.837217682050451
+            "ascendantLongitude": 98.55253516801221,
+            "mcLongitude": 5.837622212374466
           }
         },
         "placidus-kp": {
@@ -20248,115 +20248,115 @@
             "houses": [
               {
                 "house": 1,
-                "cuspLongitude": 98.55229875193433,
+                "cuspLongitude": 98.55253516801221,
                 "rashi": {
                   "index": 3,
                   "name": "Karka"
                 },
-                "degreeInRashi": 8.55229875193433
+                "degreeInRashi": 8.552535168012213
               },
               {
                 "house": 2,
-                "cuspLongitude": 124.44175041242225,
+                "cuspLongitude": 124.44160000549938,
                 "rashi": {
                   "index": 4,
                   "name": "Simha"
                 },
-                "degreeInRashi": 4.441750412422252
+                "degreeInRashi": 4.441600005499382
               },
               {
                 "house": 3,
-                "cuspLongitude": 153.67675418482742,
+                "cuspLongitude": 153.67671040475483,
                 "rashi": {
                   "index": 5,
                   "name": "Kanya"
                 },
-                "degreeInRashi": 3.6767541848274163
+                "degreeInRashi": 3.6767104047548287
               },
               {
                 "house": 4,
-                "cuspLongitude": 185.83721768205044,
+                "cuspLongitude": 185.83762221237444,
                 "rashi": {
                   "index": 6,
                   "name": "Tula"
                 },
-                "degreeInRashi": 5.8372176820504365
+                "degreeInRashi": 5.837622212374441
               },
               {
                 "house": 5,
-                "cuspLongitude": 218.33950520957484,
+                "cuspLongitude": 218.340164842361,
                 "rashi": {
                   "index": 7,
                   "name": "Vrischika"
                 },
-                "degreeInRashi": 8.339505209574838
+                "degreeInRashi": 8.340164842360991
               },
               {
                 "house": 6,
-                "cuspLongitude": 249.21636325792062,
+                "cuspLongitude": 249.21687728093204,
                 "rashi": {
                   "index": 8,
                   "name": "Dhanus"
                 },
-                "degreeInRashi": 9.21636325792062
+                "degreeInRashi": 9.216877280932039
               },
               {
                 "house": 7,
-                "cuspLongitude": 278.55229875193436,
+                "cuspLongitude": 278.55253516801224,
                 "rashi": {
                   "index": 9,
                   "name": "Makara"
                 },
-                "degreeInRashi": 8.552298751934359
+                "degreeInRashi": 8.552535168012241
               },
               {
                 "house": 8,
-                "cuspLongitude": 304.44175041242227,
+                "cuspLongitude": 304.44160000549937,
                 "rashi": {
                   "index": 10,
                   "name": "Kumbha"
                 },
-                "degreeInRashi": 4.441750412422266
+                "degreeInRashi": 4.441600005499367
               },
               {
                 "house": 9,
-                "cuspLongitude": 333.6767541848275,
+                "cuspLongitude": 333.6767104047549,
                 "rashi": {
                   "index": 11,
                   "name": "Meena"
                 },
-                "degreeInRashi": 3.676754184827473
+                "degreeInRashi": 3.6767104047548855
               },
               {
                 "house": 10,
-                "cuspLongitude": 5.837217682050451,
+                "cuspLongitude": 5.837622212374466,
                 "rashi": {
                   "index": 0,
                   "name": "Mesha"
                 },
-                "degreeInRashi": 5.837217682050451
+                "degreeInRashi": 5.837622212374466
               },
               {
                 "house": 11,
-                "cuspLongitude": 38.33950520957485,
+                "cuspLongitude": 38.340164842361006,
                 "rashi": {
                   "index": 1,
                   "name": "Vrishabha"
                 },
-                "degreeInRashi": 8.339505209574853
+                "degreeInRashi": 8.340164842361006
               },
               {
                 "house": 12,
-                "cuspLongitude": 69.2163632579206,
+                "cuspLongitude": 69.21687728093208,
                 "rashi": {
                   "index": 2,
                   "name": "Mithuna"
                 },
-                "degreeInRashi": 9.216363257920605
+                "degreeInRashi": 9.216877280932081
               }
             ],
-            "ascendantLongitude": 98.55229875193433,
-            "mcLongitude": 5.837217682050451
+            "ascendantLongitude": 98.55253516801221,
+            "mcLongitude": 5.837622212374466
           }
         }
       }
@@ -20479,8 +20479,8 @@
                 "degreeInRashi": 0
               }
             ],
-            "ascendantLongitude": 17.331672165790977,
-            "mcLongitude": 269.65193487450495
+            "ascendantLongitude": 17.329206943847907,
+            "mcLongitude": 269.6522673818605
           }
         },
         "equal": {
@@ -20490,115 +20490,115 @@
             "houses": [
               {
                 "house": 1,
-                "cuspLongitude": 17.331672165790977,
+                "cuspLongitude": 17.329206943847907,
                 "rashi": {
                   "index": 0,
                   "name": "Mesha"
                 },
-                "degreeInRashi": 17.331672165790977
+                "degreeInRashi": 17.329206943847907
               },
               {
                 "house": 2,
-                "cuspLongitude": 47.33167216579098,
+                "cuspLongitude": 47.32920694384791,
                 "rashi": {
                   "index": 1,
                   "name": "Vrishabha"
                 },
-                "degreeInRashi": 17.331672165790977
+                "degreeInRashi": 17.329206943847907
               },
               {
                 "house": 3,
-                "cuspLongitude": 77.33167216579098,
+                "cuspLongitude": 77.32920694384791,
                 "rashi": {
                   "index": 2,
                   "name": "Mithuna"
                 },
-                "degreeInRashi": 17.331672165790977
+                "degreeInRashi": 17.329206943847907
               },
               {
                 "house": 4,
-                "cuspLongitude": 107.33167216579098,
+                "cuspLongitude": 107.32920694384791,
                 "rashi": {
                   "index": 3,
                   "name": "Karka"
                 },
-                "degreeInRashi": 17.331672165790977
+                "degreeInRashi": 17.329206943847907
               },
               {
                 "house": 5,
-                "cuspLongitude": 137.33167216579096,
+                "cuspLongitude": 137.3292069438479,
                 "rashi": {
                   "index": 4,
                   "name": "Simha"
                 },
-                "degreeInRashi": 17.331672165790962
+                "degreeInRashi": 17.329206943847907
               },
               {
                 "house": 6,
-                "cuspLongitude": 167.33167216579096,
+                "cuspLongitude": 167.3292069438479,
                 "rashi": {
                   "index": 5,
                   "name": "Kanya"
                 },
-                "degreeInRashi": 17.331672165790962
+                "degreeInRashi": 17.329206943847907
               },
               {
                 "house": 7,
-                "cuspLongitude": 197.33167216579096,
+                "cuspLongitude": 197.3292069438479,
                 "rashi": {
                   "index": 6,
                   "name": "Tula"
                 },
-                "degreeInRashi": 17.331672165790962
+                "degreeInRashi": 17.329206943847907
               },
               {
                 "house": 8,
-                "cuspLongitude": 227.33167216579096,
+                "cuspLongitude": 227.3292069438479,
                 "rashi": {
                   "index": 7,
                   "name": "Vrischika"
                 },
-                "degreeInRashi": 17.331672165790962
+                "degreeInRashi": 17.329206943847907
               },
               {
                 "house": 9,
-                "cuspLongitude": 257.33167216579096,
+                "cuspLongitude": 257.3292069438479,
                 "rashi": {
                   "index": 8,
                   "name": "Dhanus"
                 },
-                "degreeInRashi": 17.331672165790962
+                "degreeInRashi": 17.329206943847907
               },
               {
                 "house": 10,
-                "cuspLongitude": 287.33167216579096,
+                "cuspLongitude": 287.3292069438479,
                 "rashi": {
                   "index": 9,
                   "name": "Makara"
                 },
-                "degreeInRashi": 17.331672165790962
+                "degreeInRashi": 17.329206943847907
               },
               {
                 "house": 11,
-                "cuspLongitude": 317.33167216579096,
+                "cuspLongitude": 317.3292069438479,
                 "rashi": {
                   "index": 10,
                   "name": "Kumbha"
                 },
-                "degreeInRashi": 17.331672165790962
+                "degreeInRashi": 17.329206943847907
               },
               {
                 "house": 12,
-                "cuspLongitude": 347.33167216579096,
+                "cuspLongitude": 347.3292069438479,
                 "rashi": {
                   "index": 11,
                   "name": "Meena"
                 },
-                "degreeInRashi": 17.331672165790962
+                "degreeInRashi": 17.329206943847907
               }
             ],
-            "ascendantLongitude": 17.331672165790977,
-            "mcLongitude": 269.65193487450495
+            "ascendantLongitude": 17.329206943847907,
+            "mcLongitude": 269.6522673818605
           }
         },
         "placidus-kp": {
@@ -20608,115 +20608,115 @@
             "houses": [
               {
                 "house": 1,
-                "cuspLongitude": 17.331672165790977,
+                "cuspLongitude": 17.3292069438479,
                 "rashi": {
                   "index": 0,
                   "name": "Mesha"
                 },
-                "degreeInRashi": 17.331672165790977
+                "degreeInRashi": 17.3292069438479
               },
               {
                 "house": 2,
-                "cuspLongitude": 46.66765724132219,
+                "cuspLongitude": 46.665877100470084,
                 "rashi": {
                   "index": 1,
                   "name": "Vrishabha"
                 },
-                "degreeInRashi": 16.66765724132219
+                "degreeInRashi": 16.665877100470084
               },
               {
                 "house": 3,
-                "cuspLongitude": 68.59625948166838,
+                "cuspLongitude": 68.595584184731,
                 "rashi": {
                   "index": 2,
                   "name": "Mithuna"
                 },
-                "degreeInRashi": 8.596259481668383
+                "degreeInRashi": 8.595584184730996
               },
               {
                 "house": 4,
-                "cuspLongitude": 89.65193487450492,
+                "cuspLongitude": 89.65226738186053,
                 "rashi": {
                   "index": 2,
                   "name": "Mithuna"
                 },
-                "degreeInRashi": 29.651934874504917
+                "degreeInRashi": 29.652267381860526
               },
               {
                 "house": 5,
-                "cuspLongitude": 114.46977089909493,
+                "cuspLongitude": 114.47075938747852,
                 "rashi": {
                   "index": 3,
                   "name": "Karka"
                 },
-                "degreeInRashi": 24.469770899094925
+                "degreeInRashi": 24.470759387478523
               },
               {
                 "house": 6,
-                "cuspLongitude": 149.26200659183857,
+                "cuspLongitude": 149.26236102737707,
                 "rashi": {
                   "index": 4,
                   "name": "Simha"
                 },
-                "degreeInRashi": 29.26200659183857
+                "degreeInRashi": 29.262361027377068
               },
               {
                 "house": 7,
-                "cuspLongitude": 197.331672165791,
+                "cuspLongitude": 197.3292069438479,
                 "rashi": {
                   "index": 6,
                   "name": "Tula"
                 },
-                "degreeInRashi": 17.33167216579099
+                "degreeInRashi": 17.329206943847907
               },
               {
                 "house": 8,
-                "cuspLongitude": 226.6676572413222,
+                "cuspLongitude": 226.66587710047008,
                 "rashi": {
                   "index": 7,
                   "name": "Vrischika"
                 },
-                "degreeInRashi": 16.66765724132219
+                "degreeInRashi": 16.665877100470084
               },
               {
                 "house": 9,
-                "cuspLongitude": 248.5962594816684,
+                "cuspLongitude": 248.595584184731,
                 "rashi": {
                   "index": 8,
                   "name": "Dhanus"
                 },
-                "degreeInRashi": 8.596259481668397
+                "degreeInRashi": 8.595584184730996
               },
               {
                 "house": 10,
-                "cuspLongitude": 269.65193487450495,
+                "cuspLongitude": 269.6522673818605,
                 "rashi": {
                   "index": 8,
                   "name": "Dhanus"
                 },
-                "degreeInRashi": 29.651934874504946
+                "degreeInRashi": 29.652267381860497
               },
               {
                 "house": 11,
-                "cuspLongitude": 294.4697708990949,
+                "cuspLongitude": 294.47075938747855,
                 "rashi": {
                   "index": 9,
                   "name": "Makara"
                 },
-                "degreeInRashi": 24.469770899094897
+                "degreeInRashi": 24.47075938747855
               },
               {
                 "house": 12,
-                "cuspLongitude": 329.2620065918386,
+                "cuspLongitude": 329.2623610273771,
                 "rashi": {
                   "index": 10,
                   "name": "Kumbha"
                 },
-                "degreeInRashi": 29.2620065918386
+                "degreeInRashi": 29.262361027377096
               }
             ],
-            "ascendantLongitude": 17.331672165790977,
-            "mcLongitude": 269.65193487450495
+            "ascendantLongitude": 17.329206943847907,
+            "mcLongitude": 269.6522673818605
           }
         }
       }
@@ -20839,8 +20839,8 @@
                 "degreeInRashi": 0
               }
             ],
-            "ascendantLongitude": 184.98786577449675,
-            "mcLongitude": 96.85891590049215
+            "ascendantLongitude": 184.988021612786,
+            "mcLongitude": 96.8593325864044
           }
         },
         "equal": {
@@ -20850,115 +20850,115 @@
             "houses": [
               {
                 "house": 1,
-                "cuspLongitude": 184.98786577449675,
+                "cuspLongitude": 184.988021612786,
                 "rashi": {
                   "index": 6,
                   "name": "Tula"
                 },
-                "degreeInRashi": 4.987865774496754
+                "degreeInRashi": 4.988021612786014
               },
               {
                 "house": 2,
-                "cuspLongitude": 214.98786577449675,
+                "cuspLongitude": 214.988021612786,
                 "rashi": {
                   "index": 7,
                   "name": "Vrischika"
                 },
-                "degreeInRashi": 4.987865774496754
+                "degreeInRashi": 4.988021612786014
               },
               {
                 "house": 3,
-                "cuspLongitude": 244.98786577449675,
+                "cuspLongitude": 244.988021612786,
                 "rashi": {
                   "index": 8,
                   "name": "Dhanus"
                 },
-                "degreeInRashi": 4.987865774496754
+                "degreeInRashi": 4.988021612786014
               },
               {
                 "house": 4,
-                "cuspLongitude": 274.98786577449675,
+                "cuspLongitude": 274.98802161278604,
                 "rashi": {
                   "index": 9,
                   "name": "Makara"
                 },
-                "degreeInRashi": 4.987865774496754
+                "degreeInRashi": 4.988021612786042
               },
               {
                 "house": 5,
-                "cuspLongitude": 304.98786577449675,
+                "cuspLongitude": 304.98802161278604,
                 "rashi": {
                   "index": 10,
                   "name": "Kumbha"
                 },
-                "degreeInRashi": 4.987865774496754
+                "degreeInRashi": 4.988021612786042
               },
               {
                 "house": 6,
-                "cuspLongitude": 334.98786577449675,
+                "cuspLongitude": 334.98802161278604,
                 "rashi": {
                   "index": 11,
                   "name": "Meena"
                 },
-                "degreeInRashi": 4.987865774496754
+                "degreeInRashi": 4.988021612786042
               },
               {
                 "house": 7,
-                "cuspLongitude": 4.987865774496754,
+                "cuspLongitude": 4.988021612786042,
                 "rashi": {
                   "index": 0,
                   "name": "Mesha"
                 },
-                "degreeInRashi": 4.987865774496754
+                "degreeInRashi": 4.988021612786042
               },
               {
                 "house": 8,
-                "cuspLongitude": 34.987865774496754,
+                "cuspLongitude": 34.98802161278604,
                 "rashi": {
                   "index": 1,
                   "name": "Vrishabha"
                 },
-                "degreeInRashi": 4.987865774496754
+                "degreeInRashi": 4.988021612786042
               },
               {
                 "house": 9,
-                "cuspLongitude": 64.98786577449675,
+                "cuspLongitude": 64.98802161278604,
                 "rashi": {
                   "index": 2,
                   "name": "Mithuna"
                 },
-                "degreeInRashi": 4.987865774496754
+                "degreeInRashi": 4.988021612786042
               },
               {
                 "house": 10,
-                "cuspLongitude": 94.98786577449675,
+                "cuspLongitude": 94.98802161278604,
                 "rashi": {
                   "index": 3,
                   "name": "Karka"
                 },
-                "degreeInRashi": 4.987865774496754
+                "degreeInRashi": 4.988021612786042
               },
               {
                 "house": 11,
-                "cuspLongitude": 124.98786577449675,
+                "cuspLongitude": 124.98802161278604,
                 "rashi": {
                   "index": 4,
                   "name": "Simha"
                 },
-                "degreeInRashi": 4.987865774496754
+                "degreeInRashi": 4.988021612786042
               },
               {
                 "house": 12,
-                "cuspLongitude": 154.98786577449675,
+                "cuspLongitude": 154.98802161278604,
                 "rashi": {
                   "index": 5,
                   "name": "Kanya"
                 },
-                "degreeInRashi": 4.987865774496754
+                "degreeInRashi": 4.988021612786042
               }
             ],
-            "ascendantLongitude": 184.98786577449675,
-            "mcLongitude": 96.85891590049215
+            "ascendantLongitude": 184.988021612786,
+            "mcLongitude": 96.8593325864044
           }
         },
         "placidus-kp": {
@@ -20968,115 +20968,115 @@
             "houses": [
               {
                 "house": 1,
-                "cuspLongitude": 184.98786577449675,
+                "cuspLongitude": 184.988021612786,
                 "rashi": {
                   "index": 6,
                   "name": "Tula"
                 },
-                "degreeInRashi": 4.987865774496754
+                "degreeInRashi": 4.988021612786014
               },
               {
                 "house": 2,
-                "cuspLongitude": 213.85328817910738,
+                "cuspLongitude": 213.85356250124897,
                 "rashi": {
                   "index": 7,
                   "name": "Vrischika"
                 },
-                "degreeInRashi": 3.8532881791073805
+                "degreeInRashi": 3.853562501248973
               },
               {
                 "house": 3,
-                "cuspLongitude": 244.6476509755695,
+                "cuspLongitude": 244.64807101726024,
                 "rashi": {
                   "index": 8,
                   "name": "Dhanus"
                 },
-                "degreeInRashi": 4.647650975569491
+                "degreeInRashi": 4.648071017260236
               },
               {
                 "house": 4,
-                "cuspLongitude": 276.85891590049215,
+                "cuspLongitude": 276.85933258640443,
                 "rashi": {
                   "index": 9,
                   "name": "Makara"
                 },
-                "degreeInRashi": 6.85891590049215
+                "degreeInRashi": 6.8593325864044346
               },
               {
                 "house": 5,
-                "cuspLongitude": 309.04071315032775,
+                "cuspLongitude": 309.0408996680654,
                 "rashi": {
                   "index": 10,
                   "name": "Kumbha"
                 },
-                "degreeInRashi": 9.040713150327747
+                "degreeInRashi": 9.040899668065379
               },
               {
                 "house": 6,
-                "cuspLongitude": 338.8987004811126,
+                "cuspLongitude": 338.8986943001279,
                 "rashi": {
                   "index": 11,
                   "name": "Meena"
                 },
-                "degreeInRashi": 8.898700481112598
+                "degreeInRashi": 8.898694300127886
               },
               {
                 "house": 7,
-                "cuspLongitude": 4.987865774496743,
+                "cuspLongitude": 4.988021612785975,
                 "rashi": {
                   "index": 0,
                   "name": "Mesha"
                 },
-                "degreeInRashi": 4.987865774496743
+                "degreeInRashi": 4.988021612785975
               },
               {
                 "house": 8,
-                "cuspLongitude": 33.853288179107366,
+                "cuspLongitude": 33.85356250124896,
                 "rashi": {
                   "index": 1,
                   "name": "Vrishabha"
                 },
-                "degreeInRashi": 3.8532881791073663
+                "degreeInRashi": 3.853562501248959
               },
               {
                 "house": 9,
-                "cuspLongitude": 64.64765097556948,
+                "cuspLongitude": 64.64807101726022,
                 "rashi": {
                   "index": 2,
                   "name": "Mithuna"
                 },
-                "degreeInRashi": 4.647650975569476
+                "degreeInRashi": 4.6480710172602215
               },
               {
                 "house": 10,
-                "cuspLongitude": 96.85891590049215,
+                "cuspLongitude": 96.8593325864044,
                 "rashi": {
                   "index": 3,
                   "name": "Karka"
                 },
-                "degreeInRashi": 6.85891590049215
+                "degreeInRashi": 6.859332586404406
               },
               {
                 "house": 11,
-                "cuspLongitude": 129.04071315032775,
+                "cuspLongitude": 129.04089966806538,
                 "rashi": {
                   "index": 4,
                   "name": "Simha"
                 },
-                "degreeInRashi": 9.040713150327747
+                "degreeInRashi": 9.040899668065379
               },
               {
                 "house": 12,
-                "cuspLongitude": 158.89870048111257,
+                "cuspLongitude": 158.8986943001279,
                 "rashi": {
                   "index": 5,
                   "name": "Kanya"
                 },
-                "degreeInRashi": 8.89870048111257
+                "degreeInRashi": 8.898694300127886
               }
             ],
-            "ascendantLongitude": 184.98786577449675,
-            "mcLongitude": 96.85891590049215
+            "ascendantLongitude": 184.988021612786,
+            "mcLongitude": 96.8593325864044
           }
         }
       }
@@ -21199,8 +21199,8 @@
                 "degreeInRashi": 0
               }
             ],
-            "ascendantLongitude": 220.38318372464286,
-            "mcLongitude": 110.9678218045989
+            "ascendantLongitude": 220.38350336947525,
+            "mcLongitude": 110.96775075034036
           }
         },
         "equal": {
@@ -21210,115 +21210,115 @@
             "houses": [
               {
                 "house": 1,
-                "cuspLongitude": 220.38318372464286,
+                "cuspLongitude": 220.38350336947525,
                 "rashi": {
                   "index": 7,
                   "name": "Vrischika"
                 },
-                "degreeInRashi": 10.383183724642862
+                "degreeInRashi": 10.38350336947525
               },
               {
                 "house": 2,
-                "cuspLongitude": 250.38318372464286,
+                "cuspLongitude": 250.38350336947525,
                 "rashi": {
                   "index": 8,
                   "name": "Dhanus"
                 },
-                "degreeInRashi": 10.383183724642862
+                "degreeInRashi": 10.38350336947525
               },
               {
                 "house": 3,
-                "cuspLongitude": 280.3831837246429,
+                "cuspLongitude": 280.38350336947525,
                 "rashi": {
                   "index": 9,
                   "name": "Makara"
                 },
-                "degreeInRashi": 10.38318372464289
+                "degreeInRashi": 10.38350336947525
               },
               {
                 "house": 4,
-                "cuspLongitude": 310.3831837246429,
+                "cuspLongitude": 310.38350336947525,
                 "rashi": {
                   "index": 10,
                   "name": "Kumbha"
                 },
-                "degreeInRashi": 10.38318372464289
+                "degreeInRashi": 10.38350336947525
               },
               {
                 "house": 5,
-                "cuspLongitude": 340.3831837246429,
+                "cuspLongitude": 340.38350336947525,
                 "rashi": {
                   "index": 11,
                   "name": "Meena"
                 },
-                "degreeInRashi": 10.38318372464289
+                "degreeInRashi": 10.38350336947525
               },
               {
                 "house": 6,
-                "cuspLongitude": 10.38318372464289,
+                "cuspLongitude": 10.38350336947525,
                 "rashi": {
                   "index": 0,
                   "name": "Mesha"
                 },
-                "degreeInRashi": 10.38318372464289
+                "degreeInRashi": 10.38350336947525
               },
               {
                 "house": 7,
-                "cuspLongitude": 40.38318372464289,
+                "cuspLongitude": 40.38350336947525,
                 "rashi": {
                   "index": 1,
                   "name": "Vrishabha"
                 },
-                "degreeInRashi": 10.38318372464289
+                "degreeInRashi": 10.38350336947525
               },
               {
                 "house": 8,
-                "cuspLongitude": 70.38318372464289,
+                "cuspLongitude": 70.38350336947525,
                 "rashi": {
                   "index": 2,
                   "name": "Mithuna"
                 },
-                "degreeInRashi": 10.38318372464289
+                "degreeInRashi": 10.38350336947525
               },
               {
                 "house": 9,
-                "cuspLongitude": 100.38318372464289,
+                "cuspLongitude": 100.38350336947525,
                 "rashi": {
                   "index": 3,
                   "name": "Karka"
                 },
-                "degreeInRashi": 10.38318372464289
+                "degreeInRashi": 10.38350336947525
               },
               {
                 "house": 10,
-                "cuspLongitude": 130.3831837246429,
+                "cuspLongitude": 130.38350336947525,
                 "rashi": {
                   "index": 4,
                   "name": "Simha"
                 },
-                "degreeInRashi": 10.38318372464289
+                "degreeInRashi": 10.38350336947525
               },
               {
                 "house": 11,
-                "cuspLongitude": 160.3831837246429,
+                "cuspLongitude": 160.3835033694752,
                 "rashi": {
                   "index": 5,
                   "name": "Kanya"
                 },
-                "degreeInRashi": 10.38318372464289
+                "degreeInRashi": 10.383503369475193
               },
               {
                 "house": 12,
-                "cuspLongitude": 190.3831837246429,
+                "cuspLongitude": 190.3835033694752,
                 "rashi": {
                   "index": 6,
                   "name": "Tula"
                 },
-                "degreeInRashi": 10.38318372464289
+                "degreeInRashi": 10.383503369475193
               }
             ],
-            "ascendantLongitude": 220.38318372464286,
-            "mcLongitude": 110.9678218045989
+            "ascendantLongitude": 220.38350336947525,
+            "mcLongitude": 110.96775075034036
           }
         },
         "placidus-kp": {
@@ -21328,115 +21328,115 @@
             "houses": [
               {
                 "house": 1,
-                "cuspLongitude": 220.3831837246429,
+                "cuspLongitude": 220.38350336947525,
                 "rashi": {
                   "index": 7,
                   "name": "Vrischika"
                 },
-                "degreeInRashi": 10.38318372464289
+                "degreeInRashi": 10.38350336947525
               },
               {
                 "house": 2,
-                "cuspLongitude": 244.77632187026438,
+                "cuspLongitude": 244.77649152423322,
                 "rashi": {
                   "index": 8,
                   "name": "Dhanus"
                 },
-                "degreeInRashi": 4.776321870264383
+                "degreeInRashi": 4.776491524233222
               },
               {
                 "house": 3,
-                "cuspLongitude": 266.88427708712703,
+                "cuspLongitude": 266.88430429858715,
                 "rashi": {
                   "index": 8,
                   "name": "Dhanus"
                 },
-                "degreeInRashi": 26.884277087127032
+                "degreeInRashi": 26.884304298587153
               },
               {
                 "house": 4,
-                "cuspLongitude": 290.9678218045989,
+                "cuspLongitude": 290.9677507503404,
                 "rashi": {
                   "index": 9,
                   "name": "Makara"
                 },
-                "degreeInRashi": 20.967821804598884
+                "degreeInRashi": 20.96775075034037
               },
               {
                 "house": 5,
-                "cuspLongitude": 320.97609375204297,
+                "cuspLongitude": 320.97603484701375,
                 "rashi": {
                   "index": 10,
                   "name": "Kumbha"
                 },
-                "degreeInRashi": 20.97609375204297
+                "degreeInRashi": 20.97603484701375
               },
               {
                 "house": 6,
-                "cuspLongitude": 359.37007084670347,
+                "cuspLongitude": 359.3702084866564,
                 "rashi": {
                   "index": 11,
                   "name": "Meena"
                 },
-                "degreeInRashi": 29.37007084670347
+                "degreeInRashi": 29.370208486656395
               },
               {
                 "house": 7,
-                "cuspLongitude": 40.383183724642876,
+                "cuspLongitude": 40.383503369475235,
                 "rashi": {
                   "index": 1,
                   "name": "Vrishabha"
                 },
-                "degreeInRashi": 10.383183724642876
+                "degreeInRashi": 10.383503369475235
               },
               {
                 "house": 8,
-                "cuspLongitude": 64.77632187026437,
+                "cuspLongitude": 64.77649152423321,
                 "rashi": {
                   "index": 2,
                   "name": "Mithuna"
                 },
-                "degreeInRashi": 4.776321870264368
+                "degreeInRashi": 4.776491524233208
               },
               {
                 "house": 9,
-                "cuspLongitude": 86.88427708712702,
+                "cuspLongitude": 86.88430429858714,
                 "rashi": {
                   "index": 2,
                   "name": "Mithuna"
                 },
-                "degreeInRashi": 26.884277087127018
+                "degreeInRashi": 26.88430429858714
               },
               {
                 "house": 10,
-                "cuspLongitude": 110.9678218045989,
+                "cuspLongitude": 110.96775075034036,
                 "rashi": {
                   "index": 3,
                   "name": "Karka"
                 },
-                "degreeInRashi": 20.9678218045989
+                "degreeInRashi": 20.967750750340358
               },
               {
                 "house": 11,
-                "cuspLongitude": 140.97609375204294,
+                "cuspLongitude": 140.97603484701375,
                 "rashi": {
                   "index": 4,
                   "name": "Simha"
                 },
-                "degreeInRashi": 20.976093752042942
+                "degreeInRashi": 20.97603484701375
               },
               {
                 "house": 12,
-                "cuspLongitude": 179.37007084670347,
+                "cuspLongitude": 179.3702084866564,
                 "rashi": {
                   "index": 5,
                   "name": "Kanya"
                 },
-                "degreeInRashi": 29.37007084670347
+                "degreeInRashi": 29.370208486656395
               }
             ],
-            "ascendantLongitude": 220.38318372464286,
-            "mcLongitude": 110.9678218045989
+            "ascendantLongitude": 220.38350336947525,
+            "mcLongitude": 110.96775075034036
           }
         }
       }
@@ -21559,8 +21559,8 @@
                 "degreeInRashi": 0
               }
             ],
-            "ascendantLongitude": 193.65265363077657,
-            "mcLongitude": 131.55586856771495
+            "ascendantLongitude": 193.6543688603459,
+            "mcLongitude": 131.5562357660523
           }
         },
         "equal": {
@@ -21570,115 +21570,115 @@
             "houses": [
               {
                 "house": 1,
-                "cuspLongitude": 193.65265363077657,
+                "cuspLongitude": 193.6543688603459,
                 "rashi": {
                   "index": 6,
                   "name": "Tula"
                 },
-                "degreeInRashi": 13.65265363077657
+                "degreeInRashi": 13.654368860345897
               },
               {
                 "house": 2,
-                "cuspLongitude": 223.65265363077657,
+                "cuspLongitude": 223.6543688603459,
                 "rashi": {
                   "index": 7,
                   "name": "Vrischika"
                 },
-                "degreeInRashi": 13.65265363077657
+                "degreeInRashi": 13.654368860345897
               },
               {
                 "house": 3,
-                "cuspLongitude": 253.65265363077657,
+                "cuspLongitude": 253.6543688603459,
                 "rashi": {
                   "index": 8,
                   "name": "Dhanus"
                 },
-                "degreeInRashi": 13.65265363077657
+                "degreeInRashi": 13.654368860345897
               },
               {
                 "house": 4,
-                "cuspLongitude": 283.65265363077657,
+                "cuspLongitude": 283.6543688603459,
                 "rashi": {
                   "index": 9,
                   "name": "Makara"
                 },
-                "degreeInRashi": 13.65265363077657
+                "degreeInRashi": 13.654368860345926
               },
               {
                 "house": 5,
-                "cuspLongitude": 313.65265363077657,
+                "cuspLongitude": 313.6543688603459,
                 "rashi": {
                   "index": 10,
                   "name": "Kumbha"
                 },
-                "degreeInRashi": 13.65265363077657
+                "degreeInRashi": 13.654368860345926
               },
               {
                 "house": 6,
-                "cuspLongitude": 343.65265363077657,
+                "cuspLongitude": 343.6543688603459,
                 "rashi": {
                   "index": 11,
                   "name": "Meena"
                 },
-                "degreeInRashi": 13.65265363077657
+                "degreeInRashi": 13.654368860345926
               },
               {
                 "house": 7,
-                "cuspLongitude": 13.65265363077657,
+                "cuspLongitude": 13.654368860345926,
                 "rashi": {
                   "index": 0,
                   "name": "Mesha"
                 },
-                "degreeInRashi": 13.65265363077657
+                "degreeInRashi": 13.654368860345926
               },
               {
                 "house": 8,
-                "cuspLongitude": 43.65265363077657,
+                "cuspLongitude": 43.654368860345926,
                 "rashi": {
                   "index": 1,
                   "name": "Vrishabha"
                 },
-                "degreeInRashi": 13.65265363077657
+                "degreeInRashi": 13.654368860345926
               },
               {
                 "house": 9,
-                "cuspLongitude": 73.65265363077657,
+                "cuspLongitude": 73.65436886034593,
                 "rashi": {
                   "index": 2,
                   "name": "Mithuna"
                 },
-                "degreeInRashi": 13.65265363077657
+                "degreeInRashi": 13.654368860345926
               },
               {
                 "house": 10,
-                "cuspLongitude": 103.65265363077657,
+                "cuspLongitude": 103.65436886034593,
                 "rashi": {
                   "index": 3,
                   "name": "Karka"
                 },
-                "degreeInRashi": 13.65265363077657
+                "degreeInRashi": 13.654368860345926
               },
               {
                 "house": 11,
-                "cuspLongitude": 133.65265363077657,
+                "cuspLongitude": 133.65436886034593,
                 "rashi": {
                   "index": 4,
                   "name": "Simha"
                 },
-                "degreeInRashi": 13.65265363077657
+                "degreeInRashi": 13.654368860345926
               },
               {
                 "house": 12,
-                "cuspLongitude": 163.6526536307765,
+                "cuspLongitude": 163.65436886034593,
                 "rashi": {
                   "index": 5,
                   "name": "Kanya"
                 },
-                "degreeInRashi": 13.652653630776513
+                "degreeInRashi": 13.654368860345926
               }
             ],
-            "ascendantLongitude": 193.65265363077657,
-            "mcLongitude": 131.55586856771495
+            "ascendantLongitude": 193.6543688603459,
+            "mcLongitude": 131.5562357660523
           }
         },
         "placidus-kp": {
@@ -21688,115 +21688,115 @@
             "houses": [
               {
                 "house": 1,
-                "cuspLongitude": 193.65265363077654,
+                "cuspLongitude": 193.6543688603459,
                 "rashi": {
                   "index": 6,
                   "name": "Tula"
                 },
-                "degreeInRashi": 13.652653630776541
+                "degreeInRashi": 13.654368860345897
               },
               {
                 "house": 2,
-                "cuspLongitude": 219.96199063410538,
+                "cuspLongitude": 219.96529421446454,
                 "rashi": {
                   "index": 7,
                   "name": "Vrischika"
                 },
-                "degreeInRashi": 9.961990634105376
+                "degreeInRashi": 9.965294214464535
               },
               {
                 "house": 3,
-                "cuspLongitude": 262.6094983375921,
+                "cuspLongitude": 262.6136252506484,
                 "rashi": {
                   "index": 8,
                   "name": "Dhanus"
                 },
-                "degreeInRashi": 22.609498337592072
+                "degreeInRashi": 22.613625250648397
               },
               {
                 "house": 4,
-                "cuspLongitude": 311.5558685677149,
+                "cuspLongitude": 311.5562357660523,
                 "rashi": {
                   "index": 10,
                   "name": "Kumbha"
                 },
-                "degreeInRashi": 11.555868567714924
+                "degreeInRashi": 11.556235766052282
               },
               {
                 "house": 5,
-                "cuspLongitude": 341.94452157802823,
+                "cuspLongitude": 341.9445793031881,
                 "rashi": {
                   "index": 11,
                   "name": "Meena"
                 },
-                "degreeInRashi": 11.94452157802823
+                "degreeInRashi": 11.944579303188107
               },
               {
                 "house": 6,
-                "cuspLongitude": 0.9023540656338866,
+                "cuspLongitude": 0.9030704253413262,
                 "rashi": {
                   "index": 0,
                   "name": "Mesha"
                 },
-                "degreeInRashi": 0.9023540656338866
+                "degreeInRashi": 0.9030704253413262
               },
               {
                 "house": 7,
-                "cuspLongitude": 13.652653630776541,
+                "cuspLongitude": 13.654368860345897,
                 "rashi": {
                   "index": 0,
                   "name": "Mesha"
                 },
-                "degreeInRashi": 13.652653630776541
+                "degreeInRashi": 13.654368860345897
               },
               {
                 "house": 8,
-                "cuspLongitude": 39.961990634105376,
+                "cuspLongitude": 39.965294214464535,
                 "rashi": {
                   "index": 1,
                   "name": "Vrishabha"
                 },
-                "degreeInRashi": 9.961990634105376
+                "degreeInRashi": 9.965294214464535
               },
               {
                 "house": 9,
-                "cuspLongitude": 82.6094983375921,
+                "cuspLongitude": 82.61362525064837,
                 "rashi": {
                   "index": 2,
                   "name": "Mithuna"
                 },
-                "degreeInRashi": 22.6094983375921
+                "degreeInRashi": 22.61362525064837
               },
               {
                 "house": 10,
-                "cuspLongitude": 131.55586856771495,
+                "cuspLongitude": 131.5562357660523,
                 "rashi": {
                   "index": 4,
                   "name": "Simha"
                 },
-                "degreeInRashi": 11.555868567714953
+                "degreeInRashi": 11.55623576605231
               },
               {
                 "house": 11,
-                "cuspLongitude": 161.94452157802826,
+                "cuspLongitude": 161.94457930318816,
                 "rashi": {
                   "index": 5,
                   "name": "Kanya"
                 },
-                "degreeInRashi": 11.944521578028258
+                "degreeInRashi": 11.944579303188164
               },
               {
                 "house": 12,
-                "cuspLongitude": 180.90235406563392,
+                "cuspLongitude": 180.90307042534135,
                 "rashi": {
                   "index": 6,
                   "name": "Tula"
                 },
-                "degreeInRashi": 0.9023540656339151
+                "degreeInRashi": 0.9030704253413546
               }
             ],
-            "ascendantLongitude": 193.65265363077657,
-            "mcLongitude": 131.55586856771495
+            "ascendantLongitude": 193.6543688603459,
+            "mcLongitude": 131.5562357660523
           }
         }
       }
@@ -21812,12 +21812,12 @@
           "chart": {
             "divisional": "D1",
             "lagna": {
-              "siderealLongitude": 98.55229875193433,
+              "siderealLongitude": 98.55253516801221,
               "rashi": {
                 "index": 3,
                 "name": "Karka"
               },
-              "degreeInRashi": 8.55229875193433,
+              "degreeInRashi": 8.552535168012213,
               "nakshatra": {
                 "index": 7,
                 "name": "Pushya"
@@ -21936,8 +21936,8 @@
                   "degreeInRashi": 0
                 }
               ],
-              "ascendantLongitude": 98.55229875193433,
-              "mcLongitude": 5.837217682050451
+              "ascendantLongitude": 98.55253516801221,
+              "mcLongitude": 5.837622212374466
             },
             "planets": [
               {
@@ -22148,12 +22148,12 @@
           "chart": {
             "divisional": "D1",
             "lagna": {
-              "siderealLongitude": 98.55229875193433,
+              "siderealLongitude": 98.55253516801221,
               "rashi": {
                 "index": 3,
                 "name": "Karka"
               },
-              "degreeInRashi": 8.55229875193433,
+              "degreeInRashi": 8.552535168012213,
               "nakshatra": {
                 "index": 7,
                 "name": "Pushya"
@@ -22165,115 +22165,115 @@
               "houses": [
                 {
                   "house": 1,
-                  "cuspLongitude": 98.55229875193433,
+                  "cuspLongitude": 98.55253516801221,
                   "rashi": {
                     "index": 3,
                     "name": "Karka"
                   },
-                  "degreeInRashi": 8.55229875193433
+                  "degreeInRashi": 8.552535168012213
                 },
                 {
                   "house": 2,
-                  "cuspLongitude": 128.55229875193433,
+                  "cuspLongitude": 128.5525351680122,
                   "rashi": {
                     "index": 4,
                     "name": "Simha"
                   },
-                  "degreeInRashi": 8.55229875193433
+                  "degreeInRashi": 8.552535168012213
                 },
                 {
                   "house": 3,
-                  "cuspLongitude": 158.55229875193433,
+                  "cuspLongitude": 158.5525351680122,
                   "rashi": {
                     "index": 5,
                     "name": "Kanya"
                   },
-                  "degreeInRashi": 8.55229875193433
+                  "degreeInRashi": 8.552535168012213
                 },
                 {
                   "house": 4,
-                  "cuspLongitude": 188.55229875193433,
+                  "cuspLongitude": 188.5525351680122,
                   "rashi": {
                     "index": 6,
                     "name": "Tula"
                   },
-                  "degreeInRashi": 8.55229875193433
+                  "degreeInRashi": 8.552535168012213
                 },
                 {
                   "house": 5,
-                  "cuspLongitude": 218.55229875193433,
+                  "cuspLongitude": 218.5525351680122,
                   "rashi": {
                     "index": 7,
                     "name": "Vrischika"
                   },
-                  "degreeInRashi": 8.55229875193433
+                  "degreeInRashi": 8.552535168012213
                 },
                 {
                   "house": 6,
-                  "cuspLongitude": 248.55229875193433,
+                  "cuspLongitude": 248.5525351680122,
                   "rashi": {
                     "index": 8,
                     "name": "Dhanus"
                   },
-                  "degreeInRashi": 8.55229875193433
+                  "degreeInRashi": 8.552535168012213
                 },
                 {
                   "house": 7,
-                  "cuspLongitude": 278.55229875193436,
+                  "cuspLongitude": 278.55253516801224,
                   "rashi": {
                     "index": 9,
                     "name": "Makara"
                   },
-                  "degreeInRashi": 8.552298751934359
+                  "degreeInRashi": 8.552535168012241
                 },
                 {
                   "house": 8,
-                  "cuspLongitude": 308.55229875193436,
+                  "cuspLongitude": 308.55253516801224,
                   "rashi": {
                     "index": 10,
                     "name": "Kumbha"
                   },
-                  "degreeInRashi": 8.552298751934359
+                  "degreeInRashi": 8.552535168012241
                 },
                 {
                   "house": 9,
-                  "cuspLongitude": 338.55229875193436,
+                  "cuspLongitude": 338.55253516801224,
                   "rashi": {
                     "index": 11,
                     "name": "Meena"
                   },
-                  "degreeInRashi": 8.552298751934359
+                  "degreeInRashi": 8.552535168012241
                 },
                 {
                   "house": 10,
-                  "cuspLongitude": 8.552298751934359,
+                  "cuspLongitude": 8.552535168012241,
                   "rashi": {
                     "index": 0,
                     "name": "Mesha"
                   },
-                  "degreeInRashi": 8.552298751934359
+                  "degreeInRashi": 8.552535168012241
                 },
                 {
                   "house": 11,
-                  "cuspLongitude": 38.55229875193436,
+                  "cuspLongitude": 38.55253516801224,
                   "rashi": {
                     "index": 1,
                     "name": "Vrishabha"
                   },
-                  "degreeInRashi": 8.552298751934359
+                  "degreeInRashi": 8.552535168012241
                 },
                 {
                   "house": 12,
-                  "cuspLongitude": 68.55229875193436,
+                  "cuspLongitude": 68.55253516801224,
                   "rashi": {
                     "index": 2,
                     "name": "Mithuna"
                   },
-                  "degreeInRashi": 8.552298751934359
+                  "degreeInRashi": 8.552535168012241
                 }
               ],
-              "ascendantLongitude": 98.55229875193433,
-              "mcLongitude": 5.837217682050451
+              "ascendantLongitude": 98.55253516801221,
+              "mcLongitude": 5.837622212374466
             },
             "planets": [
               {
@@ -22484,12 +22484,12 @@
           "chart": {
             "divisional": "D1",
             "lagna": {
-              "siderealLongitude": 98.55229875193433,
+              "siderealLongitude": 98.55253516801221,
               "rashi": {
                 "index": 3,
                 "name": "Karka"
               },
-              "degreeInRashi": 8.55229875193433,
+              "degreeInRashi": 8.552535168012213,
               "nakshatra": {
                 "index": 7,
                 "name": "Pushya"
@@ -22501,115 +22501,115 @@
               "houses": [
                 {
                   "house": 1,
-                  "cuspLongitude": 98.55229875193433,
+                  "cuspLongitude": 98.55253516801221,
                   "rashi": {
                     "index": 3,
                     "name": "Karka"
                   },
-                  "degreeInRashi": 8.55229875193433
+                  "degreeInRashi": 8.552535168012213
                 },
                 {
                   "house": 2,
-                  "cuspLongitude": 124.44175041242225,
+                  "cuspLongitude": 124.44160000549938,
                   "rashi": {
                     "index": 4,
                     "name": "Simha"
                   },
-                  "degreeInRashi": 4.441750412422252
+                  "degreeInRashi": 4.441600005499382
                 },
                 {
                   "house": 3,
-                  "cuspLongitude": 153.67675418482742,
+                  "cuspLongitude": 153.67671040475483,
                   "rashi": {
                     "index": 5,
                     "name": "Kanya"
                   },
-                  "degreeInRashi": 3.6767541848274163
+                  "degreeInRashi": 3.6767104047548287
                 },
                 {
                   "house": 4,
-                  "cuspLongitude": 185.83721768205044,
+                  "cuspLongitude": 185.83762221237444,
                   "rashi": {
                     "index": 6,
                     "name": "Tula"
                   },
-                  "degreeInRashi": 5.8372176820504365
+                  "degreeInRashi": 5.837622212374441
                 },
                 {
                   "house": 5,
-                  "cuspLongitude": 218.33950520957484,
+                  "cuspLongitude": 218.340164842361,
                   "rashi": {
                     "index": 7,
                     "name": "Vrischika"
                   },
-                  "degreeInRashi": 8.339505209574838
+                  "degreeInRashi": 8.340164842360991
                 },
                 {
                   "house": 6,
-                  "cuspLongitude": 249.21636325792062,
+                  "cuspLongitude": 249.21687728093204,
                   "rashi": {
                     "index": 8,
                     "name": "Dhanus"
                   },
-                  "degreeInRashi": 9.21636325792062
+                  "degreeInRashi": 9.216877280932039
                 },
                 {
                   "house": 7,
-                  "cuspLongitude": 278.55229875193436,
+                  "cuspLongitude": 278.55253516801224,
                   "rashi": {
                     "index": 9,
                     "name": "Makara"
                   },
-                  "degreeInRashi": 8.552298751934359
+                  "degreeInRashi": 8.552535168012241
                 },
                 {
                   "house": 8,
-                  "cuspLongitude": 304.44175041242227,
+                  "cuspLongitude": 304.44160000549937,
                   "rashi": {
                     "index": 10,
                     "name": "Kumbha"
                   },
-                  "degreeInRashi": 4.441750412422266
+                  "degreeInRashi": 4.441600005499367
                 },
                 {
                   "house": 9,
-                  "cuspLongitude": 333.6767541848275,
+                  "cuspLongitude": 333.6767104047549,
                   "rashi": {
                     "index": 11,
                     "name": "Meena"
                   },
-                  "degreeInRashi": 3.676754184827473
+                  "degreeInRashi": 3.6767104047548855
                 },
                 {
                   "house": 10,
-                  "cuspLongitude": 5.837217682050451,
+                  "cuspLongitude": 5.837622212374466,
                   "rashi": {
                     "index": 0,
                     "name": "Mesha"
                   },
-                  "degreeInRashi": 5.837217682050451
+                  "degreeInRashi": 5.837622212374466
                 },
                 {
                   "house": 11,
-                  "cuspLongitude": 38.33950520957485,
+                  "cuspLongitude": 38.340164842361006,
                   "rashi": {
                     "index": 1,
                     "name": "Vrishabha"
                   },
-                  "degreeInRashi": 8.339505209574853
+                  "degreeInRashi": 8.340164842361006
                 },
                 {
                   "house": 12,
-                  "cuspLongitude": 69.2163632579206,
+                  "cuspLongitude": 69.21687728093208,
                   "rashi": {
                     "index": 2,
                     "name": "Mithuna"
                   },
-                  "degreeInRashi": 9.216363257920605
+                  "degreeInRashi": 9.216877280932081
                 }
               ],
-              "ascendantLongitude": 98.55229875193433,
-              "mcLongitude": 5.837217682050451
+              "ascendantLongitude": 98.55253516801221,
+              "mcLongitude": 5.837622212374466
             },
             "planets": [
               {
@@ -22826,12 +22826,12 @@
           "chart": {
             "divisional": "D1",
             "lagna": {
-              "siderealLongitude": 17.331672165790977,
+              "siderealLongitude": 17.329206943847907,
               "rashi": {
                 "index": 0,
                 "name": "Mesha"
               },
-              "degreeInRashi": 17.331672165790977,
+              "degreeInRashi": 17.329206943847907,
               "nakshatra": {
                 "index": 1,
                 "name": "Bharani"
@@ -22950,8 +22950,8 @@
                   "degreeInRashi": 0
                 }
               ],
-              "ascendantLongitude": 17.331672165790977,
-              "mcLongitude": 269.65193487450495
+              "ascendantLongitude": 17.329206943847907,
+              "mcLongitude": 269.6522673818605
             },
             "planets": [
               {
@@ -23162,12 +23162,12 @@
           "chart": {
             "divisional": "D1",
             "lagna": {
-              "siderealLongitude": 17.331672165790977,
+              "siderealLongitude": 17.329206943847907,
               "rashi": {
                 "index": 0,
                 "name": "Mesha"
               },
-              "degreeInRashi": 17.331672165790977,
+              "degreeInRashi": 17.329206943847907,
               "nakshatra": {
                 "index": 1,
                 "name": "Bharani"
@@ -23179,115 +23179,115 @@
               "houses": [
                 {
                   "house": 1,
-                  "cuspLongitude": 17.331672165790977,
+                  "cuspLongitude": 17.329206943847907,
                   "rashi": {
                     "index": 0,
                     "name": "Mesha"
                   },
-                  "degreeInRashi": 17.331672165790977
+                  "degreeInRashi": 17.329206943847907
                 },
                 {
                   "house": 2,
-                  "cuspLongitude": 47.33167216579098,
+                  "cuspLongitude": 47.32920694384791,
                   "rashi": {
                     "index": 1,
                     "name": "Vrishabha"
                   },
-                  "degreeInRashi": 17.331672165790977
+                  "degreeInRashi": 17.329206943847907
                 },
                 {
                   "house": 3,
-                  "cuspLongitude": 77.33167216579098,
+                  "cuspLongitude": 77.32920694384791,
                   "rashi": {
                     "index": 2,
                     "name": "Mithuna"
                   },
-                  "degreeInRashi": 17.331672165790977
+                  "degreeInRashi": 17.329206943847907
                 },
                 {
                   "house": 4,
-                  "cuspLongitude": 107.33167216579098,
+                  "cuspLongitude": 107.32920694384791,
                   "rashi": {
                     "index": 3,
                     "name": "Karka"
                   },
-                  "degreeInRashi": 17.331672165790977
+                  "degreeInRashi": 17.329206943847907
                 },
                 {
                   "house": 5,
-                  "cuspLongitude": 137.33167216579096,
+                  "cuspLongitude": 137.3292069438479,
                   "rashi": {
                     "index": 4,
                     "name": "Simha"
                   },
-                  "degreeInRashi": 17.331672165790962
+                  "degreeInRashi": 17.329206943847907
                 },
                 {
                   "house": 6,
-                  "cuspLongitude": 167.33167216579096,
+                  "cuspLongitude": 167.3292069438479,
                   "rashi": {
                     "index": 5,
                     "name": "Kanya"
                   },
-                  "degreeInRashi": 17.331672165790962
+                  "degreeInRashi": 17.329206943847907
                 },
                 {
                   "house": 7,
-                  "cuspLongitude": 197.33167216579096,
+                  "cuspLongitude": 197.3292069438479,
                   "rashi": {
                     "index": 6,
                     "name": "Tula"
                   },
-                  "degreeInRashi": 17.331672165790962
+                  "degreeInRashi": 17.329206943847907
                 },
                 {
                   "house": 8,
-                  "cuspLongitude": 227.33167216579096,
+                  "cuspLongitude": 227.3292069438479,
                   "rashi": {
                     "index": 7,
                     "name": "Vrischika"
                   },
-                  "degreeInRashi": 17.331672165790962
+                  "degreeInRashi": 17.329206943847907
                 },
                 {
                   "house": 9,
-                  "cuspLongitude": 257.33167216579096,
+                  "cuspLongitude": 257.3292069438479,
                   "rashi": {
                     "index": 8,
                     "name": "Dhanus"
                   },
-                  "degreeInRashi": 17.331672165790962
+                  "degreeInRashi": 17.329206943847907
                 },
                 {
                   "house": 10,
-                  "cuspLongitude": 287.33167216579096,
+                  "cuspLongitude": 287.3292069438479,
                   "rashi": {
                     "index": 9,
                     "name": "Makara"
                   },
-                  "degreeInRashi": 17.331672165790962
+                  "degreeInRashi": 17.329206943847907
                 },
                 {
                   "house": 11,
-                  "cuspLongitude": 317.33167216579096,
+                  "cuspLongitude": 317.3292069438479,
                   "rashi": {
                     "index": 10,
                     "name": "Kumbha"
                   },
-                  "degreeInRashi": 17.331672165790962
+                  "degreeInRashi": 17.329206943847907
                 },
                 {
                   "house": 12,
-                  "cuspLongitude": 347.33167216579096,
+                  "cuspLongitude": 347.3292069438479,
                   "rashi": {
                     "index": 11,
                     "name": "Meena"
                   },
-                  "degreeInRashi": 17.331672165790962
+                  "degreeInRashi": 17.329206943847907
                 }
               ],
-              "ascendantLongitude": 17.331672165790977,
-              "mcLongitude": 269.65193487450495
+              "ascendantLongitude": 17.329206943847907,
+              "mcLongitude": 269.6522673818605
             },
             "planets": [
               {
@@ -23498,12 +23498,12 @@
           "chart": {
             "divisional": "D1",
             "lagna": {
-              "siderealLongitude": 17.331672165790977,
+              "siderealLongitude": 17.329206943847907,
               "rashi": {
                 "index": 0,
                 "name": "Mesha"
               },
-              "degreeInRashi": 17.331672165790977,
+              "degreeInRashi": 17.329206943847907,
               "nakshatra": {
                 "index": 1,
                 "name": "Bharani"
@@ -23515,115 +23515,115 @@
               "houses": [
                 {
                   "house": 1,
-                  "cuspLongitude": 17.331672165790977,
+                  "cuspLongitude": 17.3292069438479,
                   "rashi": {
                     "index": 0,
                     "name": "Mesha"
                   },
-                  "degreeInRashi": 17.331672165790977
+                  "degreeInRashi": 17.3292069438479
                 },
                 {
                   "house": 2,
-                  "cuspLongitude": 46.66765724132219,
+                  "cuspLongitude": 46.665877100470084,
                   "rashi": {
                     "index": 1,
                     "name": "Vrishabha"
                   },
-                  "degreeInRashi": 16.66765724132219
+                  "degreeInRashi": 16.665877100470084
                 },
                 {
                   "house": 3,
-                  "cuspLongitude": 68.59625948166838,
+                  "cuspLongitude": 68.595584184731,
                   "rashi": {
                     "index": 2,
                     "name": "Mithuna"
                   },
-                  "degreeInRashi": 8.596259481668383
+                  "degreeInRashi": 8.595584184730996
                 },
                 {
                   "house": 4,
-                  "cuspLongitude": 89.65193487450492,
+                  "cuspLongitude": 89.65226738186053,
                   "rashi": {
                     "index": 2,
                     "name": "Mithuna"
                   },
-                  "degreeInRashi": 29.651934874504917
+                  "degreeInRashi": 29.652267381860526
                 },
                 {
                   "house": 5,
-                  "cuspLongitude": 114.46977089909493,
+                  "cuspLongitude": 114.47075938747852,
                   "rashi": {
                     "index": 3,
                     "name": "Karka"
                   },
-                  "degreeInRashi": 24.469770899094925
+                  "degreeInRashi": 24.470759387478523
                 },
                 {
                   "house": 6,
-                  "cuspLongitude": 149.26200659183857,
+                  "cuspLongitude": 149.26236102737707,
                   "rashi": {
                     "index": 4,
                     "name": "Simha"
                   },
-                  "degreeInRashi": 29.26200659183857
+                  "degreeInRashi": 29.262361027377068
                 },
                 {
                   "house": 7,
-                  "cuspLongitude": 197.331672165791,
+                  "cuspLongitude": 197.3292069438479,
                   "rashi": {
                     "index": 6,
                     "name": "Tula"
                   },
-                  "degreeInRashi": 17.33167216579099
+                  "degreeInRashi": 17.329206943847907
                 },
                 {
                   "house": 8,
-                  "cuspLongitude": 226.6676572413222,
+                  "cuspLongitude": 226.66587710047008,
                   "rashi": {
                     "index": 7,
                     "name": "Vrischika"
                   },
-                  "degreeInRashi": 16.66765724132219
+                  "degreeInRashi": 16.665877100470084
                 },
                 {
                   "house": 9,
-                  "cuspLongitude": 248.5962594816684,
+                  "cuspLongitude": 248.595584184731,
                   "rashi": {
                     "index": 8,
                     "name": "Dhanus"
                   },
-                  "degreeInRashi": 8.596259481668397
+                  "degreeInRashi": 8.595584184730996
                 },
                 {
                   "house": 10,
-                  "cuspLongitude": 269.65193487450495,
+                  "cuspLongitude": 269.6522673818605,
                   "rashi": {
                     "index": 8,
                     "name": "Dhanus"
                   },
-                  "degreeInRashi": 29.651934874504946
+                  "degreeInRashi": 29.652267381860497
                 },
                 {
                   "house": 11,
-                  "cuspLongitude": 294.4697708990949,
+                  "cuspLongitude": 294.47075938747855,
                   "rashi": {
                     "index": 9,
                     "name": "Makara"
                   },
-                  "degreeInRashi": 24.469770899094897
+                  "degreeInRashi": 24.47075938747855
                 },
                 {
                   "house": 12,
-                  "cuspLongitude": 329.2620065918386,
+                  "cuspLongitude": 329.2623610273771,
                   "rashi": {
                     "index": 10,
                     "name": "Kumbha"
                   },
-                  "degreeInRashi": 29.2620065918386
+                  "degreeInRashi": 29.262361027377096
                 }
               ],
-              "ascendantLongitude": 17.331672165790977,
-              "mcLongitude": 269.65193487450495
+              "ascendantLongitude": 17.329206943847907,
+              "mcLongitude": 269.6522673818605
             },
             "planets": [
               {
@@ -23840,12 +23840,12 @@
           "chart": {
             "divisional": "D1",
             "lagna": {
-              "siderealLongitude": 184.98786577449675,
+              "siderealLongitude": 184.988021612786,
               "rashi": {
                 "index": 6,
                 "name": "Tula"
               },
-              "degreeInRashi": 4.987865774496754,
+              "degreeInRashi": 4.988021612786014,
               "nakshatra": {
                 "index": 13,
                 "name": "Chitra"
@@ -23964,8 +23964,8 @@
                   "degreeInRashi": 0
                 }
               ],
-              "ascendantLongitude": 184.98786577449675,
-              "mcLongitude": 96.85891590049215
+              "ascendantLongitude": 184.988021612786,
+              "mcLongitude": 96.8593325864044
             },
             "planets": [
               {
@@ -24176,12 +24176,12 @@
           "chart": {
             "divisional": "D1",
             "lagna": {
-              "siderealLongitude": 184.98786577449675,
+              "siderealLongitude": 184.988021612786,
               "rashi": {
                 "index": 6,
                 "name": "Tula"
               },
-              "degreeInRashi": 4.987865774496754,
+              "degreeInRashi": 4.988021612786014,
               "nakshatra": {
                 "index": 13,
                 "name": "Chitra"
@@ -24193,115 +24193,115 @@
               "houses": [
                 {
                   "house": 1,
-                  "cuspLongitude": 184.98786577449675,
+                  "cuspLongitude": 184.988021612786,
                   "rashi": {
                     "index": 6,
                     "name": "Tula"
                   },
-                  "degreeInRashi": 4.987865774496754
+                  "degreeInRashi": 4.988021612786014
                 },
                 {
                   "house": 2,
-                  "cuspLongitude": 214.98786577449675,
+                  "cuspLongitude": 214.988021612786,
                   "rashi": {
                     "index": 7,
                     "name": "Vrischika"
                   },
-                  "degreeInRashi": 4.987865774496754
+                  "degreeInRashi": 4.988021612786014
                 },
                 {
                   "house": 3,
-                  "cuspLongitude": 244.98786577449675,
+                  "cuspLongitude": 244.988021612786,
                   "rashi": {
                     "index": 8,
                     "name": "Dhanus"
                   },
-                  "degreeInRashi": 4.987865774496754
+                  "degreeInRashi": 4.988021612786014
                 },
                 {
                   "house": 4,
-                  "cuspLongitude": 274.98786577449675,
+                  "cuspLongitude": 274.98802161278604,
                   "rashi": {
                     "index": 9,
                     "name": "Makara"
                   },
-                  "degreeInRashi": 4.987865774496754
+                  "degreeInRashi": 4.988021612786042
                 },
                 {
                   "house": 5,
-                  "cuspLongitude": 304.98786577449675,
+                  "cuspLongitude": 304.98802161278604,
                   "rashi": {
                     "index": 10,
                     "name": "Kumbha"
                   },
-                  "degreeInRashi": 4.987865774496754
+                  "degreeInRashi": 4.988021612786042
                 },
                 {
                   "house": 6,
-                  "cuspLongitude": 334.98786577449675,
+                  "cuspLongitude": 334.98802161278604,
                   "rashi": {
                     "index": 11,
                     "name": "Meena"
                   },
-                  "degreeInRashi": 4.987865774496754
+                  "degreeInRashi": 4.988021612786042
                 },
                 {
                   "house": 7,
-                  "cuspLongitude": 4.987865774496754,
+                  "cuspLongitude": 4.988021612786042,
                   "rashi": {
                     "index": 0,
                     "name": "Mesha"
                   },
-                  "degreeInRashi": 4.987865774496754
+                  "degreeInRashi": 4.988021612786042
                 },
                 {
                   "house": 8,
-                  "cuspLongitude": 34.987865774496754,
+                  "cuspLongitude": 34.98802161278604,
                   "rashi": {
                     "index": 1,
                     "name": "Vrishabha"
                   },
-                  "degreeInRashi": 4.987865774496754
+                  "degreeInRashi": 4.988021612786042
                 },
                 {
                   "house": 9,
-                  "cuspLongitude": 64.98786577449675,
+                  "cuspLongitude": 64.98802161278604,
                   "rashi": {
                     "index": 2,
                     "name": "Mithuna"
                   },
-                  "degreeInRashi": 4.987865774496754
+                  "degreeInRashi": 4.988021612786042
                 },
                 {
                   "house": 10,
-                  "cuspLongitude": 94.98786577449675,
+                  "cuspLongitude": 94.98802161278604,
                   "rashi": {
                     "index": 3,
                     "name": "Karka"
                   },
-                  "degreeInRashi": 4.987865774496754
+                  "degreeInRashi": 4.988021612786042
                 },
                 {
                   "house": 11,
-                  "cuspLongitude": 124.98786577449675,
+                  "cuspLongitude": 124.98802161278604,
                   "rashi": {
                     "index": 4,
                     "name": "Simha"
                   },
-                  "degreeInRashi": 4.987865774496754
+                  "degreeInRashi": 4.988021612786042
                 },
                 {
                   "house": 12,
-                  "cuspLongitude": 154.98786577449675,
+                  "cuspLongitude": 154.98802161278604,
                   "rashi": {
                     "index": 5,
                     "name": "Kanya"
                   },
-                  "degreeInRashi": 4.987865774496754
+                  "degreeInRashi": 4.988021612786042
                 }
               ],
-              "ascendantLongitude": 184.98786577449675,
-              "mcLongitude": 96.85891590049215
+              "ascendantLongitude": 184.988021612786,
+              "mcLongitude": 96.8593325864044
             },
             "planets": [
               {
@@ -24512,12 +24512,12 @@
           "chart": {
             "divisional": "D1",
             "lagna": {
-              "siderealLongitude": 184.98786577449675,
+              "siderealLongitude": 184.988021612786,
               "rashi": {
                 "index": 6,
                 "name": "Tula"
               },
-              "degreeInRashi": 4.987865774496754,
+              "degreeInRashi": 4.988021612786014,
               "nakshatra": {
                 "index": 13,
                 "name": "Chitra"
@@ -24529,115 +24529,115 @@
               "houses": [
                 {
                   "house": 1,
-                  "cuspLongitude": 184.98786577449675,
+                  "cuspLongitude": 184.988021612786,
                   "rashi": {
                     "index": 6,
                     "name": "Tula"
                   },
-                  "degreeInRashi": 4.987865774496754
+                  "degreeInRashi": 4.988021612786014
                 },
                 {
                   "house": 2,
-                  "cuspLongitude": 213.85328817910738,
+                  "cuspLongitude": 213.85356250124897,
                   "rashi": {
                     "index": 7,
                     "name": "Vrischika"
                   },
-                  "degreeInRashi": 3.8532881791073805
+                  "degreeInRashi": 3.853562501248973
                 },
                 {
                   "house": 3,
-                  "cuspLongitude": 244.6476509755695,
+                  "cuspLongitude": 244.64807101726024,
                   "rashi": {
                     "index": 8,
                     "name": "Dhanus"
                   },
-                  "degreeInRashi": 4.647650975569491
+                  "degreeInRashi": 4.648071017260236
                 },
                 {
                   "house": 4,
-                  "cuspLongitude": 276.85891590049215,
+                  "cuspLongitude": 276.85933258640443,
                   "rashi": {
                     "index": 9,
                     "name": "Makara"
                   },
-                  "degreeInRashi": 6.85891590049215
+                  "degreeInRashi": 6.8593325864044346
                 },
                 {
                   "house": 5,
-                  "cuspLongitude": 309.04071315032775,
+                  "cuspLongitude": 309.0408996680654,
                   "rashi": {
                     "index": 10,
                     "name": "Kumbha"
                   },
-                  "degreeInRashi": 9.040713150327747
+                  "degreeInRashi": 9.040899668065379
                 },
                 {
                   "house": 6,
-                  "cuspLongitude": 338.8987004811126,
+                  "cuspLongitude": 338.8986943001279,
                   "rashi": {
                     "index": 11,
                     "name": "Meena"
                   },
-                  "degreeInRashi": 8.898700481112598
+                  "degreeInRashi": 8.898694300127886
                 },
                 {
                   "house": 7,
-                  "cuspLongitude": 4.987865774496743,
+                  "cuspLongitude": 4.988021612785975,
                   "rashi": {
                     "index": 0,
                     "name": "Mesha"
                   },
-                  "degreeInRashi": 4.987865774496743
+                  "degreeInRashi": 4.988021612785975
                 },
                 {
                   "house": 8,
-                  "cuspLongitude": 33.853288179107366,
+                  "cuspLongitude": 33.85356250124896,
                   "rashi": {
                     "index": 1,
                     "name": "Vrishabha"
                   },
-                  "degreeInRashi": 3.8532881791073663
+                  "degreeInRashi": 3.853562501248959
                 },
                 {
                   "house": 9,
-                  "cuspLongitude": 64.64765097556948,
+                  "cuspLongitude": 64.64807101726022,
                   "rashi": {
                     "index": 2,
                     "name": "Mithuna"
                   },
-                  "degreeInRashi": 4.647650975569476
+                  "degreeInRashi": 4.6480710172602215
                 },
                 {
                   "house": 10,
-                  "cuspLongitude": 96.85891590049215,
+                  "cuspLongitude": 96.8593325864044,
                   "rashi": {
                     "index": 3,
                     "name": "Karka"
                   },
-                  "degreeInRashi": 6.85891590049215
+                  "degreeInRashi": 6.859332586404406
                 },
                 {
                   "house": 11,
-                  "cuspLongitude": 129.04071315032775,
+                  "cuspLongitude": 129.04089966806538,
                   "rashi": {
                     "index": 4,
                     "name": "Simha"
                   },
-                  "degreeInRashi": 9.040713150327747
+                  "degreeInRashi": 9.040899668065379
                 },
                 {
                   "house": 12,
-                  "cuspLongitude": 158.89870048111257,
+                  "cuspLongitude": 158.8986943001279,
                   "rashi": {
                     "index": 5,
                     "name": "Kanya"
                   },
-                  "degreeInRashi": 8.89870048111257
+                  "degreeInRashi": 8.898694300127886
                 }
               ],
-              "ascendantLongitude": 184.98786577449675,
-              "mcLongitude": 96.85891590049215
+              "ascendantLongitude": 184.988021612786,
+              "mcLongitude": 96.8593325864044
             },
             "planets": [
               {
@@ -24854,12 +24854,12 @@
           "chart": {
             "divisional": "D1",
             "lagna": {
-              "siderealLongitude": 220.38318372464286,
+              "siderealLongitude": 220.38350336947525,
               "rashi": {
                 "index": 7,
                 "name": "Vrischika"
               },
-              "degreeInRashi": 10.383183724642862,
+              "degreeInRashi": 10.38350336947525,
               "nakshatra": {
                 "index": 16,
                 "name": "Anuradha"
@@ -24978,8 +24978,8 @@
                   "degreeInRashi": 0
                 }
               ],
-              "ascendantLongitude": 220.38318372464286,
-              "mcLongitude": 110.9678218045989
+              "ascendantLongitude": 220.38350336947525,
+              "mcLongitude": 110.96775075034036
             },
             "planets": [
               {
@@ -25190,12 +25190,12 @@
           "chart": {
             "divisional": "D1",
             "lagna": {
-              "siderealLongitude": 220.38318372464286,
+              "siderealLongitude": 220.38350336947525,
               "rashi": {
                 "index": 7,
                 "name": "Vrischika"
               },
-              "degreeInRashi": 10.383183724642862,
+              "degreeInRashi": 10.38350336947525,
               "nakshatra": {
                 "index": 16,
                 "name": "Anuradha"
@@ -25207,115 +25207,115 @@
               "houses": [
                 {
                   "house": 1,
-                  "cuspLongitude": 220.38318372464286,
+                  "cuspLongitude": 220.38350336947525,
                   "rashi": {
                     "index": 7,
                     "name": "Vrischika"
                   },
-                  "degreeInRashi": 10.383183724642862
+                  "degreeInRashi": 10.38350336947525
                 },
                 {
                   "house": 2,
-                  "cuspLongitude": 250.38318372464286,
+                  "cuspLongitude": 250.38350336947525,
                   "rashi": {
                     "index": 8,
                     "name": "Dhanus"
                   },
-                  "degreeInRashi": 10.383183724642862
+                  "degreeInRashi": 10.38350336947525
                 },
                 {
                   "house": 3,
-                  "cuspLongitude": 280.3831837246429,
+                  "cuspLongitude": 280.38350336947525,
                   "rashi": {
                     "index": 9,
                     "name": "Makara"
                   },
-                  "degreeInRashi": 10.38318372464289
+                  "degreeInRashi": 10.38350336947525
                 },
                 {
                   "house": 4,
-                  "cuspLongitude": 310.3831837246429,
+                  "cuspLongitude": 310.38350336947525,
                   "rashi": {
                     "index": 10,
                     "name": "Kumbha"
                   },
-                  "degreeInRashi": 10.38318372464289
+                  "degreeInRashi": 10.38350336947525
                 },
                 {
                   "house": 5,
-                  "cuspLongitude": 340.3831837246429,
+                  "cuspLongitude": 340.38350336947525,
                   "rashi": {
                     "index": 11,
                     "name": "Meena"
                   },
-                  "degreeInRashi": 10.38318372464289
+                  "degreeInRashi": 10.38350336947525
                 },
                 {
                   "house": 6,
-                  "cuspLongitude": 10.38318372464289,
+                  "cuspLongitude": 10.38350336947525,
                   "rashi": {
                     "index": 0,
                     "name": "Mesha"
                   },
-                  "degreeInRashi": 10.38318372464289
+                  "degreeInRashi": 10.38350336947525
                 },
                 {
                   "house": 7,
-                  "cuspLongitude": 40.38318372464289,
+                  "cuspLongitude": 40.38350336947525,
                   "rashi": {
                     "index": 1,
                     "name": "Vrishabha"
                   },
-                  "degreeInRashi": 10.38318372464289
+                  "degreeInRashi": 10.38350336947525
                 },
                 {
                   "house": 8,
-                  "cuspLongitude": 70.38318372464289,
+                  "cuspLongitude": 70.38350336947525,
                   "rashi": {
                     "index": 2,
                     "name": "Mithuna"
                   },
-                  "degreeInRashi": 10.38318372464289
+                  "degreeInRashi": 10.38350336947525
                 },
                 {
                   "house": 9,
-                  "cuspLongitude": 100.38318372464289,
+                  "cuspLongitude": 100.38350336947525,
                   "rashi": {
                     "index": 3,
                     "name": "Karka"
                   },
-                  "degreeInRashi": 10.38318372464289
+                  "degreeInRashi": 10.38350336947525
                 },
                 {
                   "house": 10,
-                  "cuspLongitude": 130.3831837246429,
+                  "cuspLongitude": 130.38350336947525,
                   "rashi": {
                     "index": 4,
                     "name": "Simha"
                   },
-                  "degreeInRashi": 10.38318372464289
+                  "degreeInRashi": 10.38350336947525
                 },
                 {
                   "house": 11,
-                  "cuspLongitude": 160.3831837246429,
+                  "cuspLongitude": 160.3835033694752,
                   "rashi": {
                     "index": 5,
                     "name": "Kanya"
                   },
-                  "degreeInRashi": 10.38318372464289
+                  "degreeInRashi": 10.383503369475193
                 },
                 {
                   "house": 12,
-                  "cuspLongitude": 190.3831837246429,
+                  "cuspLongitude": 190.3835033694752,
                   "rashi": {
                     "index": 6,
                     "name": "Tula"
                   },
-                  "degreeInRashi": 10.38318372464289
+                  "degreeInRashi": 10.383503369475193
                 }
               ],
-              "ascendantLongitude": 220.38318372464286,
-              "mcLongitude": 110.9678218045989
+              "ascendantLongitude": 220.38350336947525,
+              "mcLongitude": 110.96775075034036
             },
             "planets": [
               {
@@ -25526,12 +25526,12 @@
           "chart": {
             "divisional": "D1",
             "lagna": {
-              "siderealLongitude": 220.38318372464286,
+              "siderealLongitude": 220.38350336947525,
               "rashi": {
                 "index": 7,
                 "name": "Vrischika"
               },
-              "degreeInRashi": 10.383183724642862,
+              "degreeInRashi": 10.38350336947525,
               "nakshatra": {
                 "index": 16,
                 "name": "Anuradha"
@@ -25543,115 +25543,115 @@
               "houses": [
                 {
                   "house": 1,
-                  "cuspLongitude": 220.3831837246429,
+                  "cuspLongitude": 220.38350336947525,
                   "rashi": {
                     "index": 7,
                     "name": "Vrischika"
                   },
-                  "degreeInRashi": 10.38318372464289
+                  "degreeInRashi": 10.38350336947525
                 },
                 {
                   "house": 2,
-                  "cuspLongitude": 244.77632187026438,
+                  "cuspLongitude": 244.77649152423322,
                   "rashi": {
                     "index": 8,
                     "name": "Dhanus"
                   },
-                  "degreeInRashi": 4.776321870264383
+                  "degreeInRashi": 4.776491524233222
                 },
                 {
                   "house": 3,
-                  "cuspLongitude": 266.88427708712703,
+                  "cuspLongitude": 266.88430429858715,
                   "rashi": {
                     "index": 8,
                     "name": "Dhanus"
                   },
-                  "degreeInRashi": 26.884277087127032
+                  "degreeInRashi": 26.884304298587153
                 },
                 {
                   "house": 4,
-                  "cuspLongitude": 290.9678218045989,
+                  "cuspLongitude": 290.9677507503404,
                   "rashi": {
                     "index": 9,
                     "name": "Makara"
                   },
-                  "degreeInRashi": 20.967821804598884
+                  "degreeInRashi": 20.96775075034037
                 },
                 {
                   "house": 5,
-                  "cuspLongitude": 320.97609375204297,
+                  "cuspLongitude": 320.97603484701375,
                   "rashi": {
                     "index": 10,
                     "name": "Kumbha"
                   },
-                  "degreeInRashi": 20.97609375204297
+                  "degreeInRashi": 20.97603484701375
                 },
                 {
                   "house": 6,
-                  "cuspLongitude": 359.37007084670347,
+                  "cuspLongitude": 359.3702084866564,
                   "rashi": {
                     "index": 11,
                     "name": "Meena"
                   },
-                  "degreeInRashi": 29.37007084670347
+                  "degreeInRashi": 29.370208486656395
                 },
                 {
                   "house": 7,
-                  "cuspLongitude": 40.383183724642876,
+                  "cuspLongitude": 40.383503369475235,
                   "rashi": {
                     "index": 1,
                     "name": "Vrishabha"
                   },
-                  "degreeInRashi": 10.383183724642876
+                  "degreeInRashi": 10.383503369475235
                 },
                 {
                   "house": 8,
-                  "cuspLongitude": 64.77632187026437,
+                  "cuspLongitude": 64.77649152423321,
                   "rashi": {
                     "index": 2,
                     "name": "Mithuna"
                   },
-                  "degreeInRashi": 4.776321870264368
+                  "degreeInRashi": 4.776491524233208
                 },
                 {
                   "house": 9,
-                  "cuspLongitude": 86.88427708712702,
+                  "cuspLongitude": 86.88430429858714,
                   "rashi": {
                     "index": 2,
                     "name": "Mithuna"
                   },
-                  "degreeInRashi": 26.884277087127018
+                  "degreeInRashi": 26.88430429858714
                 },
                 {
                   "house": 10,
-                  "cuspLongitude": 110.9678218045989,
+                  "cuspLongitude": 110.96775075034036,
                   "rashi": {
                     "index": 3,
                     "name": "Karka"
                   },
-                  "degreeInRashi": 20.9678218045989
+                  "degreeInRashi": 20.967750750340358
                 },
                 {
                   "house": 11,
-                  "cuspLongitude": 140.97609375204294,
+                  "cuspLongitude": 140.97603484701375,
                   "rashi": {
                     "index": 4,
                     "name": "Simha"
                   },
-                  "degreeInRashi": 20.976093752042942
+                  "degreeInRashi": 20.97603484701375
                 },
                 {
                   "house": 12,
-                  "cuspLongitude": 179.37007084670347,
+                  "cuspLongitude": 179.3702084866564,
                   "rashi": {
                     "index": 5,
                     "name": "Kanya"
                   },
-                  "degreeInRashi": 29.37007084670347
+                  "degreeInRashi": 29.370208486656395
                 }
               ],
-              "ascendantLongitude": 220.38318372464286,
-              "mcLongitude": 110.9678218045989
+              "ascendantLongitude": 220.38350336947525,
+              "mcLongitude": 110.96775075034036
             },
             "planets": [
               {
@@ -25868,12 +25868,12 @@
           "chart": {
             "divisional": "D1",
             "lagna": {
-              "siderealLongitude": 193.65265363077657,
+              "siderealLongitude": 193.6543688603459,
               "rashi": {
                 "index": 6,
                 "name": "Tula"
               },
-              "degreeInRashi": 13.65265363077657,
+              "degreeInRashi": 13.654368860345897,
               "nakshatra": {
                 "index": 14,
                 "name": "Swati"
@@ -25992,8 +25992,8 @@
                   "degreeInRashi": 0
                 }
               ],
-              "ascendantLongitude": 193.65265363077657,
-              "mcLongitude": 131.55586856771495
+              "ascendantLongitude": 193.6543688603459,
+              "mcLongitude": 131.5562357660523
             },
             "planets": [
               {
@@ -26204,12 +26204,12 @@
           "chart": {
             "divisional": "D1",
             "lagna": {
-              "siderealLongitude": 193.65265363077657,
+              "siderealLongitude": 193.6543688603459,
               "rashi": {
                 "index": 6,
                 "name": "Tula"
               },
-              "degreeInRashi": 13.65265363077657,
+              "degreeInRashi": 13.654368860345897,
               "nakshatra": {
                 "index": 14,
                 "name": "Swati"
@@ -26221,115 +26221,115 @@
               "houses": [
                 {
                   "house": 1,
-                  "cuspLongitude": 193.65265363077657,
+                  "cuspLongitude": 193.6543688603459,
                   "rashi": {
                     "index": 6,
                     "name": "Tula"
                   },
-                  "degreeInRashi": 13.65265363077657
+                  "degreeInRashi": 13.654368860345897
                 },
                 {
                   "house": 2,
-                  "cuspLongitude": 223.65265363077657,
+                  "cuspLongitude": 223.6543688603459,
                   "rashi": {
                     "index": 7,
                     "name": "Vrischika"
                   },
-                  "degreeInRashi": 13.65265363077657
+                  "degreeInRashi": 13.654368860345897
                 },
                 {
                   "house": 3,
-                  "cuspLongitude": 253.65265363077657,
+                  "cuspLongitude": 253.6543688603459,
                   "rashi": {
                     "index": 8,
                     "name": "Dhanus"
                   },
-                  "degreeInRashi": 13.65265363077657
+                  "degreeInRashi": 13.654368860345897
                 },
                 {
                   "house": 4,
-                  "cuspLongitude": 283.65265363077657,
+                  "cuspLongitude": 283.6543688603459,
                   "rashi": {
                     "index": 9,
                     "name": "Makara"
                   },
-                  "degreeInRashi": 13.65265363077657
+                  "degreeInRashi": 13.654368860345926
                 },
                 {
                   "house": 5,
-                  "cuspLongitude": 313.65265363077657,
+                  "cuspLongitude": 313.6543688603459,
                   "rashi": {
                     "index": 10,
                     "name": "Kumbha"
                   },
-                  "degreeInRashi": 13.65265363077657
+                  "degreeInRashi": 13.654368860345926
                 },
                 {
                   "house": 6,
-                  "cuspLongitude": 343.65265363077657,
+                  "cuspLongitude": 343.6543688603459,
                   "rashi": {
                     "index": 11,
                     "name": "Meena"
                   },
-                  "degreeInRashi": 13.65265363077657
+                  "degreeInRashi": 13.654368860345926
                 },
                 {
                   "house": 7,
-                  "cuspLongitude": 13.65265363077657,
+                  "cuspLongitude": 13.654368860345926,
                   "rashi": {
                     "index": 0,
                     "name": "Mesha"
                   },
-                  "degreeInRashi": 13.65265363077657
+                  "degreeInRashi": 13.654368860345926
                 },
                 {
                   "house": 8,
-                  "cuspLongitude": 43.65265363077657,
+                  "cuspLongitude": 43.654368860345926,
                   "rashi": {
                     "index": 1,
                     "name": "Vrishabha"
                   },
-                  "degreeInRashi": 13.65265363077657
+                  "degreeInRashi": 13.654368860345926
                 },
                 {
                   "house": 9,
-                  "cuspLongitude": 73.65265363077657,
+                  "cuspLongitude": 73.65436886034593,
                   "rashi": {
                     "index": 2,
                     "name": "Mithuna"
                   },
-                  "degreeInRashi": 13.65265363077657
+                  "degreeInRashi": 13.654368860345926
                 },
                 {
                   "house": 10,
-                  "cuspLongitude": 103.65265363077657,
+                  "cuspLongitude": 103.65436886034593,
                   "rashi": {
                     "index": 3,
                     "name": "Karka"
                   },
-                  "degreeInRashi": 13.65265363077657
+                  "degreeInRashi": 13.654368860345926
                 },
                 {
                   "house": 11,
-                  "cuspLongitude": 133.65265363077657,
+                  "cuspLongitude": 133.65436886034593,
                   "rashi": {
                     "index": 4,
                     "name": "Simha"
                   },
-                  "degreeInRashi": 13.65265363077657
+                  "degreeInRashi": 13.654368860345926
                 },
                 {
                   "house": 12,
-                  "cuspLongitude": 163.6526536307765,
+                  "cuspLongitude": 163.65436886034593,
                   "rashi": {
                     "index": 5,
                     "name": "Kanya"
                   },
-                  "degreeInRashi": 13.652653630776513
+                  "degreeInRashi": 13.654368860345926
                 }
               ],
-              "ascendantLongitude": 193.65265363077657,
-              "mcLongitude": 131.55586856771495
+              "ascendantLongitude": 193.6543688603459,
+              "mcLongitude": 131.5562357660523
             },
             "planets": [
               {
@@ -26540,12 +26540,12 @@
           "chart": {
             "divisional": "D1",
             "lagna": {
-              "siderealLongitude": 193.65265363077657,
+              "siderealLongitude": 193.6543688603459,
               "rashi": {
                 "index": 6,
                 "name": "Tula"
               },
-              "degreeInRashi": 13.65265363077657,
+              "degreeInRashi": 13.654368860345897,
               "nakshatra": {
                 "index": 14,
                 "name": "Swati"
@@ -26557,115 +26557,115 @@
               "houses": [
                 {
                   "house": 1,
-                  "cuspLongitude": 193.65265363077654,
+                  "cuspLongitude": 193.6543688603459,
                   "rashi": {
                     "index": 6,
                     "name": "Tula"
                   },
-                  "degreeInRashi": 13.652653630776541
+                  "degreeInRashi": 13.654368860345897
                 },
                 {
                   "house": 2,
-                  "cuspLongitude": 219.96199063410538,
+                  "cuspLongitude": 219.96529421446454,
                   "rashi": {
                     "index": 7,
                     "name": "Vrischika"
                   },
-                  "degreeInRashi": 9.961990634105376
+                  "degreeInRashi": 9.965294214464535
                 },
                 {
                   "house": 3,
-                  "cuspLongitude": 262.6094983375921,
+                  "cuspLongitude": 262.6136252506484,
                   "rashi": {
                     "index": 8,
                     "name": "Dhanus"
                   },
-                  "degreeInRashi": 22.609498337592072
+                  "degreeInRashi": 22.613625250648397
                 },
                 {
                   "house": 4,
-                  "cuspLongitude": 311.5558685677149,
+                  "cuspLongitude": 311.5562357660523,
                   "rashi": {
                     "index": 10,
                     "name": "Kumbha"
                   },
-                  "degreeInRashi": 11.555868567714924
+                  "degreeInRashi": 11.556235766052282
                 },
                 {
                   "house": 5,
-                  "cuspLongitude": 341.94452157802823,
+                  "cuspLongitude": 341.9445793031881,
                   "rashi": {
                     "index": 11,
                     "name": "Meena"
                   },
-                  "degreeInRashi": 11.94452157802823
+                  "degreeInRashi": 11.944579303188107
                 },
                 {
                   "house": 6,
-                  "cuspLongitude": 0.9023540656338866,
+                  "cuspLongitude": 0.9030704253413262,
                   "rashi": {
                     "index": 0,
                     "name": "Mesha"
                   },
-                  "degreeInRashi": 0.9023540656338866
+                  "degreeInRashi": 0.9030704253413262
                 },
                 {
                   "house": 7,
-                  "cuspLongitude": 13.652653630776541,
+                  "cuspLongitude": 13.654368860345897,
                   "rashi": {
                     "index": 0,
                     "name": "Mesha"
                   },
-                  "degreeInRashi": 13.652653630776541
+                  "degreeInRashi": 13.654368860345897
                 },
                 {
                   "house": 8,
-                  "cuspLongitude": 39.961990634105376,
+                  "cuspLongitude": 39.965294214464535,
                   "rashi": {
                     "index": 1,
                     "name": "Vrishabha"
                   },
-                  "degreeInRashi": 9.961990634105376
+                  "degreeInRashi": 9.965294214464535
                 },
                 {
                   "house": 9,
-                  "cuspLongitude": 82.6094983375921,
+                  "cuspLongitude": 82.61362525064837,
                   "rashi": {
                     "index": 2,
                     "name": "Mithuna"
                   },
-                  "degreeInRashi": 22.6094983375921
+                  "degreeInRashi": 22.61362525064837
                 },
                 {
                   "house": 10,
-                  "cuspLongitude": 131.55586856771495,
+                  "cuspLongitude": 131.5562357660523,
                   "rashi": {
                     "index": 4,
                     "name": "Simha"
                   },
-                  "degreeInRashi": 11.555868567714953
+                  "degreeInRashi": 11.55623576605231
                 },
                 {
                   "house": 11,
-                  "cuspLongitude": 161.94452157802826,
+                  "cuspLongitude": 161.94457930318816,
                   "rashi": {
                     "index": 5,
                     "name": "Kanya"
                   },
-                  "degreeInRashi": 11.944521578028258
+                  "degreeInRashi": 11.944579303188164
                 },
                 {
                   "house": 12,
-                  "cuspLongitude": 180.90235406563392,
+                  "cuspLongitude": 180.90307042534135,
                   "rashi": {
                     "index": 6,
                     "name": "Tula"
                   },
-                  "degreeInRashi": 0.9023540656339151
+                  "degreeInRashi": 0.9030704253413546
                 }
               ],
-              "ascendantLongitude": 193.65265363077657,
-              "mcLongitude": 131.55586856771495
+              "ascendantLongitude": 193.6543688603459,
+              "mcLongitude": 131.5562357660523
             },
             "planets": [
               {

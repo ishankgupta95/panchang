@@ -3,6 +3,7 @@ import { getSiderealSunLongitude, getTropicalSunLongitude } from './sun';
 import { computeAyanamsa } from './ayanamsa';
 import { normalize360 } from '../utils/angle';
 import type { AyanamsaType } from '../types/options';
+import * as math from '../utils/math';
 
 /** Both modes must stay pure functions of the instant: a key coarser than
  * `floor(t / BLOCK)`, or a mode chosen adaptively mid-call, makes output depend on
@@ -32,7 +33,7 @@ const CHEBYSHEV_ABSCISSAE: Record<number, readonly number[]> = {
 };
 
 function chebyshevAbscissa(k: number, nodes: number): number {
-  return CHEBYSHEV_ABSCISSAE[nodes]?.[k] ?? Math.cos((Math.PI * k) / (nodes - 1));
+  return CHEBYSHEV_ABSCISSAE[nodes]?.[k] ?? math.cos((Math.PI * k) / (nodes - 1));
 }
 
 /** Nodes hold *tropical* longitude, unwrapped against their predecessor so the fit

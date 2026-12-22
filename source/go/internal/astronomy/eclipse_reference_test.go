@@ -3,7 +3,7 @@ package astronomy
 import (
 	"math"
 
-	"github.com/ishankgupta95/panchang/source/go/v5/internal/jsnum"
+	"github.com/ishankgupta95/panchang/source/go/v5/internal/utils"
 )
 
 func referenceToEquatorial(ctx *EphemerisCtx, lonDeg, latDeg, distance, t float64) [3]float64 {
@@ -46,7 +46,7 @@ func shadowAxisGamma(ctx *EphemerisCtx, ms float64) float64 {
 	m := referenceToEquatorial(ctx, moon.Longitude, moon.Latitude, moon.Distance/AuKm, t)
 
 	dx, dy, dz := m[0]-s[0], m[1]-s[1], m[2]-s[2]
-	length := jsnum.Hypot3(dx, dy, dz)
+	length := utils.Hypot(dx, dy, dz)
 	ux, uy, uz := dx/length, dy/length, dz/length
 
 	along := float64(m[0]*ux) + float64(m[1]*uy) + float64(m[2]*uz)
@@ -56,9 +56,9 @@ func shadowAxisGamma(ctx *EphemerisCtx, ms float64) float64 {
 
 	nz := 1 - uz*uz
 	nx, ny := -uz*ux, -uz*uy
-	nLength := jsnum.Hypot3(nx, ny, nz)
+	nLength := utils.Hypot(nx, ny, nz)
 
-	distanceAu := jsnum.Hypot3(px, py, pz)
+	distanceAu := utils.Hypot(px, py, pz)
 	signed := (float64(px*nx) + float64(py*ny) + float64(pz*nz)) / nLength
 	return (jsSign(signed) * distanceAu * AuKm) / EarthEquatorialRadiusKm
 }

@@ -5,6 +5,7 @@ import (
 
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/jsnum"
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/store"
+	"github.com/ishankgupta95/panchang/source/go/v5/internal/utils"
 	"github.com/ishankgupta95/panchang/source/go/v5/types"
 )
 
@@ -17,13 +18,13 @@ const contactToleranceMS = 1
 func separationDegrees(lon1Deg, lat1Deg, lon2Deg, lat2Deg float64) float64 {
 	l1, b1 := lon1Deg/radToDeg, lat1Deg/radToDeg
 	l2, b2 := lon2Deg/radToDeg, lat2Deg/radToDeg
-	c1, c2 := math.Cos(b1), math.Cos(b2)
-	x1, y1, z1 := c1*math.Cos(l1), c1*math.Sin(l1), math.Sin(b1)
-	x2, y2, z2 := c2*math.Cos(l2), c2*math.Sin(l2), math.Sin(b2)
+	c1, c2 := utils.Cos(b1), utils.Cos(b2)
+	x1, y1, z1 := c1*utils.Cos(l1), c1*utils.Sin(l1), utils.Sin(b1)
+	x2, y2, z2 := c2*utils.Cos(l2), c2*utils.Sin(l2), utils.Sin(b2)
 	cx := float64(y1*z2) - float64(z1*y2)
 	cy := float64(z1*x2) - float64(x1*z2)
 	cz := float64(x1*y2) - float64(y1*x2)
-	return math.Atan2(jsnum.Hypot3(cx, cy, cz),
+	return utils.Atan2(utils.Hypot(cx, cy, cz),
 		float64(x1*x2)+float64(y1*y2)+float64(z1*z2)) * radToDeg
 }
 
@@ -38,8 +39,8 @@ func DiscObscuration(separation, discRadius, coverRadius float64) float64 {
 		return math.Min(1, (coverRadius*coverRadius)/(discRadius*discRadius))
 	}
 	d, r, s := separation, discRadius, coverRadius
-	a1 := float64(r * r * math.Acos(math.Max(-1, math.Min(1, (float64(d*d)+float64(r*r)-float64(s*s))/(2*d*r)))))
-	a2 := float64(s * s * math.Acos(math.Max(-1, math.Min(1, (float64(d*d)+float64(s*s)-float64(r*r))/(2*d*s)))))
+	a1 := float64(r * r * utils.Acos(math.Max(-1, math.Min(1, (float64(d*d)+float64(r*r)-float64(s*s))/(2*d*r)))))
+	a2 := float64(s * s * utils.Acos(math.Max(-1, math.Min(1, (float64(d*d)+float64(s*s)-float64(r*r))/(2*d*s)))))
 	a3 := float64(0.5 * math.Sqrt(math.Max(0, (-d+r+s)*(d+r-s)*(d-r+s)*(d+r+s))))
 	return math.Min(1, (a1+a2-a3)/(jsnum.PI*r*r))
 }
@@ -133,9 +134,9 @@ func LunarShadowAt(ctx *EphemerisCtx, ms int64) LunarShadow {
 	moon := GetMoonPosition(ctx, ms)
 	sunKm := sun.Distance * AuKm
 
-	parallaxMoon := float64(math.Asin(EarthEquatorialRadiusKm/moon.Distance) * radToDeg)
-	parallaxSun := float64(math.Asin(EarthEquatorialRadiusKm/sunKm) * radToDeg)
-	semidiameterSun := float64(math.Asin(sunRadiusKm/sunKm) * radToDeg)
+	parallaxMoon := float64(utils.Asin(EarthEquatorialRadiusKm/moon.Distance) * radToDeg)
+	parallaxSun := float64(utils.Asin(EarthEquatorialRadiusKm/sunKm) * radToDeg)
+	semidiameterSun := float64(utils.Asin(sunRadiusKm/sunKm) * radToDeg)
 
 	shadowAxis := float64(danjonEnlargement * (parallaxMoon + parallaxSun))
 	return LunarShadow{
@@ -143,7 +144,7 @@ func LunarShadowAt(ctx *EphemerisCtx, ms int64) LunarShadow {
 			moon.Longitude, moon.Latitude, sun.Longitude+180, -sun.Latitude),
 		Umbra:            shadowAxis - semidiameterSun,
 		Penumbra:         shadowAxis + semidiameterSun,
-		MoonSemidiameter: math.Asin(MoonRadiusKm/moon.Distance) * radToDeg,
+		MoonSemidiameter: utils.Asin(MoonRadiusKm/moon.Distance) * radToDeg,
 	}
 }
 
@@ -320,8 +321,8 @@ func SolarViewAt(ctx *EphemerisCtx, ms int64, location types.GeoLocation) SolarV
 		moonTopo[i] = moonVector[i] - observer[i]
 	}
 
-	sunDistance := jsnum.Hypot3(sunTopo[0], sunTopo[1], sunTopo[2])
-	moonDistance := jsnum.Hypot3(moonTopo[0], moonTopo[1], moonTopo[2])
+	sunDistance := utils.Hypot(sunTopo[0], sunTopo[1], sunTopo[2])
+	moonDistance := utils.Hypot(moonTopo[0], moonTopo[1], moonTopo[2])
 
 	dot := float64(sunTopo[0]*moonTopo[0]) +
 		float64(sunTopo[1]*moonTopo[1]) +
@@ -333,9 +334,9 @@ func SolarViewAt(ctx *EphemerisCtx, ms int64, location types.GeoLocation) SolarV
 	geometricAltitude := AltitudeDegrees(sunTopo, location.Latitude, location.Longitude, gast)
 
 	return SolarView{
-		Separation:       math.Atan2(jsnum.Hypot3(cx, cy, cz), dot) * radToDeg,
-		SunSemidiameter:  math.Asin(SunRadiusAU/sunDistance) * radToDeg,
-		MoonSemidiameter: math.Asin(MoonRadiusKm/(moonDistance*AuKm)) * radToDeg,
+		Separation:       utils.Atan2(utils.Hypot(cx, cy, cz), dot) * radToDeg,
+		SunSemidiameter:  utils.Asin(SunRadiusAU/sunDistance) * radToDeg,
+		MoonSemidiameter: utils.Asin(MoonRadiusKm/(moonDistance*AuKm)) * radToDeg,
 		SunAltitude:      geometricAltitude + RefractionDegrees(geometricAltitude),
 		SunAzimuth:       azimuthDegrees(sunTopo, location.Latitude, location.Longitude, gast),
 	}
@@ -344,12 +345,12 @@ func SolarViewAt(ctx *EphemerisCtx, ms int64, location types.GeoLocation) SolarV
 func azimuthDegrees(vec [3]float64, latitudeDeg, longitudeDeg, gastDeg float64) float64 {
 	phi := latitudeDeg / radToDeg
 	local := (gastDeg + longitudeDeg) / radToDeg
-	sinPhi, cosPhi := math.Sin(phi), math.Cos(phi)
+	sinPhi, cosPhi := utils.Sin(phi), utils.Cos(phi)
 	x, y, z := vec[0], vec[1], vec[2]
-	cosL, sinL := math.Cos(local), math.Sin(local)
+	cosL, sinL := utils.Cos(local), utils.Sin(local)
 	east := float64(-x*sinL) + float64(y*cosL)
 	north := float64(float64(-x*sinPhi)*cosL) - float64(float64(y*sinPhi)*sinL) + float64(z*cosPhi)
-	azimuth := float64(math.Atan2(east, north) * radToDeg)
+	azimuth := float64(utils.Atan2(east, north) * radToDeg)
 	if azimuth < 0 {
 		return azimuth + 360
 	}

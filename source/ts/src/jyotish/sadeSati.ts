@@ -17,7 +17,7 @@ const MAX_FORWARD_SCAN_DAYS = 30 * 365;
 const MAX_BACKWARD_SCAN_DAYS = 12 * 365;
 /**
  * Bounds how fast Saturn's sidereal longitude moves, deg/day: the measured maximum over every
- * instant a scan can reach (1887 to 2132, all five ayanamsas, which share one precession rate) is
+ * instant a scan can reach (1887 to 2132, all five ayanamsas, whose rates agree within 5″ a century) is
  * 0.1303. So a sample d degrees from the nearest rashi boundary where the arc test changes keeps
  * its answer for ceil(d / (0.2 * 7)) - 1 more coarse steps, which the scans take without
  * evaluating. It only decides how many samples go unevaluated, never what any of them yields.

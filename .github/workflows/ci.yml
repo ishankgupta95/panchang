@@ -88,6 +88,10 @@ jobs:
         with: { go-version: '${{ env.GO_VERSION }}', cache: false }
       - run: npm ci
         working-directory: source/ts
-      - run: node --test source/go/parity/gate.test.mjs
-      # `full` only: it strictly contains g2 and g3.
-      - run: bash ci/parity.sh full
+      - run: node --test parity/gate.test.mjs
+      # The Rust and Java data tables. rustc comes with the runner image.
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - run: bash ci/tables.sh
+      # Not g2 and g3: `full` strictly contains them.
+      - run: bash ci/parity.sh full api

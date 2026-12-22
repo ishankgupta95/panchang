@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/calendar/buildFestivalsTable.ts, buildEclipsesTable.ts, buildMoonPhasesTable.ts and the three readers",
     "claim": "Go internal/calendar emits byte-identical table files and reads them back the same way, in both locales and both formats.",
     "note": "The sha256 is over JSON.stringify(file, null, 2) + \"\\n\", the G4.6 byte-identical gate, and the same serialization generate/generate-*.ts uses. `languages: [\"hi\",\"en\"]` and the two single-locale builds are in the sweep because the emitted key order follows the caller's locale order, which a fixed-field Go struct would get wrong, and because pick()'s fallback arm is only reachable when a locale is absent.",
@@ -116,10 +116,10 @@
       "endYear": 2033
     }
   ],
-  "digest": "5af94c5594c823c856d9531c9550fc3eab18a68b92062528d8bf5bcb9ef1a949",
+  "digest": "98e1b7acd68cf5f98ae8163a3caf7013d277d2bb2f84200e389690312b361be0",
   "tblHits": {
-    "festivalDays": 2990,
-    "festivalEntries": 4938,
+    "festivalDays": 2992,
+    "festivalEntries": 4940,
     "festivalWithDescription": 2556,
     "eclipseDays": 44,
     "eclipseEntries": 44,
@@ -137,17 +137,17 @@
     {
       "key": "pune-2025",
       "sha256": {
-        "festivals": "5a5626759adb666ca89e01a8630de398f835ed4077ab2515e7ac987cf47ecc19",
+        "festivals": "c521c6edf49cf988fdea272a19f86ef5d526d7d6848d784354d338591dbc0064",
         "eclipses": "ea93f0c1b9abc693c7e303136a92b0c99d8d738b48853ffa8c5340a18c1bfc84",
         "moonPhases": "328ca2f8e4460996a8967dad941b3b06fc981906edec8e93bd90214fecb16a4a"
       },
       "sha256Masked": {
-        "festivals": "5a5626759adb666ca89e01a8630de398f835ed4077ab2515e7ac987cf47ecc19",
+        "festivals": "c521c6edf49cf988fdea272a19f86ef5d526d7d6848d784354d338591dbc0064",
         "eclipses": "755e2b0783fba6f0fb948cc5505eb029de215a7a6f9b22ad88771eeea188ba51",
         "moonPhases": "328ca2f8e4460996a8967dad941b3b06fc981906edec8e93bd90214fecb16a4a"
       },
       "bytes": {
-        "festivals": 59026,
+        "festivals": 59008,
         "eclipses": 1929,
         "moonPhases": 9320
       },
@@ -614,18 +614,18 @@
     {
       "key": "pune-1912",
       "sha256": {
-        "festivals": "e42aa4037f1cbe733224b8d86628177942044ff2a54ba5422151b67f0d83e9b3",
-        "eclipses": "3b4f972af46f19003849d4d19e2af597153b30af81d0f2357238254fb90acb6a",
+        "festivals": "065769b272f1e7645f8abab2ce5cd1abe9e4a34f4b886064a5ab6d3b75cf1f6d",
+        "eclipses": "8b63e69087d1f634f9d51639adc342c53f17bd3b52588d6c196add650027a52d",
         "moonPhases": "4aca676e7e07aec6ffd0686c22b6402c2d8f0c8f394736e9bb3a18bdd3be183c"
       },
       "sha256Masked": {
-        "festivals": "e42aa4037f1cbe733224b8d86628177942044ff2a54ba5422151b67f0d83e9b3",
+        "festivals": "065769b272f1e7645f8abab2ce5cd1abe9e4a34f4b886064a5ab6d3b75cf1f6d",
         "eclipses": "018db6a5da150896586063d8d988e00f72df8bda36a1285eecf69bb83d65b843",
         "moonPhases": "4aca676e7e07aec6ffd0686c22b6402c2d8f0c8f394736e9bb3a18bdd3be183c"
       },
       "bytes": {
-        "festivals": 60055,
-        "eclipses": 2918,
+        "festivals": 60037,
+        "eclipses": 2917,
         "moonPhases": 9522
       },
       "metaKeys": {
@@ -839,8 +839,8 @@
                 "start": "1912-04-01T19:56:05.483Z",
                 "peak": "1912-04-01T22:14:01.540Z",
                 "end": "1912-04-02T00:31:54.601Z",
-                "obscuration": 0.10930542700759627,
-                "magnitude": 0.18234818656982194,
+                "obscuration": 0.1093054270075945,
+                "magnitude": 0.18234818656982213,
                 "visibleFromLocation": true,
                 "visibleAtPeak": true,
                 "sutak": {
@@ -1048,8 +1048,8 @@
                 "start": "1912-04-01T19:56:05.483Z",
                 "peak": "1912-04-01T22:14:01.540Z",
                 "end": "1912-04-02T00:31:54.601Z",
-                "obscuration": 0.10930542700759627,
-                "magnitude": 0.18234818656982194,
+                "obscuration": 0.1093054270075945,
+                "magnitude": 0.18234818656982213,
                 "visibleFromLocation": true,
                 "visibleAtPeak": true,
                 "sutak": {
@@ -1163,18 +1163,18 @@
     {
       "key": "pune-2088",
       "sha256": {
-        "festivals": "98ab07abcdddd937134701aabb0188d968081cbb9ec59dce1222582e197757ec",
-        "eclipses": "1542cf8b274664ac279867bec6a2c57e9d84011ab16116a801aaf62aec5db071",
+        "festivals": "480a8315e2bdb2560679fbbb65c590b8a52b9313f87f7ff5ed78a2cba36e00a9",
+        "eclipses": "fa8c0bad269b8a5e5b380b02514a3e77af6d55681649254d48788b60a795d117",
         "moonPhases": "e73551d18546afa4a2e088dcef0c8d3f2f0ef2c4cf94c0582dbdc28287059588"
       },
       "sha256Masked": {
-        "festivals": "98ab07abcdddd937134701aabb0188d968081cbb9ec59dce1222582e197757ec",
+        "festivals": "480a8315e2bdb2560679fbbb65c590b8a52b9313f87f7ff5ed78a2cba36e00a9",
         "eclipses": "f5b14cdcd5025248b4bb5dda9e5218a824fb77aa37640481b6bf4de3151a585c",
         "moonPhases": "e73551d18546afa4a2e088dcef0c8d3f2f0ef2c4cf94c0582dbdc28287059588"
       },
       "bytes": {
-        "festivals": 60411,
-        "eclipses": 3887,
+        "festivals": 60683,
+        "eclipses": 3885,
         "moonPhases": 9472
       },
       "metaKeys": {
@@ -1245,12 +1245,12 @@
         ]
       },
       "dictLengths": {
-        "festivals": 171,
+        "festivals": 172,
         "moonPhases": 4
       },
       "dayCounts": {
         "festivals": {
-          "2088": 163
+          "2088": 164
         },
         "eclipses": {
           "2088": 3
@@ -1347,8 +1347,8 @@
                 "start": "2088-04-21T11:26:44.151Z",
                 "peak": "2088-04-21T12:12:59.152Z",
                 "end": "2088-04-21T12:55:08.011Z",
-                "obscuration": 0.1715688555193346,
-                "magnitude": 0.2796412231893573,
+                "obscuration": 0.1715688555193361,
+                "magnitude": 0.2796412231893591,
                 "visibleFromLocation": true,
                 "visibleAtPeak": true,
                 "sutak": {
@@ -1369,8 +1369,8 @@
                 "start": "2088-05-05T13:44:59.940Z",
                 "peak": "2088-05-05T16:13:59.305Z",
                 "end": "2088-05-05T18:42:56.837Z",
-                "obscuration": 0.046506954416634154,
-                "magnitude": 0.10231578527255586,
+                "obscuration": 0.04650695441663596,
+                "magnitude": 0.1023157852725572,
                 "visibleFromLocation": true,
                 "visibleAtPeak": true,
                 "sutak": {
@@ -1537,8 +1537,8 @@
                 "start": "2088-04-21T11:26:44.151Z",
                 "peak": "2088-04-21T12:12:59.152Z",
                 "end": "2088-04-21T12:55:08.011Z",
-                "obscuration": 0.1715688555193346,
-                "magnitude": 0.2796412231893573,
+                "obscuration": 0.1715688555193361,
+                "magnitude": 0.2796412231893591,
                 "visibleFromLocation": true,
                 "visibleAtPeak": true,
                 "sutak": {
@@ -1559,8 +1559,8 @@
                 "start": "2088-05-05T13:44:59.940Z",
                 "peak": "2088-05-05T16:13:59.305Z",
                 "end": "2088-05-05T18:42:56.837Z",
-                "obscuration": 0.046506954416634154,
-                "magnitude": 0.10231578527255586,
+                "obscuration": 0.04650695441663596,
+                "magnitude": 0.1023157852725572,
                 "visibleFromLocation": true,
                 "visibleAtPeak": true,
                 "sutak": {
@@ -1711,18 +1711,18 @@
     {
       "key": "newyork-2026",
       "sha256": {
-        "festivals": "d42745d0326edca712b6959fce5f0fdccdd2d79094187543f3f9e1b3916005b0",
-        "eclipses": "2bf93203c0a7207014f5f91cde938648f6bb0b443e35db73ad90727600ec3510",
+        "festivals": "a3be8ef2ee425b7e9a499fe6b0189dc6ec69585e581e9d99d5b94f1b1665a5ad",
+        "eclipses": "bbd57b1d1f0af4a9c3188cbb5441599214cb4dcbe44029a7b7795a58ccdd8095",
         "moonPhases": "1fa335271099e7a3a111dce767813817fcb4e103e0e58f4be27e3241c913dc6a"
       },
       "sha256Masked": {
-        "festivals": "d42745d0326edca712b6959fce5f0fdccdd2d79094187543f3f9e1b3916005b0",
+        "festivals": "a3be8ef2ee425b7e9a499fe6b0189dc6ec69585e581e9d99d5b94f1b1665a5ad",
         "eclipses": "e8e7d4ee83624321f9c8f483f61b7312efcd2814dce46454f40e284f308ddb73",
         "moonPhases": "1fa335271099e7a3a111dce767813817fcb4e103e0e58f4be27e3241c913dc6a"
       },
       "bytes": {
-        "festivals": 58107,
-        "eclipses": 3868,
+        "festivals": 58089,
+        "eclipses": 3866,
         "moonPhases": 9476
       },
       "metaKeys": {
@@ -1930,7 +1930,7 @@
                 "peak": "2026-03-03T11:33:42.765Z",
                 "end": "2026-03-03T14:23:05.620Z",
                 "obscuration": 1,
-                "magnitude": 1.1511902344335134,
+                "magnitude": 1.151190234433514,
                 "visibleFromLocation": true,
                 "visibleAtPeak": false,
                 "sutak": {
@@ -1951,8 +1951,8 @@
                 "start": "2026-08-12T17:07:48.352Z",
                 "peak": "2026-08-12T17:54:13.605Z",
                 "end": "2026-08-12T18:38:51.957Z",
-                "obscuration": 0.09468813621767941,
-                "magnitude": 0.18596867889913007,
+                "obscuration": 0.0946881362176815,
+                "magnitude": 0.18596867889913313,
                 "visibleFromLocation": true,
                 "visibleAtPeak": true,
                 "sutak": {
@@ -2155,7 +2155,7 @@
                 "peak": "2026-03-03T11:33:42.765Z",
                 "end": "2026-03-03T14:23:05.620Z",
                 "obscuration": 1,
-                "magnitude": 1.1511902344335134,
+                "magnitude": 1.151190234433514,
                 "visibleFromLocation": true,
                 "visibleAtPeak": false,
                 "sutak": {
@@ -2176,8 +2176,8 @@
                 "start": "2026-08-12T17:07:48.352Z",
                 "peak": "2026-08-12T17:54:13.605Z",
                 "end": "2026-08-12T18:38:51.957Z",
-                "obscuration": 0.09468813621767941,
-                "magnitude": 0.18596867889913007,
+                "obscuration": 0.0946881362176815,
+                "magnitude": 0.18596867889913313,
                 "visibleFromLocation": true,
                 "visibleAtPeak": true,
                 "sutak": {
@@ -2291,18 +2291,18 @@
     {
       "key": "chennai-2026-2027",
       "sha256": {
-        "festivals": "ceb1f9ea46304020770eef33461909deaf0ee0054563a70796909dedd12bca88",
-        "eclipses": "f7677093acc8f124ab45d37723e4dd6e194d5dceeed63c6402155debe09e8b7b",
+        "festivals": "8898fab8a13cbd786758b133c29735c37cb46cac65617cf74f4e6d7313216cf7",
+        "eclipses": "a277cd19faab6ecc6707f724077f66b5061db0f37dc96d5327214308d36f8151",
         "moonPhases": "6ab3ec5379463c2a9e274a3437c4d70c230210870a4551b0711fe5005ebbaf76"
       },
       "sha256Masked": {
-        "festivals": "ceb1f9ea46304020770eef33461909deaf0ee0054563a70796909dedd12bca88",
+        "festivals": "8898fab8a13cbd786758b133c29735c37cb46cac65617cf74f4e6d7313216cf7",
         "eclipses": "4e74ef1459f77d36c0a48a532730816e8559212227185b130c09839402855b2c",
         "moonPhases": "6ab3ec5379463c2a9e274a3437c4d70c230210870a4551b0711fe5005ebbaf76"
       },
       "bytes": {
-        "festivals": 77400,
-        "eclipses": 4751,
+        "festivals": 77382,
+        "eclipses": 4750,
         "moonPhases": 16948
       },
       "metaKeys": {
@@ -2533,7 +2533,7 @@
                 "peak": "2026-03-03T11:33:42.765Z",
                 "end": "2026-03-03T14:23:05.620Z",
                 "obscuration": 1,
-                "magnitude": 1.1511902344335134,
+                "magnitude": 1.151190234433514,
                 "visibleFromLocation": true,
                 "visibleAtPeak": false,
                 "sutak": {
@@ -2721,7 +2721,7 @@
                 "peak": "2026-03-03T11:33:42.765Z",
                 "end": "2026-03-03T14:23:05.620Z",
                 "obscuration": 1,
-                "magnitude": 1.1511902344335134,
+                "magnitude": 1.151190234433514,
                 "visibleFromLocation": true,
                 "visibleAtPeak": false,
                 "sutak": {
@@ -2806,17 +2806,17 @@
     {
       "key": "pune-2025-hi-first",
       "sha256": {
-        "festivals": "57a65f18b66d24370ac8c4a7d3e710086c0288eba9ac263deaf1902cd2b517d7",
+        "festivals": "09db45d7013c188d6518e5c611f57895001f4cb93540e8f563076701aec5587c",
         "eclipses": "74343f881881933bf4866a617f1f369b617ffa8f950c31aaf166ab4427ca1105",
         "moonPhases": "a501b2a0901eece3a26779144ef75f33312f7449f886a8573aa6a4d8d507732b"
       },
       "sha256Masked": {
-        "festivals": "57a65f18b66d24370ac8c4a7d3e710086c0288eba9ac263deaf1902cd2b517d7",
+        "festivals": "09db45d7013c188d6518e5c611f57895001f4cb93540e8f563076701aec5587c",
         "eclipses": "87b02832fb6853641e93ec1ec80ae9026d64e040ea8ed68fbf2862a1b5a8dad5",
         "moonPhases": "a501b2a0901eece3a26779144ef75f33312f7449f886a8573aa6a4d8d507732b"
       },
       "bytes": {
-        "festivals": 59035,
+        "festivals": 59017,
         "eclipses": 1938,
         "moonPhases": 9329
       },
@@ -3760,17 +3760,17 @@
     {
       "key": "pune-2025-hi-only",
       "sha256": {
-        "festivals": "5925305854c4b27525304a862999dd8f15db41b9186100932110ab31ebbfa034",
+        "festivals": "a45c5aafdee3b81dbff8942ce101eb7adedc6f9155d4627aa54d802f21d88360",
         "eclipses": "b99bf88a234f9b550794344acbd8dec58e42943f82dee0c37fd15419c81db6cf",
         "moonPhases": "ad47f5d7c5e7f6b931798bee51ceaae726a462f33f658546961e167a02a83b44"
       },
       "sha256Masked": {
-        "festivals": "5925305854c4b27525304a862999dd8f15db41b9186100932110ab31ebbfa034",
+        "festivals": "a45c5aafdee3b81dbff8942ce101eb7adedc6f9155d4627aa54d802f21d88360",
         "eclipses": "f37cd9b8edf908e6db0c1c8040e2817c1881ad011e82f1abefe4ea9fba547bfc",
         "moonPhases": "ad47f5d7c5e7f6b931798bee51ceaae726a462f33f658546961e167a02a83b44"
       },
       "bytes": {
-        "festivals": 49814,
+        "festivals": 49796,
         "eclipses": 1820,
         "moonPhases": 9027
       },
@@ -4238,7 +4238,7 @@
       "key": "longyearbyen-2025-all",
       "sha256": {
         "festivals": "3de70189edaaf089d81bf4df9ee621a0c92dc33218d6bb47022c2c1f24de656b",
-        "eclipses": "4548e0abe9538db0e250b8388dd10073cb2dfad418323bc18ea1abbdfa4fb396",
+        "eclipses": "2b0e5f2839f194fa5c8fd993ffc87f80d5f6607ffea618a16ba8fcc59d876546",
         "moonPhases": "4a6b89c06372c9d7a4e38aee7d84deacd8229e34c70ffdf4ecd5902997bbd43f"
       },
       "sha256Masked": {
@@ -4437,8 +4437,8 @@
                 "start": "2025-03-29T10:41:48.782Z",
                 "peak": "2025-03-29T11:36:53.760Z",
                 "end": "2025-03-29T12:31:52.400Z",
-                "obscuration": 0.5303418293320725,
-                "magnitude": 0.6160354981917282,
+                "obscuration": 0.5303418293320729,
+                "magnitude": 0.6160354981917284,
                 "visibleFromLocation": true,
                 "visibleAtPeak": true,
                 "sutak": {
@@ -4622,8 +4622,8 @@
                 "start": "2025-03-29T10:41:48.782Z",
                 "peak": "2025-03-29T11:36:53.760Z",
                 "end": "2025-03-29T12:31:52.400Z",
-                "obscuration": 0.5303418293320725,
-                "magnitude": 0.6160354981917282,
+                "obscuration": 0.5303418293320729,
+                "magnitude": 0.6160354981917284,
                 "visibleFromLocation": true,
                 "visibleAtPeak": true,
                 "sutak": {
@@ -5147,7 +5147,7 @@
       "key": "alert-2027-all",
       "sha256": {
         "festivals": "447a647a670a1a1ad02809f2199b12d242f730aa5f2cd8ac2a37c4d7d1d4676c",
-        "eclipses": "7566704312b17fea045c7a752aeccaa52b68cac2f5a570d641a5e018aa545fa6",
+        "eclipses": "9efbfa910df2a32d79ab3dca1018416dec25bbb84da2ef1a112f4096f35178b3",
         "moonPhases": "aee4ba55ab8d217d5fbe4c177ab3038259aa12f028cc2e552dcf88d3ef3edd07"
       },
       "sha256Masked": {
@@ -5349,7 +5349,7 @@
                 "peak": "2027-07-18T16:03:00.319Z",
                 "end": "2027-07-18T16:08:22.087Z",
                 "obscuration": 0,
-                "magnitude": -1.0676789559701867,
+                "magnitude": -1.0676789559701862,
                 "visibleFromLocation": false,
                 "visibleAtPeak": false,
                 "description": "Penumbral Lunar Eclipse: penumbral shadow only; no sutak."
@@ -5528,7 +5528,7 @@
                 "peak": "2027-07-18T16:03:00.319Z",
                 "end": "2027-07-18T16:08:22.087Z",
                 "obscuration": 0,
-                "magnitude": -1.0676789559701867,
+                "magnitude": -1.0676789559701862,
                 "visibleFromLocation": false,
                 "visibleAtPeak": false,
                 "description": "उपच्छाया चंद्र ग्रहण: केवल उपच्छाया छाया; सूतक नहीं।"
@@ -5634,17 +5634,17 @@
     {
       "key": "newyork-2031-2033",
       "sha256": {
-        "festivals": "a978d06c29397b9ee5bfe0d677693c2363f5bbe7de4b0501774394bf26c6b520",
-        "eclipses": "6ff78f3e5bda46bb0091e34a14f28959e39d91025c139ea111001deb2acc6e17",
+        "festivals": "4f9d2ab7d819143cff3b6bc40d140387f446997948837ae763f39554418bf5cb",
+        "eclipses": "675f7df678f5ac9f98a8eede8e7e8e7cec8232dc7d1977abe5f55e6f7195c76f",
         "moonPhases": "310697f1e3bc195ae2a98a92d35fd4aeafa86af6717eae8ecc27aed37efd693e"
       },
       "sha256Masked": {
-        "festivals": "a978d06c29397b9ee5bfe0d677693c2363f5bbe7de4b0501774394bf26c6b520",
+        "festivals": "4f9d2ab7d819143cff3b6bc40d140387f446997948837ae763f39554418bf5cb",
         "eclipses": "cb18ad52d1dfeaf4305068cfab36b437e4f554e5a50c07ac032b90103d2e589c",
         "moonPhases": "310697f1e3bc195ae2a98a92d35fd4aeafa86af6717eae8ecc27aed37efd693e"
       },
       "bytes": {
-        "festivals": 94877,
+        "festivals": 94859,
         "eclipses": 4766,
         "moonPhases": 24417
       },

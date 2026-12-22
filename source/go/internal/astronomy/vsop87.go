@@ -1,7 +1,7 @@
 package astronomy
 
 import (
-	"math"
+	"github.com/ishankgupta95/panchang/source/go/v5/internal/utils"
 
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/astronomy/series"
 )
@@ -30,6 +30,8 @@ var vsopSeriesTable = [numVsopBodies][3][]float64{
 func EvaluateVsop(s []float64, tau float64) float64 {
 	tau2 := tau * tau
 	tau3 := tau2 * tau
+	tau4 := tau3 * tau
+	tau5 := tau4 * tau // no series goes past the fifth power
 	sum := 0.0
 	for i := 0; i < len(s); i += 4 {
 		value := float64(s[i] * Cos(s[i+1]+float64(s[i+2]*tau)))
@@ -42,8 +44,10 @@ func EvaluateVsop(s []float64, tau float64) float64 {
 			sum += float64(value * tau2)
 		case 3:
 			sum += float64(value * tau3)
+		case 4:
+			sum += float64(value * tau4)
 		default:
-			sum += float64(value * math.Pow(tau, s[i+3]))
+			sum += float64(value * tau5)
 		}
 	}
 	return sum
@@ -73,8 +77,8 @@ func HeliocentricRect(body VsopBody, ttDays float64) [3]float64 {
 	lon := EvaluateVsop(s[0], tau)
 	lat := EvaluateVsop(s[1], tau)
 	r := EvaluateVsop(s[2], tau)
-	cosLat := r * math.Cos(lat)
-	return [3]float64{cosLat * math.Cos(lon), cosLat * math.Sin(lon), r * math.Sin(lat)}
+	cosLat := r * utils.Cos(lat)
+	return [3]float64{cosLat * utils.Cos(lon), cosLat * utils.Sin(lon), r * utils.Sin(lat)}
 }
 
 func EarthRect(ctx *EphemerisCtx, ttDays float64) [3]float64 {
@@ -87,8 +91,8 @@ func EarthRect(ctx *EphemerisCtx, ttDays float64) [3]float64 {
 	lon := EvaluateVsop(series.EAR_L_PRECISE, tau)
 	lat := EvaluateVsop(series.EAR_B_PRECISE, tau)
 	r := EvaluateVsop(series.EAR_R, tau)
-	cosLat := r * math.Cos(lat)
-	out := [3]float64{cosLat * math.Cos(lon), cosLat * math.Sin(lon), r * math.Sin(lat)}
+	cosLat := r * utils.Cos(lat)
+	out := [3]float64{cosLat * utils.Cos(lon), cosLat * utils.Sin(lon), r * utils.Sin(lat)}
 
 	ctx.earthMemoKey[ctx.earthMemoNext] = ttDays
 	ctx.earthMemoVal[ctx.earthMemoNext] = out

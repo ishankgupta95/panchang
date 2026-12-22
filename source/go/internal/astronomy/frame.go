@@ -4,6 +4,7 @@ import (
 	"math"
 
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/jsnum"
+	"github.com/ishankgupta95/panchang/source/go/v5/internal/utils"
 
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/astronomy/series"
 )
@@ -142,13 +143,14 @@ const (
 )
 
 func ElpToEclipticOfDate(lon, lat, dist, t float64) [3]float64 {
-	cl := dist * math.Cos(lat)
-	x0 := cl * math.Cos(lon)
-	y0 := cl * math.Sin(lon)
-	z0 := dist * math.Sin(lat)
+	cl := dist * utils.Cos(lat)
+	x0 := cl * utils.Cos(lon)
+	y0 := cl * utils.Sin(lon)
+	z0 := dist * utils.Sin(lat)
 
-	pw := float64(elpP0+float64((elpP1+float64((elpP2+float64((elpP3+float64(elpP4*t))*t))*t))*t)) * t
-	qw := float64(elpQ0+float64((elpQ1+float64((elpQ2+float64((elpQ3+float64(elpQ4*t))*t))*t))*t)) * t
+	// gc turns 2*pw into pw+pw, so an unbarriered pw would fuse there.
+	pw := float64(float64(elpP0+float64((elpP1+float64((elpP2+float64((elpP3+float64(elpP4*t))*t))*t))*t)) * t)
+	qw := float64(float64(elpQ0+float64((elpQ1+float64((elpQ2+float64((elpQ3+float64(elpQ4*t))*t))*t))*t)) * t)
 	ra := 2 * math.Sqrt(1-float64(pw*pw)-float64(qw*qw))
 	pwqw := 2 * pw * qw
 	pw2 := 1 - float64(2*pw*pw)
@@ -159,8 +161,8 @@ func ElpToEclipticOfDate(lon, lat, dist, t float64) [3]float64 {
 	y := float64(pwqw*x0) + float64(qw2*y0) - float64(qw*z0)
 	z := -float64(pw*x0) + float64(qw*y0) + float64((pw2+qw2-1)*z0)
 
-	c := math.Cos(eps0Arcsec * ArcsecToRad)
-	s := math.Sin(eps0Arcsec * ArcsecToRad)
+	c := utils.Cos(eps0Arcsec * ArcsecToRad)
+	s := utils.Sin(eps0Arcsec * ArcsecToRad)
 	ty := float64(c*y) - float64(s*z)
 	z = float64(s*y) + float64(c*z)
 	y = ty
@@ -169,23 +171,23 @@ func ElpToEclipticOfDate(lon, lat, dist, t float64) [3]float64 {
 	zA := float64(2306.077181+float64((1.0927348+float64((0.01826837+float64((-0.000028596+float64(-0.0000002904*t))*t))*t))*t)) * t
 	theta := float64(2004.191903+float64((-0.4294934+float64((-0.04182264+float64((-0.000007089+float64(-0.0000001274*t))*t))*t))*t)) * t
 
-	c, s = math.Cos(zeta*ArcsecToRad), math.Sin(zeta*ArcsecToRad)
+	c, s = utils.Cos(zeta*ArcsecToRad), utils.Sin(zeta*ArcsecToRad)
 	tx := float64(c*x) - float64(s*y)
 	y = float64(s*x) + float64(c*y)
 	x = tx
 
-	c, s = math.Cos(theta*ArcsecToRad), math.Sin(theta*ArcsecToRad)
+	c, s = utils.Cos(theta*ArcsecToRad), utils.Sin(theta*ArcsecToRad)
 	tx = float64(c*x) - float64(s*z)
 	z = float64(s*x) + float64(c*z)
 	x = tx
 
-	c, s = math.Cos(zA*ArcsecToRad), math.Sin(zA*ArcsecToRad)
+	c, s = utils.Cos(zA*ArcsecToRad), utils.Sin(zA*ArcsecToRad)
 	tx = float64(c*x) - float64(s*y)
 	y = float64(s*x) + float64(c*y)
 	x = tx
 
 	eps := MeanObliquityArcsec(t) * ArcsecToRad
-	c, s = math.Cos(eps), math.Sin(eps)
+	c, s = utils.Cos(eps), utils.Sin(eps)
 	ty = float64(c*y) + float64(s*z)
 	z = -float64(s*y) + float64(c*z)
 

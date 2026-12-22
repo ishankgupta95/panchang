@@ -1,8 +1,6 @@
 package astronomy
 
 import (
-	"math"
-
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/utils"
 	"github.com/ishankgupta95/panchang/source/go/v5/types"
 )
@@ -29,7 +27,7 @@ func GetSunPosition(ctx *EphemerisCtx, ms int64) SunPosition {
 	dpsi, _ := Nutation(ctx, ttDays/36525)
 	return SunPosition{
 		Longitude: utils.Normalize360(lon + (dpsi+VsopToFK5Arcsec)/3600),
-		Latitude:  lat + float64((VsopToFK5LatArcsec/3600)*(math.Cos(lon*degToRad)-math.Sin(lon*degToRad))),
+		Latitude:  lat + float64((VsopToFK5LatArcsec/3600)*(utils.Cos(lon*degToRad)-utils.Sin(lon*degToRad))),
 		Distance:  HeliocentricRadius(Earth, retarded),
 	}
 }

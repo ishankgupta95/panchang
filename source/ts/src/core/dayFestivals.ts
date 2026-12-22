@@ -29,6 +29,8 @@ export interface DayFestivalInputs {
   chandramasa: ChandraMasaInfo;
   /** Lazy: costs a bounding-new-moon search, and only a kshaya Shukla Pratipada reads it. */
   nextDayMasa?: () => { index: number; isAdhika: boolean };
+  /** Lazy: the amanta month today's lunation swallows, or `null`. */
+  lostMasaIndex?: () => number | null;
   lang: Language;
   t: PanchangTranslations;
   region?: FestivalRegion | LegacyFestivalRegion;
@@ -44,7 +46,7 @@ export function computeDayFestivals(input: DayFestivalInputs): FestivalInfo[] {
   const {
     sunriseUtc, sunsetUtc, nextSunriseUtc, location, offsetMinutes,
     tithiIndexAtSunrise, siderealMoonAtSunrise, siderealSunAtSunrise,
-    varaIndex, chandramasa, nextDayMasa, lang, t, region,
+    varaIndex, chandramasa, nextDayMasa, lostMasaIndex, lang, t, region,
     moonriseUtc, bhadraUtc, getMoon, getSun,
   } = input;
 
@@ -184,6 +186,16 @@ export function computeDayFestivals(input: DayFestivalInputs): FestivalInfo[] {
   const priorDayTithiByRuleStart: TithiByRule = {
     aparahna: tithiAt(new Date(yesterdaySunriseUtc.getTime() + (yesterdayDayLengthMs * 3) / 5)),
   };
+  const priorDayNakshatraByRule = () => ({
+    start: {
+      madhyahna: nakshatraAt(new Date(yesterdaySunriseUtc.getTime() + yesterdayDayLengthMs / 4)),
+      aparahna: nakshatraAt(new Date(yesterdaySunriseUtc.getTime() + (yesterdayDayLengthMs * 3) / 5)),
+    },
+    end: {
+      madhyahna: nakshatraAt(yesterdayMadhyahnaUtc),
+      aparahna: nakshatraAt(yesterdayAparahnaUtc),
+    },
+  });
   if (tithiByRule.chandrodaya === 18 || tithiIndexAtSunrise === 18) {
     const yesterdayMoonriseUtc = getMoonrise(yesterdaySunriseUtc, location);
     if (yesterdayMoonriseUtc && yesterdayMoonriseUtc.getTime() < sunriseUtc.getTime()) {
@@ -437,7 +449,10 @@ export function computeDayFestivals(input: DayFestivalInputs): FestivalInfo[] {
   const windowHas = (w: [Date, Date], pred: (d: Date) => boolean): boolean =>
     pred(w[0]) || pred(w[1]);
   let janmashtamiNishita:
-    | { ashtamiAtNishita: boolean; rohiniAtNishita: boolean; nextDayClaims: boolean; prevDayClaimed: boolean }
+    | {
+      ashtamiAtNishita: boolean; rohiniAtNishita: boolean;
+      nextDayClaims: boolean; prevDayClaimed: boolean; ashtamiBetweenNishitas: boolean;
+    }
     | undefined;
   if (tithiIndexAtSunrise === KRISHNA_ASHTAMI || tithiIndexAtSunrise === KRISHNA_SAPTAMI) {
     const wToday = nishitaWindow(sunsetUtc, nextSunriseUtc);
@@ -445,13 +460,14 @@ export function computeDayFestivals(input: DayFestivalInputs): FestivalInfo[] {
     const rohiniAtNishita = windowHas(wToday, (d) => nakshatraAt(d) === ROHINI);
     let nextDayClaims = false;
     let prevDayClaimed = false;
+    let ashtamiBetweenNishitas = false;
     if (tithiIndexAtSunrise === KRISHNA_ASHTAMI) {
+      const wYesterday = nishitaWindow(yesterdaySunsetUtc, sunriseUtc);
+      const ashtamiLastNight = windowHas(wYesterday, (d) => tithiAt(d) === KRISHNA_ASHTAMI);
       if (tithiAt(yesterdaySunriseUtc) === KRISHNA_ASHTAMI) {
-        const wYesterday = nishitaWindow(yesterdaySunsetUtc, sunriseUtc);
-        prevDayClaimed =
-          windowHas(wYesterday, (d) => tithiAt(d) === KRISHNA_ASHTAMI) ||
-          windowHas(wYesterday, (d) => nakshatraAt(d) === ROHINI);
+        prevDayClaimed = ashtamiLastNight || windowHas(wYesterday, (d) => nakshatraAt(d) === ROHINI);
       }
+      ashtamiBetweenNishitas = !ashtamiAtNishita && !ashtamiLastNight;
     } else if (ashtamiAtNishita && tithiAtNextSunrise === KRISHNA_ASHTAMI) {
       try {
         const tomorrowSunsetUtc = computeSunset(nextSunriseUtc, location);
@@ -466,7 +482,9 @@ export function computeDayFestivals(input: DayFestivalInputs): FestivalInfo[] {
         }
       }
     }
-    janmashtamiNishita = { ashtamiAtNishita, rohiniAtNishita, nextDayClaims, prevDayClaimed };
+    janmashtamiNishita = {
+      ashtamiAtNishita, rohiniAtNishita, nextDayClaims, prevDayClaimed, ashtamiBetweenNishitas,
+    };
   }
 
   const dayGeometry = buildDayGeometry(
@@ -507,8 +525,10 @@ export function computeDayFestivals(input: DayFestivalInputs): FestivalInfo[] {
       remainingPakshaSunriseNakshatras,
       nextDayTithiByRule,
       nextDayNakshatraByRule,
+      priorDayNakshatraByRule,
       kshayaTithiIndices,
       ...(nextDayMasa === undefined ? {} : { nextDayMasa }),
+      ...(lostMasaIndex === undefined ? {} : { lostMasaIndex }),
       dayGeometry,
       ...(nextDayMasaForKshaya === undefined
         ? {}

@@ -33,14 +33,16 @@ func precessionArcsec(t float64) float64 {
 }
 
 const (
-	offsetTrueChitra    float64 = -0.0006
-	offsetKP            float64 = -0.079605
+	offsetKP            float64 = -0.103561
 	offsetThirukanitham float64 = +0.018456
 	offsetRaman         float64 = -1.453010
 )
 
+// trueChitraAyanamsa is the mean longitude of date of Spica (Chitra) minus 180,
+// fitted to its Hipparcos place and proper motion within 0.002 arcseconds from
+// 1900 to 2100.
 func trueChitraAyanamsa(t float64) float64 {
-	return lahiriJ2000Deg + offsetTrueChitra + precessionArcsec(t)/3600
+	return 23.841357 + (float64(5024.5239*t)+float64(1.107*t*t))/3600
 }
 
 func thirukanithamAyanamsa(t float64) float64 {

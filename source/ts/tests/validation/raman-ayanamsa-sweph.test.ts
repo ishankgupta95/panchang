@@ -43,3 +43,21 @@ describe('Raman ayanamsa: SwissEph SIDM_RAMAN parity (mean-frame)', () => {
     expect(Math.abs(oldRamanJ2000 - 22.40690218)).toBeGreaterThan(10 * TOLERANCE_DEG);
   });
 });
+
+/**
+ * Swiss Ephemeris defines both systems at J1900 with Newcomb's precession: Raman as 360 - 338.98556 and
+ * Krishnamurti as 360 - 337.636111 (`sweph.h`, modes 3 and 5). So KP is the measured Raman value plus their difference.
+ */
+describe('KP ayanamsa: SwissEph SIDM_KRISHNAMURTI parity (mean-frame)', () => {
+  const KP_MINUS_RAMAN = 338.98556 - 337.636111;
+  for (const [iso, raman] of MEASURED) {
+    it(`${iso.slice(0, 4)}: within the nutation envelope of the published definition`, () => {
+      const ours = computeAyanamsa(new Date(iso), 'krishnamurti');
+      expect(Math.abs(ours - (raman + KP_MINUS_RAMAN)), `Δ° at ${iso}`).toBeLessThan(TOLERANCE_DEG);
+    });
+  }
+
+  it('is 23.7602° at J2000', () => {
+    expect(computeAyanamsa(new Date('2000-01-01T12:00:00Z'), 'krishnamurti')).toBeCloseTo(23.7602, 4);
+  });
+});

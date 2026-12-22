@@ -24,7 +24,7 @@ const sadeSatiMaxBackwardScanDays = 12 * 365 // an arc is at most 7.5 years
 
 // saturnMaxSpeedDegPerDay bounds how fast Saturn's sidereal longitude moves.
 // The measured maximum over every instant a scan can reach (1887 to 2132, all
-// five ayanamsas, which share one precession rate) is 0.1303 deg/day, so a
+// five ayanamsas, whose rates agree within 5" a century) is 0.1303 deg/day, so a
 // sample d degrees from the nearest rashi boundary where the arc test changes
 // keeps its answer for ceil(d / (0.2 * 7)) - 1 more coarse steps. The scans
 // below take those steps without evaluating them. Typed, so the product with

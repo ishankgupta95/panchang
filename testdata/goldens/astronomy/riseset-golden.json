@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/astronomy/{riseSet,riseSetCache,sunrise,moonrise}.ts",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the uncommitted fixes in src/core/nakshatra.ts, src/core/panchang.ts, src/jyotish/lagna.ts",
-    "claim": "Published rise/set instants are bit-identical between Go and TypeScript. The altitude function is not, it ends in asin/sqrt/cos/sin, but the scan, the subdivision proof and the bisection all consume only its SIGN, and no probe lands within 1e-13 deg of a root, so the branch sequence and therefore the answer are identical. Asserted as an equality deliberately: a failure here is a port defect, not rounding.",
+    "claim": "Published rise/set instants are bit-identical between Go and TypeScript. So is the altitude function under them. Asserted as an equality deliberately: a failure here is a port defect, not rounding.",
     "trackBlockDays": 4,
     "trackNodes": 11,
     "scanStepMinutes": 12

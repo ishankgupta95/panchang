@@ -9,7 +9,7 @@ and the repository has gates that say so.
 ```
 source/ts/     the npm package: package.json, src/, tests/
 source/go/     the Go module. panchang/ is the public API, internal/ the port
-generate/      cross-language generators
+generate/      cross-language generators; tables/ writes the Rust and Java data
 testdata/      the data both implementations are held to
 docs/          porting rules, the gates, the release process
 ```
@@ -24,10 +24,10 @@ arithmetic; every rule in it cost a red test to learn.
 
 **One Go file per TypeScript file**, same basename lowercased, same function
 names and order. `internal/treecheck` enforces this in both directions and
-`internal/symcheck` does it at symbol level. Both read their exemption tables
-out of [`docs/porting.md`](docs/porting.md) §3 and
-[`docs/symbols.md`](docs/symbols.md), so add the row in the same change that
-adds the file.
+`internal/symcheck` does it at symbol level. Both read their exemptions from
+`parity/languages/go.json`, so add the entry in the same change that adds the
+file. A public function also needs a call in `parity/api.src.ts`: the generator
+and the Go tests fail without one.
 
 **Never re-pin an expectation to make a test pass.** A fixture, a golden, a
 tolerance or a parity band moves only after the delta has been predicted in

@@ -17,7 +17,13 @@ import (
 
 type utilsGolden struct {
 	Meta        map[string]any `json:"_meta"`
-	SolverEpoch int64          `json:"solverEpoch"`
+	MathSamples int            `json:"mathSamples"`
+	Math        map[string]struct {
+		Seed   uint32  `json:"seed"`
+		Range  float64 `json:"range"`
+		SHA256 string  `json:"sha256"`
+	} `json:"math"`
+	SolverEpoch int64 `json:"solverEpoch"`
 	Transitions []struct {
 		StartMs     int64           `json:"startMs"`
 		Idx         int             `json:"idx"`
@@ -82,7 +88,7 @@ func loadUtilsGolden(t *testing.T) utilsGolden {
 	t.Helper()
 	b, err := repopath.ReadTestData("goldens", "utils", "utils-golden.json")
 	if err != nil {
-		t.Fatalf("read golden: %v (regenerate with `bash go/parity/goldens.sh`)", err)
+		t.Fatalf("read golden: %v (regenerate with `bash parity/goldens.sh`)", err)
 	}
 	var g utilsGolden
 	if err := json.Unmarshal(b, &g); err != nil {

@@ -14,7 +14,7 @@ It never tags, never pushes and never publishes. Those are yours, every time.
 ## 1. What lockstep has to mean, and what it cannot
 
 The port's whole correctness argument is *differential*: every band in
-`source/go/parity/bands.json` compares a Go dump against a TypeScript dump **produced
+`parity/bands.json` compares a Go dump against a TypeScript dump **produced
 from the same working tree**. That makes the version relationship load-bearing
 rather than cosmetic. If Go 5.1.1 were cut from a tree where `source/ts/src/` had moved on,
 its published numbers would be a comparison against nothing: the gate that
@@ -119,10 +119,9 @@ Two things that came out of doing it, both now fixed in the tree:
 - **The module needs its own `LICENSE`.** The module root is `source/go/`, so the repository's
   root `LICENSE` is not in the module zip and `pkg.go.dev` would have reported no license.
   `source/go/LICENSE` is a copy, and it must stay in step with the root one.
-- **`source/go/parity/go.mod` exists to be excluded.** A directory holding a `go.mod` is left
-  out of its parent module's zip. Without it every Go consumer downloaded the parity harness,
-  including a 263 KB TypeScript dump generator. There are no `.go` files under `parity/`, so
-  the stub costs nothing and the zip carries only `LICENSE`, `go.mod` and Go source.
+- **Keep anything that is not Go out of `source/go/`.** Everything below the module root goes into
+  the zip that every Go consumer downloads. The parity harness was in there once, with a 263 KB
+  TypeScript file; it now lives in `parity/` at the repository root.
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/core/{bhadra,varjyam,specialYogas,specialYogasData,muhurta}.ts",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the uncommitted fixes in src/core/nakshatra.ts, src/core/panchang.ts, src/jyotish/lagna.ts",
     "claim": "The nine fixed muhurtas and the ten special-yoga rules are bit-identical. Bhadra, Varjyam and Amrit Kala publish solved instants and are asserted against the parity gate's 1 ms band.",

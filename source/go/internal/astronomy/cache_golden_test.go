@@ -6,7 +6,6 @@ import (
 	"math"
 	"os"
 	"sort"
-	"strings"
 	"testing"
 
 	"github.com/ishankgupta95/panchang/source/go/v5/types"
@@ -29,7 +28,7 @@ func loadCacheGolden(t *testing.T) cacheGolden {
 	t.Helper()
 	b, err := repopath.ReadTestData("goldens", "astronomy", "cache-golden.json")
 	if err != nil {
-		t.Fatalf("read golden: %v (regenerate with `bash go/parity/goldens.sh`)", err)
+		t.Fatalf("read golden: %v (regenerate with `bash parity/goldens.sh`)", err)
 	}
 	var g cacheGolden
 	if err := json.Unmarshal(b, &g); err != nil {
@@ -52,10 +51,6 @@ func cacheAccessors(t *testing.T) map[string]func(int64) float64 {
 		out["longitudeCache:"+string(mode)+":tropicalSun"] = c.GetTropicalSun
 	}
 	return out
-}
-
-func cacheIsBounded(name string) bool {
-	return strings.HasSuffix(name, ":moon") || strings.HasSuffix(name, ":tropicalMoon")
 }
 
 func TestLongitudeCacheBitIdenticalToTypeScript(t *testing.T) {
@@ -87,9 +82,6 @@ func TestLongitudeCacheBitIdenticalToTypeScript(t *testing.T) {
 			t.Errorf("%s: in the golden, not in the Go accessor map", name)
 			continue
 		}
-		if cacheIsBounded(name) {
-			continue
-		}
 		exact++
 		got := deltaTDigest(samples, instants, func(ms float64) float64 { return fn(int64(ms)) })
 		if got != digests[name] {
@@ -102,42 +94,9 @@ func TestLongitudeCacheBitIdenticalToTypeScript(t *testing.T) {
 			t.Errorf("%s: in the Go accessor map, not in the golden", name)
 		}
 	}
-	if exact != 4 {
-		t.Errorf("%d accessors were held to bit-identity; expected exactly 4", exact)
+	if exact != len(accessors) {
+		t.Errorf("%d of %d accessors were held to bit-identity", exact, len(accessors))
 	}
-	t.Logf("%d of %d accessors bit-identical over %d instants; the Moon half is bounded below",
-		exact, len(accessors), samples)
-}
-
-func TestLongitudeCacheWithinPlatformTrigBound(t *testing.T) {
-	const angleBoundDeg = 1e-11
-	g := loadCacheGolden(t)
-	accessors := cacheAccessors(t)
-
-	worst, worstAt, worstMs := 0.0, "", int64(0)
-	checked := 0
-	for name, want := range g.Cases {
-		if !cacheIsBounded(name) {
-			continue
-		}
-		checked++
-		fn := accessors[name]
-		for i, ms := range g.CaseInstants {
-			d := math.Abs(angularDelta(fn(ms), want[i]))
-			if d > worst {
-				worst, worstAt, worstMs = d, name, ms
-			}
-		}
-	}
-	if checked != 4 {
-		t.Fatalf("%d bounded accessors checked, expected 4", checked)
-	}
-	if worst > angleBoundDeg {
-		t.Errorf("worst angular |Δ| %.3e deg (%s at ms=%d), bound %.0e",
-			worst, worstAt, worstMs, angleBoundDeg)
-	}
-	t.Logf("%d bounded accessors over %d instants: worst |Δ| %.3e deg (%s at ms=%d)",
-		checked, len(g.CaseInstants), worst, worstAt, worstMs)
 }
 
 func TestLongitudeCaseValuesAgreeExactly(t *testing.T) {
@@ -145,9 +104,6 @@ func TestLongitudeCaseValuesAgreeExactly(t *testing.T) {
 	accessors := cacheAccessors(t)
 	checked := 0
 	for name, want := range g.Cases {
-		if cacheIsBounded(name) {
-			continue
-		}
 		fn := accessors[name]
 		for i, ms := range g.CaseInstants {
 			got := fn(ms)
@@ -159,7 +115,7 @@ func TestLongitudeCaseValuesAgreeExactly(t *testing.T) {
 		}
 	}
 	if checked == 0 {
-		t.Fatal("no exact accessors were checked; the classifier has stopped matching")
+		t.Fatal("no accessor was checked")
 	}
 	t.Logf("%d exact case values, all bit-identical", checked)
 }

@@ -15,13 +15,11 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+
+	"github.com/ishankgupta95/panchang/source/go/v5/internal/treecheck"
 )
 
-const (
-	tsRoot     = "source/ts/src/"
-	goRoot     = "source/go/"
-	tableTitle = "why it has no Go counterpart"
-)
+const tsRoot = "source/ts/src/"
 
 type TSSymbol struct {
 	File string
@@ -34,7 +32,6 @@ type Entry struct {
 	FilePattern string
 	NamePattern string
 	Reason      string
-	Line        int
 }
 
 type Report struct {
@@ -60,18 +57,18 @@ func (r *Report) Problems() []string {
 	var out []string
 	for _, s := range r.Missing {
 		out = append(out, fmt.Sprintf(
-			"%s:%d exports %s and the mirrored Go package declares nothing matching it. Port it, or add a `%s:%s` row to docs/symbols.md with its reason",
+			"%s:%d exports %s and the mirrored Go package declares nothing matching it. Port it, or add `%s:%s` to symbols.noCounterpart in "+treecheck.MappingFile+" with its reason",
 			s.File, s.Line, s.Name, strings.TrimPrefix(s.File, tsRoot), s.Name))
 	}
 	for _, e := range r.Unused {
 		out = append(out, fmt.Sprintf(
-			"docs/symbols.md:%d allowlists `%s:%s`, which matches no exported TypeScript value symbol. Delete the row",
-			e.Line, e.FilePattern, e.NamePattern))
+			treecheck.MappingFile+" exempts `%s:%s`, which matches no exported TypeScript value symbol. Delete the entry",
+			e.FilePattern, e.NamePattern))
 	}
 	for _, s := range r.Shadowed {
 		out = append(out, fmt.Sprintf(
-			"docs/symbols.md:%d allowlists `%s:%s` as having no counterpart, but %s from %s has one. Delete the row",
-			s.Entry.Line, s.Entry.FilePattern, s.Entry.NamePattern, s.Sym.Name, s.Sym.File))
+			treecheck.MappingFile+" exempts `%s:%s` as having no counterpart, but %s from %s has one. Delete the entry",
+			s.Entry.FilePattern, s.Entry.NamePattern, s.Sym.Name, s.Sym.File))
 	}
 	return out
 }
@@ -167,22 +164,6 @@ func ExtractTSFile(repoRel string, src []byte) []TSSymbol {
 	return out
 }
 
-func GoPathFor(ts string) (string, bool) {
-	if !strings.HasPrefix(ts, tsRoot) || !strings.HasSuffix(ts, ".ts") || strings.HasSuffix(ts, ".d.ts") {
-		return "", false
-	}
-	rel := strings.TrimPrefix(ts, tsRoot)
-	dir, base := path.Split(rel)
-	base = strings.ToLower(strings.TrimSuffix(base, ".ts")) + ".go"
-	// The shared types live at the module root rather than under internal/, so
-	// that their fields and methods render on pkg.go.dev and a caller can
-	// import them. Everything else is implementation and stays internal.
-	if dir == "types/" {
-		return path.Join(goRoot, dir, base), true
-	}
-	return path.Join(goRoot+"internal", dir, base), true
-}
-
 func GoDeclNames(dir string) (map[string]bool, error) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
@@ -220,116 +201,22 @@ func GoDeclNames(dir string) (map[string]bool, error) {
 	return names, nil
 }
 
-func ParseAllowlist(md []byte) ([]Entry, error) {
-	lines := strings.Split(string(md), "\n")
-	start := -1
-	for i, ln := range lines {
-		cells, ok := tableCells(ln)
-		if !ok || len(cells) < 2 {
-			continue
-		}
-		if cells[1] == tableTitle {
-			if start >= 0 {
-				return nil, fmt.Errorf("symcheck: two tables titled %q (lines %d and %d)", tableTitle, start+1, i+1)
-			}
-			start = i
-		}
-	}
-	if start < 0 {
-		return nil, fmt.Errorf("symcheck: no table titled %q found", tableTitle)
-	}
-	if start+1 >= len(lines) || !isSeparatorRow(lines[start+1]) {
-		return nil, fmt.Errorf("symcheck: table at line %d is not followed by a separator row", start+1)
-	}
+// Entries splits each "file:symbol" exemption at its last colon.
+func Entries(in []treecheck.Entry) ([]Entry, error) {
 	var out []Entry
-	for i := start + 2; i < len(lines); i++ {
-		cells, ok := tableCells(lines[i])
-		if !ok {
-			break
+	for _, e := range in {
+		colon := strings.LastIndex(e.Pattern, ":")
+		if colon <= 0 || colon == len(e.Pattern)-1 {
+			return nil, fmt.Errorf("symcheck: %s: %q is not `file:symbol`", treecheck.MappingFile, e.Pattern)
 		}
-		if len(cells) != 2 {
-			return nil, fmt.Errorf("symcheck: docs/symbols.md:%d has %d cells, want 2", i+1, len(cells))
-		}
-		pat, err := backtickedSpan(cells[0])
-		if err != nil {
-			return nil, fmt.Errorf("symcheck: docs/symbols.md:%d: %w", i+1, err)
-		}
-		colon := strings.LastIndex(pat, ":")
-		if colon <= 0 || colon == len(pat)-1 {
-			return nil, fmt.Errorf("symcheck: docs/symbols.md:%d: %q is not `filepattern:namepattern`", i+1, pat)
-		}
-		reason := strings.TrimSpace(cells[1])
-		if reason == "" {
-			return nil, fmt.Errorf("symcheck: docs/symbols.md:%d: `%s` has no reason", i+1, pat)
-		}
-		out = append(out, Entry{
-			FilePattern: pat[:colon],
-			NamePattern: pat[colon+1:],
-			Reason:      reason,
-			Line:        i + 1,
-		})
-	}
-	if len(out) == 0 {
-		return nil, fmt.Errorf("symcheck: table at line %d has no rows", start+1)
+		out = append(out, Entry{FilePattern: e.Pattern[:colon], NamePattern: e.Pattern[colon+1:], Reason: e.Reason})
 	}
 	return out, nil
 }
 
-func tableCells(ln string) ([]string, bool) {
-	s := strings.TrimSpace(ln)
-	if !strings.HasPrefix(s, "|") || !strings.HasSuffix(s, "|") || len(s) < 2 {
-		return nil, false
-	}
-	var cells []string
-	var cur strings.Builder
-	for i := 1; i < len(s)-1; i++ {
-		switch {
-		case s[i] == '\\' && i+1 < len(s)-1 && s[i+1] == '|':
-			cur.WriteByte('|')
-			i++
-		case s[i] == '|':
-			cells = append(cells, strings.TrimSpace(cur.String()))
-			cur.Reset()
-		default:
-			cur.WriteByte(s[i])
-		}
-	}
-	cells = append(cells, strings.TrimSpace(cur.String()))
-	return cells, true
-}
-
-func isSeparatorRow(ln string) bool {
-	cells, ok := tableCells(ln)
-	if !ok || len(cells) == 0 {
-		return false
-	}
-	for _, c := range cells {
-		if c == "" || strings.Trim(c, "-: ") != "" {
-			return false
-		}
-	}
-	return true
-}
-
-func backtickedSpan(cell string) (string, error) {
-	i := strings.Index(cell, "`")
-	if i < 0 {
-		return "", errors.New("the symbol cell has no `backticked` pattern")
-	}
-	j := strings.Index(cell[i+1:], "`")
-	if j < 0 {
-		return "", errors.New("unterminated ` in the symbol cell")
-	}
-	rest := cell[i+2+j:]
-	if strings.Contains(rest, "`") {
-		return "", errors.New("the symbol cell has more than one backticked span, want exactly 1")
-	}
-	return cell[i+1 : i+1+j], nil
-}
-
 func (e Entry) matches(s TSSymbol) bool {
 	rel := strings.TrimPrefix(s.File, tsRoot)
-	if !matchSegments(strings.Split(e.FilePattern, "/"), strings.Split(rel, "/")) {
+	if !treecheck.MatchPattern(e.FilePattern, rel) {
 		return false
 	}
 	ok, err := path.Match(e.NamePattern, s.Name)
@@ -340,40 +227,18 @@ func (e Entry) literal() bool {
 	return !strings.ContainsAny(e.FilePattern+e.NamePattern, "*?[")
 }
 
-func matchSegments(pat, seg []string) bool {
-	for len(pat) > 0 {
-		if pat[0] == "**" {
-			for i := 0; i <= len(seg); i++ {
-				if matchSegments(pat[1:], seg[i:]) {
-					return true
-				}
-			}
-			return false
-		}
-		if len(seg) == 0 {
-			return false
-		}
-		ok, err := path.Match(pat[0], seg[0])
-		if err != nil || !ok {
-			return false
-		}
-		pat, seg = pat[1:], seg[1:]
-	}
-	return len(seg) == 0
-}
-
-func Scan(syms []TSSymbol, declsFor map[string]map[string]bool, allow []Entry) (*Report, error) {
+func Scan(syms []TSSymbol, declsFor map[string]map[string]bool, m treecheck.Mapping, allow []Entry) (*Report, error) {
 	if len(syms) == 0 {
 		return nil, errors.New("symcheck: no TypeScript value symbols in the census (extraction found nothing, so every check below would pass vacuously)")
 	}
 	if len(allow) == 0 {
-		return nil, errors.New("symcheck: the allowlist parsed empty (docs/symbols.md was not found or has no rows)")
+		return nil, errors.New("symcheck: no exemptions (" + treecheck.MappingFile + " was not read)")
 	}
 	r := &Report{}
 	used := make([]bool, len(allow))
 	for _, s := range syms {
-		goFile, ok := GoPathFor(s.File)
-		if !ok {
+		goFile, err := m.PathFor(s.File)
+		if err != nil {
 			continue
 		}
 		pkgDir := path.Dir(goFile)
@@ -427,9 +292,13 @@ func Scan(syms []TSSymbol, declsFor map[string]map[string]bool, allow []Entry) (
 }
 
 func CheckRepo(root string) (*Report, error) {
+	m, err := treecheck.LoadMapping(root)
+	if err != nil {
+		return nil, err
+	}
 	var syms []TSSymbol
 	pkgDirs := map[string]bool{}
-	err := filepath.WalkDir(filepath.Join(root, "source", "ts", "src"), func(p string, d os.DirEntry, err error) error {
+	err = filepath.WalkDir(filepath.Join(root, "source", "ts", "src"), func(p string, d os.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
 			return err
 		}
@@ -441,8 +310,8 @@ func CheckRepo(root string) (*Report, error) {
 			return rerr
 		}
 		rel = filepath.ToSlash(rel)
-		goFile, ok := GoPathFor(rel)
-		if !ok {
+		goFile, perr := m.PathFor(rel)
+		if perr != nil {
 			return nil
 		}
 		if _, serr := os.Stat(filepath.Join(root, filepath.FromSlash(goFile))); serr != nil {
@@ -467,21 +336,9 @@ func CheckRepo(root string) (*Report, error) {
 		}
 		declsFor[dir] = names
 	}
-	allow, err := ParseAllowlistFile(filepath.Join(root, "docs", "symbols.md"))
+	allow, err := Entries(m.SymbolsOnlyInTS)
 	if err != nil {
 		return nil, err
 	}
-	return Scan(syms, declsFor, allow)
-}
-
-func ParseAllowlistFile(p string) ([]Entry, error) {
-	b, err := os.ReadFile(p)
-	if err != nil {
-		return nil, err
-	}
-	a, err := ParseAllowlist(b)
-	if err != nil {
-		return nil, fmt.Errorf("%s: %w", p, err)
-	}
-	return a, nil
+	return Scan(syms, declsFor, m, allow)
 }

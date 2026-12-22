@@ -43,13 +43,12 @@ func ComputeLagna(
 	lstDeg := utils.Normalize360(astronomy.GreenwichApparentSiderealDegrees(ctx, birthMs) + location.Longitude)
 	theta := utils.DegToRad(lstDeg)
 
-	t := (astronomy.DateToJulianDay(birthMs) - 2451545.0) / 36525.0
-	eps := utils.DegToRad(MeanObliquity(t))
+	eps := astronomy.TrueObliquityRadians(ctx, birthMs)
 	phi := utils.DegToRad(location.Latitude)
 
-	numerator := math.Cos(theta)
-	denominator := -float64(math.Sin(eps)*math.Tan(phi)) - float64(math.Cos(eps)*math.Sin(theta))
-	tropicalLagna := utils.Normalize360((math.Atan2(numerator, denominator) * 180) / jsnum.PI)
+	numerator := utils.Cos(theta)
+	denominator := -float64(utils.Sin(eps)*utils.Tan(phi)) - float64(utils.Cos(eps)*utils.Sin(theta))
+	tropicalLagna := utils.Normalize360((utils.Atan2(numerator, denominator) * 180) / jsnum.PI)
 
 	ayanamsa, err := astronomy.ComputeAyanamsa(birthMs, ayanamsaType)
 	if err != nil {
@@ -226,10 +225,9 @@ func ComputeSripatiLagnaWithCusps(
 
 	lstDeg := utils.Normalize360(astronomy.GreenwichApparentSiderealDegrees(ctx, birthMs) + location.Longitude)
 	theta := utils.DegToRad(lstDeg)
-	t := (astronomy.DateToJulianDay(birthMs) - 2451545.0) / 36525.0
-	eps := utils.DegToRad(MeanObliquity(t))
+	eps := astronomy.TrueObliquityRadians(ctx, birthMs)
 	mcTropical := utils.Normalize360(
-		(math.Atan2(math.Sin(theta), math.Cos(theta)*math.Cos(eps)) * 180) / jsnum.PI,
+		(utils.Atan2(utils.Sin(theta), utils.Cos(theta)*utils.Cos(eps)) * 180) / jsnum.PI,
 	)
 	ayanamsa, err := astronomy.ComputeAyanamsa(birthMs, ayanamsaType)
 	if err != nil {

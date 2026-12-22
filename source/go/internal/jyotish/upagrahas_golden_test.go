@@ -74,7 +74,7 @@ func upagrahaLoc(g upagrahaGolden, name string) types.GeoLocation {
 	panic("unknown location " + name)
 }
 
-const upagrahaLonBound = 1e-9
+const upagrahaLonBound = 0.0
 
 func compareUpagrahas(t *testing.T, where string, got, want types.Upagrahas) float64 {
 	t.Helper()

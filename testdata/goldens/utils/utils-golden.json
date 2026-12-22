@@ -1,10 +1,68 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/utils/{search,slots,constants}.ts",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the uncommitted fixes in src/core/nakshatra.ts, src/core/panchang.ts, src/jyotish/lagna.ts",
     "claim": "The solvers are compared against a synthetic polynomial angle, so no platform transcendental is involved and the prediction is bit-identity. A difference here is the solver, secant, forward walk, bracket extension or bisection, and nothing else.",
     "syntheticAngle": "12.7 + 0.55t + 0.0004t^2 - 0.0000009t^3, t = hours since 2025-01-14T00:00Z, span 12 deg"
+  },
+  "mathSamples": 200000,
+  "math": {
+    "sin:7": {
+      "seed": 20737,
+      "range": 7,
+      "sha256": "8bcb5a1fd34943b2a89e47b0d64d1e68c349f9f7a9e147dd68b6620d95336977"
+    },
+    "sin:1e6": {
+      "seed": 20738,
+      "range": 1000000,
+      "sha256": "68227370626a0263201ebc35f7424a25c69d8038ce39bae2435b27b0d590076f"
+    },
+    "cos:7": {
+      "seed": 20739,
+      "range": 7,
+      "sha256": "696e5d36a6bed0cab0641fbf756bae5d5524889bfadb8364ea16a8d34c993f5e"
+    },
+    "cos:1e6": {
+      "seed": 20740,
+      "range": 1000000,
+      "sha256": "94130e0f51fb30ace07aee01253bf22257843362b8b1464f20c2e446e4c836cd"
+    },
+    "tan:7": {
+      "seed": 20741,
+      "range": 7,
+      "sha256": "ec9e19cc5696d453216ab442ba00df10e65e61f286dc39bc39e44b0e86f95b2f"
+    },
+    "tan:1e6": {
+      "seed": 20742,
+      "range": 1000000,
+      "sha256": "d5cf564487f6f86b757b58841c4ea73b28de29aadcbf87ba59252f77b51d5b86"
+    },
+    "asin:1": {
+      "seed": 20743,
+      "range": 1,
+      "sha256": "b79d1aef6555e8f80d36f13cf0d2e5e82e40e6632f85160571615be5124ba88f"
+    },
+    "acos:1": {
+      "seed": 20744,
+      "range": 1,
+      "sha256": "df3a8b7f6b9e4fd8dc89dceb254343a1e7baf1130302b99f7ac65a8e8130b035"
+    },
+    "atan2:1": {
+      "seed": 20745,
+      "range": 1,
+      "sha256": "5655bb1f01b11b1c7fc0b2a485d11120212a766c9db55b9fd719d60fc13902f8"
+    },
+    "atan2:4e5": {
+      "seed": 20746,
+      "range": 400000,
+      "sha256": "53feb36b962b3ea2db4f1541a9308ff0d768bd98c8a018b354ba7c6f916c222e"
+    },
+    "hypot:4e5": {
+      "seed": 20747,
+      "range": 400000,
+      "sha256": "01118eb4b455d93818cf665e5b8f18187180372e664f4181921f5aed346ce122"
+    }
   },
   "solverEpoch": 1736812800000,
   "transitions": [

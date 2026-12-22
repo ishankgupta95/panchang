@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"os"
 	"reflect"
 	"sort"
 	"strconv"
@@ -620,4 +621,111 @@ func TestConverterDaysReadAsTheFullPanchang(t *testing.T) {
 		t.Fatalf("compared %d days, %d without a Hindu day: the sweep misses a case", compared, missing)
 	}
 	t.Logf("%d days read identically, %d days without a Hindu day on both sides", compared, missing)
+}
+
+// TestFestivalsOfTheMonthLostIn1983: Jan 15 to Feb 12 1983 was Pausha kshaya and Magha was lost; a lost
+// month's festival keeps its tithi in the kshaya month (Kanchi Kamakoti Peetham, "Hindu Calendars",
+// whose example is Maha Shivaratri 1983).
+func TestFestivalsOfTheMonthLostIn1983(t *testing.T) {
+	eph := &astronomy.EphemerisCtx{}
+	for _, c := range []struct {
+		city     string
+		location types.GeoLocation
+		timezone int
+	}{
+		{"Delhi", types.GeoLocation{Latitude: 28.6139, Longitude: 77.209}, 330},
+		{"Chennai", types.GeoLocation{Latitude: 13.0827, Longitude: 80.2707}, 330},
+		{"Kochi", types.GeoLocation{Latitude: 9.9312, Longitude: 76.2673}, 330},
+		{"Singapore", types.GeoLocation{Latitude: 1.3521, Longitude: 103.8198}, 480},
+		{"New York", types.GeoLocation{Latitude: 40.7128, Longitude: -74.006}, -300},
+		{"London", types.GeoLocation{Latitude: 51.5074, Longitude: -0.1278}, 0},
+	} {
+		got, err := ComputeFestivalsForYear(context.Background(), eph, 1983, c.location,
+			YearlyListingOptions{Timezone: types.TimezoneOffset(c.timezone)})
+		if err != nil {
+			t.Fatal(err)
+		}
+		days := map[string][]string{}
+		for _, f := range got {
+			days[f.Festival.Key] = append(days[f.Festival.Key], localISODate(f.Date.Ms(), c.timezone))
+		}
+		for _, key := range []string{"vasant_panchami", "maha_shivaratri"} {
+			if d := days[key]; len(d) != 1 || d[0] < "1983-01-15" || d[0] > "1983-02-12" {
+				t.Errorf("%s: %s on %v, want one day in 1983-01-15 to 1983-02-12", c.city, key, d)
+			}
+		}
+		for _, d := range days["masik_shivaratri"] {
+			if len(days["maha_shivaratri"]) == 1 && d == days["maha_shivaratri"][0] {
+				t.Errorf("%s: masik_shivaratri also on %s", c.city, d)
+			}
+		}
+	}
+}
+
+// TestOnceAYearFestivalsFallOnce: every festival that is not a recurring observance falls exactly once
+// in a civil year. The default years are the TypeScript test's; FESTIVALS_FULL=1 walks 1900 to 2100.
+func TestOnceAYearFestivalsFallOnce(t *testing.T) {
+	recurring := map[string]bool{}
+	for _, k := range strings.Fields(`shravan_somvar mangala_gauri kartik_somvar magha_shanivar bonalu
+		smarta_ekadashi vaishnava_ekadashi ekadashi sankashti_chaturthi vinayaka_chaturthi
+		masik_shivaratri masik_karthigai pradosha ravi_pushya guru_pushya
+		sankranti surya_grahan chandra_grahan`) {
+		recurring[k] = true
+	}
+	// Known gap: a sunrise-Purnima rule that skips or doubles some years, with no Himachal source yet.
+	knownExceptions := map[string]bool{"phagli": true}
+	years := []int{1963, 1983, 2002, 2088}
+	for y := 2024; y < 2034; y++ {
+		years = append(years, y)
+	}
+	if os.Getenv("FESTIVALS_FULL") == "1" {
+		years = nil
+		for y := 1900; y <= 2100; y++ {
+			years = append(years, y)
+		}
+	}
+	for _, c := range []struct {
+		city     string
+		location types.GeoLocation
+		timezone types.Timezone
+	}{
+		{"Delhi", types.GeoLocation{Latitude: 28.6139, Longitude: 77.209}, types.TimezoneOffset(330)},
+		{"Mumbai", types.GeoLocation{Latitude: 19.076, Longitude: 72.8777}, types.TimezoneOffset(330)},
+		{"Kolkata", types.GeoLocation{Latitude: 22.5726, Longitude: 88.3639}, types.TimezoneOffset(330)},
+		{"Guwahati", types.GeoLocation{Latitude: 26.1445, Longitude: 91.7362}, types.TimezoneOffset(330)},
+		{"New York", types.GeoLocation{Latitude: 40.7128, Longitude: -74.006}, types.TimezoneName("America/New_York")},
+		{"Singapore", types.GeoLocation{Latitude: 1.3521, Longitude: 103.8198}, types.TimezoneOffset(480)},
+	} {
+		c := c
+		t.Run(c.city, func(t *testing.T) {
+			t.Parallel()
+			eph := &astronomy.EphemerisCtx{}
+			keys := map[string]bool{}
+			counts := map[int]map[string]int{}
+			for _, y := range years {
+				got, err := ComputeFestivalsForYear(context.Background(), eph, y, c.location,
+					YearlyListingOptions{Timezone: c.timezone})
+				if err != nil {
+					t.Fatal(err)
+				}
+				counts[y] = map[string]int{}
+				for _, f := range got {
+					if !recurring[f.Festival.Key] {
+						keys[f.Festival.Key] = true
+						counts[y][f.Festival.Key]++
+					}
+				}
+			}
+			if len(keys) != 69 {
+				t.Errorf("%d once-a-year festivals, want 69", len(keys))
+			}
+			for _, y := range years {
+				for k := range keys {
+					if n := counts[y][k]; n != 1 && !knownExceptions[k] {
+						t.Errorf("%s falls %d times in %d", k, n, y)
+					}
+				}
+			}
+		})
+	}
 }

@@ -371,9 +371,15 @@ func GetInstantPanchang(
 			VaraMasaIndex:    varaMasaIndex,
 			HasVaraMasaIndex: true,
 			IsAdhika:         chandramasa.IsAdhika,
-			VaraIndex:        vara.Index,
-			SolarMasaIndex:   solarMasaIndex,
-			Region:           o.region,
+			LostMasaIndex: func() (int, bool) {
+				lost, ok, err := LostMasaIndex(dateMs, getSun, func(ref int64) (astronomy.NewMoonBounds, error) {
+					return astronomy.BoundingNewMoons(ctx, ref)
+				})
+				return lost, err == nil && ok
+			},
+			VaraIndex:      vara.Index,
+			SolarMasaIndex: solarMasaIndex,
+			Region:         o.region,
 		},
 		func(key string) string { return resolveFestivalName(t, key) },
 		func(idx int) string { return i18n.ResolveMasaName(idx, o.lang) },
@@ -702,6 +708,10 @@ func dailyPanchang(
 					return chandramasa.AmantaIndex, chandramasa.IsAdhika
 				}
 				return next.AmantaIndex, next.IsAdhika
+			},
+			LostMasaIndex: func() (int, bool) {
+				lost, ok, err := LostMasaIndex(sunriseUtcMs, getSun, getBounds)
+				return lost, err == nil && ok
 			},
 			Lang: o.lang, T: t, Region: o.region,
 			MoonriseMs: moonriseSearchMs, Bhadra: bhadraUtc,

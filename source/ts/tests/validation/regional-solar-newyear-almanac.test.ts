@@ -125,3 +125,17 @@ describe('Regional solar new years: reference almanac 2025-2029', () => {
     }
   }, 60_000);
 });
+
+/**
+ * Baisakh 1 as printed by the Nepali calendar (nepalicalendar.rat32.com for BS 2050, 2058, 2081 and 2085; a published
+ * guide to the months for BS 2082 and 2083). 1993 (transit 22:42) and 2001 (00:13) hold the rule to the civil date.
+ */
+describe('Nepal: Baisakh 1 is the civil date of the Mesha transit', () => {
+  const KATHMANDU = { latitude: 27.7172, longitude: 85.3240 };
+  for (const date of ['1993-04-13', '2001-04-14', '2024-04-13', '2025-04-14', '2026-04-14', '2028-04-13']) {
+    it(date, () => {
+      const newYear = getHinduNewYear(Number(date.slice(0, 4)), 'nepal', KATHMANDU, { timezone: 345 });
+      expect(newYear!.toISOString().slice(0, 10)).toBe(date);
+    });
+  }
+});

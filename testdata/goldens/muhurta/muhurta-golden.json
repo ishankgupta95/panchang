@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/muhurta/engine.ts, varaTithiYogas.ts, rules/index.ts, buildMuhurtaTable.ts, muhurtaTable.ts",
     "claim": "Go internal/muhurta scores the same days the same way, holds the same thirteen stock rules field for field, and emits a byte-identical table.",
     "note": "Seven scoring arms are unreachable from the thirteen stock rules, no stock rule sets a yoga list, requirePaksha, excludePanchaka, the deprecated excludeBhadra or varaTithiYogas, and all thirteen use bhadra: 'penalize'. MU_SYNTHETIC exists to reach them and armHits pins every arm's fire count, so an arm that stops being reached moves a number instead of passing quietly.",

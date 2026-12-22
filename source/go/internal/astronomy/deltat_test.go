@@ -212,7 +212,7 @@ func loadDeltaTGolden(t *testing.T) deltaTGolden {
 	t.Helper()
 	b, err := repopath.ReadTestData("goldens", "astronomy", "deltat-golden.json")
 	if err != nil {
-		t.Fatalf("read golden: %v (regenerate with `bash go/parity/goldens.sh`)", err)
+		t.Fatalf("read golden: %v (regenerate with `bash parity/goldens.sh`)", err)
 	}
 	var g deltaTGolden
 	if err := json.Unmarshal(b, &g); err != nil {
@@ -277,7 +277,7 @@ func TestDeltaTBitIdenticalInTheMeasuredEra(t *testing.T) {
 	}
 }
 
-const deltaTPowBound = 1e-10
+const deltaTPowBound = 0.0
 
 func TestDeltaTWithinPowFormulationBound(t *testing.T) {
 	g := loadDeltaTGolden(t)

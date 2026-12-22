@@ -12,7 +12,7 @@ testdata/
   almanac/      expectations transcribed from a published Hindu almanac
   charts/       natal corpus and the pair fixtures derived from it
   structural/   shape and invariant sweeps that assert against no authority
-  goldens/      the TypeScript's own answers, pinned for the Go port
+  goldens/      the TypeScript's own answers, pinned for every port
 ```
 
 ## How each language reads it
@@ -136,6 +136,7 @@ consulted.
 | `astrosage-charts.json` | natal corpus: twenty-five public figures, Reference-tier charts from celebrity.astrosage.com, Lahiri ayanamsa, decimal degrees within rashi |
 | `ashtakoot-pairs.json` | compatibility pairs over that corpus; natal moons only, swept for structure (no expected scores) |
 | `yoni-koota-references.json` | the published Yoni koota tables (PyJHora, the Mahidhar Sharma chakra), competitor Yoni spot values and the Tamil Yoni porutham enemy pairs, each with its source |
+| `ascendant-reference.json` | tropical ascendant and midheaven for ten births from astronomy-engine 2.1.19, an independent library. `ascendant-reference.test.ts` re-derives every value from the engine |
 | `ayanamsa-reference.json` | empty, a placeholder for a future Swiss Ephemeris cross-check |
 
 ### `structural/`, Tier 3
