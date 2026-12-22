@@ -128,12 +128,24 @@ impl<T: WriteJson> WriteJson for Vec<T> {
     }
 }
 
-/// A `Record` whose keys are the members of a union: the keys come in the order of the enum.
-impl<K: AsRef<str>, V: WriteJson> WriteJson for BTreeMap<K, V> {
+/// What the keys of a `Record` can be.
+pub trait JsonKey {
+    fn write_key(&self, out: &mut JsonWriter);
+}
+
+/// JavaScript, too, gives keys that are whole numbers from the smallest up.
+impl JsonKey for i32 {
+    fn write_key(&self, out: &mut JsonWriter) {
+        out.key(&self.to_string());
+    }
+}
+
+/// A `Record` whose keys are the members of a union has them in the order of the enum.
+impl<K: JsonKey, V: WriteJson> WriteJson for BTreeMap<K, V> {
     fn write_json(&self, out: &mut JsonWriter) {
         out.begin_object();
         for (key, value) in self {
-            out.key(key.as_ref());
+            key.write_key(out);
             value.write_json(out);
         }
         out.end_object();

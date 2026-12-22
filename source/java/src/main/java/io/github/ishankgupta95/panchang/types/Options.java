@@ -96,11 +96,16 @@ public final class Options {
         }
     }
 
-    /** Start from {@link #defaults()}: lahiri, English, whole-sign houses, the mean node. */
+    /**
+     * Start from {@link #defaults()}: English and the mean node, with the rest left to the chart asked for.
+     *
+     * @param ayanamsa null is {@code LAHIRI}; {@code KRISHNAMURTI} for a prashna chart and for the KP cusps
+     * @param houseSystem null is {@code WHOLE_SIGN}; {@code PLACIDUS_KP} for a prashna chart
+     */
     public record BirthChartOptions(
         AyanamsaType ayanamsa, Language language, HouseSystem houseSystem, NodeType nodeType) {
         public static BirthChartOptions defaults() {
-            return new BirthChartOptions(AyanamsaType.LAHIRI, Language.EN, HouseSystem.WHOLE_SIGN, NodeType.MEAN);
+            return new BirthChartOptions(null, Language.EN, null, NodeType.MEAN);
         }
 
         public BirthChartOptions withAyanamsa(AyanamsaType value) {

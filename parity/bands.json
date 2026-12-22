@@ -183,6 +183,18 @@
             "worstNumericPath": null,
             "bytes": 250801580
           }
+        },
+        "g3": {
+          "darwin/arm64": {
+            "invariants": 0,
+            "timeLeaves": 0,
+            "numericLeaves": 0,
+            "changedNumericValues": 0,
+            "worstNumericLeaf": null,
+            "worstNumericAbs": 0,
+            "worstNumericPath": null,
+            "bytes": 251406333
+          }
         }
       }
     },
@@ -199,6 +211,18 @@
             "worstNumericAbs": 0,
             "worstNumericPath": null,
             "bytes": 250801580
+          }
+        },
+        "g3": {
+          "darwin/arm64": {
+            "invariants": 0,
+            "timeLeaves": 0,
+            "numericLeaves": 0,
+            "changedNumericValues": 0,
+            "worstNumericLeaf": null,
+            "worstNumericAbs": 0,
+            "worstNumericPath": null,
+            "bytes": 251406333
           }
         }
       }

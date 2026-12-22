@@ -44,12 +44,12 @@ string_enum! {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct BirthChartOptions {
-    /// Defaults to `Lahiri`.
-    pub ayanamsa: AyanamsaType,
+    /// `None` is Lahiri; Krishnamurti for a prashna chart and for the KP cusps.
+    pub ayanamsa: Option<AyanamsaType>,
     /// Defaults to `En`.
     pub language: Language,
-    /// Defaults to `WholeSign`.
-    pub house_system: HouseSystem,
+    /// `None` is whole-sign; Placidus for a prashna chart.
+    pub house_system: Option<HouseSystem>,
     /// Defaults to `Mean`.
     pub node_type: NodeType,
 }
@@ -57,9 +57,9 @@ pub struct BirthChartOptions {
 impl Default for BirthChartOptions {
     fn default() -> BirthChartOptions {
         BirthChartOptions {
-            ayanamsa: AyanamsaType::Lahiri,
+            ayanamsa: None,
             language: Language::En,
-            house_system: HouseSystem::WholeSign,
+            house_system: None,
             node_type: NodeType::Mean,
         }
     }

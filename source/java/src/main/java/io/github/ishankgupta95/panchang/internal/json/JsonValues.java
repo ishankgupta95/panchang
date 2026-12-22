@@ -49,7 +49,7 @@ public final class JsonValues {
         } else if (value instanceof Map<?, ?> map) {
             out.beginObject();
             for (Map.Entry<?, ?> entry : map.entrySet()) {
-                out.key(entry.getKey() instanceof StringEnum member ? member.value() : (String) entry.getKey());
+                out.key(entry.getKey() instanceof StringEnum member ? member.value() : entry.getKey().toString());
                 write(out, entry.getValue());
             }
             out.endObject();

@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 
 use super::*;
 use crate::json::Json;
-use crate::json_writer::{JsonObject, JsonWriter, WriteJson};
+use crate::json_writer::{JsonKey, JsonObject, JsonWriter, WriteJson};
 use crate::testing::{read_golden, repo_root};
 
 fn all<T: JsonObject>() -> Vec<String> {
@@ -22,7 +22,7 @@ fn written(value: &impl WriteJson) -> Vec<String> {
     json.entries().iter().map(|(key, _)| key.clone()).collect()
 }
 
-fn by_member<K: Copy + Ord + AsRef<str>>(members: &[K]) -> Vec<String> {
+fn by_member<K: Copy + Ord + JsonKey>(members: &[K]) -> Vec<String> {
     // Put in backwards: the order must come from the enum.
     let map: BTreeMap<K, i32> = members.iter().rev().map(|&k| (k, 0)).collect();
     written(&map)
@@ -156,38 +156,36 @@ fn shapes() -> Vec<(&'static str, Vec<String>)> {
         ("SpecialYogaInfo", all::<SpecialYogaInfo>()),
         ("ChandraBalamInfo", all::<ChandraBalamInfo>()),
         ("TarabalaInfo", all::<TarabalaInfo>()),
+        ("VarshaphalaChart", all::<VarshaphalaChart>()),
+        ("MunthaInfo", all::<MunthaInfo>()),
+        ("SahamPosition", all::<SahamPosition>()),
+        ("KpCuspalSubLords", all::<KpCuspalSubLords>()),
+        ("KpSubLordInfo", all::<KpSubLordInfo>()),
+        ("KpSignificators", all::<KpSignificators>()),
+        ("TithiPraveshaChart", all::<TithiPraveshaChart>()),
+        ("KpByPlanet", by_member(grahas)),
+        ("KpByHouse", by_member(&(1..=12).collect::<Vec<i32>>())),
+        ("Sahams", by_member(SahamName::ALL)),
+        ("AshtakootResult", all::<AshtakootResult>()),
+        ("KootScore", all::<KootScore>()),
+        ("PathuPoruthamResult", all::<PathuPoruthamResult>()),
+        ("PoruthamScore", least::<PoruthamScore>()),
+        ("PoruthamScoreWithVeto", all::<PoruthamScore>()),
+        ("YoginiDashaResult", all::<YoginiDashaResult>()),
+        ("YoginiMahaDasha", all::<YoginiMahaDasha>()),
+        ("YoginiAntarDasha", all::<YoginiAntarDasha>()),
+        ("CharaDashaResult", all::<CharaDashaResult>()),
+        ("CharaMahaDasha", all::<CharaMahaDasha>()),
+        ("NarayanDashaResult", all::<NarayanDashaResult>()),
+        ("NarayanMahaDasha", all::<NarayanMahaDasha>()),
     ]
 }
 
 /// Shapes not checked here: the port does not have them until the TypeScript file named is ported.
-const WAITING: &[(&str, &str)] = &[
-    (
-        "UnlocalizedChoghadiyaInfo",
-        "generic, and never written as JSON",
-    ),
-    ("AshtakootResult", "jyotish/matching.ts"),
-    ("KootScore", "jyotish/matching.ts"),
-    ("PathuPoruthamResult", "jyotish/pathuPorutham.ts"),
-    ("PoruthamScore", "jyotish/pathuPorutham.ts"),
-    ("PoruthamScoreWithVeto", "jyotish/pathuPorutham.ts"),
-    ("YoginiDashaResult", "jyotish/dasha.ts"),
-    ("YoginiMahaDasha", "jyotish/dasha.ts"),
-    ("YoginiAntarDasha", "jyotish/dasha.ts"),
-    ("CharaDashaResult", "jyotish/dasha.ts"),
-    ("CharaMahaDasha", "jyotish/dasha.ts"),
-    ("NarayanDashaResult", "jyotish/dasha.ts"),
-    ("NarayanMahaDasha", "jyotish/dasha.ts"),
-    ("VarshaphalaChart", "jyotish/varshaphala.ts"),
-    ("MunthaInfo", "jyotish/varshaphala.ts"),
-    ("Sahams", "jyotish/varshaphala.ts"),
-    ("SahamPosition", "jyotish/varshaphala.ts"),
-    ("KpCuspalSubLords", "jyotish/kpSubLord.ts"),
-    ("KpSubLordInfo", "jyotish/kpSubLord.ts"),
-    ("KpSignificators", "jyotish/kpSubLord.ts"),
-    ("KpByPlanet", "jyotish/kpSubLord.ts"),
-    ("KpByHouse", "jyotish/kpSubLord.ts"),
-    ("TithiPraveshaChart", "jyotish/tithiPravesha.ts"),
-];
+const WAITING: &[(&str, &str)] = &[(
+    "UnlocalizedChoghadiyaInfo",
+    "generic, and never written as JSON",
+)];
 
 #[test]
 fn keys_come_in_the_order_of_the_typescript() {

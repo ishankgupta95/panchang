@@ -1,6 +1,6 @@
 {
   "language": "Java",
-  "stages": ["meta", "g2"],
+  "stages": ["meta", "g2", "g3"],
   "build": {"dir": "source/java", "run": ["mvn", "--batch-mode", "--quiet", "test-compile"]},
   "dump": {"dir": "source/java", "run": ["java", "-cp", "target/classes:target/test-classes", "io.github.ishankgupta95.panchang.parity.Dump"]},
   "files": {
@@ -39,31 +39,6 @@
     ],
     "toPort": [
       "calendar/*.ts",
-      "jyotish/argala.ts",
-      "jyotish/arudha.ts",
-      "jyotish/ashtakavarga.ts",
-      "jyotish/aspects.ts",
-      "jyotish/bhava.ts",
-      "jyotish/charts.ts",
-      "jyotish/dasha.ts",
-      "jyotish/dignity.ts",
-      "jyotish/divisionals.ts",
-      "jyotish/doshas.ts",
-      "jyotish/karakas.ts",
-      "jyotish/kpSubLord.ts",
-      "jyotish/lagna.ts",
-      "jyotish/matching.ts",
-      "jyotish/natalBasis.ts",
-      "jyotish/pathuPorutham.ts",
-      "jyotish/planets.ts",
-      "jyotish/prashna.ts",
-      "jyotish/sadeSati.ts",
-      "jyotish/shadbala.ts",
-      "jyotish/tithiPravesha.ts",
-      "jyotish/upagrahas.ts",
-      "jyotish/varshaphala.ts",
-      "jyotish/yogas.ts",
-      "jyotish/yogasCatalog.ts",
       "muhurta/buildMuhurtaTable.ts",
       "muhurta/engine.ts",
       "muhurta/muhurtaTable.ts",
@@ -76,7 +51,11 @@
       {"symbol": "types/errors.ts:PanchangError", "why": "it is `PanchangException`: in Java an `Error` is what a program does not catch"},
       {"symbol": "astronomy/riseSet.ts:clearRiseSetTracks", "why": "the caches belong to a session, so a new `Ephemeris` is a cleared one"},
       {"symbol": "astronomy/riseSetCache.ts:clearRiseSetEventCache", "why": "the same"},
-      {"symbol": "astronomy/moonPhase.ts:getMoonPhasesInRange", "why": "the deprecated name of `computeMoonPhasesInRange`"}
+      {"symbol": "astronomy/moonPhase.ts:getMoonPhasesInRange", "why": "the deprecated name of `computeMoonPhasesInRange`"},
+      {"symbol": "**:_*ForTest", "why": "opens a private function to the tests; here the tests are in the same package"},
+      {"symbol": "jyotish/planets.ts:getTropicalPlanetLongitude", "why": "a re-export of the function of `astronomy/planet.ts`"},
+      {"symbol": "jyotish/shadbala.ts:_BHAVA_DIK_VALUES_FOR_TEST", "why": "opens a private table to the tests, which here see it in the same package"},
+      {"symbol": "jyotish/kpSubLord.ts:_SUB_CUMULATIVE_WIDTHS_FOR_TEST", "why": "running totals that only the tests read, and the tests add them up"}
     ]
   }
 }

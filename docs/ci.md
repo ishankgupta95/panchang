@@ -287,6 +287,8 @@ default would be noise; revisit if a single package passes roughly 400 s on the 
 in g3's and g3's in full's, full's numeric leaves cover both, and `tables-gate.mjs`
 only runs on `full` anyway, so one stage buys back two thirds of the dump work and
 two of the three 2.5 GB gate passes. `ci/prerelease.sh` still runs them all.
+A port that has not reached `full` runs its highest stage instead: `g3` for Rust and Java, which
+contains g2.
 
 ---
 

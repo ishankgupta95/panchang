@@ -7,6 +7,7 @@ import io.github.ishankgupta95.panchang.types.Options.HouseSystem;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** Birth charts and what is read off them. Lists and maps are unmodifiable; a map is in the order of its key's enum. */
 public final class Jyotish {
@@ -313,6 +314,56 @@ public final class Jyotish {
         TarabalaQuality quality) {
     }
 
+    /** Planetary dignity, strongest to weakest. */
+    public enum Dignity implements StringEnum {
+        EXALTED("exalted"),
+        MOOLATRIKONA("moolatrikona"),
+        OWN("own"),
+        FRIEND("friend"),
+        NEUTRAL("neutral"),
+        ENEMY("enemy"),
+        DEBILITATED("debilitated");
+
+        private final String value;
+
+        Dignity(String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String value() {
+            return value;
+        }
+    }
+
+    /** Which houses Rahu and Ketu aspect: {@code SEVEN_ONLY} as in BPHS, {@code FIVE_AND_NINE} as BV Raman and KP. */
+    public enum NodeAspects implements StringEnum {
+        SEVEN_ONLY("7-only"),
+        FIVE_AND_NINE("5-and-9");
+
+        private final String value;
+
+        NodeAspects(String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String value() {
+            return value;
+        }
+    }
+
+    /** Start from {@link #defaults()}: {@code SEVEN_ONLY}. */
+    public record AspectsOptions(NodeAspects nodeAspects) {
+        public static AspectsOptions defaults() {
+            return new AspectsOptions(NodeAspects.SEVEN_ONLY);
+        }
+
+        public AspectsOptions withNodeAspects(NodeAspects value) {
+            return new AspectsOptions(value);
+        }
+    }
+
     /** BPHS Ch. 27, in Virupas (1 Rupa = 60 Virupas). */
     public record PlanetShadbala(
         double sthana,
@@ -594,5 +645,420 @@ public final class Jyotish {
         List<PlanetPlacement> argala,
         List<PlanetPlacement> virodhargala,
         @OmittedWhenNull ArgalaTrikona trikona) {
+    }
+
+    /** The 8 Yoginis, in classical order. */
+    public enum YoginiName implements StringEnum {
+        MANGALA("Mangala"),
+        PINGALA("Pingala"),
+        DHANYA("Dhanya"),
+        BHRAMARI("Bhramari"),
+        BHADRIKA("Bhadrika"),
+        ULKA("Ulka"),
+        SIDDHA("Siddha"),
+        SANKATA("Sankata");
+
+        private final String value;
+
+        YoginiName(String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String value() {
+            return value;
+        }
+    }
+
+    public record YoginiAntarDasha(
+        YoginiName yogini,
+        DashaLord lord,
+        Instant startDate,
+        Instant endDate) {
+    }
+
+    public record YoginiMahaDasha(
+        YoginiName yogini,
+        DashaLord lord,
+        Instant startDate,
+        Instant endDate,
+        double years,
+        List<YoginiAntarDasha> antarDashas) {
+    }
+
+    public record YoginiDashaResult(
+        YoginiName currentYogini,
+        int currentIndex,
+        List<YoginiMahaDasha> mahaDashas) {
+    }
+
+    /**
+     * @param rashi 0 = Mesha … 11 = Meena
+     */
+    public record CharaMahaDasha(
+        int rashi,
+        DashaLord lord,
+        Instant startDate,
+        Instant endDate,
+        double years) {
+    }
+
+    public record CharaDashaResult(
+        int currentIndex,
+        int currentRashi,
+        List<CharaMahaDasha> mahaDashas) {
+    }
+
+    /** Which way round the zodiac the dashas run. */
+    public enum NarayanDirection implements StringEnum {
+        FORWARD("forward"),
+        BACKWARD("backward");
+
+        private final String value;
+
+        NarayanDirection(String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String value() {
+            return value;
+        }
+    }
+
+    /**
+     * @param rashi 0 = Mesha … 11 = Meena
+     */
+    public record NarayanMahaDasha(
+        int rashi,
+        DashaLord lord,
+        Instant startDate,
+        Instant endDate,
+        double years) {
+    }
+
+    /**
+     * @param startingRashi Lagna's rashi: the first dasha begins here.
+     */
+    public record NarayanDashaResult(
+        NarayanDirection direction,
+        int startingRashi,
+        int currentIndex,
+        int currentRashi,
+        List<NarayanMahaDasha> mahaDashas) {
+    }
+
+    /**
+     * A native's Moon at birth, for matching. The last three are null when not known.
+     *
+     * @param rashi Moon's rashi at birth (0 = Mesha … 11 = Meena)
+     * @param nakshatra Moon's nakshatra at birth (0 = Ashwini … 26 = Revati)
+     * @param lagnaRashi Lagna rashi, 0..11. Enables the same-lagna-lord and same-7th-lord Bhakoot cancellations when
+     *     BOTH natives carry it.
+     * @param navamsaRashi Moon's Navamsa (D9) rashi, 0..11. Enables the same-Navamsa-lord Bhakoot cancellation when
+     *     BOTH natives carry it.
+     * @param nakshatraPada nakshatra pada, 1..4. Checked but not used in scoring.
+     */
+    public record NatalMoon(
+        int rashi,
+        int nakshatra,
+        Integer lagnaRashi,
+        Integer navamsaRashi,
+        Integer nakshatraPada) {
+        public NatalMoon(int rashi, int nakshatra) {
+            this(rashi, nakshatra, null, null, null);
+        }
+    }
+
+    /**
+     * Start from {@link #defaults()}: every flag off.
+     *
+     * @param ganaCancellation restore a doshic Gana score (≤ 1) to 6 when the rashi-lords are the same graha or mutual
+     *     friends; the reference almanac applies no Gana cancellation
+     */
+    public record AshtakootOptions(boolean ganaCancellation) {
+        public static AshtakootOptions defaults() {
+            return new AshtakootOptions(false);
+        }
+
+        public AshtakootOptions withGanaCancellation(boolean value) {
+            return new AshtakootOptions(value);
+        }
+    }
+
+    public enum KootName implements StringEnum {
+        VARNA("Varna"),
+        VASHYA("Vashya"),
+        TARA("Tara"),
+        YONI("Yoni"),
+        GRAHA_MAITRI("Graha Maitri"),
+        GANA("Gana"),
+        BHAKOOT("Bhakoot"),
+        NADI("Nadi");
+
+        private final String value;
+
+        KootName(String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String value() {
+            return value;
+        }
+    }
+
+    public record KootScore(
+        KootName name,
+        double score,
+        int maxScore,
+        String description) {
+    }
+
+    /**
+     * @param totalScore Sum of the 8 koot scores, 0..36.
+     * @param koots In canonical Brihat-Samhita order.
+     * @param cancellations Cancellations that were <i>applied</i> (raised a 0 to full marks).
+     */
+    public record AshtakootResult(
+        double totalScore,
+        List<KootScore> koots,
+        List<String> cancellations) {
+    }
+
+    public enum PoruthamName implements StringEnum {
+        DINA("Dina"),
+        GANA("Gana"),
+        MAHENDRA("Mahendra"),
+        STHREE_DEERGHA("SthreeDeergha"),
+        YONI("Yoni"),
+        RASHI("Rashi"),
+        RASHYATHIPATHI("Rashyathipathi"),
+        VASYA("Vasya"),
+        RAJJU("Rajju"),
+        VEDHA("Vedha");
+
+        private final String value;
+
+        PoruthamName(String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String value() {
+            return value;
+        }
+    }
+
+    /**
+     * @param veto Present only when this koot is a strong veto (Yoni / Rajju / Vedha) and failed.
+     */
+    public record PoruthamScore(
+        PoruthamName name,
+        boolean passes,
+        String description,
+        @OmittedWhenNull Boolean veto) {
+    }
+
+    /**
+     * @param recommended True iff no veto-level koot failed and at least 5 pass.
+     */
+    public record PathuPoruthamResult(
+        int totalPasses,
+        boolean recommended,
+        List<PoruthamScore> poruthams) {
+    }
+
+    /**
+     * Start from {@link #defaults()}.
+     *
+     * @param reductions Add the Trikona- and Ekadhipatya-Sodhana grids. Default false.
+     */
+    public record AshtakavargaOptions(boolean reductions) {
+        public static AshtakavargaOptions defaults() {
+            return new AshtakavargaOptions(false);
+        }
+
+        public AshtakavargaOptions withReductions(boolean value) {
+            return new AshtakavargaOptions(value);
+        }
+    }
+
+    /**
+     * Start from {@link #defaults()}.
+     *
+     * @param includeTrikonargala Add the 5/9 trine variant. Default false.
+     */
+    public record ArgalaOptions(boolean includeTrikonargala) {
+        public static ArgalaOptions defaults() {
+            return new ArgalaOptions(false);
+        }
+
+        public ArgalaOptions withIncludeTrikonargala(boolean value) {
+            return new ArgalaOptions(value);
+        }
+    }
+
+    /**
+     * Start from {@link #defaults()}, which evaluates the whole catalog, without Vargottama.
+     *
+     * @param types Leave empty to evaluate the whole catalog
+     * @param navamsa D9 chart for the Vargottama rule; without it, null, Vargottama is silently skipped
+     * @param nodeAspects Defaults to BPHS-literal {@code SEVEN_ONLY}
+     */
+    public record ComputeYogasOptions(Set<YogaType> types, DivisionalChart navamsa, NodeAspects nodeAspects) {
+        public ComputeYogasOptions {
+            types = Set.copyOf(types);
+        }
+
+        public static ComputeYogasOptions defaults() {
+            return new ComputeYogasOptions(Set.of(), null, NodeAspects.SEVEN_ONLY);
+        }
+
+        public ComputeYogasOptions withTypes(Set<YogaType> value) {
+            return new ComputeYogasOptions(value, navamsa, nodeAspects);
+        }
+
+        public ComputeYogasOptions withNavamsa(DivisionalChart value) {
+            return new ComputeYogasOptions(types, value, nodeAspects);
+        }
+
+        public ComputeYogasOptions withNodeAspects(NodeAspects value) {
+            return new ComputeYogasOptions(types, navamsa, value);
+        }
+    }
+
+    /** Tajik Sahams, as in Neelakantha's Tajika Neelakanthi (1587). */
+    public enum SahamName implements StringEnum {
+        PUNYA("Punya"),
+        VIDYA("Vidya"),
+        YASAS("Yasas"),
+        MITRA("Mitra"),
+        KARMA("Karma"),
+        VIVAHA("Vivaha"),
+        PUTRA("Putra"),
+        ROGA("Roga"),
+        MARANA("Marana"),
+        RAJYA("Rajya"),
+        RAJA("Raja"),
+        BANDHU("Bandhu"),
+        DHARMA("Dharma"),
+        GNATI("Gnati"),
+        APAMRITYU("Apamrityu"),
+        BHRATRI("Bhratri"),
+        MATRI("Matri"),
+        PITRI("Pitri"),
+        SAMA("Sama"),
+        BANDHANA("Bandhana"),
+        KARYASIDDHI("Karyasiddhi"),
+        VYAPARA("Vyapara"),
+        SASTRA("Sastra"),
+        ASHA("Asha"),
+        LABHA("Labha"),
+        SUSHA("Susha"),
+        TAPAS("Tapas");
+
+        private final String value;
+
+        SahamName(String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String value() {
+            return value;
+        }
+    }
+
+    /**
+     * @param rashi 0..11.
+     * @param house 1..12, whole-sign from the varsha lagna.
+     */
+    public record SahamPosition(
+        double longitude,
+        int rashi,
+        String rashiName,
+        int house) {
+    }
+
+    /**
+     * Muntha: anchored at the natal lagna's rashi, advanced one rashi per year of age.
+     *
+     * @param rashi 0..11.
+     * @param house 1..12, whole-sign from the varsha lagna.
+     */
+    public record MunthaInfo(
+        int rashi,
+        GrahaName lord,
+        int house) {
+    }
+
+    /**
+     * Varshaphala (Tajik annual) chart, cast at the solar-return instant.
+     *
+     * @param yearLord Varsha Pati: strongest of the four classical candidates by Shadbala.
+     */
+    public record VarshaphalaChart(
+        Instant solarReturnInstant,
+        LagnaInfo varshaLagna,
+        MunthaInfo muntha,
+        GrahaName yearLord,
+        Map<SahamName, SahamPosition> sahams,
+        boolean isDayBirth,
+        List<PlanetPlacement> planets,
+        BhavaChart bhava) {
+    }
+
+    /**
+     * Tithi-Pravesha (annual soli-lunar return) chart, cast at the PVR Narasimha Rao redefinition moment: the Sun-Moon
+     * separation back at its natal value, at the match near the solar return that has the sidereal Sun in its natal
+     * sign. When two matches qualify the one nearer the solar return is taken; when neither does (the Sun can stay in
+     * a sign for less than the ~29.5 days between matches, e.g. Vrischika, Dhanu, Makara), the nearer one is taken and
+     * the Sun is in an adjacent sign.
+     *
+     * @param natalTithi 0..29: Shukla 1..15 → 0..14, Krishna 1..15 → 15..29.
+     * @param praveshTithi Equals {@code natalTithi} except when the natal separation lies within about 1e-4° (under a
+     *     second of time) of a tithi boundary, the tolerance the match is found to.
+     */
+    public record TithiPraveshaChart(
+        Instant praveshInstant,
+        int natalTithi,
+        int praveshTithi,
+        LagnaInfo varshaLagna,
+        List<PlanetPlacement> planets,
+        BhavaChart bhava) {
+    }
+
+    /**
+     * Sign lord, star (nakshatra) lord and KP sub-lord of one longitude.
+     *
+     * @param longitude Sidereal longitude in degrees, [0, 360).
+     * @param rashi Rashi index 0..11.
+     * @param nakshatra Nakshatra index 0..26.
+     */
+    public record KpSubLordInfo(
+        double longitude,
+        int rashi,
+        int nakshatra,
+        GrahaName signLord,
+        DashaLord starLord,
+        DashaLord subLord) {
+    }
+
+    /**
+     * @param cusps 12 cusps in order: index 0 = cusp 1 = ascendant.
+     */
+    public record KpCuspalSubLords(
+        List<KpSubLordInfo> cusps) {
+    }
+
+    /**
+     * Houses each planet signifies: the union of the houses occupied and owned by the planet and by its star-lord.
+     *
+     * @param byHouse By house, 1..12.
+     */
+    public record KpSignificators(
+        Map<GrahaName, List<Integer>> byPlanet,
+        Map<Integer, List<GrahaName>> byHouse) {
     }
 }

@@ -9,6 +9,7 @@ use crate::astronomy::ephemeris::Ephemeris;
 use crate::jsnum;
 use crate::json::Json;
 use crate::json_writer::{JsonWriter, WriteJson};
+use crate::types::GeoLocation;
 
 /// The repository root: the tests read `testdata/`, so they need a checkout.
 pub fn repo_root() -> PathBuf {
@@ -32,6 +33,17 @@ pub fn as_json(value: &(impl WriteJson + ?Sized)) -> Json {
     let mut out = JsonWriter::compact();
     value.write_json(&mut out);
     Json::parse(&out.finish()).unwrap()
+}
+
+/// The member of a [`crate::types`] enum that has this text.
+pub fn member<T: Copy + AsRef<str>>(all: &[T], text: &str) -> T {
+    let found = all.iter().find(|m| m.as_ref() == text);
+    *found.unwrap_or_else(|| panic!("no member {text}"))
+}
+
+/// `latitude` and `longitude` of an object, at sea level.
+pub fn place(json: &Json) -> GeoLocation {
+    GeoLocation::new(json.get("latitude").num(), json.get("longitude").num())
 }
 
 /// The instant of a text as `iso_string` writes it.

@@ -45,7 +45,7 @@ public final class Sample {
             return 0;
         } else if (type == double.class || type == Double.class) {
             return 0.0;
-        } else if (type == boolean.class) {
+        } else if (type == boolean.class || type == Boolean.class) {
             return false;
         } else if (type == String.class) {
             return "";
@@ -58,6 +58,9 @@ public final class Sample {
         } else if (type == Map.class) {
             Map<Object, Object> map = new LinkedHashMap<>();
             Type[] arguments = ((ParameterizedType) generic).getActualTypeArguments();
+            if (arguments[0] == Integer.class) {
+                return map;
+            }
             for (Object key : ((Class<?>) arguments[0]).getEnumConstants()) {
                 map.put(key, null);
             }

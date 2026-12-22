@@ -37,6 +37,12 @@ macro_rules! string_enum {
             }
         }
 
+        impl $crate::json_writer::JsonKey for $name {
+            fn write_key(&self, out: &mut $crate::json_writer::JsonWriter) {
+                out.key(self.as_str());
+            }
+        }
+
         impl $crate::json_writer::WriteJson for $name {
             fn write_json(&self, out: &mut $crate::json_writer::JsonWriter) {
                 out.string(self.as_str());
