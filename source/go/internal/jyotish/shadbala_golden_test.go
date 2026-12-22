@@ -12,7 +12,9 @@ import (
 )
 
 const (
-	shadbalaBound = 1e-9
+	shadbalaBound = 0.0
+	// shadbalaRangeSlack absorbs rounding where a sum is held to its theoretical range.
+	shadbalaRangeSlack = 1e-9
 )
 
 type shadbalaGolden struct {
@@ -215,43 +217,7 @@ func TestShadbalaMatchesTypeScript(t *testing.T) {
 		t.Fatal("no Shadbala results were compared")
 	}
 	t.Logf("%d charts compared (%d error arms); worst bounded |Δ| = %g V "+
-		"(predicted <= ~1e-12, bound %g)", checked, errArms, worst, shadbalaBound)
-}
-
-func TestShadbalaExactAndBoundedSplitIsReal(t *testing.T) {
-	g := loadShadbalaGolden(t)
-	ctx := astronomy.NewEphemerisCtx()
-	pune := types.GeoLocation{Latitude: 18.5204, Longitude: 73.8567}
-	exactAgreed, boundedDiffered := 0, 0
-	for _, c := range g.Sweep {
-		got, err := ComputeShadbala(ctx, c.Ms, pune, BirthChartOptions{})
-		if err != nil {
-			t.Fatalf("%v", err)
-		}
-		for _, v := range types.AllVisibleGrahas {
-			gp, _ := got.Get(v)
-			wp, _ := c.Shadbala.Get(v)
-			if gp.Naisargika == wp.Naisargika && gp.Drik == wp.Drik && gp.Chesta == wp.Chesta {
-				exactAgreed++
-			}
-			for _, pair := range [][2]float64{{gp.Sthana, wp.Sthana}, {gp.Dig, wp.Dig}, {gp.Kala, wp.Kala}} {
-				if pair[0] != pair[1] {
-					boundedDiffered++
-				}
-			}
-		}
-	}
-	if exactAgreed == 0 {
-		t.Fatal("the exact half never agreed: the comparison is not running")
-	}
-	if boundedDiffered == 0 {
-		t.Errorf("not one of the %d bounded sub-bala values differed from the "+
-			"TypeScript across the sweep. Either they are in fact exact (in which "+
-			"case this file's classification is wrong and should be tightened) or "+
-			"the sweep is not reaching them", len(g.Sweep)*types.VisibleGrahaCount*3)
-	}
-	t.Logf("%d exact triples agreed; %d of %d bounded values differ (as classified)",
-		exactAgreed, boundedDiffered, len(g.Sweep)*types.VisibleGrahaCount*3)
+		"(bound %g)", checked, errArms, worst, shadbalaBound)
 }
 
 func TestOjhaYugmaMatchesTypeScript(t *testing.T) {
@@ -493,13 +459,13 @@ func TestShadbalaStructuralInvariants(t *testing.T) {
 			where := types.Date(c.Ms).ISOString() + "/" + v.String()
 			sthanaMin := 0.0 + 7*saptVirupas[DignityDebilitated] + 0 + 0
 			sthanaMax := 60.0 + 7*saptVirupas[DignityExalted] + 2*15 + 15
-			if p.Sthana < sthanaMin-shadbalaBound || p.Sthana > sthanaMax+shadbalaBound {
+			if p.Sthana < sthanaMin-shadbalaRangeSlack || p.Sthana > sthanaMax+shadbalaRangeSlack {
 				t.Errorf("%s: sthana %v outside [%v, %v]", where, p.Sthana, sthanaMin, sthanaMax)
 			}
-			if p.Dig < 0-shadbalaBound || p.Dig > 60+shadbalaBound {
+			if p.Dig < 0-shadbalaRangeSlack || p.Dig > 60+shadbalaRangeSlack {
 				t.Errorf("%s: dig %v outside [0, 60]", where, p.Dig)
 			}
-			if p.Kala < 0-shadbalaBound || p.Kala > 120+shadbalaBound {
+			if p.Kala < 0-shadbalaRangeSlack || p.Kala > 120+shadbalaRangeSlack {
 				t.Errorf("%s: kala %v outside [0, 120]", where, p.Kala)
 			}
 			if p.Chesta != 15 && p.Chesta != 30 && p.Chesta != 60 {

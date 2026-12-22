@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/core/dayFestivals.ts via src/core/panchang.ts (sections: [festivals])",
     "claim": "Go ComputeDayFestivals derives the same FestivalComputeContext from the same place and date as the TypeScript, and therefore emits the same festival list. The anchor digest pins the nine kala instants separately, because a wrong anchor is usually absorbed by the output.",
     "note": "Driven through getDailyPanchang rather than computeDayFestivals directly, so the sunrise triple, the Bhadra window and the unclamped moonrise are the ones panchang.ts hands it, the seam is part of the claim."
@@ -364,8 +364,8 @@
     "odisha"
   ],
   "totalDays": 16385,
-  "emittingDays": 4759,
-  "digest": "24f009eeee0a5916ec7b9ed8599f3dc8441396924cf1a7ddeef718f8251fbe00",
+  "emittingDays": 4760,
+  "digest": "223b4bd7455b0f02076c7a322eab7bb18508a30e14966f52f90e735ee38da43b",
   "anchorDigest": "0babac5051ab3fdd9b7b6fb411e0a5a763d6f24f2c7cfc4fd9ca39daf664e861",
   "outcomeCounts": {
     "ok": 11744,
@@ -434,7 +434,7 @@
     "yajur_upakarma": 18,
     "rig_upakarma": 18,
     "kajari_teej": 19,
-    "krishna_janmashtami": 23,
+    "krishna_janmashtami": 24,
     "sama_upakarma": 30,
     "hartalika_teej": 30,
     "ganesh_chaturthi": 30,
@@ -470,7 +470,7 @@
     "ekadashi": 788,
     "minor": 1759,
     "pradosha": 792,
-    "major": 2027,
+    "major": 2028,
     "sankranti": 922
   },
   "cases": [
@@ -130333,6 +130333,31 @@
         },
         {
           "key": "sankashti_chaturthi",
+          "type": "major",
+          "description": null
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "label": "Longyearbyen|2034-09-05|all",
+      "sunrise": 2041035334230,
+      "sunset": 2041097405427,
+      "nextSunrise": 2041122275962,
+      "anchors": [
+        2041066369828,
+        2041084991187,
+        2041101005427,
+        2041109840694,
+        2041029574230,
+        2041050852029,
+        2041072576948,
+        2041097405427,
+        2041104866587
+      ],
+      "festivals": [
+        {
+          "key": "krishna_janmashtami",
           "type": "major",
           "description": null
         }

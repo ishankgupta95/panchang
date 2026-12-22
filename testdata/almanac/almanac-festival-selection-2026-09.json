@@ -2019,6 +2019,58 @@
       "tier": "reference-almanac",
       "rule": "X4 Friday before Shravana Purnima",
       "_source": "Reference almanac, festivals of the month page, August 2022, New Delhi, captured 2026-09-24"
+    },
+    {
+      "festival": "krishna_janmashtami",
+      "city": "Guwahati",
+      "location": {
+        "latitude": 26.1445,
+        "longitude": 91.7362
+      },
+      "timezone": 330,
+      "date": "2025-08-16",
+      "tier": "reference-almanac",
+      "rule": "N1 Ashtami between two nishitas",
+      "_source": "Reference almanac, Krishna Janmashtami page, 2025, Guwahati, captured 2026-12-22 (Ashtami begins 11:49 PM on Aug 15, as that night's nishita ends)"
+    },
+    {
+      "festival": "krishna_janmashtami",
+      "city": "Mumbai",
+      "location": {
+        "latitude": 19.076,
+        "longitude": 72.8777
+      },
+      "timezone": 330,
+      "date": "2026-09-04",
+      "tier": "reference-almanac",
+      "rule": "N1 Ashtami between two nishitas",
+      "_source": "Reference almanac, Krishna Janmashtami page, 2026, Mumbai, captured 2026-12-22 (Ashtami 02:25 AM Sep 4 to 12:13 AM Sep 5; nishita 12:14 AM to 01:01 AM Sep 5)"
+    },
+    {
+      "festival": "sama_upakarma",
+      "city": "Kolkata",
+      "location": {
+        "latitude": 22.5726,
+        "longitude": 88.3639
+      },
+      "timezone": 330,
+      "date": "2002-09-09",
+      "tier": "reference-almanac",
+      "rule": "N2 Hasta between two aparahnas",
+      "_source": "Reference almanac, Samaveda Upakarma page, 2002, Kolkata, captured 2026-12-22"
+    },
+    {
+      "festival": "rig_upakarma",
+      "city": "Toronto",
+      "location": {
+        "latitude": 43.6532,
+        "longitude": -79.3832
+      },
+      "timezone": -240,
+      "date": "2028-07-26",
+      "tier": "reference-almanac",
+      "rule": "N3 fallback Hasta on no sunrise",
+      "_source": "Reference almanac, Rigveda Upakarma page, 2028, Toronto, captured 2026-12-22"
     }
   ],
   "lists": [

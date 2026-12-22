@@ -6,6 +6,7 @@ import (
 
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/jsnum"
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/store"
+	"github.com/ishankgupta95/panchang/source/go/v5/internal/utils"
 	"github.com/ishankgupta95/panchang/source/go/v5/types"
 )
 
@@ -54,7 +55,7 @@ func newPositionTrack(ctx *EphemerisCtx, body RiseSetBody, blockIndex int64) *po
 	}
 
 	for k := 0; k < trackNodes; k++ {
-		x := math.Cos((jsnum.PI * float64(k)) / float64(trackNodes-1))
+		x := utils.Cos((jsnum.PI * float64(k)) / float64(trackNodes-1))
 		tr.nodeX[k] = x
 		end := 1.0
 		if k == 0 || k == trackNodes-1 {
@@ -82,13 +83,13 @@ func newPositionTrack(ctx *EphemerisCtx, body RiseSetBody, blockIndex int64) *po
 		}
 		lon := lonDeg * degToRad
 		lat := latDeg * degToRad
-		cosLat := distAu * math.Cos(lat)
-		ex := cosLat * math.Cos(lon)
-		ey := cosLat * math.Sin(lon)
-		ez := distAu * math.Sin(lat)
+		cosLat := distAu * utils.Cos(lat)
+		ex := cosLat * utils.Cos(lon)
+		ey := cosLat * utils.Sin(lon)
+		ez := distAu * utils.Sin(lat)
 		tr.px[k] = ex
-		tr.py[k] = float64(math.Cos(eps)*ey) - float64(math.Sin(eps)*ez)
-		tr.pz[k] = float64(math.Sin(eps)*ey) + float64(math.Cos(eps)*ez)
+		tr.py[k] = float64(utils.Cos(eps)*ey) - float64(utils.Sin(eps)*ez)
+		tr.pz[k] = float64(utils.Sin(eps)*ey) + float64(utils.Cos(eps)*ez)
 	}
 	return tr
 }
@@ -146,7 +147,7 @@ func (f *dayFrame) gast(ms float64) float64 {
 func equationOfEquinoxes(ctx *EphemerisCtx, ms int64) float64 {
 	t := TTDaysSinceJ2000(ms) / 36525
 	dpsi, deps := Nutation(ctx, t)
-	return dpsi * math.Cos((MeanObliquityArcsec(t)+deps)*ArcsecToRad)
+	return dpsi * utils.Cos((MeanObliquityArcsec(t)+deps)*ArcsecToRad)
 }
 
 const (
@@ -193,8 +194,8 @@ type observerGeometry struct {
 func newObserverGeometry(location types.GeoLocation) observerGeometry {
 	phi := location.Latitude * degToRad
 	g := observerGeometry{
-		sinPhi:    math.Sin(phi),
-		cosPhi:    math.Cos(phi),
+		sinPhi:    utils.Sin(phi),
+		cosPhi:    utils.Cos(phi),
 		longitude: location.Longitude,
 	}
 	flattened := float64(EarthFlatteningSquared * g.sinPhi * g.sinPhi)
@@ -226,7 +227,7 @@ func altitudeExcess(track *positionTrack, frame *dayFrame, geometry observerGeom
 	} else if dot > 1 {
 		clamped = 1
 	}
-	centre := float64(math.Asin(clamped) * radToDeg)
+	centre := float64(utils.Asin(clamped) * radToDeg)
 	return centre + float64((track.radiusAu/distance)*radToDeg) + RefractionNearHorizonDeg
 }
 

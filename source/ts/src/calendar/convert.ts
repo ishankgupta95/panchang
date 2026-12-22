@@ -171,9 +171,9 @@ export function getKaliYugaYear(date: Date): number {
 
 /**
  * The day the Hindu year begins: Chaitra Shukla Pratipada (the day containing it when no sunrise
- * does, as for Ugadi), or, in Tamil Nadu, Kerala, Punjab, Bengal, Assam and Odisha, the Mesha
- * Sankranti day by that region's rule (Odisha's Pana Sankranti: the transit's civil date, or the next
- * one when the transit falls later than 0.315 of the night after sunset). Either way the value is the
+ * does, as for Ugadi), or, in Tamil Nadu, Kerala, Punjab, Bengal, Assam, Odisha and Nepal, the Mesha
+ * Sankranti day by that region's rule (Nepal's Baisakh 1: the transit's civil date; Odisha's Pana
+ * Sankranti: the same, or the next date when the transit falls later than 0.315 of the night after sunset). Either way the value is the
  * UTC midnight that falls within that local day, the date's own UTC midnight at or east of UTC and
  * the next one west of it, so read it in `options.timezone`.
  */
@@ -194,7 +194,8 @@ export function getHinduNewYear(
     region === 'punjab' ||
     region === 'bengal' || region === 'west-bengal' ||
     region === 'assam' ||
-    region === 'odisha'
+    region === 'odisha' ||
+    region === 'nepal'
   );
 
   if (useSolarAnchor) {
@@ -244,6 +245,7 @@ const PANA_NIGHT_CUTOFF_PER_MILLE = 315;
 function meshaDayRuleFor(region: FestivalRegion | LegacyFestivalRegion): MeshaDayRule {
   switch (region) {
     case 'punjab':
+    case 'nepal':
       return 'civil-day';
     case 'kerala':
       return 'next-sunrise';

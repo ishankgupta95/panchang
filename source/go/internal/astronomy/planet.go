@@ -69,8 +69,8 @@ func planetPosition(ctx *EphemerisCtx, body PlanetBody, ms int64) PlanetPosition
 
 	dpsi, _ := Nutation(ctx, ttDays/36525)
 	return PlanetPosition{
-		Longitude: utils.Normalize360(float64(math.Atan2(y, x)*radToDeg) + (dpsi+VsopToFK5Arcsec)/3600),
-		Latitude:  math.Asin(z/distance) * radToDeg,
+		Longitude: utils.Normalize360(float64(utils.Atan2(y, x)*radToDeg) + (dpsi+VsopToFK5Arcsec)/3600),
+		Latitude:  utils.Asin(z/distance) * radToDeg,
 		Distance:  distance,
 	}
 }

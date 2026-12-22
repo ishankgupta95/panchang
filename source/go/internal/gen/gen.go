@@ -208,7 +208,7 @@ func generateVsop(sourceDir, outDir string, ts []float64) ([]string, error) {
 	}
 	evaluate := func(q flatTerm, t float64) float64 {
 		tau := t / 10
-		return q.A * math.Cos(q.B+q.C*tau) * ipow(tau, q.power)
+		return q.A * math.Cos(q.B+float64(q.C*tau)) * ipow(tau, q.power)
 	}
 
 	for _, body := range vsopBodies {
@@ -338,14 +338,14 @@ func generateNutation(sourceDir, outDir string, ts []float64) ([]string, error) 
 			arg := 0.0
 			for k := 0; k < 14; k++ {
 				if q.mult[k] != 0 {
-					arg += q.mult[k] * args[k]
+					arg += float64(q.mult[k] * args[k])
 				}
 			}
-			v := q.sinCoef*math.Sin(arg) + q.cosCoef*math.Cos(arg)
+			v := float64(q.sinCoef*math.Sin(arg)) + float64(q.cosCoef*math.Cos(arg))
 			if q.power == 0 {
 				sum += v
 			} else {
-				sum += v * t
+				sum += float64(v * t)
 			}
 		}
 		return sum / 1e6

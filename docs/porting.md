@@ -1,23 +1,123 @@
-# Porting rules for the Go tree
+# Porting rules
 
-> **Layout, since 2026-08-24.** Each language lives under `source/<lang>/`, the
-> way astronomy-engine does it: `source/ts/` is the npm package (its own
-> `package.json`, `src/` and `tests/`), `source/go/` is this module, and
-> `generate/` holds the cross-language generators and research notes. The Go
-> module path carries the npm major (`github.com/ishankgupta95/panchang/source/go/v5`),
-> and `panchang/` and `types/` are the only packages outside `internal/`.
+Each language lives under `source/<language>/`. The TypeScript in `source/ts/` is canonical: a port
+is right when it gives the same bytes, not when it gives a better approximation. Part 1 holds for
+every language. Part 2 is about Go. A new language gets a part of its own, for what is peculiar to
+it.
 
-Distilled from what the first stage of the port actually hit. Where the port's
-decision ledger says *what* to decide, this says *how the two languages differ
-arithmetically*, which no decision could have known in advance because most of it
-was found by measurement.
+[`docs/ci.md`](ci.md) says which check runs where, and [`docs/parity.md`](parity.md) what the
+parity document holds.
 
-Read this before porting a new file. Every rule below cost a red test to learn.
+# Part 1: every language
 
-Companion document **`docs/ci.md`** is the sync discipline: the
-tree-correspondence check, the goldens gate and the parity gate.
+## The arithmetic
 
----
+Write each expression in the order the TypeScript has it, on 64-bit doubles, with every operation
+rounded on its own. Most of these mistakes give no error, only another number.
+
+| the TypeScript has | what goes wrong elsewhere |
+|---|---|
+| `a + b * c` | a compiler may fuse it into one operation with one rounding. Forbid that, or check the compiled code |
+| `const X = 695700 / 149597870.7` | a compiler may fold constants at a higher precision. Force each literal to a double |
+| `1 + 1/85` | integer division gives 1. Write `1.0 / 85` |
+| `i < 10950 / 7` | the bound is a fraction, so the loop runs once more than an integer bound would |
+| `Math.sin`, `Math.hypot` and the rest | every platform rounds these differently. The TypeScript uses its own in `src/utils/math.ts`: port that file line by line, constants included |
+| `x ** n` | three platforms, three answers. The TypeScript does not use it |
+| `Math.round(x)` | rounds a tie towards positive infinity, also below zero |
+| `x % y` | keeps the sign of `x` |
+| `Math.floor(a / b)` on integers | integer division truncates towards zero, so it differs below zero |
+| `new Date(t)` | truncates a fraction towards zero. NaN and anything past 8.64e15 is an invalid date, not 0 |
+| `x.toFixed(n)` | an exact tie goes to the larger magnitude, not to even |
+| `String(x)` | the shortest text that reads back as `x`: a plain decimal from 1e-6 up to 1e21, an exponent outside |
+
+Instants are whole milliseconds since 1970 in UTC. A search between two instants stays in doubles
+until the TypeScript builds the `Date`.
+
+## The published JSON
+
+- Keys come in the order the TypeScript inserts them, which is the order of the object it returns
+  and not of its interface.
+- An empty list is `[]` and never `null`.
+- `-0` is written as `0`.
+- An instant is an ISO 8601 string in UTC with three decimals.
+- An error carries a code from `PanchangErrorCode`. The code is part of the contract and its
+  message is not.
+
+## Files and names
+
+One file for each TypeScript file, with the same functions in the same order. How a TypeScript path
+becomes a path in the port, and every exception with its reason, is data:
+`parity/languages/<language>.json`. The checks read that file and nothing else. Add the entry in the
+same change that adds the file.
+
+| key | what it holds |
+|---|---|
+| `dump`, `api` | the commands that write the parity document and the public API results to stdout |
+| `files.directories` | where each TypeScript directory goes; the first match wins |
+| `files.noTypeScript` | files of the port with no TypeScript counterpart |
+| `files.noCounterpart` | TypeScript files the port does not have |
+| `symbols.noCounterpart` | exported TypeScript names the port does not have |
+
+An entry that matches nothing fails the check, so a reason cannot outlive its file. Interfaces and
+type aliases are not checked by name.
+
+## Data tables
+
+Do not type a table again. `bash generate/tables/tables.sh` writes them for Rust and Java, one file
+for each TypeScript file, and `bash ci/tables.sh` checks them. Until those projects exist the files
+wait in `generate/tables/rust/` and `generate/tables/java/`. Go's were typed by hand, before there
+was a generator, and its series files have one of their own in `internal/gen`.
+
+| the TypeScript has | Rust | Java |
+|---|---|---|
+| a list of numbers with a fixed length | `[f64; N]` or `[i32; N]` | `double[]` or `int[]` |
+| any other list, or a `Set` | `&[T]` | `List<T>` |
+| a `Map`, or a record whose keys are data | `&[(K, V)]` | `Map<K, V>` over a `LinkedHashMap` |
+| a record with one entry per member of a union | an array in the enum's order | the same |
+| a union of strings | an enum with `as_str()` | an enum with `value()` |
+| a field that may be missing | `Option<T>` | `null` |
+
+- Integers are `i32` and `int`. A table with one fraction in it is doubles throughout.
+- Never `HashMap`, `Map.of` or `Set.of` for these: their order is not fixed.
+- Java allows 64 KB of code in one class initializer and VSOP87 needs 106 KB, so each number table
+  of a series sits in a nested class of its own.
+- Do not write a big Java map as nested `Map.entry(...)` arguments. The 123 festival names kept
+  `javac` busy for more than two minutes. One `put` a line compiles at once.
+- `short` is a Java keyword, so that field of `VaraName` is `shortName`. Its JSON key stays `short`.
+- `StockMuhurtaRule` belongs to the data. The engine's public rule converts from it.
+
+## Checking a port
+
+1. **Astronomy against outside sources.** Read the files under `testdata/reference/`. This shows
+   that the numbers are right.
+2. **Everything against the TypeScript.** The digests and values in `testdata/goldens/`, compared
+   for equality. This shows that they are the same numbers.
+3. **The whole document.** `bash ci/parity.sh --lang <language>` compares one TypeScript dump with
+   the port's. It sees what a golden does not: key order, types, missing fields.
+4. **The public API.** The `api` stage replays the calls in `testdata/goldens/api/api-golden.json`.
+   The replay may import only what a user of the package can.
+
+Predict a bound or a difference in writing before measuring it
+([`docs/validation-tiers.md`](validation-tiers.md)). When a check fails, first run the TypeScript on
+the same input: the cause is sometimes a behaviour of the library that both languages have.
+
+## Adding a language
+
+1. Write `parity/languages/<language>.json`.
+2. Port `utils/math` and `astronomy/` first, then follow `types, utils, i18n, astronomy, core,
+   {jyotish, calendar, muhurta}`.
+3. Write the dump. `parity/dump.src.ts` defines the document; stage `g2` leaves out the festivals
+   and stage `g3` adds the charts, so each can pass before the next part exists.
+4. Write the replay of the public API. The argument forms are described in `parity/api.src.ts`.
+5. Add the language to `parity/bands.json` with the pins the gate prints. Do not copy another
+   language's pins.
+6. Add a job to `.github/workflows/ci.yml` and a step to `ci/prerelease.sh`.
+
+# Part 2: Go
+
+`source/go/` is one module. Its path carries the npm major
+(`github.com/ishankgupta95/panchang/source/go/v5`), and `panchang/` and `types/` are the only
+packages outside `internal/`. Every rule below cost a red test to learn.
 
 ## 1. The arithmetic must be the TypeScript's, not merely close to it
 
@@ -76,6 +176,17 @@ Keep an unbarriered twin in the test file and assert it *does* diverge
 (`TestFMABarriersAreLoadBearing`). If it ever stops, either a barrier was lost
 from the shipped code or the toolchain stopped contracting. Either way, be told.
 
+Two sites hid from reading the source, and only the compiler's listing showed them:
+
+- **An inlined function fuses its caller's product.** `jsnum.Round(x * 100)` inlines to
+  `x*100 - floor(x*100)`, so `Round` has to barrier its own parameter: `float64(x) - f`. Without
+  that, a product that rounds up to a tie published a percentage 0.01 low.
+- **`2 * p` becomes `p + p`**, which fuses when `p` is itself a product.
+
+`TestNoNewFusedMultiplyAdd` in `internal/jsnum` reads that listing for arm64 and amd64 v3 and fails
+on any fused instruction outside its list of exact ones. A product is exact when it cannot need
+rounding: half a whole number, or a small integer times 30. Barrier anything else.
+
 ### 1.2 Constant expressions: any expression over two literals needs a typed operand
 
 Go folds **untyped** constant expressions at arbitrary precision and rounds once.
@@ -120,52 +231,43 @@ operator.
 | TypeScript | do **not** use | use | why |
 |---|---|---|---|
 | `Math.round` | `math.Round` | `jsnum.Round` | JS ties to +∞, Go ties away from zero. Disagree on every negative tie. In `trig.ts`'s Cody-Waite reduction a q one out **flips the sign**. |
-| `Math.hypot` | `math.Hypot` | `jsnum.Hypot2` / `Hypot3` | Different overflow-safe algorithms; V8 uses Kahan-compensated squares. Disagree on **4.4%** of random pairs, and it sits in the rise/set inner loop. |
+| `Math.sin` `cos` `tan` `asin` `acos` `atan2` `hypot` | `math.*` | `utils.Sin` and so on | Every engine and language rounds these differently. Both trees carry the same port instead: §1.4. |
 | `x.toFixed(n)` | `fmt` `%.nf` | `jsnum.ToFixed` | `%f` rounds an exact binary tie half to even, `toFixed` picks the larger magnitude: 66.625 is `66.62` in Go, `66.63` in JavaScript. Used in the CIRCUMPOLAR message. |
 | `String(x)` | `strconv.FormatFloat(x,'g',-1,64)` | `jsnum.FormatFloat` | Same value, different spelling (`0.000028547284` vs `2.8547284e-05`; `1e20` vs `1e+20`). Required for the G4.6 byte-identical table gate. |
 | `x % y` | `%` (integer-only) or `math.Remainder` | `jsnum.Mod` | `math.Remainder` rounds the quotient to nearest and can return the opposite sign. |
 | `Math.floor(a/b)` | `a / b` | integer floor-division | Go truncates toward zero; they differ for every negative non-multiple. See §1.5. |
 | `new Date(t)` | `int64(math.Round(t))` | `int64(t)`, after `jsnum.TimeClip(t)` when `t` can be NaN or huge | TimeClip truncates toward zero, and `t` is usually fractional. A NaN or out-of-range `t` gives an Invalid Date; `int64` of it is implementation-defined in Go (0 on arm64). See §1.5. |
-| `x ** n`, n ≥ 3 | n/a | see below | V8's fdlibm `pow`, Go's `math.Pow`, and explicit products are **three different answers**. `x**2` is safe: V8 lowers it to `x*x` and fdlibm special-cases y=2. |
+| `x ** n` | `math.Pow` | explicit products, in both trees | V8's fdlibm `pow`, Go's `math.Pow` and products are **three different answers**, so `src/` may not use `**` at all. |
 
-`x ** n` is the one divergence deliberately left open. It appears at 21 sites in
-all of `source/ts/src/` (20 in `deltaT.ts`, one in `vsop87.ts:62`) and the measured
-effect on ΔT is **2.1e-14 s** over the library's 1900-2100 span, which maps 1:1
-to a published instant against a 1 ms band. Bounded at 1e-10 s, not chased.
-Porting fdlibm's `pow` would close it and is not worth 150 lines of bit-twiddling
-for that.
+### 1.4 Transcendental functions: both trees carry their own
 
-### 1.4 What genuinely cannot match
+`source/ts/src/utils/math.ts` is a port of fdlibm built only from `+ - * /`, `sqrt`
+and `floor`, which IEEE-754 defines exactly. `internal/utils/math.go` is its mirror,
+with the §1.1 barriers. A port copies the file line by line, constants included, and
+gets the same bits on every machine. `eslint` rejects `Math.sin` and its relatives,
+and `**`, anywhere in `src/`.
 
-Anything ending in the platform's `sin`/`cos`/`tan`/`atan2`/`asin`. V8's are
-fdlibm-derived, Go's are Cephes-style polynomials, and neither is correctly
-rounded. D5 says this is inside the bands and is not chased.
+- **Do not reach for the platform's function**, even where it is more exact. Of
+  200,000 inputs, V8 and Go's `math.Sin` or `math.Hypot` disagree on thousands.
+- **Do not swap `utils.Sin` and `astronomy.Sin`.** The second is `trig.ts`: 6e-12
+  accurate, faster, and used only to sum the series. `frame`, `vsop87` and
+  `topocentric` use the first. Follow the TypeScript call by call.
+- **Angles must stay below 2^20·π/2.** There is no large-argument reduction; the
+  largest angle the library passes is about 1,300 rad.
+- **Check accuracy as well as identity.** Two ports with the same mistyped digit
+  agree perfectly. `tests/unit/math.test.ts` compares with a 240-bit reference, and
+  a wrong last digit in one `tan` coefficient showed up there and nowhere else.
 
-Where the TypeScript reaches for the platform, **the port must reach for the
-platform too**: do not substitute this package's `Sin`/`Cos` to gain
-bit-identity, because that changes the algorithm. `frame.ts:315-345`,
-`vsop87.ts:115-118` and `topocentric.go` all do this deliberately.
+Before this, the worst divergence on any published-shaped quantity was 5.684e-14 deg,
+one ULP of 360°, and 3,047 values of the parity document differed. Now none do, and
+the two documents are the same bytes.
 
-Measured worst divergence on any published-shaped quantity: **5.684e-14 deg**,
-which is exactly one ULP of 360°, 17,600× inside the 1e-9 deg band.
-
-**The floor is set by the largest intermediate, not by the size of the term that
-caused it.** This cost a 5.7× prediction miss at G3.2. The true lunar node adds
-one `math.Sin` scaled by 1.4979°, so the perturbation is ~3.3e-16 deg and the
-prediction was ≤1e-14. Measured: 5.684e-14. The reason is that `meanOmega` is
-`125° − 1934.14·T`, which passes through magnitudes of order 2,000 before
-`normalize360` folds it back: one ULP *there* is 2.3e-13 deg, and the fold is an
-exact subtraction of a multiple of 360, which **preserves the absolute error**.
-So when predicting a bound, find the largest magnitude the value reaches anywhere
-on its path and take an ULP of that; a normalization at the end hides the
-excursion but does not undo it. In practice almost every angular leaf in this
-library bottoms out at one ULP of 360°, and predicting anything smaller needs an
-argument that the value never left [0, 360).
-
-`math.Sqrt` *is* correctly rounded by IEEE-754, but a correctly-rounded square
-root of an inexact argument is still inexact. All five
-`getPlanetPosition:*:distance` accessors are inexact for that reason: the vector
-whose length is taken comes out of the rectangular conversion.
+**When a bound is needed, the floor is set by the largest intermediate, not by the
+size of the term that caused it.** `meanOmega` is `125° − 1934.14·T`, which passes
+through magnitudes of order 2,000 before `normalize360` folds it back: one ULP
+*there* is 2.3e-13 deg, and the fold is an exact subtraction of a multiple of 360,
+which **preserves the absolute error**. So find the largest magnitude the value
+reaches anywhere on its path and take an ULP of that.
 
 ### 1.5 Integers and instants: two conversions JavaScript does differently
 
@@ -208,14 +310,14 @@ conversion and return the `INVALID_DATE` error the TypeScript would reach.
 
 ### 1.6 What is *robust* to the divergence, and how to tell
 
-The corollary of §1.4, and it is worth as much as the rules above: some code
-consumes a float's **value** and some consumes only its **sign**. The second kind
-is immune to the platform divergence entirely, and predicting that in advance
-turns a bound into an equality.
+This was worked out while both trees still used the platform's functions, and it
+holds for any last-digit difference: some code consumes a float's **value** and some
+consumes only its **sign**. The second kind is immune, and predicting that in
+advance turns a bound into an equality.
 
-`riseSet.ts` is the case that proved it. `altitudeExcess` ends in `Math.asin`
-over a dot product built from `sqrt`/`cos`/`sin`, so it differs from Go's by
-~1e-13 deg and cannot be pinned. But the bracket test is `fLo < 0 && fHi >= 0`,
+`riseSet.ts` is the case that proved it. `altitudeExcess` ended in `Math.asin`
+over a dot product built from `sqrt`/`cos`/`sin`, so it differed from Go's by
+~1e-13 deg and could not be pinned. But the bracket test is `fLo < 0 && fHi >= 0`,
 the subdivision proof asks whether a slope-bounded envelope can cross zero, and
 `refine` is bisection: all signs. A sign flips only if a probe lands within
 1e-13 deg of the boundary being tested, which at the Sun's 15″/s horizon rate is
@@ -405,11 +507,10 @@ Three layers, and they answer different questions.
    `testdata/` via `repopath.ReadTestData(...)`. Never validate astronomy
    against TS. This says *the numbers are right*.
 2. **A golden digest against the TypeScript.** Add accessors to
-   `source/go/parity/goldens.src.ts`, regenerate with `bash source/go/parity/goldens.sh`, and
+   `parity/goldens.src.ts`, regenerate with `bash parity/goldens.sh`, and
    assert SHA-256 equality over the IEEE bits across a seeded sweep. This says
-   *they are the same numbers*. Classify each accessor as exact or bounded **from
-   the code** (does its path touch a platform transcendental?), then let the test
-   confirm: twice now the derivation was wrong and the test caught it.
+   *they are the same numbers*. Every accessor is held to equality: nothing in `src/`
+   reaches the platform's math any more, so a bound here would hide a defect.
 3. **Structural invariants.** Things a bound cannot express: enum totality, memo
    hit == miss bitwise, a rotation preserving length, GAST advancing 0.9856° per
    solar day, every leap second stepping at ±1 ms.
@@ -519,73 +620,13 @@ generator too. (The first ΔT golden was 8.6 MB before this.)
   comment that says *why* 0.4″ and not 0.1″ is worth more than the constant.
 - **Instants are `int64` epoch milliseconds** (D4), not `time.Time`. `time.Time`
   appears only at the public API / JSON boundary.
-- **Files with no `source/ts/src/` counterpart: the G5 tree-correspondence allowlist.**
-  This table is **parsed, not prose**: `internal/treecheck` reads it out of this
-  file and enforces it in `go test ./...` (`TestTreeCorrespondence`), so it is
-  the single source of truth in both directions. A Go file that matches no row
-  fails the check; a row that matches no file on disk fails it too.
+- **Files with no counterpart** are listed with their reasons in `parity/languages/go.json`, in
+  both directions. `internal/treecheck` enforces the list in `go test ./...`
+  (`TestTreeCorrespondence`) and `internal/symcheck` does the same for exported names. A test file,
+  and an ambient declaration such as `source/ts/src/global.d.ts`, needs no entry.
 
-  It was missing six of its entries until 2026-08-24, which is exactly the drift
-  the checker exists to catch, so every entry is written out with its reason
-  rather than as a prefix list. Add the row, with its reason, in the same change
-  that adds the file.
-
-  | file | why it has no TypeScript counterpart |
-  |---|---|
-  | `internal/jsnum/jsnum.go` | JS number semantics (`Round`, `Hypot`, `Mod`, `FormatFloat`) that Go's stdlib spells differently (§1.3) |
-  | `internal/repopath/repopath.go` | locates the repository's shared `testdata/` tree from any package; TS uses relative imports |
-  | `internal/astronomy/consts.go` | private constants several `source/ts/src/astronomy/*.ts` each declare (`DAY_MS`, `RAD_TO_DEG`, `DEG_TO_RAD`); one Go package cannot |
-  | `internal/astronomy/ctx.go` | `EphemerisCtx`: D19 class B, per-request memos. TS keeps them at module scope because it is single-threaded |
-  | `internal/astronomy/series/registry.go` | generated-series index; the three series files themselves *do* mirror `source/ts/src/astronomy/series/` |
-  | `internal/store/store.go` | D19 class D: the striped global store. JS needs no locking |
-  | `internal/gen/*.go` | the series generator (one glob, not a hand count: the row read "(6 files)" while seven were on disk); its TS counterpart is `generate/notes/ephemeris-generate.src.ts`, which the port does not mirror |
-  | `types/jsdate.go` | `types.JSDate`: a `Date` at the JSON boundary over a D4 `int64` |
-  | `types/timezone.go` | `types.Timezone`: the `number \| string` union as a Go type (D16); TS declares it inline at each site |
-  | `internal/utils/jsstring.go` | `${x}` float rendering, used only inside error messages |
-  | `internal/core/core.go` | `LongitudeAt` and `NatalResolvers`; TS writes the first inline four times and resolves the second by import |
-  | `internal/jyotish/itoa.go` | integer rendering for chart keys |
-  | `internal/jyotish/coredeps.go` | wires this package's two leaf functions into `core.NatalResolvers`: the back-edge break |
-  | `internal/calendar/tablekeys.go` | `toDateKey`, which **eight** import-free TS modules each declare (six calendar, two muhurta; all eight checked character-identical 2026-08-25); the six calendar copies share this one, `muhurta` keeps its own (added at G4.5, when the count was six) |
-  | `internal/tablejson/tablejson.go` | `JSON.stringify(file, null, 2) + '\n'`, which lives in `generate/` on the TS side; see below (added at G4.5) |
-  | `types/astronomy.go` | the eclipse and moon-phase types: the results, `MoonPhasesForYearOptions` and the `SyzygyLongitudes` input. TypeScript declares them beside the functions that build or take them; Go collects every type the public API names into one importable package, so that a caller can spell them and their fields and methods render on pkg.go.dev |
-  | `types/calendar.go` | the calendar option, result and static-table types, gathered for the same reason |
-  | `types/core.go` | the panchang option types and the reference-frame constants, gathered for the same reason |
-  | `types/muhurta.go` | the muhurta rule, score and table types, gathered for the same reason |
-  | `internal/astronomy/sharedtypes.go` | aliases back to `types` for the declarations this package used to own, so its own code keeps spelling them unqualified. The other side of the `types/astronomy.go` move |
-  | `internal/calendar/sharedtypes.go` | the same, for `types/calendar.go`, plus the unexported option-resolution helpers: they are package-level functions here rather than methods because a method on a type declared in `types` could not stay unexported and still be callable from this package |
-  | `internal/core/sharedtypes.go` | the same, for `types/core.go` |
-  | `internal/jyotish/sharedtypes.go` | the same, for the jyotish half of `types/jyotish.go`, plus the unexported `AspectsOptions` resolver |
-  | `internal/muhurta/sharedtypes.go` | the same, for `types/muhurta.go`, plus the unexported `MuhurtaRule` and `MuhurtaScoreOptions` resolvers |
-  | `panchang/panchang.go` | **the public API**, and with `types/` one of the two packages outside `internal/`. Its TypeScript counterpart is the `source/ts/src/index.ts` barrel, which is allowlisted on the other side for being one: a barrel is a language's way of naming a surface, and the two languages spell it differently enough that neither maps onto the other |
-  | `internal/treecheck/treecheck.go` | the tree-correspondence check itself (G5.2); it reads the two tables in this section |
-  | `internal/symcheck/symcheck.go` | the symbol-level correspondence gate (2026-08-25 audit); reads `docs/symbols.md`. The file-level check above cannot see a missing function in a present file, which is how `computeVarjyam` survived from G2 to G5.3 |
-  | `source/go/internal/cmd/dump/main.go` | the Go half of the parity harness; its counterpart is `source/go/parity/dump.src.ts` |
-  | `source/go/internal/cmd/gen/main.go` | the series-generator binary |
-  | `source/go/internal/cmd/treecheck/main.go` | the CLI over `internal/treecheck`, so CI and a human get the same report without running the suite |
-
-  `source/go/parity/**` is the harness itself and held a row here until G5.2. It holds
-  no `.go` file, so the row matched nothing, and "matches nothing" is now a
-  failure rather than a comment: that is the check that keeps a justification
-  from outliving the file it justified. If the harness ever grows a Go file it
-  gets a row then.
-
-  **Going the other way**, and parsed by the same checker:
-
-  | file | why it has no Go counterpart |
-  |---|---|
-  | `source/ts/src/index.ts` | a re-export barrel. Go names a surface with a package instead, so the counterpart in spirit is `panchang/`, which is allowlisted on the other side rather than mapped: the two are not one file each |
-  | `source/ts/src/types/index.ts` | the same, for the types tree |
-
-  `source/ts/src/global.d.ts` is a `.d.ts` (an ambient declaration with no runtime
-  content) and is excluded from the comparison entirely rather than allowlisted.
-
-  **The mapping rule the checker implements:** `source/ts/src/a/b/cName.ts` ↔
-  `source/go/internal/a/b/cname.go` (path preserved under the two roots,
-  basename lowercased, extension swapped), with one exception: `source/ts/src/types/*.ts`
-  maps to the public `source/go/types/*.go`, not under `internal/`. Verified: **116 of 118** TypeScript files map to an existing Go file
-  under that rule with no exceptions. The lowercasing is not injective, so
-  `foo.ts` and `Foo.ts` in one directory would both claim `foo.go` and one would
-  look ported when it was not; the checker reports that as a collision.
+  Lowercasing a file name is not injective: `foo.ts` and `Foo.ts` in one directory would both claim
+  `foo.go`, and one would look ported when it was not. The checker reports that as a collision.
 
   **`internal/tablejson` is on the list for a reason worth stating**, because it
   looks like a candidate for folding into one of the table packages. The
@@ -752,14 +793,16 @@ to the parity band, decide.**
 | divergence | measured | band | margin | decision |
 |---|---|---|---|---|
 | FMA in the series loops | 1.04e-10 deg | 1e-9 deg | **9.6×** | pay (+9.3%) |
-| `x ** n` in ΔT | 2.1e-14 s | 1 ms | 4.7e10× | bound it |
-| platform transcendentals | 5.68e-14 deg | 1e-9 deg | 17,600× | bound it (D5) |
+| `x ** n` in ΔT | 2.1e-14 s | 1 ms | 4.7e10× | bounded at first, now products in both trees |
+| platform transcendentals | 5.68e-14 deg | 1e-9 deg | 17,600× | bounded at first (D5), now owned (§1.4) |
 | `1/85` as integer division | **1.0% of a shadow radius** | n/a | n/a | a bug; fix it (§1.7) |
 
 Nine times inside a band, with eight layers still to stack on it, is not a
 margin. Ten orders inside one is. The rule is not "always chase bit-identity" and
 not "never chase it": it is that the answer is a measurement, and it is recorded
-with its number.
+with its number. The last two rows were reopened for a reason that is not accuracy:
+engines disagree with each other too, and with the functions owned, any two builds
+can be compared byte for byte.
 
 The point of the ones that *are* exact is **attribution**: when the G2-G4 dump
 diff shows something off, the answer should be "that is a real bug", not "that

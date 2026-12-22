@@ -36,7 +36,7 @@ source/go/        the Go module: panchang/ and types/ are the public API, intern
 testdata/         golden files, shared by both languages
 generate/         cross-language generators and their research notes
 ci/               the gates
-docs/             parity, porting, CI, releases, symbol correspondence
+docs/             parity, porting, CI, releases
 ```
 
 ## Working on it
@@ -45,13 +45,14 @@ docs/             parity, porting, CI, releases, symbol correspondence
 bash ci/prerelease.sh
 ```
 
-Every gate, sequential, and it must stay sequential. Two of them compare bytes that
+Every gate. The npm suite runs alone, because its speed tests fail when anything else uses the
+CPU; the rest runs side by side after it. Two gates compare bytes that
 this machine's floating point pinned, so they only mean anything on the architecture
 the goldens were generated on. [`docs/ci.md`](docs/ci.md) says which and why CI cannot
 run them.
 
 A change to `source/ts/src/` needs a matching Go file and matching exported symbols,
-enforced rather than asked for: [`docs/symbols.md`](docs/symbols.md).
+enforced rather than asked for. The exceptions are in `parity/languages/go.json`.
 [`docs/parity.md`](docs/parity.md) covers the bands and how they move,
 [`docs/porting.md`](docs/porting.md) the rules that keep them there, and
 [`docs/release.md`](docs/release.md) the npm and Go module lockstep.

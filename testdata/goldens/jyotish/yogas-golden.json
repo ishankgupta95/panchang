@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/jyotish/{yogas,yogasCatalog}.ts",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the later uncommitted fixes",
     "claim": "Bit-identical on every leaf, reason strings included. The catalog reads rashi indices, house numbers and dignities, all integers, plus one float comparison (Gajakesari combustion at 10 deg), which is a comparison and therefore an invariant.",

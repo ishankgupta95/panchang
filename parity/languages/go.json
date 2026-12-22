@@ -1,0 +1,247 @@
+{
+  "language": "Go",
+  "dump": {
+    "dir": "source/go",
+    "run": [
+      "go",
+      "run",
+      "./internal/cmd/dump"
+    ]
+  },
+  "api": {
+    "dir": "source/go",
+    "run": [
+      "go",
+      "run",
+      "./internal/cmd/apireplay"
+    ]
+  },
+  "files": {
+    "root": "source/go/",
+    "extension": ".go",
+    "testSuffix": "_test.go",
+    "basename": "lowercase",
+    "directories": [
+      {
+        "ts": "types/",
+        "to": "types/"
+      },
+      {
+        "ts": "",
+        "to": "internal/"
+      }
+    ],
+    "noTypeScript": [
+      {
+        "file": "internal/jsnum/jsnum.go",
+        "why": "JS number semantics (`Round`, `Mod`, `FormatFloat`) that Go's stdlib spells differently (§1.3)"
+      },
+      {
+        "file": "internal/repopath/repopath.go",
+        "why": "locates the repository's shared `testdata/` tree from any package; TS uses relative imports"
+      },
+      {
+        "file": "internal/astronomy/consts.go",
+        "why": "private constants several `source/ts/src/astronomy/*.ts` each declare (`DAY_MS`, `RAD_TO_DEG`, `DEG_TO_RAD`); one Go package cannot"
+      },
+      {
+        "file": "internal/astronomy/ctx.go",
+        "why": "`EphemerisCtx`: D19 class B, per-request memos. TS keeps them at module scope because it is single-threaded"
+      },
+      {
+        "file": "internal/astronomy/series/registry.go",
+        "why": "generated-series index; the three series files themselves *do* mirror `source/ts/src/astronomy/series/`"
+      },
+      {
+        "file": "internal/store/store.go",
+        "why": "D19 class D: the striped global store. JS needs no locking"
+      },
+      {
+        "file": "internal/gen/*.go",
+        "why": "the series generator (one glob, not a hand count: the row read \"(6 files)\" while seven were on disk); its TS counterpart is `generate/notes/ephemeris-generate.src.ts`, which the port does not mirror"
+      },
+      {
+        "file": "types/jsdate.go",
+        "why": "`types.JSDate`: a `Date` at the JSON boundary over a D4 `int64`"
+      },
+      {
+        "file": "types/timezone.go",
+        "why": "`types.Timezone`: the `number | string` union as a Go type (D16); TS declares it inline at each site"
+      },
+      {
+        "file": "internal/utils/jsstring.go",
+        "why": "`${x}` float rendering, used only inside error messages"
+      },
+      {
+        "file": "internal/core/core.go",
+        "why": "`LongitudeAt` and `NatalResolvers`; TS writes the first inline four times and resolves the second by import"
+      },
+      {
+        "file": "internal/jyotish/itoa.go",
+        "why": "integer rendering for chart keys"
+      },
+      {
+        "file": "internal/jyotish/coredeps.go",
+        "why": "wires this package's two leaf functions into `core.NatalResolvers`: the back-edge break"
+      },
+      {
+        "file": "internal/calendar/tablekeys.go",
+        "why": "`toDateKey`, which **eight** import-free TS modules each declare (six calendar, two muhurta; all eight checked character-identical 2026-08-25); the six calendar copies share this one, `muhurta` keeps its own (added at G4.5, when the count was six)"
+      },
+      {
+        "file": "internal/tablejson/tablejson.go",
+        "why": "`JSON.stringify(file, null, 2) + '\\n'`, which lives in `generate/` on the TS side; see below (added at G4.5)"
+      },
+      {
+        "file": "types/astronomy.go",
+        "why": "the eclipse and moon-phase types: the results, `MoonPhasesForYearOptions` and the `SyzygyLongitudes` input. TypeScript declares them beside the functions that build or take them; Go collects every type the public API names into one importable package, so that a caller can spell them and their fields and methods render on pkg.go.dev"
+      },
+      {
+        "file": "types/calendar.go",
+        "why": "the calendar option, result and static-table types, gathered for the same reason"
+      },
+      {
+        "file": "types/core.go",
+        "why": "the panchang option types and the reference-frame constants, gathered for the same reason"
+      },
+      {
+        "file": "types/muhurta.go",
+        "why": "the muhurta rule, score and table types, gathered for the same reason"
+      },
+      {
+        "file": "internal/astronomy/sharedtypes.go",
+        "why": "aliases back to `types` for the declarations this package used to own, so its own code keeps spelling them unqualified. The other side of the `types/astronomy.go` move"
+      },
+      {
+        "file": "internal/calendar/sharedtypes.go",
+        "why": "the same, for `types/calendar.go`, plus the unexported option-resolution helpers: they are package-level functions here rather than methods because a method on a type declared in `types` could not stay unexported and still be callable from this package"
+      },
+      {
+        "file": "internal/core/sharedtypes.go",
+        "why": "the same, for `types/core.go`"
+      },
+      {
+        "file": "internal/jyotish/sharedtypes.go",
+        "why": "the same, for the jyotish half of `types/jyotish.go`, plus the unexported `AspectsOptions` resolver"
+      },
+      {
+        "file": "internal/muhurta/sharedtypes.go",
+        "why": "the same, for `types/muhurta.go`, plus the unexported `MuhurtaRule` and `MuhurtaScoreOptions` resolvers"
+      },
+      {
+        "file": "panchang/panchang.go",
+        "why": "**the public API**, and with `types/` one of the two packages outside `internal/`. Its TypeScript counterpart is the `source/ts/src/index.ts` barrel, which is allowlisted on the other side for being one: a barrel is a language's way of naming a surface, and the two languages spell it differently enough that neither maps onto the other"
+      },
+      {
+        "file": "internal/treecheck/treecheck.go",
+        "why": "the tree-correspondence check itself (G5.2); it reads this file"
+      },
+      {
+        "file": "internal/symcheck/symcheck.go",
+        "why": "the symbol-level correspondence gate (2026-08-25 audit); reads this file. The file-level check above cannot see a missing function in a present file, which is how `computeVarjyam` survived from G2 to G5.3"
+      },
+      {
+        "file": "internal/cmd/dump/main.go",
+        "why": "the Go half of the parity harness; its counterpart is `parity/dump.src.ts`"
+      },
+      {
+        "file": "internal/apireplay/apireplay.go",
+        "why": "replays the public API golden through `panchang/` and `types/`; its counterpart is `parity/api.src.ts`"
+      },
+      {
+        "file": "internal/cmd/apireplay/main.go",
+        "why": "the binary over `internal/apireplay`, for the `api` stage of the parity harness"
+      },
+      {
+        "file": "internal/cmd/gen/main.go",
+        "why": "the series-generator binary"
+      },
+      {
+        "file": "internal/cmd/treecheck/main.go",
+        "why": "the CLI over `internal/treecheck`, so CI and a human get the same report without running the suite"
+      }
+    ],
+    "noCounterpart": [
+      {
+        "file": "index.ts",
+        "why": "a re-export barrel. Go names a surface with a package instead, so the counterpart in spirit is `panchang/`, which is allowlisted on the other side rather than mapped: the two are not one file each"
+      },
+      {
+        "file": "types/index.ts",
+        "why": "the same, for the types tree"
+      }
+    ]
+  },
+  "symbols": {
+    "noCounterpart": [
+      {
+        "symbol": "**:_*ForTest",
+        "why": "the TypeScript idiom for exposing a module-private function to the test suite (`_navamsaLongitudeForTest` and eighteen siblings). The port puts Go tests in the same package, where they call the unexported function directly; an exported alias would be surface with no consumer."
+      },
+      {
+        "symbol": "jyotish/shadbala.ts:_BHAVA_DIK_VALUES_FOR_TEST",
+        "why": "the same test-access idiom in its SCREAMING_SNAKE spelling; `bhavaDikValues` is unexported in `shadbala.go` and its in-package tests read it directly."
+      },
+      {
+        "symbol": "calendar/yearly.ts:getEkadashiDatesForYear",
+        "why": "`@deprecated` v4 alias of `computeEkadashiDatesForYear`. The port skips deprecated aliases: a module published for the first time has no v4 callers (`panchang/coverage_test.go`, the `deprecated` map)."
+      },
+      {
+        "symbol": "calendar/yearly.ts:getSankrantisForYear",
+        "why": "`@deprecated` v4 alias of `computeSankrantisForYear`; same skip."
+      },
+      {
+        "symbol": "calendar/yearly.ts:getFestivalsInRange",
+        "why": "`@deprecated` v4 alias of `computeFestivalsInRange`; same skip."
+      },
+      {
+        "symbol": "calendar/yearly.ts:getEclipsesInRange",
+        "why": "`@deprecated` v4 alias of `computeEclipsesInRange`; same skip."
+      },
+      {
+        "symbol": "calendar/festivalsTable.ts:getFestivalsForYear",
+        "why": "`@deprecated` alias of `readFestivalsForYear`, ported as `ReadFestivalsForYear`; same skip."
+      },
+      {
+        "symbol": "calendar/festivalsTable.ts:getFestivalsForDate",
+        "why": "`@deprecated` alias of `readFestivalsForDate`; same skip."
+      },
+      {
+        "symbol": "calendar/festivalsTable.ts:getFestivalsYearRange",
+        "why": "`@deprecated` alias of `readFestivalsYearRange`; same skip."
+      },
+      {
+        "symbol": "calendar/moonPhasesTable.ts:getMoonPhasesForYear",
+        "why": "`@deprecated` alias of `readMoonPhasesForYear`; same skip."
+      },
+      {
+        "symbol": "calendar/moonPhasesTable.ts:getMoonPhasesForDate",
+        "why": "`@deprecated` alias of `readMoonPhasesForDate`; same skip."
+      },
+      {
+        "symbol": "calendar/moonPhasesTable.ts:getMoonPhasesYearRange",
+        "why": "`@deprecated` alias of `readMoonPhasesYearRange`; same skip."
+      },
+      {
+        "symbol": "calendar/eclipsesTable.ts:getEclipsesForYear",
+        "why": "`@deprecated` alias of `readEclipsesForYear`; same skip."
+      },
+      {
+        "symbol": "calendar/eclipsesTable.ts:getEclipsesForDate",
+        "why": "`@deprecated` alias of `readEclipsesForDate`; same skip."
+      },
+      {
+        "symbol": "calendar/eclipsesTable.ts:getEclipsesYearRange",
+        "why": "`@deprecated` alias of `readEclipsesYearRange`; same skip."
+      },
+      {
+        "symbol": "jyotish/planets.ts:getTropicalPlanetLongitude",
+        "why": "a from-less re-export of `astronomy/planet.ts`'s function; the logic lives in `internal/astronomy/planet.go` (`GetTropicalPlanetLongitude`), and one Go package cannot re-export another's symbol."
+      },
+      {
+        "symbol": "muhurta/rules/index.ts:STOCK_MUHURTA_RULES",
+        "why": "ported under a different shape, not missing: the TypeScript's insertion-ordered record becomes `rules.All()` and `rules.Get(occasion)` in `internal/muhurta/rules/index.go`, because a Go map cannot hold the key order the facade's `StockMuhurtaRules()` must reproduce."
+      }
+    ]
+  }
+}

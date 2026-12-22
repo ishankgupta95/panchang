@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/jyotish/sadeSati.ts",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the later uncommitted fixes",
     "claim": "Exact equality on every leaf: active, phase, and three day-precision instants. Nothing here is a float on the wire.",
@@ -131,7 +131,7 @@
     },
     {
       "ms": 1867158000000,
-      "siderealLongitude": 12.899615603559852,
+      "siderealLongitude": 12.899615603559845,
       "rashi": 0
     },
     {
@@ -3988,7 +3988,7 @@
         "phase": null,
         "currentArcStart": null,
         "currentArcEnd": null,
-        "nextArcStart": "2002-07-24T00:00:00.000Z"
+        "nextArcStart": "2002-07-23T03:00:00.000Z"
       }
     },
     {

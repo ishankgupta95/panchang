@@ -1,8 +1,6 @@
 package astronomy
 
 import (
-	"math"
-
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/utils"
 	"github.com/ishankgupta95/panchang/source/go/v5/types"
 )
@@ -21,7 +19,7 @@ func GetTropicalMoonLongitude(ctx *EphemerisCtx, ms int64) float64 {
 	ttDays := TTDaysSinceJ2000(ms)
 	t := retardedCenturies(ttDays)
 	rotated := ElpToEclipticOfDate(MoonElpLongitude(t), MoonElpLatitudeCoarse(t), 1, t)
-	lon := float64(math.Atan2(rotated[1], rotated[0]) * radToDeg)
+	lon := float64(utils.Atan2(rotated[1], rotated[0]) * radToDeg)
 	dpsi, _ := Nutation(ctx, ttDays/36525)
 	return utils.Normalize360(lon + dpsi/3600)
 }
@@ -45,8 +43,8 @@ func moonPositionWith(
 	x, y, z := rotated[0], rotated[1], rotated[2]
 	dpsi, _ := Nutation(ctx, ttDays/36525)
 	return MoonPosition{
-		Longitude: utils.Normalize360(float64(math.Atan2(y, x)*radToDeg) + dpsi/3600),
-		Latitude:  math.Asin(z/distance) * radToDeg,
+		Longitude: utils.Normalize360(float64(utils.Atan2(y, x)*radToDeg) + dpsi/3600),
+		Latitude:  utils.Asin(z/distance) * radToDeg,
 		Distance:  distance,
 	}
 }

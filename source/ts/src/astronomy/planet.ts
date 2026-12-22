@@ -5,6 +5,7 @@ import { ttDaysSinceJ2000 } from './deltaT';
 import { heliocentricRect, earthRect, type VsopBody } from './vsop87';
 import { nutation, AU_KM, KM_PER_LIGHT_DAY, VSOP_TO_FK5_ARCSEC } from './frame';
 import { normalize360 } from '../utils/angle';
+import * as math from '../utils/math';
 
 const RAD_TO_DEG = 180 / Math.PI;
 
@@ -68,9 +69,9 @@ function planetPosition(body: PlanetBody, date: Date): PlanetPosition {
   const { dpsi } = nutation(ttDays / 36525);
   return {
     longitude: normalize360(
-      Math.atan2(y, x) * RAD_TO_DEG + (dpsi + VSOP_TO_FK5_ARCSEC) / 3600,
+      math.atan2(y, x) * RAD_TO_DEG + (dpsi + VSOP_TO_FK5_ARCSEC) / 3600,
     ),
-    latitude: Math.asin(z / distance) * RAD_TO_DEG,
+    latitude: math.asin(z / distance) * RAD_TO_DEG,
     distance,
   };
 }

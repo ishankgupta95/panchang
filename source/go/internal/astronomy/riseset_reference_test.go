@@ -3,7 +3,7 @@ package astronomy
 import (
 	"math"
 
-	"github.com/ishankgupta95/panchang/source/go/v5/internal/jsnum"
+	"github.com/ishankgupta95/panchang/source/go/v5/internal/utils"
 	"github.com/ishankgupta95/panchang/source/go/v5/types"
 )
 
@@ -41,7 +41,7 @@ func altitudeExcessReference(ctx *EphemerisCtx, body RiseSetBody, ms float64, ob
 	gast := GastDegrees(ctx, ttDays, utDays)
 	obs := ObserverVector(observer.Latitude, observer.Longitude, observer.Elevation, gast)
 	topo := [3]float64{bodyVec[0] - obs[0], bodyVec[1] - obs[1], bodyVec[2] - obs[2]}
-	distance := jsnum.Hypot3(topo[0], topo[1], topo[2])
+	distance := utils.Hypot(topo[0], topo[1], topo[2])
 	return AltitudeDegrees(topo, observer.Latitude, observer.Longitude, gast) +
 		math.Asin(radiusAu/distance)*radToDeg +
 		RefractionNearHorizonDeg

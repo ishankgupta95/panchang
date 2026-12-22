@@ -56,7 +56,7 @@ func loadTrigGolden(t *testing.T) trigGolden {
 	t.Helper()
 	b, err := repopath.ReadTestData("goldens", "astronomy", "trig-golden.json")
 	if err != nil {
-		t.Fatalf("read golden: %v (regenerate with `bash go/parity/goldens.sh`)", err)
+		t.Fatalf("read golden: %v (regenerate with `bash parity/goldens.sh`)", err)
 	}
 	var g trigGolden
 	if err := json.Unmarshal(b, &g); err != nil {
@@ -342,12 +342,6 @@ func TestReduceRoundsEachProductAsTypeScriptDoes(t *testing.T) {
 			x = -x
 		}
 		product := jsRounded(mul, x, inversePI)
-		if frac := product - math.Floor(product); math.Abs(frac-0.5) < 1e-3 {
-			// Near a tie Round's own subtraction can take the unrounded product
-			// on arm64 and pick the other quadrant; that is Round's matter, not
-			// the barriers', and a millionth of the sweep at most.
-			continue
-		}
 		q := jsnum.Round(product)
 		want := jsRounded(sub, jsRounded(sub, jsRounded(sub, x, jsRounded(mul, q, pi1)),
 			jsRounded(mul, q, pi2)), jsRounded(mul, q, pi3))

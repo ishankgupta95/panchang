@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/jyotish/{matching,pathuPorutham,pathuPoruthamTables}.ts",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the uncommitted fixes in src/core/nakshatra.ts, src/core/panchang.ts, src/jyotish/lagna.ts",
     "claim": "Bit-identical on every leaf, including the published description strings. The input domain is (12 x 27)^2 = 104,976 pairs and is digested in full; explicit values cover a seeded sample, every fixture pair, and hand-picked pairs that reach each veto and each optional cancellation.",

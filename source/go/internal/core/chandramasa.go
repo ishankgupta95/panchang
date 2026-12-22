@@ -57,3 +57,21 @@ func ComputeChandraMasa(
 		PurnimantaName:  purnimantaName,
 	}, nil
 }
+
+// LostMasaIndex is the amanta month a kshaya lunation swallows (its two Sankrantis name two months,
+// and it keeps the first); ok is false for any other month. 1983: Pausha held Magha too, and Adhika
+// Phalguna followed.
+func LostMasaIndex(refDateMs int64, getSiderealSun LongitudeAt, getBounds BoundsAt) (index int, ok bool, err error) {
+	bounds, err := getBounds(refDateMs)
+	if err != nil {
+		return 0, false, err
+	}
+	rashiAt := func(ms int64) int {
+		return int(math.Floor(jsnum.Mod(jsnum.Mod(getSiderealSun(ms), 360)+360, 360) / 30))
+	}
+	atPrev := rashiAt(bounds.PrevMs)
+	if (rashiAt(bounds.NextMs)-atPrev+12)%12 != 2 {
+		return 0, false, nil
+	}
+	return (atPrev + 2) % 12, true, nil
+}

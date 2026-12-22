@@ -10,7 +10,6 @@ import (
 	"math"
 	"os"
 	"sort"
-	"strings"
 	"testing"
 )
 
@@ -36,7 +35,7 @@ func loadEphemerisGolden(t *testing.T) ephemerisGolden {
 	t.Helper()
 	b, err := repopath.ReadTestData("goldens", "astronomy", "ephemeris-golden.json")
 	if err != nil {
-		t.Fatalf("read golden: %v (regenerate with `bash go/parity/goldens.sh`)", err)
+		t.Fatalf("read golden: %v (regenerate with `bash parity/goldens.sh`)", err)
 	}
 	var g ephemerisGolden
 	if err := json.Unmarshal(b, &g); err != nil {
@@ -126,12 +125,6 @@ func ephemerisDigest(fn func(float64) float64, seed uint32, count int, tMax floa
 	return hex.EncodeToString(h.Sum(nil))
 }
 
-func usesPlatformTrig(name string) bool {
-	return strings.HasPrefix(name, "heliocentricRect:") ||
-		strings.HasPrefix(name, "earthRect:") ||
-		strings.HasPrefix(name, "elpToEclipticOfDate:")
-}
-
 func TestEphemerisBitIdenticalToTypeScript(t *testing.T) {
 	g := loadEphemerisGolden(t)
 	accessors := ephemerisAccessors()
@@ -152,9 +145,6 @@ func TestEphemerisBitIdenticalToTypeScript(t *testing.T) {
 			t.Errorf("%s: in the golden, not in the Go accessor map", name)
 			continue
 		}
-		if usesPlatformTrig(name) {
-			continue
-		}
 		checked++
 		got := ephemerisDigest(fn, g.Seed, samples, g.TMaxCenturies)
 		if got != digests[name] {
@@ -167,80 +157,9 @@ func TestEphemerisBitIdenticalToTypeScript(t *testing.T) {
 			t.Errorf("%s: in the Go accessor map, not in the golden", name)
 		}
 	}
-	if checked < 30 {
-		t.Errorf("only %d accessors were held to bit-identity; expected at least 30", checked)
+	if checked != len(accessors) {
+		t.Errorf("%d of %d accessors were held to bit-identity", checked, len(accessors))
 	}
-}
-
-func TestEphemerisRectWithinPlatformTrigBound(t *testing.T) {
-	const angleBound = 1e-13  // radians
-	const lengthBound = 1e-14 // relative
-	g := loadEphemerisGolden(t)
-	ts := g.Cases["_t"]
-	accessors := ephemerisAccessors()
-
-	vectors := map[string][3]string{}
-	for name := range g.Digests {
-		if !usesPlatformTrig(name) {
-			continue
-		}
-		base := name[:strings.LastIndex(name, ":")]
-		axis := name[strings.LastIndex(name, ":")+1:]
-		v := vectors[base]
-		switch axis {
-		case "0":
-			v[0] = name
-		case "1":
-			v[1] = name
-		case "2":
-			v[2] = name
-		}
-		vectors[base] = v
-	}
-	if len(vectors) != 8 {
-		t.Fatalf("found %d platform-trig vectors, expected 8 (six bodies + earthRect + elpToEclipticOfDate)", len(vectors))
-	}
-
-	bases := make([]string, 0, len(vectors))
-	for base := range vectors {
-		bases = append(bases, base)
-	}
-	sort.Strings(bases)
-
-	worstAngle, worstLength, worstAt := 0.0, 0.0, ""
-	for _, base := range bases {
-		names := vectors[base]
-		for i, tt := range ts {
-			var got, want [3]float64
-			for axis := 0; axis < 3; axis++ {
-				got[axis] = accessors[names[axis]](tt)
-				want[axis] = g.Cases[names[axis]][i]
-			}
-			gl := math.Sqrt(got[0]*got[0] + got[1]*got[1] + got[2]*got[2])
-			wl := math.Sqrt(want[0]*want[0] + want[1]*want[1] + want[2]*want[2])
-			if wl == 0 {
-				continue
-			}
-			cx := got[1]*want[2] - got[2]*want[1]
-			cy := got[2]*want[0] - got[0]*want[2]
-			cz := got[0]*want[1] - got[1]*want[0]
-			angle := math.Sqrt(cx*cx+cy*cy+cz*cz) / (gl * wl)
-			if angle > worstAngle {
-				worstAngle, worstAt = angle, base
-			}
-			if d := math.Abs(gl-wl) / wl; d > worstLength {
-				worstLength = d
-			}
-		}
-	}
-	if worstAngle > angleBound {
-		t.Errorf("worst rect direction error %.3e rad (%s), bound %.0e", worstAngle, worstAt, angleBound)
-	}
-	if worstLength > lengthBound {
-		t.Errorf("worst rect length error %.3e relative, bound %.0e", worstLength, lengthBound)
-	}
-	t.Logf("rect vs TS over %d epochs x %d vectors: direction %.3e rad (worst at %s), length %.3e relative",
-		len(ts), len(vectors), worstAngle, worstAt, worstLength)
 }
 
 func TestEphemerisGoldenCases(t *testing.T) {
@@ -250,9 +169,6 @@ func TestEphemerisGoldenCases(t *testing.T) {
 		t.Fatal("golden carries no epochs")
 	}
 	for name, fn := range ephemerisAccessors() {
-		if usesPlatformTrig(name) {
-			continue
-		}
 		want, ok := g.Cases[name]
 		if !ok {
 			t.Errorf("%s: no cases in the golden", name)

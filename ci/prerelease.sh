@@ -2,8 +2,8 @@
 # Every gate, including the ones CI cannot run: the goldens and the generated series compare
 # bytes that V8's Math pinned on this machine, so they only mean anything on darwin/arm64.
 #
-# Sequential, and it must stay so: tests/perf/perf.test.ts makes ratio assertions that fail
-# under CPU contention, so nothing here may overlap the npm suite.
+# Nothing here may overlap the npm suite: tests/perf/perf.test.ts makes ratio assertions that fail
+# under CPU contention. What follows it runs side by side.
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO"
@@ -27,20 +27,55 @@ npm --prefix source/ts run lint
 npm --prefix source/ts run test:run
 npm --prefix source/ts run test:coverage
 
-step "goldens: the TypeScript still produces the pinned answers"
-bash ci/goldens.sh
+# Nothing below measures time, so it runs side by side. The goldens come first in their chain because
+# they rewrite files that the Go tests and the parity stages read.
+LOGS="$(mktemp -d)"
+trap 'rm -rf "$LOGS"' EXIT
 
-step "go: fmt, vet, full suite, full race"
-(cd source/go && gofmt -l . && go vet ./... && go test ./... && go test ./... -race)
+against_goldens() {
+  step "goldens: the TypeScript still produces the pinned answers"
+  bash ci/goldens.sh
+  step "go: fmt, vet, full suite, full race"
+  local unformatted; unformatted="$(gofmt -l source/go)"
+  if [ -n "$unformatted" ]; then printf 'gofmt -l:\n%s\n' "$unformatted"; return 1; fi
+  (cd source/go && go vet ./... && go test ./... && go test ./... -race)
+  step "festivals: each once-a-year festival falls once, 1900 to 2100"
+  (cd source/go && FESTIVALS_FULL=1 go test ./internal/calendar/ -run TestOnceAYearFestivalsFallOnce -count=1)
+  step "parity: all stages"
+  node --test parity/gate.test.mjs
+  bash ci/parity.sh
+  step "tables: the Rust and Java data still says what the TypeScript says"
+  bash ci/tables.sh
+}
+go_series() {
+  step "the generator still reproduces the Go series"
+  (cd source/go && GEN_FULL=1 go test ./internal/gen/ -run TestGeneratorReproducesCommittedSeries -count=1)
+}
+ts_series() {
+  step "the generator still reproduces the TypeScript series"
+  SERIES_OUT="$LOGS/series" bash generate/notes/ephemeris-generate.sh
+  diff -r source/ts/src/astronomy/series "$LOGS/series"
+}
 
-step "parity: all stages"
-node --test source/go/parity/gate.test.mjs
-bash ci/parity.sh
-
-step "generators still reproduce the committed series"
-(cd source/go && GEN_FULL=1 go test ./internal/gen/ -run TestGeneratorReproducesCommittedSeries -count=1)
-bash generate/notes/ephemeris-generate.sh
-git diff --exit-code -- source/ts/src/astronomy/series/
+step "goldens, go, parity, tables and generators, side by side; each prints when it is done"
+chains=(against_goldens go_series ts_series)
+pids=()
+for chain in "${chains[@]}"; do
+  # A plain subshell keeps `set -e`; one tested by `if` or `||` would not.
+  ( "$chain" ) > "$LOGS/$chain.log" 2>&1 &
+  pids+=($!)
+done
+failed=()
+for i in "${!chains[@]}"; do
+  status=0
+  wait "${pids[$i]}" || status=$?
+  cat "$LOGS/${chains[$i]}.log"
+  [ "$status" -eq 0 ] || failed+=("${chains[$i]}")
+done
+if [ "${#failed[@]}" -gt 0 ]; then
+  printf '\nprerelease: FAILED in: %s\n' "${failed[*]}" >&2
+  exit 1
+fi
 
 step "release lockstep"
 bash ci/release-check.sh

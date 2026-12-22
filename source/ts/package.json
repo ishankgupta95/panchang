@@ -1,6 +1,6 @@
 {
   "name": "panchang-ts",
-  "version": "5.4.0",
+  "version": "5.5.0",
   "description": "Pure TypeScript Hindu Panchang calculations. Tithi, Nakshatra, Yoga, Karana, Vara, and more. Offline-first, React Native compatible.",
   "author": "Ishank",
   "repository": {
@@ -100,7 +100,7 @@
     "test:hermes": "bash tools/hermes-check.sh",
     "bench": "vitest bench",
     "lint": "eslint src",
-    "typecheck": "tsc -p tsconfig.test.json && tsc -p ../go/parity/tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json && tsc -p ../../parity/tsconfig.json",
     "prepublishOnly": "npm run build",
     "festivals:gen": "npm run build && node --experimental-strip-types ../../generate/generate-festivals-json.ts",
     "eclipses:gen": "npm run build && node --experimental-strip-types ../../generate/generate-eclipses-json.ts",

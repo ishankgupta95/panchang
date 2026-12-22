@@ -142,7 +142,7 @@ func FindStartTime(
 	toleranceMs float64,
 	angle *ElementAngle,
 ) int64 {
-	searchStart := int64(float64(fromMs) - maxSearchBackHours*3600_000)
+	searchStart := int64(float64(fromMs) - float64(maxSearchBackHours*3600_000))
 
 	if getIndexAtTime(searchStart) == currentIndex {
 		return searchStart
@@ -211,7 +211,7 @@ func FindDailyElements[T any, D any](
 			break
 		}
 
-		searchEnd := int64(float64(cursor) + searchWindowHours*3600_000)
+		searchEnd := int64(float64(cursor) + float64(searchWindowHours*3600_000))
 		rawEnd, err := FindTransitionTime(cursor, searchEnd, index, getIndexAtTime,
 			precision.MaxIterations, precision.ToleranceMs, angle)
 		if err != nil {

@@ -1,0 +1,99 @@
+{
+  "_meta": {
+    "source": "astronomy-engine 2.1.19, an independent library: tropical longitude (true equinox and ecliptic of date) where the ecliptic crosses the eastern horizon and the upper meridian, from its rotation matrices",
+    "captured": "2026-12-22",
+    "rule": "No value here comes from this library. The engine truncates nutation, so it is good to about 0.3 arcsec at the midheaven and a little less at the ascendant away from the equator."
+  },
+  "cases": [
+    {
+      "city": "Pune",
+      "utc": "1912-06-14T03:22:10.000Z",
+      "latitude": 18.5204,
+      "longitude": 73.8567,
+      "ascendant": 121.19355898,
+      "midheaven": 28.47865017,
+      "toleranceArcsec": 0.5
+    },
+    {
+      "city": "New York",
+      "utc": "1976-11-02T21:47:00.000Z",
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "ascendant": 40.86948011,
+      "midheaven": 293.19254116,
+      "toleranceArcsec": 1
+    },
+    {
+      "city": "Delhi",
+      "utc": "1995-08-15T05:30:00.000Z",
+      "latitude": 28.6139,
+      "longitude": 77.209,
+      "ascendant": 208.79060917,
+      "midheaven": 120.66191747,
+      "toleranceArcsec": 0.5
+    },
+    {
+      "city": "Sydney",
+      "utc": "2039-03-21T11:11:11.000Z",
+      "latitude": -33.8688,
+      "longitude": 151.2093,
+      "ascendant": 244.7952032,
+      "midheaven": 135.37945166,
+      "toleranceArcsec": 0.5
+    },
+    {
+      "city": "Reykjavik",
+      "utc": "2088-06-19T18:05:33.000Z",
+      "latitude": 64.1466,
+      "longitude": -21.9426,
+      "ascendant": 218.75425337,
+      "midheaven": 156.65611023,
+      "toleranceArcsec": 1
+    },
+    {
+      "city": "Delhi",
+      "utc": "2006-06-10T12:00:00.000Z",
+      "latitude": 28.6139,
+      "longitude": 77.209,
+      "ascendant": 237.06131155,
+      "midheaven": 154.02075044,
+      "toleranceArcsec": 0.5
+    },
+    {
+      "city": "Chennai",
+      "utc": "1987-04-10T00:00:00.000Z",
+      "latitude": 13.0827,
+      "longitude": 80.2707,
+      "ascendant": 9.633527,
+      "midheaven": 277.31306828,
+      "toleranceArcsec": 0.5
+    },
+    {
+      "city": "London",
+      "utc": "1997-01-05T21:30:00.000Z",
+      "latitude": 51.5074,
+      "longitude": -0.1278,
+      "ascendant": 164.41777228,
+      "midheaven": 69.54990299,
+      "toleranceArcsec": 1
+    },
+    {
+      "city": "Helsinki",
+      "utc": "2015-10-12T14:00:00.000Z",
+      "latitude": 60.1699,
+      "longitude": 24.9384,
+      "ascendant": 308.52644989,
+      "midheaven": 256.89847936,
+      "toleranceArcsec": 1
+    },
+    {
+      "city": "Quito",
+      "utc": "2024-12-01T09:00:00.000Z",
+      "latitude": -0.1807,
+      "longitude": -78.4678,
+      "ascendant": 219.69619781,
+      "midheaven": 124.89840713,
+      "toleranceArcsec": 0.5
+    }
+  ]
+}

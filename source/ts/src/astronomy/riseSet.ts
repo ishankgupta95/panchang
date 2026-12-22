@@ -10,6 +10,7 @@ import {
 } from './topocentric';
 import { clearRiseSetEventCache } from './riseSetCache';
 import type { GeoLocation } from '../types/location';
+import * as math from '../utils/math';
 
 const DAY_MS = 86_400_000;
 const DEG_TO_RAD = Math.PI / 180;
@@ -49,7 +50,7 @@ class PositionTrack {
     this.radiusAu = body === 'sun' ? SUN_RADIUS_AU : MOON_RADIUS_AU;
 
     for (let k = 0; k < TRACK_NODES; k++) {
-      const x = Math.cos((Math.PI * k) / (TRACK_NODES - 1));
+      const x = math.cos((Math.PI * k) / (TRACK_NODES - 1));
       this.nodeX[k] = x;
       this.weight[k] = (k === 0 || k === TRACK_NODES - 1 ? 0.5 : 1) * (k % 2 ? -1 : 1);
 
@@ -68,13 +69,13 @@ class PositionTrack {
       }
       const lon = lonDeg * DEG_TO_RAD;
       const lat = latDeg * DEG_TO_RAD;
-      const cosLat = distAu * Math.cos(lat);
-      const ex = cosLat * Math.cos(lon);
-      const ey = cosLat * Math.sin(lon);
-      const ez = distAu * Math.sin(lat);
+      const cosLat = distAu * math.cos(lat);
+      const ex = cosLat * math.cos(lon);
+      const ey = cosLat * math.sin(lon);
+      const ez = distAu * math.sin(lat);
       this.px[k] = ex;
-      this.py[k] = Math.cos(eps) * ey - Math.sin(eps) * ez;
-      this.pz[k] = Math.sin(eps) * ey + Math.cos(eps) * ez;
+      this.py[k] = math.cos(eps) * ey - math.sin(eps) * ez;
+      this.pz[k] = math.sin(eps) * ey + math.cos(eps) * ez;
     }
   }
 
@@ -137,7 +138,7 @@ class DayFrame {
 function equationOfEquinoxes(ms: number): number {
   const t = ttDaysSinceJ2000(new Date(ms)) / 36525;
   const { dpsi, deps } = nutation(t);
-  return dpsi * Math.cos((meanObliquityArcsec(t) + deps) * ARCSEC_TO_RAD);
+  return dpsi * math.cos((meanObliquityArcsec(t) + deps) * ARCSEC_TO_RAD);
 }
 
 const TRACK_STORE = new Map<string, PositionTrack>();
@@ -185,8 +186,8 @@ class ObserverGeometry {
 
   constructor(location: GeoLocation) {
     const phi = location.latitude * DEG_TO_RAD;
-    this.sinPhi = Math.sin(phi);
-    this.cosPhi = Math.cos(phi);
+    this.sinPhi = math.sin(phi);
+    this.cosPhi = math.cos(phi);
     const flattened = EARTH_FLATTENING_SQUARED * this.sinPhi * this.sinPhi;
     const c = 1 / Math.sqrt(this.cosPhi * this.cosPhi + flattened);
     const s = EARTH_FLATTENING_SQUARED * c;
@@ -214,7 +215,7 @@ function altitudeExcess(
   const dot = (x * geometry.cosPhi * cosLocal
     + y * geometry.cosPhi * sinLocal
     + z * geometry.sinPhi) / distance;
-  const centre = Math.asin(dot < -1 ? -1 : dot > 1 ? 1 : dot) * RAD_TO_DEG;
+  const centre = math.asin(dot < -1 ? -1 : dot > 1 ? 1 : dot) * RAD_TO_DEG;
   return centre + (track.radiusAu / distance) * RAD_TO_DEG + REFRACTION_NEAR_HORIZON_DEG;
 }
 

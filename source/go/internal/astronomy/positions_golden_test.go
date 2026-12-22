@@ -7,7 +7,6 @@ import (
 	"math"
 	"os"
 	"sort"
-	"strings"
 	"testing"
 
 	"github.com/ishankgupta95/panchang/source/go/v5/types"
@@ -33,7 +32,7 @@ func loadPositionsGolden(t *testing.T) positionsGolden {
 	t.Helper()
 	b, err := repopath.ReadTestData("goldens", "astronomy", "positions-golden.json")
 	if err != nil {
-		t.Fatalf("read golden: %v (regenerate with `bash go/parity/goldens.sh`)", err)
+		t.Fatalf("read golden: %v (regenerate with `bash parity/goldens.sh`)", err)
 	}
 	var g positionsGolden
 	if err := json.Unmarshal(b, &g); err != nil {
@@ -156,30 +155,6 @@ func positionAccessors() map[string]func(int64) float64 {
 	return out
 }
 
-func positionsUsePlatformTrig(name string) bool {
-	switch {
-	case name == "getTropicalMoonLongitude",
-		name == "getSiderealMoonLongitude:lahiri",
-		name == "getSunPosition:latitude":
-		return true
-	case name == "gastDegrees", name == "greenwichApparentSiderealDegrees",
-		name == "altitudeDegrees:synthetic":
-		return true
-	case strings.HasPrefix(name, "observerVector:"),
-		strings.HasPrefix(name, "sunAltitudeDegrees:"),
-		strings.HasPrefix(name, "moonAltitudeDegrees:"),
-		strings.HasPrefix(name, "isSunAboveHorizon:"),
-		strings.HasPrefix(name, "eclipticToEquatorial:"):
-		return true
-	case strings.HasPrefix(name, "getPlanetPosition:"):
-		return true
-	case strings.HasPrefix(name, "getMoonPosition:"),
-		strings.HasPrefix(name, "getMoonPositionForTrack:"):
-		return !strings.HasSuffix(name, ":distance")
-	}
-	return false
-}
-
 func TestPositionsBitIdenticalToTypeScript(t *testing.T) {
 	g := loadPositionsGolden(t)
 	accessors := positionAccessors()
@@ -209,9 +184,6 @@ func TestPositionsBitIdenticalToTypeScript(t *testing.T) {
 			t.Errorf("%s: in the golden, not in the Go accessor map", name)
 			continue
 		}
-		if positionsUsePlatformTrig(name) {
-			continue
-		}
 		exact++
 		got := deltaTDigest(samples, instants, func(ms float64) float64 { return fn(int64(ms)) })
 		if got != digests[name] {
@@ -224,56 +196,9 @@ func TestPositionsBitIdenticalToTypeScript(t *testing.T) {
 			t.Errorf("%s: in the Go accessor map, not in the golden", name)
 		}
 	}
-	if exact != 12 {
-		t.Errorf("%d accessors were held to bit-identity; expected exactly 12", exact)
+	if exact != len(accessors) {
+		t.Errorf("%d of %d accessors were held to bit-identity", exact, len(accessors))
 	}
-	t.Logf("%d of %d accessors bit-identical over %d instants; the rest go through "+
-		"math.Atan2/math.Asin and are bounded below", exact, len(accessors), samples)
-}
-
-func TestPositionsWithinPlatformTrigBound(t *testing.T) {
-	const angleBoundDeg = 1e-11
-	const relativeBound = 1e-9
-	g := loadPositionsGolden(t)
-	accessors := positionAccessors()
-
-	worstAngle, worstAngleAt := 0.0, ""
-	worstRel, worstRelAt := 0.0, ""
-	checked := 0
-	for name, want := range g.Cases {
-		if !positionsUsePlatformTrig(name) {
-			continue
-		}
-		checked++
-		fn := accessors[name]
-		isDistance := strings.HasSuffix(name, ":distance") ||
-			strings.HasPrefix(name, "observerVector:") ||
-			strings.HasPrefix(name, "eclipticToEquatorial:")
-		for i, ms := range g.CaseInstants {
-			got := fn(ms)
-			if isDistance {
-				if d := math.Abs(got-want[i]) / math.Abs(want[i]); d > worstRel {
-					worstRel, worstRelAt = d, name
-				}
-				continue
-			}
-			d := math.Abs(angularDelta(got, want[i]))
-			if d > worstAngle {
-				worstAngle, worstAngleAt = d, name
-			}
-		}
-	}
-	if checked == 0 {
-		t.Fatal("no platform-trig accessors were checked; the classifier has stopped matching")
-	}
-	if worstAngle > angleBoundDeg {
-		t.Errorf("worst angular |Δ| %.3e deg (%s), bound %.0e", worstAngle, worstAngleAt, angleBoundDeg)
-	}
-	if worstRel > relativeBound {
-		t.Errorf("worst relative |Δ| %.3e (%s), bound %.0e", worstRel, worstRelAt, relativeBound)
-	}
-	t.Logf("%d bounded accessors over %d instants: worst angle %.3e deg (%s), worst relative %.3e (%s)",
-		checked, len(g.CaseInstants), worstAngle, worstAngleAt, worstRel, worstRelAt)
 }
 
 func TestRefractionMatchesTypeScript(t *testing.T) {
@@ -288,8 +213,8 @@ func TestRefractionMatchesTypeScript(t *testing.T) {
 			worst, worstAt = d, alt
 		}
 	}
-	if worst > 1e-12 {
-		t.Errorf("refraction: worst |Δ| %.3e deg at altitude %v°, bound 1e-12", worst, worstAt)
+	if worst != 0 {
+		t.Errorf("refraction: worst |Δ| %.3e deg at altitude %v°, want none", worst, worstAt)
 	}
 	t.Logf("refraction over %d altitudes in [-95, 95]: worst |Δ| %.3e deg at %v°",
 		len(g.RefractionAltitudes), worst, worstAt)
@@ -424,8 +349,7 @@ func TestAyanamsaOffsetsFromLahiri(t *testing.T) {
 		typ    types.AyanamsaType
 		offset float64
 	}{
-		{types.TrueChitra, -0.0006},
-		{types.Krishnamurti, -0.079605},
+		{types.Krishnamurti, -0.103561},
 		{types.Thirukanitham, +0.018456},
 		{types.Raman, -1.453010},
 	} {

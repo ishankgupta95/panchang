@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/repopath"
+	"github.com/ishankgupta95/panchang/source/go/v5/internal/treecheck"
 )
 
 func TestSymbolCorrespondence(t *testing.T) {
@@ -24,8 +25,8 @@ func TestSymbolCensusIsPinned(t *testing.T) {
 		t.Fatal(err)
 	}
 	const (
-		wantChecked = 458
-		wantMatched = 430
+		wantChecked = 466
+		wantMatched = 438
 		wantAllowed = 28
 	)
 	if r.Checked != wantChecked {
@@ -96,21 +97,13 @@ func TestNormalize(t *testing.T) {
 	}
 }
 
-func TestGoPathFor(t *testing.T) {
-	g, ok := GoPathFor("source/ts/src/jyotish/kpSubLord.ts")
-	if !ok || g != "source/go/internal/jyotish/kpsublord.go" {
-		t.Errorf("got %q, %v", g, ok)
-	}
-	if _, ok := GoPathFor("source/ts/src/global.d.ts"); ok {
-		t.Error("a .d.ts must not map")
-	}
-	if _, ok := GoPathFor("source/go/parity/dump.src.ts"); ok {
-		t.Error("a file outside the TS root must not map")
-	}
+var goMapping = treecheck.Mapping{
+	Root: "source/go/", Extension: ".go", TestSuffix: "_test.go",
+	Directories: []treecheck.Directory{{TS: "types/", To: "types/"}, {TS: "", To: "internal/"}},
 }
 
 func synAllow() []Entry {
-	return []Entry{{FilePattern: "core/allowed.ts", NamePattern: "legacyAlias", Reason: "r", Line: 1}}
+	return []Entry{{FilePattern: "core/allowed.ts", NamePattern: "legacyAlias", Reason: "r"}}
 }
 
 func TestScanFindsAMissingSymbol(t *testing.T) {
@@ -121,7 +114,7 @@ func TestScanFindsAMissingSymbol(t *testing.T) {
 	decls := map[string]map[string]bool{
 		"source/go/internal/core": {"computevarjyamwindows": true},
 	}
-	r, err := Scan(syms, decls, synAllow())
+	r, err := Scan(syms, decls, goMapping, synAllow())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -142,7 +135,7 @@ func TestScanAcceptsUnexportedAndRenamedDecls(t *testing.T) {
 	decls := map[string]map[string]bool{
 		"source/go/internal/core": {"amritsiddhitable": true, "computething": true},
 	}
-	r, err := Scan(syms, decls, synAllow())
+	r, err := Scan(syms, decls, goMapping, synAllow())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -158,7 +151,7 @@ func TestScanReportsUnusedAndShadowedRows(t *testing.T) {
 	decls := map[string]map[string]bool{
 		"source/go/internal/core": {"legacyalias": true},
 	}
-	r, err := Scan(syms, decls, synAllow())
+	r, err := Scan(syms, decls, goMapping, synAllow())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -171,42 +164,32 @@ func TestScanReportsUnusedAndShadowedRows(t *testing.T) {
 }
 
 func TestScanRefusesAnEmptyCensus(t *testing.T) {
-	if _, err := Scan(nil, nil, synAllow()); err == nil {
+	if _, err := Scan(nil, nil, goMapping, synAllow()); err == nil {
 		t.Error("an empty symbol census must be an error, not a pass")
 	}
-	if _, err := Scan([]TSSymbol{{File: "source/ts/src/a.ts", Name: "x"}}, nil, nil); err == nil {
+	if _, err := Scan([]TSSymbol{{File: "source/ts/src/a.ts", Name: "x"}}, nil, goMapping, nil); err == nil {
 		t.Error("an empty allowlist must be an error, not a pass")
 	}
 }
 
-func TestParseAllowlist(t *testing.T) {
-	md := []byte("intro prose\n\n| symbol | why it has no Go counterpart |\n|---|---|\n" +
-		"| `**:_*ForTest` | test idiom |\n" +
-		"| `calendar/yearly.ts:getFestivalsInRange` | deprecated alias |\n")
-	a, err := ParseAllowlist(md)
+func TestEntries(t *testing.T) {
+	got, err := Entries([]treecheck.Entry{
+		{Pattern: "**:_*ForTest", Reason: "test idiom"},
+		{Pattern: "calendar/yearly.ts:getFestivalsInRange", Reason: "deprecated alias"},
+	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(a) != 2 || a[0].FilePattern != "**" || a[0].NamePattern != "_*ForTest" ||
-		a[1].FilePattern != "calendar/yearly.ts" || a[1].NamePattern != "getFestivalsInRange" {
-		t.Errorf("parsed %+v", a)
+	want := []Entry{
+		{FilePattern: "**", NamePattern: "_*ForTest", Reason: "test idiom"},
+		{FilePattern: "calendar/yearly.ts", NamePattern: "getFestivalsInRange", Reason: "deprecated alias"},
 	}
-}
-
-func TestParseAllowlistRejectsBadInput(t *testing.T) {
-	for name, md := range map[string]string{
-		"no table":     "just prose",
-		"no separator": "| symbol | why it has no Go counterpart |\n| `a.ts:b` | r |",
-		"no colon":     "| symbol | why it has no Go counterpart |\n|---|---|\n| `aWholeName` | r |",
-		"no reason":    "| symbol | why it has no Go counterpart |\n|---|---|\n| `a.ts:b` | |",
-		"no backticks": "| symbol | why it has no Go counterpart |\n|---|---|\n| a.ts:b | r |",
-		"two spans":    "| symbol | why it has no Go counterpart |\n|---|---|\n| `a.ts:b` and `c.ts:d` | r |",
-		"three cells":  "| symbol | why it has no Go counterpart |\n|---|---|\n| `a.ts:b` | r | extra |",
-		"no rows":      "| symbol | why it has no Go counterpart |\n|---|---|\n",
-		"twin tables":  "| s | why it has no Go counterpart |\n|---|---|\n| `a.ts:b` | r |\n\n| s | why it has no Go counterpart |\n|---|---|\n| `c.ts:d` | r |",
-	} {
-		if _, err := ParseAllowlist([]byte(md)); err == nil {
-			t.Errorf("%s: parsed without error", name)
+	if len(got) != 2 || got[0] != want[0] || got[1] != want[1] {
+		t.Errorf("Entries = %+v, want %+v", got, want)
+	}
+	for _, bad := range []string{"aWholeName", ":name", "a.ts:"} {
+		if _, err := Entries([]treecheck.Entry{{Pattern: bad, Reason: "r"}}); err == nil {
+			t.Errorf("%q: no error", bad)
 		}
 	}
 }

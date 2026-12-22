@@ -561,7 +561,7 @@ func TestConvertMatchesTypeScript(t *testing.T) {
 	}
 }
 
-const eclipseFloatBand = 1e-9
+const eclipseFloatBand = 0.0
 
 func TestConvertRoundTripsExplicitly(t *testing.T) {
 	g := loadYearlyGolden(t)

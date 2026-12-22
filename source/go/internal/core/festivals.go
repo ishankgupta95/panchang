@@ -296,6 +296,7 @@ type FestivalComputeContext struct {
 	NakshatraLaterInSolarMonth       func(nakshatra int) bool
 	RemainingPakshaSunriseNakshatras func() map[int]bool
 	NextDayNakshatraByRule           func() (start, end map[FestivalDateRule]int)
+	PriorDayNakshatraByRule          func() (start, end map[FestivalDateRule]int)
 	NextDayTithiByRule               func() (start, end map[FestivalDateRule]int)
 	KshayaTithiIndices               map[int]bool
 	NextDayMasaIndex                 int
@@ -313,6 +314,8 @@ type FestivalComputeContext struct {
 	// NextDayMasa is the lazy amanta masa at the next sunrise, for a span that opens a month after
 	// today's sunrise.
 	NextDayMasa func() (index int, isAdhika bool)
+	// LostMasaIndex is the lazy amanta month today's lunation swallows (kshaya); ok is false otherwise.
+	LostMasaIndex func() (index int, ok bool)
 	// DayGeometry nil (the instant path) makes every rule fall back to its DateRule samples.
 	DayGeometry *DayGeometry
 
@@ -353,6 +356,8 @@ type JanmashtamiNishita struct {
 	RohiniAtNishita  bool
 	NextDayClaims    bool
 	PrevDayClaimed   bool
+	// AshtamiBetweenNishitas: udaya Ashtami touches neither last night's nishita nor tonight's.
+	AshtamiBetweenNishitas bool
 }
 
 type UtcWindowMs struct {
@@ -813,6 +818,12 @@ func ekadashiNameKey(masaIndex, paksha int, isAdhika bool) string {
 
 type festivalCtxView struct{ ctx *FestivalComputeContext }
 
+// isKshayaNakshatra: the nakshatra begins and ends between today's sunrise and tomorrow's.
+func (v festivalCtxView) isKshayaNakshatra(n int) bool {
+	return v.ctx.HasNextDayNakshatraIndex &&
+		v.ctx.NakshatraIndex == (n+26)%27 && v.ctx.NextDayNakshatraIndex == (n+1)%27
+}
+
 func (v festivalCtxView) nakshatraPrevails(rule *FestivalRule, nakshatra int) bool {
 	dateRule := rule.NakshatraDateRule
 	if dateRule == "" {
@@ -827,7 +838,16 @@ func (v festivalCtxView) nakshatraPrevails(rule *FestivalRule, nakshatra int) bo
 	start, okStart := v.ctx.NakshatraByRuleStart[dateRule]
 	end, okEnd := v.ctx.NakshatraByRule[dateRule]
 	if !(okStart && start == nakshatra) && !(okEnd && end == nakshatra) {
-		return false
+		// A transit that falls between two kalas keeps the day whose sunrise holds it.
+		if v.ctx.NakshatraIndex != nakshatra || v.ctx.PriorDayNakshatraByRule == nil {
+			return false
+		}
+		priorStart, priorEnd := v.ctx.PriorDayNakshatraByRule()
+		if ps, ok := priorStart[dateRule]; ok && ps == nakshatra {
+			return false
+		}
+		pe, ok := priorEnd[dateRule]
+		return !(ok && pe == nakshatra)
 	}
 	if v.ctx.NextDayNakshatraByRule == nil {
 		return true
@@ -875,7 +895,7 @@ func (v festivalCtxView) prevailsInKala(targetTithi int, dateRule FestivalDateRu
 			return v.prevailsInKala(targetTithi, RuleNishita, false)
 		}
 		if ctx.TithiIndex == targetTithi {
-			return (jn.AshtamiAtNishita || jn.RohiniAtNishita) && !jn.PrevDayClaimed
+			return (jn.AshtamiAtNishita || jn.RohiniAtNishita || jn.AshtamiBetweenNishitas) && !jn.PrevDayClaimed
 		}
 		return jn.AshtamiAtNishita && !jn.NextDayClaims
 	}
@@ -1001,6 +1021,15 @@ func ComputeFestivals(
 		selector = newTithiSelector(ctx, ctx.DayGeometry)
 	}
 
+	// A lost month's dated festivals are kept in the kshaya lunation that swallowed it.
+	isLostMasa := func(masa int) bool {
+		if ctx.IsAdhika || masa != (ctx.ChandraMasaIndex+1)%12 || ctx.LostMasaIndex == nil {
+			return false
+		}
+		lost, ok := ctx.LostMasaIndex()
+		return ok && lost == masa
+	}
+
 	for i := range festivalRegistry {
 		rule := &festivalRegistry[i]
 
@@ -1024,13 +1053,14 @@ func ComputeFestivals(
 				continue
 			}
 			masa, masaAdhika := ctx.ChandraMasaIndex, ctx.IsAdhika
-			if ctx.TithiIndex-anchor > 15 {
+			opensNextMonth := ctx.TithiIndex-anchor > 15
+			if opensNextMonth {
 				masa, masaAdhika = selector.nextMonth()
 			}
 			if masaAdhika && adhikaBehaviour != AdhikaObserveInBoth {
 				continue
 			}
-			if masa != rule.Masa {
+			if masa != rule.Masa && (opensNextMonth || !isLostMasa(rule.Masa)) {
 				continue
 			}
 			pushRule(rule)
@@ -1041,7 +1071,8 @@ func ComputeFestivals(
 		kshaya := rule.Kind == KindMasaTithi && dateRule == RuleSunrise &&
 			rule.KshayaRule != KshayaExclude && kshayaTithi
 		masaIndex, isAdhika := ctx.ChandraMasaIndex, ctx.IsAdhika
-		if kshaya && rule.Tithi == 0 && ctx.HasNextDayMasa {
+		useNextDayMasa := kshaya && rule.Tithi == 0
+		if useNextDayMasa && ctx.HasNextDayMasa {
 			masaIndex, isAdhika = ctx.NextDayMasaIndex, ctx.NextDayIsAdhika
 		}
 
@@ -1069,9 +1100,7 @@ func ComputeFestivals(
 				vriddhaSecondDay := ctx.HasPriorDayNakshatraIndex && ctx.PriorDayNakshatraIndex == n &&
 					priorSolarMasa == rule.SolarMasa
 				firstSunrise := ctx.NakshatraIndex == n && !vriddhaSecondDay
-				kshayaNakshatra := ctx.HasNextDayNakshatraIndex &&
-					ctx.NakshatraIndex == (n+26)%27 && ctx.NextDayNakshatraIndex == (n+1)%27
-				match = (firstSunrise || kshayaNakshatra) &&
+				match = (firstSunrise || v.isKshayaNakshatra(n)) &&
 					(ctx.NakshatraLaterInSolarMonth == nil || !ctx.NakshatraLaterInSolarMonth(n))
 			}
 		case KindMasaNakshatra:
@@ -1079,7 +1108,8 @@ func ComputeFestivals(
 				(rule.Paksha == PakshaShukla) == (ctx.TithiIndex < utils.TotalTithis/2)
 			if masaMatches && pakshaMatches {
 				match = v.nakshatraPrevails(rule, rule.Nakshatra)
-				if !match && rule.FallbackNakshatra != nil && v.nakshatraPrevails(rule, *rule.FallbackNakshatra) {
+				if !match && rule.FallbackNakshatra != nil &&
+					(v.nakshatraPrevails(rule, *rule.FallbackNakshatra) || v.isKshayaNakshatra(*rule.FallbackNakshatra)) {
 					if ctx.RemainingPakshaSunriseNakshatras != nil {
 						match = !ctx.RemainingPakshaSunriseNakshatras()[rule.Nakshatra]
 					}
@@ -1098,7 +1128,7 @@ func ComputeFestivals(
 			}
 			match = masaMatches && rule.Vara == ctx.VaraIndex && inTithiRange
 		case KindMasaTithi:
-			if masaMatches {
+			if masaMatches || (!useNextDayMasa && isLostMasa(rule.Masa)) {
 				match = kshaya || v.prevailsInKala(rule.Tithi, dateRule, rule.KalaPrefers == KalaLast)
 			}
 		}
@@ -1189,7 +1219,8 @@ func ComputeFestivals(
 	}
 
 	if isMahaShivaratriMonth := !ctx.IsAdhika && ctx.ChandraMasaIndex == 10; !isMahaShivaratriMonth {
-		if selector != nil && selector.shivaratri() || selector == nil && v.prevailsInKala(28, RuleNishita, false) {
+		if (selector != nil && selector.shivaratri() || selector == nil && v.prevailsInKala(28, RuleNishita, false)) &&
+			!isLostMasa(10) {
 			push("masik_shivaratri", types.FestivalMinor, "")
 		}
 	}

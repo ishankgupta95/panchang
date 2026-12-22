@@ -39,3 +39,18 @@ export function computeChandraMasa(
 
   return { index, name, isAdhika, system, amantaIndex, amantaName, purnimantaIndex, purnimantaName };
 }
+
+/**
+ * The amanta month a kshaya lunation swallows (its two Sankrantis name two months, and it keeps the
+ * first), or `null`. 1983: Pausha held Magha too, and Adhika Phalguna followed.
+ */
+export function lostMasaIndex(
+  refDate: Date,
+  getSiderealSun: (d: Date) => number,
+  getBounds: (ref: Date) => NewMoonBounds = boundingNewMoons,
+): number | null {
+  const { prev, next } = getBounds(refDate);
+  const rashiAt = (d: Date): number => Math.floor((((getSiderealSun(d) % 360) + 360) % 360) / 30);
+  const atPrev = rashiAt(prev);
+  return (rashiAt(next) - atPrev + 12) % 12 === 2 ? (atPrev + 2) % 12 : null;
+}

@@ -122,16 +122,16 @@ func canonicalElp(tables *elpTables) [4][]elpCanonical {
 		case file <= 3:
 			for _, term := range tables.main[file] {
 				coef := term.coef
-				tgv := coef[2] + elpDtasm*coef[6]
+				tgv := coef[2] + float64(elpDtasm*coef[6])
 				a := coef[1]
 				if file == 3 {
 					a = a - (2*a*elpDelnu)/3
 				}
-				a = a + tgv*(elpDelnp-elpAm*elpDelnu) + coef[3]*elpDelg + coef[4]*elpDele + coef[5]*elpDelep
+				a = a + float64(tgv*(elpDelnp-elpAm*elpDelnu)) + float64(coef[3]*elpDelg) + float64(coef[4]*elpDele) + float64(coef[5]*elpDelep)
 				var phase [5]float64
 				for kk := 1; kk <= 5; kk++ {
 					for i := 1; i <= 4; i++ {
-						phase[kk-1] += term.ilu[i-1] * k.del[i][kk]
+						phase[kk-1] += float64(term.ilu[i-1] * k.del[i][kk])
 					}
 				}
 				if iv == 3 {
@@ -143,9 +143,9 @@ func canonicalElp(tables *elpTables) [4][]elpCanonical {
 			for _, term := range tables.pert[file] {
 				phase := [5]float64{term.pha * elpDeg}
 				for kk := 1; kk <= 2; kk++ {
-					phase[kk-1] += term.iz * k.zeta[kk]
+					phase[kk-1] += float64(term.iz * k.zeta[kk])
 					for i := 1; i <= 4; i++ {
-						phase[kk-1] += term.ilu[i-1] * k.del[i][kk]
+						phase[kk-1] += float64(term.ilu[i-1] * k.del[i][kk])
 					}
 				}
 				power := 0
@@ -162,18 +162,18 @@ func canonicalElp(tables *elpTables) [4][]elpCanonical {
 				phase := [5]float64{term.pha * elpDeg}
 				if file < 16 {
 					for kk := 1; kk <= 2; kk++ {
-						phase[kk-1] += term.ipla[8]*k.del[1][kk] + term.ipla[9]*k.del[3][kk] + term.ipla[10]*k.del[4][kk]
+						phase[kk-1] += float64(term.ipla[8]*k.del[1][kk]) + float64(term.ipla[9]*k.del[3][kk]) + float64(term.ipla[10]*k.del[4][kk])
 						for i := 1; i <= 8; i++ {
-							phase[kk-1] += term.ipla[i-1] * k.p[i][kk]
+							phase[kk-1] += float64(term.ipla[i-1] * k.p[i][kk])
 						}
 					}
 				} else {
 					for kk := 1; kk <= 2; kk++ {
 						for i := 1; i <= 4; i++ {
-							phase[kk-1] += term.ipla[i+6] * k.del[i][kk]
+							phase[kk-1] += float64(term.ipla[i+6] * k.del[i][kk])
 						}
 						for i := 1; i <= 7; i++ {
-							phase[kk-1] += term.ipla[i-1] * k.p[i][kk]
+							phase[kk-1] += float64(term.ipla[i-1] * k.p[i][kk])
 						}
 					}
 				}
@@ -190,7 +190,7 @@ func canonicalElp(tables *elpTables) [4][]elpCanonical {
 
 func evalElpTerm(q elpCanonical, t float64) float64 {
 	ph := q.phase
-	y := ph[0] + t*(ph[1]+t*(ph[2]+t*(ph[3]+t*ph[4])))
+	y := ph[0] + float64(t*(ph[1]+float64(t*(ph[2]+float64(t*(ph[3]+float64(t*ph[4])))))))
 	switch q.power {
 	case 0:
 		return q.a * math.Sin(y)

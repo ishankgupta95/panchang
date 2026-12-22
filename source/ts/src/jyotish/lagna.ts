@@ -1,8 +1,7 @@
-import { greenwichApparentSiderealDegrees } from '../astronomy/topocentric';
-import { computeAyanamsa, dateToJulianDay } from '../astronomy/ayanamsa';
+import { greenwichApparentSiderealDegrees, trueObliquityRadians } from '../astronomy/topocentric';
+import { computeAyanamsa } from '../astronomy/ayanamsa';
 import { computeSunrise } from '../astronomy/sunrise';
 import { getSiderealSunLongitude } from '../astronomy/sun';
-import { meanObliquity } from './planets';
 import { resolveNakshatraName, resolveMasaName } from '../i18n/resolver';
 import { normalize360, degToRad } from '../utils/angle';
 import { NAKSHATRA_SPAN, NAKSHATRA_PADA_SPAN, nakshatraOf } from '../utils/constants';
@@ -10,6 +9,7 @@ import { validateLocation, validateDate } from '../utils/validation';
 import type { AyanamsaType, Language } from '../types/options';
 import type { GeoLocation } from '../types/location';
 import type { LagnaInfo, SripatiLagnaInfo } from '../types/jyotish';
+import * as math from '../utils/math';
 
 /** Lagna (ascendant): the sidereal ecliptic longitude rising on the eastern horizon.
  *  Meeus, *Astronomical Algorithms* 2nd ed. eq. 13.6, less ayanamsa. */
@@ -25,13 +25,12 @@ export function computeLagna(
   const lstDeg = normalize360(greenwichApparentSiderealDegrees(birthDate) + location.longitude);
   const θ = degToRad(lstDeg);
 
-  const T = (dateToJulianDay(birthDate) - 2451545.0) / 36525.0;
-  const ε = degToRad(meanObliquity(T));
+  const ε = trueObliquityRadians(birthDate);
   const φ = degToRad(location.latitude);
 
-  const numerator = Math.cos(θ);
-  const denominator = -Math.sin(ε) * Math.tan(φ) - Math.cos(ε) * Math.sin(θ);
-  const tropicalLagna = normalize360((Math.atan2(numerator, denominator) * 180) / Math.PI);
+  const numerator = math.cos(θ);
+  const denominator = -math.sin(ε) * math.tan(φ) - math.cos(ε) * math.sin(θ);
+  const tropicalLagna = normalize360((math.atan2(numerator, denominator) * 180) / Math.PI);
 
   const ayanamsa = computeAyanamsa(birthDate, ayanamsaType);
   const siderealLongitude = normalize360(tropicalLagna - ayanamsa);
@@ -166,10 +165,9 @@ export function computeSripatiLagna(
 
   const lstDeg = normalize360(greenwichApparentSiderealDegrees(birthDate) + location.longitude);
   const θ = degToRad(lstDeg);
-  const T = (dateToJulianDay(birthDate) - 2451545.0) / 36525.0;
-  const ε = degToRad(meanObliquity(T));
+  const ε = trueObliquityRadians(birthDate);
   const mcTropical = normalize360(
-    (Math.atan2(Math.sin(θ), Math.cos(θ) * Math.cos(ε)) * 180) / Math.PI,
+    (math.atan2(math.sin(θ), math.cos(θ) * math.cos(ε)) * 180) / Math.PI,
   );
   const ayanamsa = computeAyanamsa(birthDate, ayanamsaType);
   const mcSidereal = normalize360(mcTropical - ayanamsa);

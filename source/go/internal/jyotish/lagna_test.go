@@ -6,8 +6,10 @@ import (
 	"math"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/astronomy"
+	"github.com/ishankgupta95/panchang/source/go/v5/internal/repopath"
 	"github.com/ishankgupta95/panchang/source/go/v5/types"
 )
 
@@ -149,8 +151,7 @@ func TestSripatiAtTheEquatorIsNotEqualHouse(t *testing.T) {
 	equator := types.GeoLocation{Latitude: 0, Longitude: 12.5}
 	base := types.DateUTC(2025, 0, 14).Ms()
 
-	eps := MeanObliquity((astronomy.DateToJulianDay(base) - 2451545.0) / 36525.0)
-	c := math.Cos(eps * math.Pi / 180)
+	c := math.Cos(astronomy.TrueObliquityRadians(ctx, base))
 	predicted := math.Atan((1-c*c)/(2*c)) * 180 / math.Pi
 
 	worstArc, worstEqual := 0.0, 0.0
@@ -419,5 +420,68 @@ func TestSripatiCuspsMarshalAsAnArray(t *testing.T) {
 	if !strings.Contains(string(empty), `"cusps":null`) {
 		t.Errorf("a zero SripatiLagnaInfo marshalled %s; the test above is guarding "+
 			"against a hazard that no longer exists", empty)
+	}
+}
+
+// TestAscendantMatchesTheIndependentReference holds the ascendant and midheaven to astronomy-engine's
+// (testdata/charts/ascendant-reference.json), which the TypeScript suite re-derives from that library. With
+// mean instead of true obliquity New York 1976 is off by 9 arcsec.
+func TestAscendantMatchesTheIndependentReference(t *testing.T) {
+	b, err := repopath.ReadTestData("charts", "ascendant-reference.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fixture struct {
+		Cases []struct {
+			City, UTC            string
+			Latitude, Longitude  float64
+			Ascendant, Midheaven float64
+			ToleranceArcsec      float64
+		}
+	}
+	if err := json.Unmarshal(b, &fixture); err != nil {
+		t.Fatal(err)
+	}
+	if len(fixture.Cases) == 0 {
+		t.Fatal("the reference fixture has no cases")
+	}
+	ctx := astronomy.NewEphemerisCtx()
+	for _, c := range fixture.Cases {
+		at, err := time.Parse(time.RFC3339, c.UTC)
+		if err != nil {
+			t.Fatal(err)
+		}
+		ms := at.UnixMilli()
+		location := types.GeoLocation{Latitude: c.Latitude, Longitude: c.Longitude}
+		ayanamsa, err := astronomy.ComputeAyanamsa(ms, types.Lahiri)
+		if err != nil {
+			t.Fatal(err)
+		}
+		offArcsec := func(sidereal, tropical float64) float64 {
+			return math.Abs(math.Mod(sidereal+ayanamsa-tropical+900, 360)-180) * 3600
+		}
+		bhava, err := ComputeBhava(ctx, ms, location, BirthChartOptions{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if d := offArcsec(bhava.AscendantLongitude, c.Ascendant); d > c.ToleranceArcsec {
+			t.Errorf("%s %s: ascendant off by %.2f arcsec, tolerance %g", c.City, c.UTC, d, c.ToleranceArcsec)
+		}
+		if d := offArcsec(bhava.MCLongitude, c.Midheaven); d > 0.5 {
+			t.Errorf("%s %s: midheaven off by %.2f arcsec", c.City, c.UTC, d)
+		}
+		sripati, err := ComputeSripatiLagnaWithCusps(ctx, ms, location, types.Lahiri, types.LanguageEn)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if d := offArcsec(sripati.Cusps[9], c.Midheaven); d > 0.5 {
+			t.Errorf("%s %s: Sripati tenth cusp off by %.2f arcsec", c.City, c.UTC, d)
+		}
+	}
+	// Meeus, Astronomical Algorithms 2nd ed., example 22.a: 23 deg 26' 36.850" at 1987-04-10 0h TD.
+	published := 23 + 26.0/60 + 36.85/3600
+	got := astronomy.TrueObliquityRadians(ctx, types.DateUTC(1987, 3, 10).Ms()-55_000) * 180 / math.Pi
+	if d := math.Abs(got-published) * 3600; d > 0.1 {
+		t.Errorf("true obliquity off the published example by %.3f arcsec", d)
 	}
 }

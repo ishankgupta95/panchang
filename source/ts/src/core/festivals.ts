@@ -74,7 +74,7 @@ interface FestivalRule {
   kalaPrefers?: 'first' | 'last';
   /** Kala the anchor NAKSHATRA must pervade. Default sunrise; Sama Upakarma is aparahna. */
   nakshatraDateRule?: FestivalDateRule;
-  /** Second choice, used only when the anchor is absent from the rest of the paksha. */
+  /** Second choice, used only when the anchor is absent from the rest of the paksha. Touching no sunrise, it takes the day that contains it. */
   fallbackNakshatra?: number;
   /** Day choice with a day geometry. */
   select?: TithiSelection;
@@ -301,6 +301,11 @@ export interface FestivalComputeContext {
     start: Partial<Record<FestivalDateRule, number>>;
     end: Partial<Record<FestivalDateRule, number>>;
   };
+  /** Nakshatra at YESTERDAY's kala samples, for a transit that falls between two kalas. Lazy. */
+  priorDayNakshatraByRule?: () => {
+    start: Partial<Record<FestivalDateRule, number>>;
+    end: Partial<Record<FestivalDateRule, number>>;
+  };
   /** Tithis current at neither sunrise. Omitted by the location-free call site in `panchang.ts`. */
   kshayaTithiIndices?: ReadonlySet<number>;
   /** Amanta masa at the NEXT sunrise. Read only for a kshaya Shukla Pratipada. */
@@ -308,6 +313,8 @@ export interface FestivalComputeContext {
   nextDayIsAdhika?: boolean;
   /** Lazy amanta masa at the NEXT sunrise, for a span that opens a month after today's sunrise. */
   nextDayMasa?: () => { index: number; isAdhika: boolean };
+  /** Lazy: the amanta month today's lunation swallows (kshaya), or `null`. */
+  lostMasaIndex?: () => number | null;
   /** Absent (the instant path), every rule falls back to its `dateRule` samples. */
   dayGeometry?: DayGeometry;
   /** Amanta. */
@@ -333,6 +340,8 @@ export interface FestivalComputeContext {
     nextDayClaims: boolean;
     /** Yesterday was an udaya-Ashtami day that already claimed (vriddha). */
     prevDayClaimed: boolean;
+    /** Udaya Ashtami that touches neither last night's nishita nor tonight's: no other day can claim it. */
+    ashtamiBetweenNishitas?: boolean;
   };
   sankrantiRashi?: number | null;
   nextDaySankrantiRashi?: number | null;
@@ -648,6 +657,12 @@ export function computeFestivals(
 ): FestivalInfo[] {
   const results: FestivalInfo[] = [];
 
+  /** The nakshatra begins and ends between today's sunrise and tomorrow's. */
+  const isKshayaNakshatra = (n: number): boolean =>
+    ctx.nextDayNakshatraIndex !== undefined &&
+    ctx.nakshatraIndex === (n + 26) % 27 &&
+    ctx.nextDayNakshatraIndex === (n + 1) % 27;
+
   const nakshatraPrevails = (rule: FestivalRule, nakshatra: number): boolean => {
     const dateRule = rule.nakshatraDateRule ?? 'sunrise';
     if (dateRule === 'sunrise') {
@@ -656,7 +671,15 @@ export function computeFestivals(
     const prevailsToday =
       ctx.nakshatraByRuleStart?.[dateRule] === nakshatra ||
       ctx.nakshatraByRule?.[dateRule] === nakshatra;
-    if (!prevailsToday) return false;
+    if (!prevailsToday) {
+      // A transit that falls between two kalas keeps the day whose sunrise holds it.
+      if (ctx.nakshatraIndex !== nakshatra) return false;
+      const prior = ctx.priorDayNakshatraByRule?.();
+      return (
+        prior !== undefined &&
+        prior.start[dateRule] !== nakshatra && prior.end[dateRule] !== nakshatra
+      );
+    }
     const next = ctx.nextDayNakshatraByRule?.();
     return (
       next === undefined ||
@@ -685,7 +708,10 @@ export function computeFestivals(
         return prevailsInKala(targetTithi, 'nishita');
       }
       if (ctx.tithiIndex === targetTithi) {
-        return (jn.ashtamiAtNishita || jn.rohiniAtNishita) && !jn.prevDayClaimed;
+        return (
+          (jn.ashtamiAtNishita || jn.rohiniAtNishita || jn.ashtamiBetweenNishitas === true) &&
+          !jn.prevDayClaimed
+        );
       }
       return jn.ashtamiAtNishita && !jn.nextDayClaims;
     }
@@ -772,6 +798,10 @@ export function computeFestivals(
 
   const selector = ctx.dayGeometry === undefined ? null : tithiSelector(ctx, ctx.dayGeometry);
 
+  /** A lost month's dated festivals are kept in the kshaya lunation that swallowed it. */
+  const isLostMasa = (masa: number): boolean =>
+    !ctx.isAdhika && masa === (ctx.chandraMasaIndex + 1) % 12 && ctx.lostMasaIndex?.() === masa;
+
   for (const rule of FESTIVAL_REGISTRY) {
     const adhikaBehaviour: AdhikaBehaviour = rule.adhikaBehaviour ?? 'skip';
     const dateRule = rule.dateRule ?? 'sunrise';
@@ -784,11 +814,12 @@ export function computeFestivals(
     ) {
       const anchor = rule.anchorTithi ?? rule.tithi;
       if (!selector.selects(rule, anchor)) continue;
-      const masa = ctx.tithiIndex - anchor > 15
+      const opensNextMonth = ctx.tithiIndex - anchor > 15;
+      const masa = opensNextMonth
         ? selector.nextMonth()
         : { index: ctx.chandraMasaIndex, isAdhika: ctx.isAdhika };
       if (masa.isAdhika && adhikaBehaviour !== 'observe-in-both') continue;
-      if (masa.index !== rule.masa) continue;
+      if (masa.index !== rule.masa && (opensNextMonth || !isLostMasa(rule.masa))) continue;
       pushRule(rule);
       continue;
     }
@@ -818,11 +849,7 @@ export function computeFestivals(
           ctx.priorDayNakshatraIndex === n &&
           (ctx.priorDaySolarMasaIndex ?? ctx.solarMasaIndex) === rule.solarMasa;
         const firstSunrise = ctx.nakshatraIndex === n && !vriddhaSecondDay;
-        const kshayaNakshatra =
-          ctx.nextDayNakshatraIndex !== undefined &&
-          ctx.nakshatraIndex === (n + 26) % 27 &&
-          ctx.nextDayNakshatraIndex === (n + 1) % 27;
-        match = (firstSunrise || kshayaNakshatra) && ctx.nakshatraLaterInSolarMonth?.(n) !== true;
+        match = (firstSunrise || isKshayaNakshatra(n)) && ctx.nakshatraLaterInSolarMonth?.(n) !== true;
       }
     } else if (rule.nakshatra !== undefined && rule.masa !== undefined) {
       const masaMatches =
@@ -834,7 +861,7 @@ export function computeFestivals(
         match =
           nakshatraPrevails(rule, rule.nakshatra) ||
           (rule.fallbackNakshatra !== undefined &&
-            nakshatraPrevails(rule, rule.fallbackNakshatra) &&
+            (nakshatraPrevails(rule, rule.fallbackNakshatra) || isKshayaNakshatra(rule.fallbackNakshatra)) &&
             ctx.remainingPakshaSunriseNakshatras?.().has(rule.nakshatra) === false);
       }
     } else if (rule.vara !== undefined && rule.masa !== undefined) {
@@ -858,7 +885,7 @@ export function computeFestivals(
         rule.masa === masaIndex &&
         (adhikaBehaviour !== 'shift-to-nija' || !isAdhika) &&
         (adhikaBehaviour !== 'skip' || !isAdhika);
-      if (masaMatches) {
+      if (masaMatches || (!useNextDayMasa && isLostMasa(rule.masa))) {
         match = kshaya || prevailsInKala(rule.tithi, dateRule, rule.kalaPrefers === 'last');
       }
     }
@@ -988,7 +1015,8 @@ export function computeFestivals(
 
   {
     const isMahaShivaratriMonth = !ctx.isAdhika && ctx.chandraMasaIndex === 10;
-    if (!isMahaShivaratriMonth && (selector !== null ? selector.shivaratri() : prevailsInKala(28, 'nishita'))) {
+    if (!isMahaShivaratriMonth && (selector !== null ? selector.shivaratri() : prevailsInKala(28, 'nishita')) &&
+        !isLostMasa(10)) {
       results.push({ key: 'masik_shivaratri', name: nameResolver('masik_shivaratri'), type: 'minor' });
     }
   }

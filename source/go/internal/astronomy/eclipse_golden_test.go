@@ -120,7 +120,7 @@ func loadEclipseGolden(t *testing.T) eclipseGolden {
 	t.Helper()
 	b, err := repopath.ReadTestData("goldens", "astronomy", "eclipse-golden.json")
 	if err != nil {
-		t.Fatalf("read golden: %v (regenerate with `bash go/parity/goldens.sh`)", err)
+		t.Fatalf("read golden: %v (regenerate with `bash parity/goldens.sh`)", err)
 	}
 	var g eclipseGolden
 	if err := json.Unmarshal(b, &g); err != nil {
@@ -140,9 +140,8 @@ func (g eclipseGolden) siteByName(t *testing.T, name string) types.GeoLocation {
 	return types.GeoLocation{}
 }
 
-func TestEclipseGeometryWithinBound(t *testing.T) {
-	const angleBound = 1e-11
-	const obscurationBound = 1e-14
+func TestEclipseGeometryMatchesTypeScript(t *testing.T) {
+	const angleBound, obscurationBound = 0.0, 0.0
 	g := loadEclipseGolden(t)
 	ctx := NewEphemerisCtx()
 
@@ -207,8 +206,7 @@ func TestEclipseGeometryWithinBound(t *testing.T) {
 }
 
 func TestEclipseSearchesMatchTypeScript(t *testing.T) {
-	const instantBoundMs = 2
-	const magnitudeBound = 1e-11
+	const instantBoundMs, magnitudeBound = 0, 0.0
 
 	g := loadEclipseGolden(t)
 	ctx := NewEphemerisCtx()
@@ -417,8 +415,8 @@ func TestPublishedEclipseFieldsMatchTypeScript(t *testing.T) {
 	if worstMs > 2 {
 		t.Errorf("worst published instant |Δ| %d ms, bound 2", worstMs)
 	}
-	if worstMag > 1e-11 {
-		t.Errorf("worst published magnitude |Δ| %.4e, bound 1e-11", worstMag)
+	if worstMag != 0 {
+		t.Errorf("worst published magnitude |Δ| %.4e, want none", worstMag)
 	}
 	t.Logf("%d eclipses published, %d correctly absent, %d Hindi descriptions exact; "+
 		"worst instant %d ms, worst magnitude %.4e", nonNil, nils, hiChecked, worstMs, worstMag)

@@ -2,6 +2,7 @@ package core
 
 import (
 	"encoding/json"
+	"fmt"
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/repopath"
 	"math"
 	"testing"
@@ -429,5 +430,31 @@ func TestChaitraCacheIsRaceFreeAndOrderIndependent(t *testing.T) {
 	if n := chaitraStore.Len(); n != len(years) {
 		t.Errorf("store holds %d entries after %d distinct years; at most one instance "+
 			"per key should be visible", n, len(years))
+	}
+}
+
+// TestLostMasaIndexFindsTheKshayaMonths holds the two kshaya months of 1900 to 2100 to the Kanchi
+// Kamakoti Peetham article "Hindu Calendars": Nov 16 to Dec 15 1963 (Kartika, losing Margashirsha)
+// and Jan 15 to Feb 12 1983 (Pausha, losing Magha), with 141 years to the next.
+func TestLostMasaIndexFindsTheKshayaMonths(t *testing.T) {
+	_, getSun, _, getBounds := calendarEphemeris(t)
+	const dayMs = 86_400_000
+	var lost []string
+	for ref := types.DateUTC(1900, 1, 15).Ms(); ref < types.DateUTC(2100, 11, 1).Ms(); {
+		bounds, err := getBounds(ref)
+		if err != nil {
+			t.Fatal(err)
+		}
+		masa, ok, err := LostMasaIndex(ref, getSun, getBounds)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if ok {
+			lost = append(lost, fmt.Sprintf("%s:%d", types.Date(bounds.NextMs).ISOString()[:7], masa))
+		}
+		ref = bounds.NextMs + 5*dayMs
+	}
+	if got := fmt.Sprint(lost); got != "[1963-12:8 1983-02:10]" {
+		t.Errorf("kshaya months = %s, want [1963-12:8 1983-02:10]", got)
 	}
 }

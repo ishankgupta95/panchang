@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/astronomy/series"
+	"github.com/ishankgupta95/panchang/source/go/v5/internal/utils"
 )
 
 func earthRectDirect(ttDays float64) [3]float64 {
@@ -13,8 +14,8 @@ func earthRectDirect(ttDays float64) [3]float64 {
 	lon := EvaluateVsop(series.EAR_L_PRECISE, tau)
 	lat := EvaluateVsop(series.EAR_B_PRECISE, tau)
 	r := EvaluateVsop(series.EAR_R, tau)
-	cosLat := r * math.Cos(lat)
-	return [3]float64{cosLat * math.Cos(lon), cosLat * math.Sin(lon), r * math.Sin(lat)}
+	cosLat := r * utils.Cos(lat)
+	return [3]float64{cosLat * utils.Cos(lon), cosLat * utils.Sin(lon), r * utils.Sin(lat)}
 }
 
 func TestEarthRectAtJ2000(t *testing.T) {

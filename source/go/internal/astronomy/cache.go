@@ -4,7 +4,6 @@ import (
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/store"
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/utils"
 	"github.com/ishankgupta95/panchang/source/go/v5/types"
-	"math"
 
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/jsnum"
 )
@@ -38,7 +37,7 @@ func chebyshevAbscissa(k, nodes int) float64 {
 	if grid, ok := chebyshevAbscissae[nodes]; ok && k < len(grid) {
 		return grid[k]
 	}
-	return math.Cos((jsnum.PI * float64(k)) / float64(nodes-1))
+	return utils.Cos((jsnum.PI * float64(k)) / float64(nodes-1))
 }
 
 type chebyshevLongitude struct {

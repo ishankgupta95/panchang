@@ -5,6 +5,7 @@ import {
   NUTATION_PSI, NUTATION_PSI_ARGS, NUTATION_EPS, NUTATION_EPS_ARGS,
   NUTATION_MAX_MULTIPLIER,
 } from './series/nutation-iau2000';
+import * as math from '../utils/math';
 
 export const ARCSEC_TO_RAD = Math.PI / 648000;
 const TURN_ARCSEC = 1_296_000;
@@ -149,10 +150,10 @@ const ELP_Q0 = -0.113469002e-3, ELP_Q1 = 0.12372674e-6, ELP_Q2 = 0.1265417e-8,
 export function elpToEclipticOfDate(
   lon: number, lat: number, dist: number, t: number, out: Float64Array,
 ): void {
-  const cl = dist * Math.cos(lat);
-  const x0 = cl * Math.cos(lon);
-  const y0 = cl * Math.sin(lon);
-  const z0 = dist * Math.sin(lat);
+  const cl = dist * math.cos(lat);
+  const x0 = cl * math.cos(lon);
+  const y0 = cl * math.sin(lon);
+  const z0 = dist * math.sin(lat);
 
   let pw = (ELP_P0 + (ELP_P1 + (ELP_P2 + (ELP_P3 + ELP_P4 * t) * t) * t) * t) * t;
   let qw = (ELP_Q0 + (ELP_Q1 + (ELP_Q2 + (ELP_Q3 + ELP_Q4 * t) * t) * t) * t) * t;
@@ -166,7 +167,7 @@ export function elpToEclipticOfDate(
   let y = pwqw * x0 + qw2 * y0 - qw * z0;
   let z = -pw * x0 + qw * y0 + (pw2 + qw2 - 1) * z0;
 
-  let c = Math.cos(EPS0_ARCSEC * ARCSEC_TO_RAD), s = Math.sin(EPS0_ARCSEC * ARCSEC_TO_RAD);
+  let c = math.cos(EPS0_ARCSEC * ARCSEC_TO_RAD), s = math.sin(EPS0_ARCSEC * ARCSEC_TO_RAD);
   let ty = c * y - s * z;
   z = s * y + c * z;
   y = ty;
@@ -175,23 +176,23 @@ export function elpToEclipticOfDate(
   const zA = (2306.077181 + (1.0927348 + (0.01826837 + (-0.000028596 + -0.0000002904 * t) * t) * t) * t) * t;
   const theta = (2004.191903 + (-0.4294934 + (-0.04182264 + (-0.000007089 + -0.0000001274 * t) * t) * t) * t) * t;
 
-  c = Math.cos(zeta * ARCSEC_TO_RAD); s = Math.sin(zeta * ARCSEC_TO_RAD);
+  c = math.cos(zeta * ARCSEC_TO_RAD); s = math.sin(zeta * ARCSEC_TO_RAD);
   let tx = c * x - s * y;
   y = s * x + c * y;
   x = tx;
 
-  c = Math.cos(theta * ARCSEC_TO_RAD); s = Math.sin(theta * ARCSEC_TO_RAD);
+  c = math.cos(theta * ARCSEC_TO_RAD); s = math.sin(theta * ARCSEC_TO_RAD);
   tx = c * x - s * z;
   z = s * x + c * z;
   x = tx;
 
-  c = Math.cos(zA * ARCSEC_TO_RAD); s = Math.sin(zA * ARCSEC_TO_RAD);
+  c = math.cos(zA * ARCSEC_TO_RAD); s = math.sin(zA * ARCSEC_TO_RAD);
   tx = c * x - s * y;
   y = s * x + c * y;
   x = tx;
 
   const eps = meanObliquityArcsec(t) * ARCSEC_TO_RAD;
-  c = Math.cos(eps); s = Math.sin(eps);
+  c = math.cos(eps); s = math.sin(eps);
   ty = c * y + s * z;
   z = -s * y + c * z;
 

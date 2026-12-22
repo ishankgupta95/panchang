@@ -2,6 +2,7 @@ package jsnum
 
 import (
 	"math"
+	"math/big"
 	"strconv"
 	"testing"
 )
@@ -126,64 +127,6 @@ func TestFormatFloatRoundTrips(t *testing.T) {
 	}
 }
 
-func TestHypotMatchesJS(t *testing.T) {
-	two := []struct {
-		a, b, want float64
-	}{
-		{3, 4, 5},
-		{1e-300, 1e-300, 1.4142135623730952e-300},
-		{0, 0, 0},
-		{1, 0, 1},
-		{-3, -4, 5},
-		{1e300, 1e300, 1.4142135623730952e300},
-		{0.9999, 0.0001, 0.9999000050004999},
-	}
-	for _, c := range two {
-		if got := Hypot2(c.a, c.b); math.Float64bits(got) != math.Float64bits(c.want) {
-			t.Errorf("Hypot2(%v, %v) = %v, JS gives %v", c.a, c.b, got, c.want)
-		}
-	}
-	three := []struct {
-		a, b, c, want float64
-	}{
-		{1, 2, 3, 3.741657386773941},
-		{0.5, 0.25, 0.125, 0.57282196186948},
-		{1e-8, 1e8, 1, 100000000},
-		{0, 0, 0, 0},
-	}
-	for _, c := range three {
-		if got := Hypot3(c.a, c.b, c.c); math.Float64bits(got) != math.Float64bits(c.want) {
-			t.Errorf("Hypot3(%v, %v, %v) = %v, JS gives %v", c.a, c.b, c.c, got, c.want)
-		}
-	}
-	if got := Hypot2(math.Inf(1), math.NaN()); !math.IsInf(got, 1) {
-		t.Errorf("Hypot2(Inf, NaN) = %v, JS gives Infinity", got)
-	}
-	if got := Hypot2(math.NaN(), 1); !math.IsNaN(got) {
-		t.Errorf("Hypot2(NaN, 1) = %v, JS gives NaN", got)
-	}
-}
-
-func TestHypotDivergesFromMathHypot(t *testing.T) {
-	diverged := 0
-	seed := uint32(0x40FF)
-	for i := 0; i < 200_000; i++ {
-		seed = seed*1664525 + 1013904223
-		a := (float64(seed)/4294967296*2 - 1) * 1e3
-		seed = seed*1664525 + 1013904223
-		b := (float64(seed)/4294967296*2 - 1) * 1e3
-		if math.Float64bits(Hypot2(a, b)) != math.Float64bits(math.Hypot(a, b)) {
-			diverged++
-		}
-	}
-	if diverged == 0 {
-		t.Logf("Hypot2 agreed with math.Hypot on all 200,000 pairs: on this toolchain the " +
-			"port buys nothing, but it is still needed where the two disagree")
-		return
-	}
-	t.Logf("Hypot2 differs from math.Hypot on %d of 200,000 random pairs", diverged)
-}
-
 func TestTimeClipIsTheJavaScriptDateRange(t *testing.T) {
 	for _, v := range []float64{0, -1, 8.64e15, -8.64e15, 1.5} {
 		if !TimeClip(v) {
@@ -212,5 +155,27 @@ func TestToFixedMatchesJavaScript(t *testing.T) {
 		if got := ToFixed(c.x, c.digits); got != c.want {
 			t.Errorf("ToFixed(%v, %d) = %q, JS gives %q", c.x, c.digits, got, c.want)
 		}
+	}
+}
+
+// Round is inlined, so its argument must be rounded before the subtraction inside it: at a product
+// that rounds up to a tie, a fused subtraction sees the unrounded product and rounds the other way.
+func TestRoundRoundsItsArgumentFirst(t *testing.T) {
+	ties := 0
+	for k := 0; k < 10_000; k++ {
+		x := (float64(k) + 0.5) / 100
+		if float64(x*100) != float64(k)+0.5 {
+			continue
+		}
+		exact := new(big.Float).SetPrec(200).Mul(big.NewFloat(x), big.NewFloat(100))
+		if exact.Cmp(big.NewFloat(float64(k)+0.5)) < 0 {
+			ties++
+		}
+		if got := Round(x * 100); got != float64(k)+1 {
+			t.Fatalf("Round(%v * 100) = %v, JavaScript gives %d", x, got, k+1)
+		}
+	}
+	if ties == 0 {
+		t.Error("no product rounded up to a tie, so this test proves nothing")
 	}
 }

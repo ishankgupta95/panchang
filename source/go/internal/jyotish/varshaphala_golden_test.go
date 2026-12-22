@@ -12,7 +12,7 @@ import (
 	"github.com/ishankgupta95/panchang/source/go/v5/types"
 )
 
-const varshaphalaLonBound = 1e-9 // a thousand times the observed ~5e-13° sum of three chart longitudes
+const varshaphalaLonBound = 0.0
 
 type varshaphalaGolden struct {
 	Ages      []int `json:"ages"`

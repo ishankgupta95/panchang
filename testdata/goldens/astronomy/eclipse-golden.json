@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/astronomy/{eclipseGeometry,eclipse}.ts",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the uncommitted fixes in src/core/nakshatra.ts, src/core/panchang.ts, src/jyotish/lagna.ts",
-    "claim": "Unlike rise/set and the phase search, the eclipse solvers read the VALUE of a non-bit-identical separation, a parabolic vertex and Illinois false position both interpolate. Probes are still truncated to whole milliseconds and contacts still rounded to them, so the prediction is agreement within a millisecond or two on instants and at the platform-trig floor on magnitudes. The Go test measures which."
+    "claim": "Unlike rise/set and the phase search, the eclipse solvers read the VALUE of a separation, a parabolic vertex and Illinois false position both interpolate, so any last-digit difference would show here first. Instants, magnitudes and obscurations are all bit-identical."
   },
   "lunarSeeds": [
     -2166912000000,
@@ -60,7 +60,7 @@
   "shadows": [
     {
       "ms": -2166933600000,
-      "separation": 11.164664938294687,
+      "separation": 11.164664938294685,
       "umbra": 0.6469420968209932,
       "penumbra": 1.1754812409493494,
       "moonSemidiameter": 0.2451655579048883
@@ -81,7 +81,7 @@
     },
     {
       "ms": -2166912000000,
-      "separation": 8.456427819591582,
+      "separation": 8.456427819591584,
       "umbra": 0.6471634219050424,
       "penumbra": 1.175670174869516,
       "moonSemidiameter": 0.2452209337805878
@@ -102,7 +102,7 @@
     },
     {
       "ms": -2166890400000,
-      "separation": 5.757366468749629,
+      "separation": 5.757366468749628,
       "umbra": 0.6474781277662267,
       "penumbra": 1.1759525362488368,
       "moonSemidiameter": 0.2453015061439367
@@ -165,7 +165,7 @@
     },
     {
       "ms": -608007600000,
-      "separation": 3.533951233178327,
+      "separation": 3.5339512331783265,
       "umbra": 0.6736374620026196,
       "penumbra": 1.2051694128804007,
       "moonSemidiameter": 0.2527667609196662
@@ -179,21 +179,21 @@
     },
     {
       "ms": -607996800000,
-      "separation": 2.0975351907976645,
+      "separation": 2.097535190797664,
       "umbra": 0.6726432974198135,
       "penumbra": 1.2041940458169988,
       "moonSemidiameter": 0.252501090398415
     },
     {
       "ms": -607993200000,
-      "separation": 1.6250441802081632,
+      "separation": 1.625044180208163,
       "umbra": 0.6723136533886607,
       "penumbra": 1.2038706670454662,
       "moonSemidiameter": 0.25241300396496796
     },
     {
       "ms": -607986000000,
-      "separation": 0.7231303579095627,
+      "separation": 0.7231303579095628,
       "umbra": 0.6716571163557379,
       "penumbra": 1.2032266596490315,
       "moonSemidiameter": 0.2522375730663084
@@ -242,21 +242,21 @@
     },
     {
       "ms": 410065200000,
-      "separation": 5.047878982528034,
+      "separation": 5.047878982528035,
       "umbra": 0.7638389354829485,
       "penumbra": 1.3057937132261055,
       "moonSemidiameter": 0.27849166333190656
     },
     {
       "ms": 410076000000,
-      "separation": 3.2765922973568227,
+      "separation": 3.2765922973568222,
       "umbra": 0.7643669375628368,
       "penumbra": 1.3063232809557574,
       "moonSemidiameter": 0.27863430084312174
     },
     {
       "ms": 963684000000,
-      "separation": 9.051583020271801,
+      "separation": 9.051583020271805,
       "umbra": 0.6490426104158273,
       "penumbra": 1.1733536598626626,
       "moonSemidiameter": 0.24516718802762938
@@ -270,7 +270,7 @@
     },
     {
       "ms": 963702000000,
-      "separation": 6.781758919461187,
+      "separation": 6.781758919461186,
       "umbra": 0.6491053498939896,
       "penumbra": 1.1734221901572237,
       "moonSemidiameter": 0.2451848863609397
@@ -291,7 +291,7 @@
     },
     {
       "ms": 963716400000,
-      "separation": 4.965362485083687,
+      "separation": 4.965362485083686,
       "umbra": 0.6492026413596717,
       "penumbra": 1.1735241709030992,
       "moonSemidiameter": 0.24521175818626187
@@ -326,7 +326,7 @@
     },
     {
       "ms": 1428105600000,
-      "separation": 5.536101806438934,
+      "separation": 5.536101806438933,
       "umbra": 0.650233838357696,
       "penumbra": 1.1831993061020696,
       "moonSemidiameter": 0.24664502261428747
@@ -340,7 +340,7 @@
     },
     {
       "ms": 1428116400000,
-      "separation": 4.163804979182317,
+      "separation": 4.163804979182318,
       "umbra": 0.6507368698818381,
       "penumbra": 1.1836832157140897,
       "moonSemidiameter": 0.24677816416947662
@@ -368,7 +368,7 @@
     },
     {
       "ms": 1532646000000,
-      "separation": 9.697784020800686,
+      "separation": 9.697784020800684,
       "umbra": 0.6488303747355733,
       "penumbra": 1.1735710881705654,
       "moonSemidiameter": 0.24516735174727847
@@ -382,7 +382,7 @@
     },
     {
       "ms": 1532653200000,
-      "separation": 8.790191488284206,
+      "separation": 8.790191488284208,
       "umbra": 0.6487980217032221,
       "penumbra": 1.1735431438326096,
       "moonSemidiameter": 0.24515921337763907
@@ -396,7 +396,7 @@
     },
     {
       "ms": 1532671200000,
-      "separation": 6.521261311946488,
+      "separation": 6.521261311946483,
       "umbra": 0.6487632704198225,
       "penumbra": 1.1735194661951205,
       "moonSemidiameter": 0.2451513186983232
@@ -473,14 +473,14 @@
     },
     {
       "ms": 1741910400000,
-      "separation": 3.260164311391773,
+      "separation": 3.2601643113917733,
       "umbra": 0.6553759200355564,
       "penumbra": 1.1914366185190637,
       "moonSemidiameter": 0.24844575502558283
     },
     {
       "ms": 1741914000000,
-      "separation": 2.7971368988570173,
+      "separation": 2.7971368988570178,
       "umbra": 0.6551533259465327,
       "penumbra": 1.191207964854384,
       "moonSemidiameter": 0.2483848988283823
@@ -508,7 +508,7 @@
     },
     {
       "ms": 1877115600000,
-      "separation": 3.476323922833475,
+      "separation": 3.4763239228334752,
       "umbra": 0.7317996930291237,
       "penumbra": 1.25607140863426,
       "moonSemidiameter": 0.26748611654915244
@@ -529,7 +529,7 @@
     },
     {
       "ms": 1877130000000,
-      "separation": 1.2910833821124974,
+      "separation": 1.2910833821124976,
       "umbra": 0.7302061838489174,
       "penumbra": 1.2544742180782316,
       "moonSemidiameter": 0.2670557712710738
@@ -599,7 +599,7 @@
     },
     {
       "ms": 4094301600000,
-      "separation": 7.552672042198076,
+      "separation": 7.552672042198075,
       "umbra": 0.6452299061638673,
       "penumbra": 1.1769637219008007,
       "moonSemidiameter": 0.24513058463436851
@@ -634,14 +634,14 @@
     },
     {
       "ms": 4094334000000,
-      "separation": 3.542242851927772,
+      "separation": 3.5422428519277718,
       "umbra": 0.6452000563978053,
       "penumbra": 1.176990448080974,
       "moonSemidiameter": 0.24513009266313648
     },
     {
       "ms": 4094344800000,
-      "separation": 2.2572789627891208,
+      "separation": 2.257278962789121,
       "umbra": 0.6452357412928498,
       "penumbra": 1.1770449862001928,
       "moonSemidiameter": 0.24514223832646304
@@ -661,9 +661,9 @@
       "site": "Varanasi",
       "ms": -2165616000000,
       "separation": 2.6056038442790737,
-      "sunSemidiameter": 0.2633497578010684,
+      "sunSemidiameter": 0.26334975780106845,
       "moonSemidiameter": 0.27764844208563416,
-      "sunAltitude": 3.171999202349783,
+      "sunAltitude": 3.171999202349784,
       "sunAzimuth": 69.96342531616484
     },
     {
@@ -688,18 +688,18 @@
       "site": "Varanasi",
       "ms": -1596672000000,
       "separation": 6.94845771873126,
-      "sunSemidiameter": 0.2628712343903263,
+      "sunSemidiameter": 0.2628712343903262,
       "moonSemidiameter": 0.27859255517146103,
-      "sunAltitude": 3.8732781614388045,
+      "sunAltitude": 3.8732781614388037,
       "sunAzimuth": 68.01393063876056
     },
     {
       "site": "Varanasi",
       "ms": -1596661200000,
       "separation": 5.3868052082919045,
-      "sunSemidiameter": 0.2628727133578388,
+      "sunSemidiameter": 0.26287271335783885,
       "moonSemidiameter": 0.2814252182992224,
-      "sunAltitude": 43.06108234757736,
+      "sunAltitude": 43.06108234757737,
       "sunAzimuth": 83.60546013403292
     },
     {
@@ -715,17 +715,17 @@
       "site": "Varanasi",
       "ms": -458697600000,
       "separation": 1.6152609985166744,
-      "sunSemidiameter": 0.2622004663188288,
-      "moonSemidiameter": 0.27852619992879907,
-      "sunAltitude": 3.8895963202097446,
-      "sunAzimuth": 65.780404184991
+      "sunSemidiameter": 0.2622004663188289,
+      "moonSemidiameter": 0.2785261999287991,
+      "sunAltitude": 3.8895963202097468,
+      "sunAzimuth": 65.78040418499099
     },
     {
       "site": "Varanasi",
       "ms": -458686800000,
-      "separation": 0.2745573032970243,
-      "sunSemidiameter": 0.26220492113578,
-      "moonSemidiameter": 0.2813772912738771,
+      "separation": 0.27455730329702427,
+      "sunSemidiameter": 0.2622049211357799,
+      "moonSemidiameter": 0.2813772912738772,
       "sunAltitude": 42.62461095481196,
       "sunAzimuth": 80.64657004016472
     },
@@ -733,9 +733,9 @@
       "site": "Varanasi",
       "ms": 679179600000,
       "separation": 12.373766606154646,
-      "sunSemidiameter": 0.26208327330487713,
+      "sunSemidiameter": 0.2620832733048771,
       "moonSemidiameter": 0.276533274554175,
-      "sunAltitude": -30.217693408306378,
+      "sunAltitude": -30.21769340830637,
       "sunAzimuth": 39.95980426012651
     },
     {
@@ -743,7 +743,7 @@
       "ms": 679190400000,
       "separation": 10.401200990631123,
       "sunSemidiameter": 0.2620901330900757,
-      "moonSemidiameter": 0.27945635901344296,
+      "moonSemidiameter": 0.27945635901344285,
       "sunAltitude": 2.5492521733912428,
       "sunAzimuth": 66.45669041113449
     },
@@ -759,7 +759,7 @@
     {
       "site": "Varanasi",
       "ms": 934318800000,
-      "separation": 6.980156979151727,
+      "separation": 6.980156979151729,
       "sunSemidiameter": 0.2628517663159051,
       "moonSemidiameter": 0.2659596888392501,
       "sunAltitude": -35.388913939831475,
@@ -768,10 +768,10 @@
     {
       "site": "Varanasi",
       "ms": 934329600000,
-      "separation": 5.098190229208063,
-      "sunSemidiameter": 0.26286338837407985,
-      "moonSemidiameter": 0.2683086407310287,
-      "sunAltitude": -0.12528314240573668,
+      "separation": 5.0981902292080665,
+      "sunSemidiameter": 0.2628633883740798,
+      "moonSemidiameter": 0.26830864073102867,
+      "sunAltitude": -0.12528314240573657,
       "sunAzimuth": 72.48579526358425
     },
     {
@@ -779,7 +779,7 @@
       "ms": 934340400000,
       "separation": 3.706916521307616,
       "sunSemidiameter": 0.2628758569916036,
-      "moonSemidiameter": 0.2708143553074124,
+      "moonSemidiameter": 0.27081435530741244,
       "sunAltitude": 39.355270780502664,
       "sunAzimuth": 90.41488353004088
     },
@@ -787,15 +787,15 @@
       "site": "Varanasi",
       "ms": 1503262800000,
       "separation": 11.064009916796637,
-      "sunSemidiameter": 0.2633593735946844,
+      "sunSemidiameter": 0.26335937359468437,
       "moonSemidiameter": 0.26754294929876743,
-      "sunAltitude": -37.51120819419309,
+      "sunAltitude": -37.511208194193074,
       "sunAzimuth": 48.44215114566715
     },
     {
       "site": "Varanasi",
       "ms": 1503273600000,
-      "separation": 9.20872750877169,
+      "separation": 9.208727508771691,
       "sunSemidiameter": 0.26337240685798896,
       "moonSemidiameter": 0.27008101623711894,
       "sunAltitude": -1.1143319068824433,
@@ -806,7 +806,7 @@
       "ms": 1503284400000,
       "separation": 7.834504087711101,
       "sunSemidiameter": 0.26338624708292935,
-      "moonSemidiameter": 0.2726054119396041,
+      "moonSemidiameter": 0.27260541193960414,
       "sunAltitude": 38.60315808976955,
       "sunAzimuth": 94.66575382773624
     },
@@ -814,9 +814,9 @@
       "site": "Varanasi",
       "ms": 1712523600000,
       "separation": 12.152291463668446,
-      "sunSemidiameter": 0.2661127229370746,
-      "moonSemidiameter": 0.27462005004145473,
-      "sunAltitude": -40.74113984874611,
+      "sunSemidiameter": 0.26611272293707455,
+      "moonSemidiameter": 0.2746200500414548,
+      "sunAltitude": -40.741139848746094,
       "sunAzimuth": 53.26399910446006
     },
     {
@@ -833,32 +833,32 @@
       "ms": 1712545200000,
       "separation": 8.6204391103988,
       "sunSemidiameter": 0.26610790942191936,
-      "moonSemidiameter": 0.2807319859857515,
+      "moonSemidiameter": 0.28073198598575155,
       "sunAltitude": 36.946422666687745,
       "sunAzimuth": 100.2764382432478
     },
     {
       "site": "Varanasi",
       "ms": 1817154000000,
-      "separation": 7.011935539055197,
-      "sunSemidiameter": 0.2625140323479122,
-      "moonSemidiameter": 0.2762655192497267,
-      "sunAltitude": -33.723659572648025,
+      "separation": 7.011935539055199,
+      "sunSemidiameter": 0.26251403234791215,
+      "moonSemidiameter": 0.2762655192497266,
+      "sunAltitude": -33.72365957264801,
       "sunAzimuth": 42.99640031200232
     },
     {
       "site": "Varanasi",
       "ms": 1817164800000,
       "separation": 5.01515566660339,
-      "sunSemidiameter": 0.26252430752294886,
+      "sunSemidiameter": 0.2625243075229489,
       "moonSemidiameter": 0.2791015821358329,
-      "sunAltitude": 0.5988810514761055,
+      "sunAltitude": 0.5988810514761056,
       "sunAzimuth": 70.22582918593243
     },
     {
       "site": "Varanasi",
       "ms": 1817175600000,
-      "separation": 3.503334237883959,
+      "separation": 3.50333423788396,
       "sunSemidiameter": 0.2625354427025827,
       "moonSemidiameter": 0.282135692573132,
       "sunAltitude": 39.923251511915666,
@@ -869,16 +869,16 @@
       "ms": 2386098000000,
       "separation": 11.46227789007947,
       "sunSemidiameter": 0.26291098733889123,
-      "moonSemidiameter": 0.2761201064889933,
+      "moonSemidiameter": 0.2761201064889934,
       "sunAltitude": -35.77322131821402,
       "sunAzimuth": 45.65403386079127
     },
     {
       "site": "Varanasi",
       "ms": 2386108800000,
-      "separation": 9.52977532118811,
+      "separation": 9.529775321188104,
       "sunSemidiameter": 0.26292277153507326,
-      "moonSemidiameter": 0.2791445746430834,
+      "moonSemidiameter": 0.27914457464308345,
       "sunAltitude": -0.2924049350131507,
       "sunAzimuth": 73.01364246838078
     },
@@ -912,7 +912,7 @@
     {
       "site": "Varanasi",
       "ms": 3524094000000,
-      "separation": 2.870165425347297,
+      "separation": 2.8701654253472975,
       "sunSemidiameter": 0.26410430818107333,
       "moonSemidiameter": 0.2818975967874718,
       "sunAltitude": 37.477047639886656,
@@ -930,7 +930,7 @@
     {
       "site": "Casper",
       "ms": -2165616000000,
-      "separation": 4.182484729833011,
+      "separation": 4.18248472983301,
       "sunSemidiameter": 0.26335372376209476,
       "moonSemidiameter": 0.27896923036718063,
       "sunAltitude": 24.151577806211368,
@@ -940,9 +940,9 @@
       "site": "Casper",
       "ms": -2165605200000,
       "separation": 2.4778590045631224,
-      "sunSemidiameter": 0.26334127351405057,
-      "moonSemidiameter": 0.2763521921581219,
-      "sunAltitude": -6.071035878355584,
+      "sunSemidiameter": 0.2633412735140505,
+      "moonSemidiameter": 0.27635219215812185,
+      "sunAltitude": -6.071035878355583,
       "sunAzimuth": 304.35348027634006
     },
     {
@@ -957,7 +957,7 @@
     {
       "site": "Casper",
       "ms": -1596672000000,
-      "separation": 8.621960491561449,
+      "separation": 8.621960491561447,
       "sunSemidiameter": 0.2628752982403678,
       "moonSemidiameter": 0.2793249294909817,
       "sunAltitude": 25.596230768054564,
@@ -967,9 +967,9 @@
       "site": "Casper",
       "ms": -1596661200000,
       "separation": 6.758703241129674,
-      "sunSemidiameter": 0.2628641954804442,
+      "sunSemidiameter": 0.26286419548044415,
       "moonSemidiameter": 0.2768461764555203,
-      "sunAltitude": -4.35245157858718,
+      "sunAltitude": -4.352451578587179,
       "sunAzimuth": 305.5344098304386
     },
     {
@@ -984,8 +984,8 @@
     {
       "site": "Casper",
       "ms": -458697600000,
-      "separation": 3.2579630518047935,
-      "sunSemidiameter": 0.2622048488989843,
+      "separation": 3.257963051804795,
+      "sunSemidiameter": 0.26220484889898443,
       "moonSemidiameter": 0.28017772162961085,
       "sunAltitude": 27.58880065040035,
       "sunAzimuth": 277.3260122148083
@@ -1011,7 +1011,7 @@
     {
       "site": "Casper",
       "ms": 679190400000,
-      "separation": 12.039249247034439,
+      "separation": 12.039249247034443,
       "sunSemidiameter": 0.2620947828437457,
       "moonSemidiameter": 0.2800278986231261,
       "sunAltitude": 27.595708539923965,
@@ -1022,7 +1022,7 @@
       "ms": 679201200000,
       "separation": 10.073742662355626,
       "sunSemidiameter": 0.2620899227136312,
-      "moonSemidiameter": 0.277720855214371,
+      "moonSemidiameter": 0.27772085521437095,
       "sunAltitude": -2.519626593920301,
       "sunAzimuth": 304.54186229751247
     },
@@ -1030,24 +1030,24 @@
       "site": "Casper",
       "ms": 934318800000,
       "separation": 8.022384399870708,
-      "sunSemidiameter": 0.2628671915277909,
+      "sunSemidiameter": 0.262867191527791,
       "moonSemidiameter": 0.27183051276417375,
-      "sunAltitude": 54.02161505628289,
+      "sunAltitude": 54.02161505628291,
       "sunAzimuth": 228.88718519384784
     },
     {
       "site": "Casper",
       "ms": 934329600000,
-      "separation": 6.63245481856074,
-      "sunSemidiameter": 0.26286790361028023,
+      "separation": 6.632454818560746,
+      "sunSemidiameter": 0.2628679036102803,
       "moonSemidiameter": 0.2694683169456849,
-      "sunAltitude": 23.333584088011012,
+      "sunAltitude": 23.333584088011023,
       "sunAzimuth": 269.7930797696019
     },
     {
       "site": "Casper",
       "ms": 934340400000,
-      "separation": 4.864020810212834,
+      "separation": 4.864020810212833,
       "sunSemidiameter": 0.26286724642349046,
       "moonSemidiameter": 0.2667926030434238,
       "sunAltitude": -7.673710602661411,
@@ -1056,7 +1056,7 @@
     {
       "site": "Casper",
       "ms": 1503262800000,
-      "separation": 12.188395578155376,
+      "separation": 12.188395578155372,
       "sunSemidiameter": 0.26337482512957633,
       "moonSemidiameter": 0.2731011653818554,
       "sunAltitude": 50.9661453419809,
@@ -1083,7 +1083,7 @@
     {
       "site": "Casper",
       "ms": 1712523600000,
-      "separation": 13.278542922833452,
+      "separation": 13.278542922833449,
       "sunSemidiameter": 0.2661284227850185,
       "moonSemidiameter": 0.2803916281341473,
       "sunAltitude": 46.61885632220937,
@@ -1092,7 +1092,7 @@
     {
       "site": "Casper",
       "ms": 1712534400000,
-      "separation": 11.742512250007065,
+      "separation": 11.742512250007067,
       "sunSemidiameter": 0.2661139936601626,
       "moonSemidiameter": 0.27801849799005646,
       "sunAltitude": 17.28774794550168,
@@ -1104,7 +1104,7 @@
       "separation": 9.856591277796534,
       "sunSemidiameter": 0.2660981802726865,
       "moonSemidiameter": 0.2754447326609613,
-      "sunAltitude": -14.33824728196897,
+      "sunAltitude": -14.338247281968965,
       "sunAzimuth": 295.299445169062
     },
     {
@@ -1119,7 +1119,7 @@
     {
       "site": "Casper",
       "ms": 1817164800000,
-      "separation": 6.559676078181814,
+      "separation": 6.559676078181815,
       "sunSemidiameter": 0.2625289500503189,
       "moonSemidiameter": 0.28045685759194977,
       "sunAltitude": 25.066045833638007,
@@ -1139,7 +1139,7 @@
       "ms": 2386098000000,
       "separation": 12.613009324788292,
       "sunSemidiameter": 0.2629264230277401,
-      "moonSemidiameter": 0.2820400161067981,
+      "moonSemidiameter": 0.282040016106798,
       "sunAltitude": 53.529356894332864,
       "sunAzimuth": 228.42207227263557
     },
@@ -1155,10 +1155,10 @@
     {
       "site": "Casper",
       "ms": 2386119600000,
-      "separation": 9.052931169161226,
-      "sunSemidiameter": 0.26292671846905735,
+      "separation": 9.052931169161225,
+      "sunSemidiameter": 0.2629267184690574,
       "moonSemidiameter": 0.2774846049973622,
-      "sunAltitude": -8.138097335593583,
+      "sunAltitude": -8.138097335593585,
       "sunAzimuth": 299.771674803223
     },
     {
@@ -1173,7 +1173,7 @@
     {
       "site": "Casper",
       "ms": 3524083200000,
-      "separation": 5.791730300956933,
+      "separation": 5.791730300956934,
       "sunSemidiameter": 0.2640929090497686,
       "moonSemidiameter": 0.2797992237250723,
       "sunAltitude": 16.87595762223003,
@@ -1183,9 +1183,9 @@
       "site": "Casper",
       "ms": 3524094000000,
       "separation": 3.8880439713388926,
-      "sunSemidiameter": 0.2640945600126011,
+      "sunSemidiameter": 0.264094560012601,
       "moonSemidiameter": 0.27722404676483664,
-      "sunAltitude": -14.779517141258694,
+      "sunAltitude": -14.779517141258692,
       "sunAzimuth": 295.7444101651744
     },
     {
@@ -1200,10 +1200,10 @@
     {
       "site": "London",
       "ms": -2165616000000,
-      "separation": 3.6214551462790094,
-      "sunSemidiameter": 0.2633455321673872,
+      "separation": 3.6214551462790086,
+      "sunSemidiameter": 0.26334553216738726,
       "moonSemidiameter": 0.27551261782127856,
-      "sunAltitude": -18.630791647664115,
+      "sunAltitude": -18.630791647664118,
       "sunAzimuth": 0.8198157635015544
     },
     {
@@ -1218,7 +1218,7 @@
     {
       "site": "London",
       "ms": -1596682800000,
-      "separation": 10.087530814625469,
+      "separation": 10.087530814625467,
       "sunSemidiameter": 0.2628744760819188,
       "moonSemidiameter": 0.27669218577690785,
       "sunAltitude": -6.795645619237501,
@@ -1237,9 +1237,9 @@
       "site": "London",
       "ms": -1596661200000,
       "separation": 5.7271500933101365,
-      "sunSemidiameter": 0.2628638312313896,
+      "sunSemidiameter": 0.26286383123138957,
       "moonSemidiameter": 0.27723020858513936,
-      "sunAltitude": -6.2441973909386705,
+      "sunAltitude": -6.24419739093867,
       "sunAzimuth": 42.06672136625355
     },
     {
@@ -1254,16 +1254,16 @@
     {
       "site": "London",
       "ms": -458697600000,
-      "separation": 2.638360359068327,
+      "separation": 2.6383603590683276,
       "sunSemidiameter": 0.26219688230612587,
       "moonSemidiameter": 0.2767321203868503,
-      "sunAltitude": -14.521395836948615,
+      "sunAltitude": -14.521395836948608,
       "sunAzimuth": 359.60223706552557
     },
     {
       "site": "London",
       "ms": -458686800000,
-      "separation": 1.0350517143600075,
+      "separation": 1.0350517143600073,
       "sunSemidiameter": 0.2621964049989463,
       "moonSemidiameter": 0.277463514494037,
       "sunAltitude": -4.873778142502406,
@@ -1281,7 +1281,7 @@
     {
       "site": "London",
       "ms": 679190400000,
-      "separation": 11.14570820692445,
+      "separation": 11.145708206924448,
       "sunSemidiameter": 0.2620865966582077,
       "moonSemidiameter": 0.2771417841137444,
       "sunAltitude": -15.74731147111904,
@@ -1290,7 +1290,7 @@
     {
       "site": "London",
       "ms": 679201200000,
-      "separation": 8.967903319512375,
+      "separation": 8.967903319512377,
       "sunSemidiameter": 0.26208917776286045,
       "moonSemidiameter": 0.27828273359300254,
       "sunAltitude": -6.4234150617095604,
@@ -1308,10 +1308,10 @@
     {
       "site": "London",
       "ms": 934329600000,
-      "separation": 5.8393917488164995,
-      "sunSemidiameter": 0.2628591889715819,
-      "moonSemidiameter": 0.26623107252676836,
-      "sunAltitude": -22.532677507267323,
+      "separation": 5.839391748816502,
+      "sunSemidiameter": 0.26285918897158184,
+      "moonSemidiameter": 0.2662310725267683,
+      "sunAltitude": -22.532677507267316,
       "sunAzimuth": 358.472322829089
     },
     {
@@ -1346,7 +1346,7 @@
       "ms": 1503284400000,
       "separation": 7.846954296460478,
       "sunSemidiameter": 0.2633762726676598,
-      "moonSemidiameter": 0.2683472312411522,
+      "moonSemidiameter": 0.2683472312411523,
       "sunAltitude": -15.335419573206421,
       "sunAzimuth": 45.008287563446274
     },
@@ -1363,15 +1363,15 @@
       "site": "London",
       "ms": 1712534400000,
       "separation": 11.072830620002568,
-      "sunSemidiameter": 0.2661047500211852,
-      "moonSemidiameter": 0.27460205828977075,
-      "sunAltitude": -30.75785807782492,
+      "sunSemidiameter": 0.26610475002118517,
+      "moonSemidiameter": 0.2746020582897708,
+      "sunAltitude": -30.757858077824913,
       "sunAzimuth": 359.31869968382426
     },
     {
       "site": "London",
       "ms": 1712545200000,
-      "separation": 8.963632632083845,
+      "separation": 8.963632632083844,
       "sunSemidiameter": 0.26609722627765653,
       "moonSemidiameter": 0.27574311606910024,
       "sunAltitude": -19.41253385004003,
@@ -1382,53 +1382,53 @@
       "ms": 1817154000000,
       "separation": 7.946085336831603,
       "sunSemidiameter": 0.2625183858534727,
-      "moonSemidiameter": 0.2776274775269745,
+      "moonSemidiameter": 0.27762747752697453,
       "sunAltitude": -8.944569730165325,
       "sunAzimuth": 315.3802238261592
     },
     {
       "site": "London",
       "ms": 1817164800000,
-      "separation": 5.716101480151671,
-      "sunSemidiameter": 0.26252038373438885,
+      "separation": 5.716101480151672,
+      "sunSemidiameter": 0.2625203837343889,
       "moonSemidiameter": 0.27701159899950917,
-      "sunAltitude": -20.10540486935181,
+      "sunAltitude": -20.105404869351812,
       "sunAzimuth": 358.25821094386754
     },
     {
       "site": "London",
       "ms": 1817175600000,
-      "separation": 3.5376596399011513,
-      "sunSemidiameter": 0.26252623865404645,
-      "moonSemidiameter": 0.27792604441163815,
+      "separation": 3.5376596399011504,
+      "sunSemidiameter": 0.2625262386540465,
+      "moonSemidiameter": 0.27792604441163804,
       "sunAltitude": -10.470826867190652,
       "sunAzimuth": 41.68471070226367
     },
     {
       "site": "London",
       "ms": 2386098000000,
-      "separation": 12.356514103640862,
-      "sunSemidiameter": 0.26291515141085015,
-      "moonSemidiameter": 0.27709307429057983,
-      "sunAltitude": -11.730439276824605,
+      "separation": 12.356514103640865,
+      "sunSemidiameter": 0.2629151514108502,
+      "moonSemidiameter": 0.2770930742905799,
+      "sunAltitude": -11.730439276824608,
       "sunAzimuth": 314.25896526203223
     },
     {
       "site": "London",
       "ms": 2386108800000,
-      "separation": 10.12480604183314,
-      "sunSemidiameter": 0.2629185093873399,
+      "separation": 10.124806041833137,
+      "sunSemidiameter": 0.26291850938733996,
       "moonSemidiameter": 0.27670859857850494,
-      "sunAltitude": -23.09989317968572,
+      "sunAltitude": -23.099893179685722,
       "sunAzimuth": 358.52243856091366
     },
     {
       "site": "London",
       "ms": 2386119600000,
       "separation": 7.974635917227963,
-      "sunSemidiameter": 0.2629257945416842,
+      "sunSemidiameter": 0.26292579454168424,
       "moonSemidiameter": 0.27785169116101616,
-      "sunAltitude": -13.030058769089845,
+      "sunAltitude": -13.030058769089848,
       "sunAzimuth": 43.29652779740922
     },
     {
@@ -1443,16 +1443,16 @@
     {
       "site": "London",
       "ms": 3524083200000,
-      "separation": 4.973808713809962,
-      "sunSemidiameter": 0.26408389078797884,
+      "separation": 4.973808713809961,
+      "sunSemidiameter": 0.2640838907879788,
       "moonSemidiameter": 0.2761569237500339,
-      "sunAltitude": -30.706953969826277,
+      "sunAltitude": -30.70695396982627,
       "sunAzimuth": 0.032430816748425476
     },
     {
       "site": "London",
       "ms": 3524094000000,
-      "separation": 2.819033933970669,
+      "separation": 2.8190339339706694,
       "sunSemidiameter": 0.26409374871987507,
       "moonSemidiameter": 0.27716945372192947,
       "sunAltitude": -19.16104473051972,
@@ -1479,7 +1479,7 @@
     {
       "site": "Sydney",
       "ms": -2165605200000,
-      "separation": 1.7255119605382665,
+      "separation": 1.725511960538266,
       "sunSemidiameter": 0.2633488565236148,
       "moonSemidiameter": 0.2798739337098363,
       "sunAltitude": 34.32584895464467,
@@ -1488,7 +1488,7 @@
     {
       "site": "Sydney",
       "ms": -1596682800000,
-      "separation": 8.710012232418844,
+      "separation": 8.710012232418846,
       "sunSemidiameter": 0.26287618391439194,
       "moonSemidiameter": 0.2785727407626609,
       "sunAltitude": 1.607424825315886,
@@ -1509,13 +1509,13 @@
       "separation": 6.26201676257448,
       "sunSemidiameter": 0.2628711166349175,
       "moonSemidiameter": 0.28025328917100867,
-      "sunAltitude": 32.41066016316999,
+      "sunAltitude": 32.410660163169986,
       "sunAzimuth": 341.25283559366864
     },
     {
       "site": "Sydney",
       "ms": -458708400000,
-      "separation": 3.531799152444566,
+      "separation": 3.5317991524445667,
       "sunSemidiameter": 0.2622019620961198,
       "moonSemidiameter": 0.27831508580965647,
       "sunAltitude": -0.12081586177623527,
@@ -1524,8 +1524,8 @@
     {
       "site": "Sydney",
       "ms": -458697600000,
-      "separation": 2.256734802469848,
-      "sunSemidiameter": 0.2622046784334625,
+      "separation": 2.2567348024698473,
+      "sunSemidiameter": 0.26220467843346257,
       "moonSemidiameter": 0.280336108418119,
       "sunAltitude": 26.40607523426897,
       "sunAzimuth": 29.85444673917507
@@ -1534,9 +1534,9 @@
       "site": "Sydney",
       "ms": -458686800000,
       "separation": 1.206485035146702,
-      "sunSemidiameter": 0.26220312596992285,
+      "sunSemidiameter": 0.2622031259699228,
       "moonSemidiameter": 0.2804931249703476,
-      "sunAltitude": 30.761156940657337,
+      "sunAltitude": 30.761156940657333,
       "sunAzimuth": 342.9829721499805
     },
     {
@@ -1544,7 +1544,7 @@
       "ms": 679179600000,
       "separation": 12.529418920235702,
       "sunSemidiameter": 0.2620887602062593,
-      "moonSemidiameter": 0.2788918357372476,
+      "moonSemidiameter": 0.2788918357372475,
       "sunAltitude": -0.15912370345358517,
       "sunAzimuth": 63.4818237175328
     },
@@ -1553,14 +1553,14 @@
       "ms": 679190400000,
       "separation": 11.267226912279476,
       "sunSemidiameter": 0.26209472091153435,
-      "moonSemidiameter": 0.28078002873215746,
+      "moonSemidiameter": 0.2807800287321575,
       "sunAltitude": 27.05428694580501,
       "sunAzimuth": 31.440817908165798
     },
     {
       "site": "Sydney",
       "ms": 679201200000,
-      "separation": 10.104855306351828,
+      "separation": 10.10485530635183,
       "sunSemidiameter": 0.2620964228809332,
       "moonSemidiameter": 0.2806929818239901,
       "sunAltitude": 32.21031354105489,
@@ -1578,25 +1578,25 @@
     {
       "site": "Sydney",
       "ms": 934329600000,
-      "separation": 5.985145059583058,
+      "separation": 5.985145059583062,
       "sunSemidiameter": 0.26286956408741236,
-      "moonSemidiameter": 0.27051180714808876,
+      "moonSemidiameter": 0.2705118071480887,
       "sunAltitude": 32.95340295018611,
       "sunAzimuth": 35.18746898371386
     },
     {
       "site": "Sydney",
       "ms": 934340400000,
-      "separation": 4.946032404723072,
+      "separation": 4.946032404723071,
       "sunSemidiameter": 0.26287578448180143,
-      "moonSemidiameter": 0.27033970682867486,
+      "moonSemidiameter": 0.2703397068286749,
       "sunAltitude": 38.723883995750974,
       "sunAzimuth": 341.5019741751984
     },
     {
       "site": "Sydney",
       "ms": 1503262800000,
-      "separation": 11.303658240515082,
+      "separation": 11.30365824051508,
       "sunSemidiameter": 0.2633672995540981,
       "moonSemidiameter": 0.27069685951001876,
       "sunAltitude": 5.7782606121927715,
@@ -1625,7 +1625,7 @@
       "ms": 1712523600000,
       "separation": 11.599698140793427,
       "sunSemidiameter": 0.2661219210931513,
-      "moonSemidiameter": 0.27925774507308443,
+      "moonSemidiameter": 0.2792577450730845,
       "sunAltitude": 8.900477948534153,
       "sunAzimuth": 75.0515597926674
     },
@@ -1660,15 +1660,15 @@
       "site": "Sydney",
       "ms": 1817164800000,
       "separation": 6.041019285858389,
-      "sunSemidiameter": 0.2625299422044961,
-      "moonSemidiameter": 0.28119537601954175,
-      "sunAltitude": 30.741880072971068,
+      "sunSemidiameter": 0.26252994220449605,
+      "moonSemidiameter": 0.2811953760195417,
+      "sunAltitude": 30.741880072971053,
       "sunAzimuth": 34.04274718483667
     },
     {
       "site": "Sydney",
       "ms": 1817175600000,
-      "separation": 4.839671793572572,
+      "separation": 4.839671793572573,
       "sunSemidiameter": 0.2625349442495741,
       "moonSemidiameter": 0.2814247425096271,
       "sunAltitude": 36.46810790774112,
@@ -1688,14 +1688,14 @@
       "ms": 2386108800000,
       "separation": 10.602548056033706,
       "sunSemidiameter": 0.26292907166751445,
-      "moonSemidiameter": 0.2811188510983498,
+      "moonSemidiameter": 0.28111885109834983,
       "sunAltitude": 33.46830952096273,
       "sunAzimuth": 35.464127506787726
     },
     {
       "site": "Sydney",
       "ms": 2386119600000,
-      "separation": 9.39175810736336,
+      "separation": 9.391758107363358,
       "sunSemidiameter": 0.2629354267793881,
       "moonSemidiameter": 0.28120170801520966,
       "sunAltitude": 39.24962735399619,
@@ -1715,7 +1715,7 @@
       "ms": 3524083200000,
       "separation": 5.534967234225079,
       "sunSemidiameter": 0.2640969620315956,
-      "moonSemidiameter": 0.2817670873130059,
+      "moonSemidiameter": 0.281767087313006,
       "sunAltitude": 40.66240455401552,
       "sunAzimuth": 38.783867348204396
     },
@@ -2660,7 +2660,7 @@
         "totalBegin": 410093921136,
         "totalEnd": 410097527715,
         "penumbralMagnitude": 2.1543586416838925,
-        "umbralMagnitude": 1.182523105427029,
+        "umbralMagnitude": 1.1825231054270293,
         "umbralObscuration": 1
       }
     },
@@ -2727,8 +2727,8 @@
         "partialEnd": 1667911748494,
         "totalBegin": 1667902600338,
         "totalEnd": 1667907702538,
-        "penumbralMagnitude": 2.414253292111965,
-        "umbralMagnitude": 1.3593105309717048,
+        "penumbralMagnitude": 2.4142532921119644,
+        "umbralMagnitude": 1.3593105309717042,
         "umbralObscuration": 1
       }
     },
@@ -2761,8 +2761,8 @@
         "partialEnd": 1877145118092,
         "totalBegin": 1877135472491,
         "totalEnd": 1877141588354,
-        "penumbralMagnitude": 2.8264795093866875,
-        "umbralMagnitude": 1.8439453184452301,
+        "penumbralMagnitude": 2.826479509386696,
+        "umbralMagnitude": 1.8439453184452383,
         "umbralObscuration": 1
       }
     },
@@ -2783,8 +2783,8 @@
         "partialEnd": null,
         "totalBegin": null,
         "totalEnd": null,
-        "penumbralMagnitude": 1.0340357310584638,
-        "umbralMagnitude": -0.050584595424177876,
+        "penumbralMagnitude": 1.0340357310584642,
+        "umbralMagnitude": -0.050584595424177425,
         "umbralObscuration": 0
       }
     }
@@ -2801,11 +2801,11 @@
         "partialEnd": -2165595967496,
         "centralBegin": null,
         "centralEnd": null,
-        "obscuration": 0.004128199676750745,
-        "magnitude": 0.02258227974756715,
-        "peakAltitude": 73.15535086154918,
+        "obscuration": 0.004128199676751364,
+        "magnitude": 0.02258227974756778,
+        "peakAltitude": 73.15535086154922,
         "beginAltitude": 69.33334010888295,
-        "endAltitude": 76.93452881463628,
+        "endAltitude": 76.93452881463622,
         "peakAzimuth": 107.13618712620183
       }
     },
@@ -2826,11 +2826,11 @@
         "partialEnd": -458682941168,
         "centralBegin": null,
         "centralEnd": null,
-        "obscuration": 0.413801730530555,
-        "magnitude": 0.5132516382756013,
+        "obscuration": 0.41380173053055486,
+        "magnitude": 0.5132516382756012,
         "peakAltitude": 42.36191539260027,
         "beginAltitude": 29.393932790439056,
-        "endAltitude": 57.03798258654103,
+        "endAltitude": 57.03798258654104,
         "peakAzimuth": 80.56037126756901
       }
     },
@@ -2870,8 +2870,8 @@
         "partialEnd": 1503341766376,
         "centralBegin": null,
         "centralEnd": null,
-        "obscuration": 0.6329908526069418,
-        "magnitude": 0.7071207315455883,
+        "obscuration": 0.6329908526069415,
+        "magnitude": 0.7071207315455881,
         "peakAltitude": -52.375972903683966,
         "beginAltitude": -50.227344352705046,
         "endAltitude": -52.05994721870835,
@@ -2892,7 +2892,7 @@
         "obscuration": 0.6619984973109581,
         "magnitude": 0.7271298637889292,
         "peakAltitude": -56.78151356102531,
-        "beginAltitude": -56.021939176620045,
+        "beginAltitude": -56.02193917662002,
         "endAltitude": -54.841050901511196,
         "peakAzimuth": 3.894476261567648
       }
@@ -2908,8 +2908,8 @@
         "partialEnd": 1817206705866,
         "centralBegin": null,
         "centralEnd": null,
-        "obscuration": 0.06984981491605305,
-        "magnitude": 0.15075253726878068,
+        "obscuration": 0.06984981491605317,
+        "magnitude": 0.15075253726878088,
         "peakAltitude": 26.628670579391446,
         "beginAltitude": 33.86548110904896,
         "endAltitude": 19.832420321174805,
@@ -2927,11 +2927,11 @@
         "partialEnd": 2386173605633,
         "centralBegin": null,
         "centralEnd": null,
-        "obscuration": 0.06946515807097006,
-        "magnitude": 0.15076707215898108,
+        "obscuration": 0.06946515807096987,
+        "magnitude": 0.15076707215898089,
         "peakAltitude": -47.59948764991154,
-        "beginAltitude": -45.71424613998409,
-        "endAltitude": -48.91477248058223,
+        "beginAltitude": -45.714246139984084,
+        "endAltitude": -48.91477248058224,
         "peakAzimuth": 340.35191610364114
       }
     },
@@ -2947,8 +2947,8 @@
         "centralBegin": null,
         "centralEnd": null,
         "obscuration": 0.34780807069159525,
-        "magnitude": 0.45442478289973826,
-        "peakAltitude": 39.742971713621316,
+        "magnitude": 0.4544247828997386,
+        "peakAltitude": 39.74297171362133,
         "beginAltitude": 52.57345701297667,
         "endAltitude": 27.45039576330124,
         "peakAzimuth": 257.72763286729565
@@ -2983,11 +2983,11 @@
         "partialEnd": 679261605382,
         "centralBegin": null,
         "centralEnd": null,
-        "obscuration": 0.27814202143589006,
-        "magnitude": 0.3877873047244727,
-        "peakAltitude": 68.63646959849792,
-        "beginAltitude": 62.81978132539442,
-        "endAltitude": 67.9171307812259,
+        "obscuration": 0.2781420214358902,
+        "magnitude": 0.38778730472447265,
+        "peakAltitude": 68.63646959849795,
+        "beginAltitude": 62.819781325394395,
+        "endAltitude": 67.91713078122588,
         "peakAzimuth": 164.47540169907288
       }
     },
@@ -3002,8 +3002,8 @@
         "partialEnd": 934368061708,
         "centralBegin": null,
         "centralEnd": null,
-        "obscuration": 0.6092014239128184,
-        "magnitude": 0.6864747991721224,
+        "obscuration": 0.6092014239128124,
+        "magnitude": 0.6864747991721173,
         "peakAltitude": -20.072275069178204,
         "beginAltitude": -25.023232274023027,
         "endAltitude": -13.880596555214892,
@@ -3022,8 +3022,8 @@
         "centralBegin": 1503337354657,
         "centralEnd": 1503337506422,
         "obscuration": 1,
-        "magnitude": 1.013754679920032,
-        "peakAltitude": 54.0174303987739,
+        "magnitude": 1.0137546799200325,
+        "peakAltitude": 54.01743039877389,
         "beginAltitude": 42.650855249839566,
         "endAltitude": 58.99309456926164,
         "peakAzimuth": 143.15247330452465
@@ -3041,10 +3041,10 @@
         "centralBegin": null,
         "centralEnd": null,
         "obscuration": 0.5489299016147968,
-        "magnitude": 0.630370451562222,
-        "peakAltitude": 54.345588475159694,
+        "magnitude": 0.6303704515622222,
+        "peakAltitude": 54.34558847515967,
         "beginAltitude": 49.24628231037545,
-        "endAltitude": 53.338723270356745,
+        "endAltitude": 53.33872327035676,
         "peakAzimuth": 169.7165014931183
       }
     },
@@ -3059,10 +3059,10 @@
         "partialEnd": 1817198289911,
         "centralBegin": null,
         "centralEnd": null,
-        "obscuration": 0.006363418868526869,
-        "magnitude": 0.030230618066786036,
+        "obscuration": 0.006363418868526773,
+        "magnitude": 0.030230618066786247,
         "peakAltitude": -23.269423688301394,
-        "beginAltitude": -24.202679859018147,
+        "beginAltitude": -24.202679859018144,
         "endAltitude": -22.252919416880932,
         "peakAzimuth": 30.305335855874493
       }
@@ -3081,7 +3081,7 @@
         "obscuration": 0.896891912600909,
         "magnitude": 0.9057304432849659,
         "peakAltitude": 46.74438413991735,
-        "beginAltitude": 34.88795135956497,
+        "beginAltitude": 34.88795135956496,
         "endAltitude": 56.99846228337606,
         "peakAzimuth": 118.76148558797809
       }
@@ -3097,10 +3097,10 @@
         "partialEnd": 3524115042387,
         "centralBegin": null,
         "centralEnd": null,
-        "obscuration": 0.4787679596459457,
+        "obscuration": 0.47876795964594554,
         "magnitude": 0.5725298147410859,
         "peakAltitude": -37.225454430073036,
-        "beginAltitude": -39.087440775024646,
+        "beginAltitude": -39.08744077502464,
         "endAltitude": -33.99290978031683,
         "peakAzimuth": 21.28861815236397
       }
@@ -3140,10 +3140,10 @@
         "partialEnd": 934371599467,
         "centralBegin": null,
         "centralEnd": null,
-        "obscuration": 0.9661904883616306,
-        "magnitude": 0.967926348456681,
+        "obscuration": 0.9661904883616289,
+        "magnitude": 0.9679263484566797,
         "peakAltitude": 48.11753430015153,
-        "beginAltitude": 38.893228468775376,
+        "beginAltitude": 38.89322846877539,
         "endAltitude": 53.45753983228826,
         "peakAzimuth": 139.93927734197132
       }
@@ -3159,8 +3159,8 @@
         "partialEnd": 1503343689381,
         "centralBegin": null,
         "centralEnd": null,
-        "obscuration": 0.03963128141321997,
-        "magnitude": 0.10372720771366184,
+        "obscuration": 0.039631281413220226,
+        "magnitude": 0.10372720771366226,
         "peakAltitude": 0.4874199557456534,
         "beginAltitude": 3.811271849979898,
         "endAltitude": -2.7671520949516957,
@@ -3178,8 +3178,8 @@
         "partialEnd": 1712608520701,
         "centralBegin": null,
         "centralEnd": null,
-        "obscuration": 0.7671975723843383,
-        "magnitude": 0.8092697753223342,
+        "obscuration": 0.7671975723843378,
+        "magnitude": 0.8092697753223339,
         "peakAltitude": -9.122813613887317,
         "beginAltitude": -1.6977267248878323,
         "endAltitude": -15.638003711112807,
@@ -3197,8 +3197,8 @@
         "partialEnd": 1817200769452,
         "centralBegin": null,
         "centralEnd": null,
-        "obscuration": 0.41933229370850483,
-        "magnitude": 0.5180408085562791,
+        "obscuration": 0.4193322937085052,
+        "magnitude": 0.5180408085562793,
         "peakAltitude": 40.22711355997467,
         "beginAltitude": 31.90820251971996,
         "endAltitude": 47.94689816604458,
@@ -3264,7 +3264,7 @@
         "magnitude": 0.8785440609722956,
         "peakAltitude": -75.53470141898022,
         "beginAltitude": -69.4806295959562,
-        "endAltitude": -77.45783447629115,
+        "endAltitude": -77.45783447629121,
         "peakAzimuth": 212.7124414197434
       }
     },
@@ -3281,9 +3281,9 @@
         "centralEnd": null,
         "obscuration": 0.021129020476469244,
         "magnitude": 0.06742469572987937,
-        "peakAltitude": 12.769619991437711,
-        "beginAltitude": 16.558188665611098,
-        "endAltitude": 8.956729834828657,
+        "peakAltitude": 12.769619991437708,
+        "beginAltitude": 16.558188665611095,
+        "endAltitude": 8.956729834828655,
         "peakAzimuth": 309.95490488693594
       }
     },
@@ -3300,8 +3300,8 @@
         "centralEnd": null,
         "obscuration": 0.010711574196936828,
         "magnitude": 0.04285103673931891,
-        "peakAltitude": -37.0180041964736,
-        "beginAltitude": -39.7756729419856,
+        "peakAltitude": -37.01800419647358,
+        "beginAltitude": -39.775672941985604,
         "endAltitude": -34.20051831776696,
         "peakAzimuth": 86.7145092726911
       }
@@ -3329,8 +3329,8 @@
         "partialEnd": 1712596966152,
         "centralBegin": null,
         "centralEnd": null,
-        "obscuration": 0.042527400758214096,
-        "magnitude": 0.10853528093879884,
+        "obscuration": 0.04252740075821281,
+        "magnitude": 0.10853528093879676,
         "peakAltitude": -39.4581333825705,
         "beginAltitude": -43.26291286932301,
         "endAltitude": -35.47942164016767,
@@ -3349,7 +3349,7 @@
         "centralBegin": null,
         "centralEnd": null,
         "obscuration": 0.43092142211236456,
-        "magnitude": 0.5307332079077524,
+        "magnitude": 0.5307332079077522,
         "peakAltitude": -48.717704491900484,
         "beginAltitude": -40.93708688914374,
         "endAltitude": -56.09818700264335,
@@ -3373,8 +3373,8 @@
         "partialEnd": 3524122068732,
         "centralBegin": null,
         "centralEnd": null,
-        "obscuration": 0.06517707983204811,
-        "magnitude": 0.14443315753425928,
+        "obscuration": 0.06517707983204658,
+        "magnitude": 0.14443315753425695,
         "peakAltitude": -34.611421009764925,
         "beginAltitude": -29.942804929593315,
         "endAltitude": -39.07932789457767,
@@ -3453,7 +3453,7 @@
         "end": 410105043189,
         "visibleFromLocation": false,
         "obscuration": 1,
-        "magnitude": 1.182523105427029,
+        "magnitude": 1.1825231054270293,
         "sutakStart": 410057445704,
         "sutakEnd": 410101603336,
         "description": "Total lunar eclipse: 100% obscuration, not visible from location."
@@ -3529,7 +3529,7 @@
         "end": 1667915772995,
         "visibleFromLocation": false,
         "obscuration": 1,
-        "magnitude": 1.3593105309717048,
+        "magnitude": 1.3593105309717042,
         "sutakStart": 1667866153473,
         "sutakEnd": 1667911748494,
         "description": "Total lunar eclipse: 100% obscuration, not visible from location."
@@ -3567,7 +3567,7 @@
         "end": 1877148590098,
         "visibleFromLocation": false,
         "obscuration": 1,
-        "magnitude": 1.8439453184452301,
+        "magnitude": 1.8439453184452383,
         "sutakStart": 1877099541916,
         "sutakEnd": 1877145118092,
         "description": "Total lunar eclipse: 100% obscuration, not visible from location."
@@ -3593,7 +3593,7 @@
         "end": 4094369851860,
         "visibleFromLocation": false,
         "obscuration": 0,
-        "magnitude": -0.050584595424177876,
+        "magnitude": -0.050584595424177425,
         "sutakStart": null,
         "sutakEnd": null,
         "description": "Penumbral lunar eclipse: 0% obscuration, not visible from location."
@@ -3611,8 +3611,8 @@
         "peak": -2165597039387,
         "end": -2165595967496,
         "visibleFromLocation": true,
-        "obscuration": 0.004128199676750745,
-        "magnitude": 0.02258227974756715,
+        "obscuration": 0.004128199676751364,
+        "magnitude": 0.02258227974756778,
         "sutakStart": -2165641288316,
         "sutakEnd": -2165595967496,
         "description": "Partial solar eclipse: 0% obscuration, visible from location."
@@ -3637,8 +3637,8 @@
         "peak": -458686870749,
         "end": -458682941168,
         "visibleFromLocation": true,
-        "obscuration": 0.413801730530555,
-        "magnitude": 0.5132516382756013,
+        "obscuration": 0.41380173053055486,
+        "magnitude": 0.5132516382756012,
         "sutakStart": -458733589910,
         "sutakEnd": -458682941168,
         "description": "Partial solar eclipse: 41% obscuration, visible from location."
@@ -3696,8 +3696,8 @@
         "peak": 1817204873645,
         "end": 1817206705866,
         "visibleFromLocation": true,
-        "obscuration": 0.06984981491605305,
-        "magnitude": 0.15075253726878068,
+        "obscuration": 0.06984981491605317,
+        "magnitude": 0.15075253726878088,
         "sutakStart": 1817159737670,
         "sutakEnd": 1817206705866,
         "description": "Partial solar eclipse: 7% obscuration, visible from location."
@@ -3723,7 +3723,7 @@
         "end": 3524121563731,
         "visibleFromLocation": true,
         "obscuration": 0.34780807069159525,
-        "magnitude": 0.45442478289973826,
+        "magnitude": 0.4544247828997386,
         "sutakStart": 3524071489961,
         "sutakEnd": 3524121563731,
         "description": "Partial solar eclipse: 35% obscuration, visible from location."
@@ -3799,7 +3799,7 @@
         "end": 410105043189,
         "visibleFromLocation": true,
         "obscuration": 1,
-        "magnitude": 1.182523105427029,
+        "magnitude": 1.1825231054270293,
         "sutakStart": 410057445704,
         "sutakEnd": 410101603336,
         "description": "Total lunar eclipse: 100% obscuration, visible from location."
@@ -3875,7 +3875,7 @@
         "end": 1667915772995,
         "visibleFromLocation": true,
         "obscuration": 1,
-        "magnitude": 1.3593105309717048,
+        "magnitude": 1.3593105309717042,
         "sutakStart": 1667866153473,
         "sutakEnd": 1667911748494,
         "description": "Total lunar eclipse: 100% obscuration, visible from location."
@@ -3913,7 +3913,7 @@
         "end": 1877148590098,
         "visibleFromLocation": true,
         "obscuration": 1,
-        "magnitude": 1.8439453184452301,
+        "magnitude": 1.8439453184452383,
         "sutakStart": 1877099541916,
         "sutakEnd": 1877145118092,
         "description": "Total lunar eclipse: 100% obscuration, visible from location."
@@ -3939,7 +3939,7 @@
         "end": 4094369851860,
         "visibleFromLocation": true,
         "obscuration": 0,
-        "magnitude": -0.050584595424177876,
+        "magnitude": -0.050584595424177425,
         "sutakStart": null,
         "sutakEnd": null,
         "description": "Penumbral lunar eclipse: 0% obscuration, visible from location."
@@ -3978,8 +3978,8 @@
         "peak": 679257991551,
         "end": 679261605382,
         "visibleFromLocation": true,
-        "obscuration": 0.27814202143589006,
-        "magnitude": 0.3877873047244727,
+        "obscuration": 0.2781420214358902,
+        "magnitude": 0.38778730472447265,
         "sutakStart": 679211176439,
         "sutakEnd": 679261605382,
         "description": "Partial solar eclipse: 28% obscuration, visible from location."
@@ -4005,7 +4005,7 @@
         "end": 1503342562651,
         "visibleFromLocation": true,
         "obscuration": 1,
-        "magnitude": 1.013754679920032,
+        "magnitude": 1.0137546799200325,
         "sutakStart": 1503289336940,
         "sutakEnd": 1503342562651,
         "description": "Total solar eclipse: 100% obscuration, visible from location."
@@ -4024,7 +4024,7 @@
         "end": 1712605971010,
         "visibleFromLocation": true,
         "obscuration": 0.5489299016147968,
-        "magnitude": 0.630370451562222,
+        "magnitude": 0.6303704515622222,
         "sutakStart": 1712554438322,
         "sutakEnd": 1712605971010,
         "description": "Partial solar eclipse: 55% obscuration, visible from location."
@@ -4133,7 +4133,7 @@
         "end": 410105043189,
         "visibleFromLocation": false,
         "obscuration": 1,
-        "magnitude": 1.182523105427029,
+        "magnitude": 1.1825231054270293,
         "sutakStart": 410057445704,
         "sutakEnd": 410101603336,
         "description": "पूर्ण चंद्र ग्रहण: 100% ग्रस्त, इस स्थान से अदृश्य।"
@@ -4209,7 +4209,7 @@
         "end": 1667915772995,
         "visibleFromLocation": false,
         "obscuration": 1,
-        "magnitude": 1.3593105309717048,
+        "magnitude": 1.3593105309717042,
         "sutakStart": 1667866153473,
         "sutakEnd": 1667911748494,
         "description": "पूर्ण चंद्र ग्रहण: 100% ग्रस्त, इस स्थान से अदृश्य।"
@@ -4247,7 +4247,7 @@
         "end": 1877148590098,
         "visibleFromLocation": false,
         "obscuration": 1,
-        "magnitude": 1.8439453184452301,
+        "magnitude": 1.8439453184452383,
         "sutakStart": 1877099541916,
         "sutakEnd": 1877145118092,
         "description": "पूर्ण चंद्र ग्रहण: 100% ग्रस्त, इस स्थान से अदृश्य।"
@@ -4273,7 +4273,7 @@
         "end": 4094369851860,
         "visibleFromLocation": false,
         "obscuration": 0,
-        "magnitude": -0.050584595424177876,
+        "magnitude": -0.050584595424177425,
         "sutakStart": null,
         "sutakEnd": null,
         "description": "उपच्छाया चंद्र ग्रहण: 0% ग्रस्त, इस स्थान से अदृश्य।"
@@ -4291,8 +4291,8 @@
         "peak": -2165597039387,
         "end": -2165595967496,
         "visibleFromLocation": true,
-        "obscuration": 0.004128199676750745,
-        "magnitude": 0.02258227974756715,
+        "obscuration": 0.004128199676751364,
+        "magnitude": 0.02258227974756778,
         "sutakStart": -2165641288316,
         "sutakEnd": -2165595967496,
         "description": "आंशिक सूर्य ग्रहण: 0% ग्रस्त, इस स्थान से दृश्य।"
@@ -4317,8 +4317,8 @@
         "peak": -458686870749,
         "end": -458682941168,
         "visibleFromLocation": true,
-        "obscuration": 0.413801730530555,
-        "magnitude": 0.5132516382756013,
+        "obscuration": 0.41380173053055486,
+        "magnitude": 0.5132516382756012,
         "sutakStart": -458733589910,
         "sutakEnd": -458682941168,
         "description": "आंशिक सूर्य ग्रहण: 41% ग्रस्त, इस स्थान से दृश्य।"
@@ -4376,8 +4376,8 @@
         "peak": 1817204873645,
         "end": 1817206705866,
         "visibleFromLocation": true,
-        "obscuration": 0.06984981491605305,
-        "magnitude": 0.15075253726878068,
+        "obscuration": 0.06984981491605317,
+        "magnitude": 0.15075253726878088,
         "sutakStart": 1817159737670,
         "sutakEnd": 1817206705866,
         "description": "आंशिक सूर्य ग्रहण: 7% ग्रस्त, इस स्थान से दृश्य।"
@@ -4403,7 +4403,7 @@
         "end": 3524121563731,
         "visibleFromLocation": true,
         "obscuration": 0.34780807069159525,
-        "magnitude": 0.45442478289973826,
+        "magnitude": 0.4544247828997386,
         "sutakStart": 3524071489961,
         "sutakEnd": 3524121563731,
         "description": "आंशिक सूर्य ग्रहण: 35% ग्रस्त, इस स्थान से दृश्य।"
@@ -4479,7 +4479,7 @@
         "end": 410105043189,
         "visibleFromLocation": true,
         "obscuration": 1,
-        "magnitude": 1.182523105427029,
+        "magnitude": 1.1825231054270293,
         "sutakStart": 410057445704,
         "sutakEnd": 410101603336,
         "description": "पूर्ण चंद्र ग्रहण: 100% ग्रस्त, इस स्थान से दृश्य।"
@@ -4555,7 +4555,7 @@
         "end": 1667915772995,
         "visibleFromLocation": true,
         "obscuration": 1,
-        "magnitude": 1.3593105309717048,
+        "magnitude": 1.3593105309717042,
         "sutakStart": 1667866153473,
         "sutakEnd": 1667911748494,
         "description": "पूर्ण चंद्र ग्रहण: 100% ग्रस्त, इस स्थान से दृश्य।"
@@ -4593,7 +4593,7 @@
         "end": 1877148590098,
         "visibleFromLocation": true,
         "obscuration": 1,
-        "magnitude": 1.8439453184452301,
+        "magnitude": 1.8439453184452383,
         "sutakStart": 1877099541916,
         "sutakEnd": 1877145118092,
         "description": "पूर्ण चंद्र ग्रहण: 100% ग्रस्त, इस स्थान से दृश्य।"
@@ -4619,7 +4619,7 @@
         "end": 4094369851860,
         "visibleFromLocation": true,
         "obscuration": 0,
-        "magnitude": -0.050584595424177876,
+        "magnitude": -0.050584595424177425,
         "sutakStart": null,
         "sutakEnd": null,
         "description": "उपच्छाया चंद्र ग्रहण: 0% ग्रस्त, इस स्थान से दृश्य।"
@@ -4658,8 +4658,8 @@
         "peak": 679257991551,
         "end": 679261605382,
         "visibleFromLocation": true,
-        "obscuration": 0.27814202143589006,
-        "magnitude": 0.3877873047244727,
+        "obscuration": 0.2781420214358902,
+        "magnitude": 0.38778730472447265,
         "sutakStart": 679211176439,
         "sutakEnd": 679261605382,
         "description": "आंशिक सूर्य ग्रहण: 28% ग्रस्त, इस स्थान से दृश्य।"
@@ -4685,7 +4685,7 @@
         "end": 1503342562651,
         "visibleFromLocation": true,
         "obscuration": 1,
-        "magnitude": 1.013754679920032,
+        "magnitude": 1.0137546799200325,
         "sutakStart": 1503289336940,
         "sutakEnd": 1503342562651,
         "description": "पूर्ण सूर्य ग्रहण: 100% ग्रस्त, इस स्थान से दृश्य।"
@@ -4704,7 +4704,7 @@
         "end": 1712605971010,
         "visibleFromLocation": true,
         "obscuration": 0.5489299016147968,
-        "magnitude": 0.630370451562222,
+        "magnitude": 0.6303704515622222,
         "sutakStart": 1712554438322,
         "sutakEnd": 1712605971010,
         "description": "आंशिक सूर्य ग्रहण: 55% ग्रस्त, इस स्थान से दृश्य।"
@@ -4842,7 +4842,7 @@
         "end": 410105043189,
         "visibleFromLocation": false,
         "obscuration": 1,
-        "magnitude": 1.182523105427029,
+        "magnitude": 1.1825231054270293,
         "sutakStart": 410057445704,
         "sutakEnd": 410101603336,
         "description": "Total lunar eclipse: 100% obscuration, not visible from location."
@@ -4868,8 +4868,8 @@
         "peak": -2165597039387,
         "end": -2165595967496,
         "visibleFromLocation": true,
-        "obscuration": 0.004128199676750745,
-        "magnitude": 0.02258227974756715,
+        "obscuration": 0.004128199676751364,
+        "magnitude": 0.02258227974756778,
         "sutakStart": -2165641288316,
         "sutakEnd": -2165595967496,
         "description": "Partial solar eclipse: 0% obscuration, visible from location."
@@ -4910,8 +4910,8 @@
         "peak": -458686870748,
         "end": -458682941168,
         "visibleFromLocation": true,
-        "obscuration": 0.413801730530555,
-        "magnitude": 0.5132516382756013,
+        "obscuration": 0.41380173053055486,
+        "magnitude": 0.5132516382756012,
         "sutakStart": -458733589910,
         "sutakEnd": -458682941168,
         "description": "Partial solar eclipse: 41% obscuration, visible from location."
@@ -5064,7 +5064,7 @@
         "end": 410105043189,
         "visibleFromLocation": true,
         "obscuration": 1,
-        "magnitude": 1.182523105427029,
+        "magnitude": 1.1825231054270293,
         "sutakStart": 410057445704,
         "sutakEnd": 410101603336,
         "description": "Total lunar eclipse: 100% obscuration, visible from location."
@@ -5135,8 +5135,8 @@
         "peak": 679257991551,
         "end": 679261605382,
         "visibleFromLocation": true,
-        "obscuration": 0.27814202143589006,
-        "magnitude": 0.3877873047244727,
+        "obscuration": 0.2781420214358902,
+        "magnitude": 0.38778730472447265,
         "sutakStart": 679211176439,
         "sutakEnd": 679261605382,
         "description": "Partial solar eclipse: 28% obscuration, visible from location."

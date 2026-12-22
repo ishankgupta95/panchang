@@ -5,7 +5,9 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { computeChandraMasa } from '../../src/core/chandramasa';
+import { computeChandraMasa, lostMasaIndex } from '../../src/core/chandramasa';
+import { boundingNewMoons } from '../../src/astronomy/newMoon';
+import { getSiderealSunLongitude } from '../../src/astronomy/sun';
 
 const MASA_NAMES = [
   'Chaitra', 'Vaishakha', 'Jyeshtha', 'Ashadha',
@@ -130,5 +132,29 @@ describe('computeChandraMasa', () => {
       }
       expect(indices.size).toBe(12);
     });
+  });
+});
+
+/**
+ * External: the Kanchi Kamakoti Peetham article "Hindu Calendars" names the kshaya months of this era:
+ * Nov 16 to Dec 15 1963 (Kartika, losing Margashirsha) and Jan 15 to Feb 12 1983 (Pausha, losing Magha),
+ * 19 years apart, with 141 years to the next.
+ */
+describe('lostMasaIndex', () => {
+  const sun = (d: Date): number => getSiderealSunLongitude(d, 'lahiri');
+  it('finds the two kshaya months of 1900 to 2100, and no other', () => {
+    const lost: Array<[string, number]> = [];
+    let ref = new Date(Date.UTC(1900, 1, 15));
+    while (ref.getTime() < Date.UTC(2100, 11, 1)) {
+      const { next } = boundingNewMoons(ref);
+      const masa = lostMasaIndex(ref, sun);
+      if (masa !== null) lost.push([next.toISOString().slice(0, 7), masa]);
+      ref = new Date(next.getTime() + 5 * 86_400_000);
+    }
+    expect(lost).toEqual([['1963-12', 8], ['1983-02', 10]]);
+  });
+  it('is null in an adhika month and in the ordinary month after it', () => {
+    expect(lostMasaIndex(new Date(Date.UTC(1983, 1, 25)), sun)).toBeNull();
+    expect(lostMasaIndex(new Date(Date.UTC(1983, 2, 25)), sun)).toBeNull();
   });
 });

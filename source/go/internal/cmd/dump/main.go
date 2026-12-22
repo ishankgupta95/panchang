@@ -1215,7 +1215,7 @@ func outDir() string {
 	if v := os.Getenv("PARITY_OUT"); v != "" {
 		return v
 	}
-	return filepath.Join(repopath.Go("parity"), "out")
+	return filepath.Join(repopath.Root(), "parity", "out")
 }
 
 func label() string {

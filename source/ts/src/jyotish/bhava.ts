@@ -1,6 +1,5 @@
-import { greenwichApparentSiderealDegrees } from '../astronomy/topocentric';
-import { computeAyanamsa, dateToJulianDay } from '../astronomy/ayanamsa';
-import { meanObliquity } from './planets';
+import { greenwichApparentSiderealDegrees, trueObliquityRadians } from '../astronomy/topocentric';
+import { computeAyanamsa } from '../astronomy/ayanamsa';
 import { computeLagna } from './lagna';
 import type { NatalBasis } from './natalBasis';
 import { resolveMasaName } from '../i18n/resolver';
@@ -10,6 +9,7 @@ import { PanchangError } from '../types/errors';
 import type { HouseSystem, BirthChartOptions } from '../types/options';
 import type { GeoLocation } from '../types/location';
 import type { BhavaChart, HouseInfo } from '../types/jyotish';
+import * as math from '../utils/math';
 
 const TWO_PI = 2 * Math.PI;
 /** The fixed-point step slows toward the polar circle: 60 steps settle every cusp to
@@ -53,8 +53,7 @@ export function bhavaFromBasis(
   const ascSidereal = lagna.siderealLongitude;
 
   const lstDeg = normalize360(greenwichApparentSiderealDegrees(birthDate) + location.longitude);
-  const T = (dateToJulianDay(birthDate) - 2451545.0) / 36525.0;
-  const εRad = degToRad(meanObliquity(T));
+  const εRad = trueObliquityRadians(birthDate);
   const mcTropical = computeMcTropical(lstDeg, εRad);
   const ayanamsa = computeAyanamsa(birthDate, ayanamsaType);
   const mcSidereal = normalize360(mcTropical - ayanamsa);
@@ -121,7 +120,7 @@ function buildCusps(
 
 function computeMcTropical(lstDeg: number, εRad: number): number {
   const θ = degToRad(lstDeg);
-  const mc = Math.atan2(Math.sin(θ), Math.cos(θ) * Math.cos(εRad));
+  const mc = math.atan2(math.sin(θ), math.cos(θ) * math.cos(εRad));
   return normalize360(radToDeg(mc));
 }
 
@@ -161,9 +160,9 @@ function placidusCusps(
 }
 
 function computeAscTropical(θRad: number, φRad: number, εRad: number): number {
-  const num = Math.cos(θRad);
-  const den = -Math.sin(εRad) * Math.tan(φRad) - Math.cos(εRad) * Math.sin(θRad);
-  return normalize360(radToDeg(Math.atan2(num, den)));
+  const num = math.cos(θRad);
+  const den = -math.sin(εRad) * math.tan(φRad) - math.cos(εRad) * math.sin(θRad);
+  return normalize360(radToDeg(math.atan2(num, den)));
 }
 
 function solvePlacidus(
@@ -174,28 +173,28 @@ function solvePlacidus(
   initialGuessDeg: number,
 ): number {
   let λRad = degToRad(initialGuessDeg);
-  const tanφ = Math.tan(φRad);
-  const sinε = Math.sin(εRad);
-  const cosε = Math.cos(εRad);
+  const tanφ = math.tan(φRad);
+  const sinε = math.sin(εRad);
+  const cosε = math.cos(εRad);
   const tolRad = degToRad(1e-7);
-  const maxSteps = Math.abs(tanφ * Math.tan(εRad)) < 1
+  const maxSteps = Math.abs(tanφ * math.tan(εRad)) < 1
     ? PLACIDUS_MAX_STEPS_BELOW_POLAR_CIRCLE
     : PLACIDUS_MAX_STEPS;
 
   for (let i = 0; i < maxSteps; i++) {
-    const sinλ = Math.sin(λRad);
-    const cosλ = Math.cos(λRad);
-    const α = Math.atan2(sinλ * cosε, cosλ);
-    const δ = Math.asin(sinλ * sinε);
+    const sinλ = math.sin(λRad);
+    const cosλ = math.cos(λRad);
+    const α = math.atan2(sinλ * cosε, cosλ);
+    const δ = math.asin(sinλ * sinε);
 
-    const cosArg = -tanφ * Math.tan(δ);
+    const cosArg = -tanφ * math.tan(δ);
     if (cosArg <= -1 || cosArg >= 1) {
       throw new PanchangError(
         `Placidus cusp ${cusp} undefined at latitude ${radToDeg(φRad).toFixed(2)}° (circumpolar). Use 'whole-sign' or 'equal'.`,
         'CIRCUMPOLAR',
       );
     }
-    const SDA = Math.acos(cosArg);
+    const SDA = math.acos(cosArg);
     const SNA = Math.PI - SDA;
 
     let targetα: number;

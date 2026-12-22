@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/jyotish/shadbala.ts",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the uncommitted fixes in src/core/nakshatra.ts, src/core/panchang.ts, src/jyotish/lagna.ts",
-    "claim": "Split, and the split is the point. naisargika, drekkana, ojhaYugma and saptavargaja are exact, table lookups and floors over rashi indices. uchcha, dig, kala, chesta and drik consume a longitude or an instant ratio and are bounded. A disagreement in the exact half is a defect, not rounding.",
+    "claim": "Every sub-bala is bit-identical. A disagreement is a defect, not rounding.",
     "why": "shadbala.ts has nine sub-balas each ending in `x * 60` assigned to a local and added later, docs/porting.md 1.1 fourth bullet, the shape that cost G3.3 a red test. Two of the ratios are int64 millisecond divisions (1.7). Both classes are dense here and neither is visible in a total.",
     "span": [
       "1900-01-01T00:00:00.000Z",
@@ -1741,13 +1741,13 @@
           "total": 290.22307044720276
         },
         "Mercury": {
-          "sthana": 188.71623185439444,
-          "dig": 31.216231854394437,
+          "sthana": 188.71623185439447,
+          "dig": 31.216231854394458,
           "kala": 104.45703580279726,
           "chesta": 60,
           "naisargika": 25.71,
           "drik": 0,
-          "total": 410.0994995115861
+          "total": 410.0994995115862
         },
         "Jupiter": {
           "sthana": 192.07655120255095,
@@ -1829,11 +1829,11 @@
             "total": 428.2236672163412
           },
           {
-            "bhavadhipati": 410.0994995115861,
+            "bhavadhipati": 410.0994995115862,
             "dik": 20,
             "drik": 45,
             "sthana": 25.72,
-            "total": 500.81949951158606
+            "total": 500.8194995115862
           },
           {
             "bhavadhipati": 240.82871499302993,
@@ -1850,11 +1850,11 @@
             "total": 472.00452461386936
           },
           {
-            "bhavadhipati": 410.0994995115861,
+            "bhavadhipati": 410.0994995115862,
             "dik": 40,
             "drik": 30,
             "sthana": 0,
-            "total": 480.0994995115861
+            "total": 480.0994995115862
           },
           {
             "bhavadhipati": 413.2236672163412,
@@ -3475,8 +3475,8 @@
           "total": 282.33314800882147
         },
         "Venus": {
-          "sthana": 132.91456974590744,
-          "dig": 16.835430254092557,
+          "sthana": 132.91456974590747,
+          "dig": 16.83543025409252,
           "kala": 73.10692513677054,
           "chesta": 30,
           "naisargika": 42.86,
@@ -3604,13 +3604,13 @@
           "total": 388.3845647489972
         },
         "Mars": {
-          "sthana": 176.62653813115963,
-          "dig": 47.29320479782632,
+          "sthana": 176.6265381311597,
+          "dig": 47.293204797826355,
           "kala": 56.49786533374791,
           "chesta": 30,
           "naisargika": 17.14,
           "drik": -15,
-          "total": 327.5576082627339
+          "total": 327.55760826273394
         },
         "Mercury": {
           "sthana": 150.0348170825622,
@@ -3652,11 +3652,11 @@
       "bhavaBala": {
         "houses": [
           {
-            "bhavadhipati": 327.5576082627339,
+            "bhavadhipati": 327.55760826273394,
             "dik": 60,
             "drik": 0,
             "sthana": 0,
-            "total": 387.5576082627339
+            "total": 387.55760826273394
           },
           {
             "bhavadhipati": 377.36213466625213,
@@ -3701,11 +3701,11 @@
             "total": 332.36213466625213
           },
           {
-            "bhavadhipati": 327.5576082627339,
+            "bhavadhipati": 327.55760826273394,
             "dik": 20,
             "drik": 0,
             "sthana": 102.86,
-            "total": 450.4176082627339
+            "total": 450.41760826273395
           },
           {
             "bhavadhipati": 316.95880133291877,

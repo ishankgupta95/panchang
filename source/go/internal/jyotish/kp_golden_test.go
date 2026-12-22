@@ -15,7 +15,7 @@ import (
 	"github.com/ishankgupta95/panchang/source/go/v5/types"
 )
 
-const kpLonBound = 1e-9
+const kpLonBound = 0.0
 
 type kpGolden struct {
 	SweepStep           float64   `json:"sweepStep"`

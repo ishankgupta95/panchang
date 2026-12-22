@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/astronomy/{lunation,newMoon,moonPhase}.ts, src/utils/timezone.ts",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the uncommitted fixes in src/core/nakshatra.ts, src/core/panchang.ts, src/jyotish/lagna.ts",
     "claim": "Phase instants are bit-identical despite a secant search over a non-bit-identical elongation, because every probe is truncated to a whole millisecond and the result is rounded to one. resolveUtcOffset reaches the same answer through time.LoadLocation that the TypeScript reaches through Intl shortOffset, including for zones whose historical offset carries seconds. formatInZone is an exact string.",
@@ -795,7 +795,7 @@
     18.864717981577655,
     248.4700633666029,
     79.65647282836125,
-    332.54859080386285,
+    332.5485908038628,
     252.31830384530303,
     314.0276603618561,
     95.1274734435109,

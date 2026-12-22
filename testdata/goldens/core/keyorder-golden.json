@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "the object literals themselves, via Object.keys on real results",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the uncommitted fixes in src/core/nakshatra.ts, src/core/panchang.ts, src/jyotish/lagna.ts",
     "claim": "D6: JSON key order is an invariant of the parity diff, and Go gets it from struct declaration order. These are the orders JSON.stringify actually produces, insertion order, i.e. the object literal, which for several of these is NOT the interface declaration order."

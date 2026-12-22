@@ -1,5 +1,6 @@
 import { nutation, meanObliquityArcsec, ARCSEC_TO_RAD, AU_KM } from './frame';
 import { ttDaysSinceJ2000 } from './deltaT';
+import * as math from '../utils/math';
 
 const DEG_TO_RAD = Math.PI / 180;
 const RAD_TO_DEG = 180 / Math.PI;
@@ -22,7 +23,7 @@ export function gastDegrees(ttDays: number, utDays: number): number {
   const t = ttDays / 36525;
   const { dpsi } = nutation(t);
   const trueObliquity = (meanObliquityArcsec(t) + nutation(t).deps) * ARCSEC_TO_RAD;
-  const eqeq = dpsi * Math.cos(trueObliquity);
+  const eqeq = dpsi * math.cos(trueObliquity);
   const precession = 0.014506
     + (4612.156534 + (1.3915817 + (-0.00000044 + (-0.000029956 + -0.0000000368 * t) * t) * t) * t) * t;
 
@@ -36,16 +37,16 @@ export function observerVector(
   out: Float64Array,
 ): void {
   const phi = latitudeDeg * DEG_TO_RAD;
-  const sinPhi = Math.sin(phi);
-  const cosPhi = Math.cos(phi);
-  const c = 1 / Math.hypot(cosPhi, EARTH_FLATTENING * sinPhi);
+  const sinPhi = math.sin(phi);
+  const cosPhi = math.cos(phi);
+  const c = 1 / math.hypot(cosPhi, EARTH_FLATTENING * sinPhi);
   const s = EARTH_FLATTENING_SQUARED * c;
   const heightKm = elevationM / 1000;
   const ach = EARTH_EQUATORIAL_RADIUS_KM * c + heightKm;
   const ash = EARTH_EQUATORIAL_RADIUS_KM * s + heightKm;
   const local = (gastDeg + longitudeDeg) * DEG_TO_RAD;
-  out[0] = (ach * cosPhi * Math.cos(local)) / AU_KM;
-  out[1] = (ach * cosPhi * Math.sin(local)) / AU_KM;
+  out[0] = (ach * cosPhi * math.cos(local)) / AU_KM;
+  out[1] = (ach * cosPhi * math.sin(local)) / AU_KM;
   out[2] = (ash * sinPhi) / AU_KM;
 }
 
@@ -55,12 +56,12 @@ export function eclipticToEquatorial(
   const eps = (meanObliquityArcsec(t) + nutation(t).deps) * ARCSEC_TO_RAD;
   const lon = lonDeg * DEG_TO_RAD;
   const lat = latDeg * DEG_TO_RAD;
-  const cosLat = Math.cos(lat);
-  const x = distance * cosLat * Math.cos(lon);
-  const y = distance * cosLat * Math.sin(lon);
-  const z = distance * Math.sin(lat);
-  const cosEps = Math.cos(eps);
-  const sinEps = Math.sin(eps);
+  const cosLat = math.cos(lat);
+  const x = distance * cosLat * math.cos(lon);
+  const y = distance * cosLat * math.sin(lon);
+  const z = distance * math.sin(lat);
+  const cosEps = math.cos(eps);
+  const sinEps = math.sin(eps);
   out[0] = x;
   out[1] = cosEps * y - sinEps * z;
   out[2] = sinEps * y + cosEps * z;
@@ -72,14 +73,14 @@ export function altitudeDegrees(
 ): number {
   const phi = latitudeDeg * DEG_TO_RAD;
   const local = (gastDeg + longitudeDeg) * DEG_TO_RAD;
-  const cosPhi = Math.cos(phi);
-  const zx = cosPhi * Math.cos(local);
-  const zy = cosPhi * Math.sin(local);
-  const zz = Math.sin(phi);
-  const length = Math.hypot(vec[0] as number, vec[1] as number, vec[2] as number);
+  const cosPhi = math.cos(phi);
+  const zx = cosPhi * math.cos(local);
+  const zy = cosPhi * math.sin(local);
+  const zz = math.sin(phi);
+  const length = math.hypot(vec[0] as number, vec[1] as number, vec[2] as number);
   if (length === 0) return 0;
   const dot = ((vec[0] as number) * zx + (vec[1] as number) * zy + (vec[2] as number) * zz) / length;
-  return Math.asin(Math.max(-1, Math.min(1, dot))) * RAD_TO_DEG;
+  return math.asin(Math.max(-1, Math.min(1, dot))) * RAD_TO_DEG;
 }
 
 export function greenwichApparentSiderealDegrees(date: Date): number {
@@ -89,12 +90,18 @@ export function greenwichApparentSiderealDegrees(date: Date): number {
   );
 }
 
+/** Mean obliquity plus nutation: the ecliptic's tilt to the equator {@link greenwichApparentSiderealDegrees} refers to. */
+export function trueObliquityRadians(date: Date): number {
+  const t = ttDaysSinceJ2000(date) / 36525;
+  return (meanObliquityArcsec(t) + nutation(t).deps) * ARCSEC_TO_RAD;
+}
+
 /** Saemundsson refraction, degrees (Meeus ch. 16). The −1° clamp guards a pole near
  * −5.11°; the fade below it keeps refraction monotonic, as the rise/set search needs. */
 export function refractionDegrees(geometricAltitudeDeg: number): number {
   if (geometricAltitudeDeg < -90 || geometricAltitudeDeg > 90) return 0;
   const clamped = Math.max(geometricAltitudeDeg, -1);
-  let refraction = 1.02 / Math.tan((clamped + 10.3 / (clamped + 5.11)) * DEG_TO_RAD) / 60;
+  let refraction = 1.02 / math.tan((clamped + 10.3 / (clamped + 5.11)) * DEG_TO_RAD) / 60;
   if (geometricAltitudeDeg < -1) refraction *= (geometricAltitudeDeg + 90) / 89;
   return refraction;
 }

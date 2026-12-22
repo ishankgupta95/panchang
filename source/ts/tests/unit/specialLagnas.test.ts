@@ -315,9 +315,10 @@ describe('Sripati cusps: angular cusps match computeBhava ASC / MC', () => {
   });
 });
 
-describe('Sripati cusps: fixture pin sweep (hand-derived predictions)', () => {
+describe('Sripati cusps: fixture pin sweep (independent predictions)', () => {
   const TOL = 1e-4;
 
+  // Ascendant and midheaven from astronomy-engine's rotation matrices, less the Lahiri ayanamsa, trisected.
   type Pin = { name: string; utc: string; lat: number; lon: number; cusps: number[] };
   const PINS: Pin[] = [
     {
@@ -325,9 +326,9 @@ describe('Sripati cusps: fixture pin sweep (hand-derived predictions)', () => {
       utc: '1950-09-17T05:30:00.000Z',
       lat: 23.78, lon: 72.63,
       cusps: [
-        211.239061, 242.621567, 274.004073, 305.386579,
-        334.004073,   2.621567,  31.239061,  62.621567,
-         94.004073, 125.386579, 154.004073, 182.621567,
+        211.238637, 242.621113, 274.003589, 305.386064,
+        334.003589,   2.621113,  31.238637,  62.621113,
+         94.003589, 125.386064, 154.003589, 182.621113,
       ],
     },
     {
@@ -335,9 +336,9 @@ describe('Sripati cusps: fixture pin sweep (hand-derived predictions)', () => {
       utc: '1973-04-24T08:55:00.000Z',
       lat: 18.966, lon: 72.833,
       cusps: [
-        127.194029, 157.289466, 187.384902, 217.480339,
-        247.384902, 277.289466, 307.194029, 337.289466,
-          7.384902,  37.480339,  67.384902,  97.289466,
+        127.194023, 157.289496, 187.384969, 217.480442,
+        247.384969, 277.289496, 307.194023, 337.289496,
+          7.384969,  37.480442,  67.384969,  97.289496,
       ],
     },
     {
@@ -345,9 +346,9 @@ describe('Sripati cusps: fixture pin sweep (hand-derived predictions)', () => {
       utc: '1984-05-14T05:00:00.000Z',
       lat: 40.70, lon: -74.00,
       cusps: [
-        279.489667, 316.931492, 354.373317,  31.815142,
-         54.373317,  76.931492,  99.489667, 136.931492,
-        174.373317, 211.815142, 234.373317, 256.931492,
+        279.488431, 316.930733, 354.373034,  31.815336,
+         54.373034,  76.930733,  99.488431, 136.930733,
+        174.373034, 211.815336, 234.373034, 256.930733,
       ],
     },
     {
@@ -355,9 +356,9 @@ describe('Sripati cusps: fixture pin sweep (hand-derived predictions)', () => {
       utc: '1955-10-29T04:58:00.000Z',
       lat: 47.60, lon: -122.333,
       cusps: [
-         81.562025, 102.610344, 123.658662, 144.706981,
-        183.658662, 222.610344, 261.562025, 282.610344,
-        303.658662, 324.706981,   3.658662,  42.610344,
+         81.561630, 102.610092, 123.658553, 144.707015,
+        183.658553, 222.610092, 261.561630, 282.610092,
+        303.658553, 324.707015,   3.658553,  42.610092,
       ],
     },
     {
@@ -365,15 +366,15 @@ describe('Sripati cusps: fixture pin sweep (hand-derived predictions)', () => {
       utc: '1956-05-12T18:30:00.000Z',
       lat: 8.767, lon: 77.383,
       cusps: [
-        286.855619, 319.433960, 352.012302,  24.590643,
-         52.012302,  79.433960, 106.855619, 139.433960,
-        172.012302, 204.590643, 232.012302, 259.433960,
+        286.855960, 319.434118, 352.012277,  24.590435,
+         52.012277,  79.434118, 106.855960, 139.434118,
+        172.012277, 204.590435, 232.012277, 259.434118,
       ],
     },
   ];
 
   for (const pin of PINS) {
-    it(`${pin.name}: 12 cusps match hand-derived predictions to within ${TOL}°`, () => {
+    it(`${pin.name}: 12 cusps match independent predictions to within ${TOL}°`, () => {
       const date = new Date(pin.utc);
       const loc = { latitude: pin.lat, longitude: pin.lon };
       const { cusps } = computeSripatiLagna(date, loc, 'lahiri', 'en',

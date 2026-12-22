@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/jyotish/dasha.ts",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the later uncommitted fixes",
     "claim": "Exact equality on every published instant (int64 epoch ms) and every lord, rashi and Yogini name. No tolerance: the periods are Dates, and `new Date()`'s truncation quantises the float duration to a whole millisecond, three orders coarser than an ULP of the instant.",
@@ -112651,477 +112651,477 @@
           {
             "lord": "Jupiter",
             "startDate": "1990-06-15T10:30:00.000Z",
-            "endDate": "2005-05-28T21:09:44.258Z",
+            "endDate": "2005-05-18T09:09:51.619Z",
             "years": 16,
             "antarDashas": [
               {
                 "lord": "Jupiter",
                 "startDate": "1990-06-15T10:30:00.000Z",
-                "endDate": "1991-07-17T01:57:44.258Z"
+                "endDate": "1991-07-06T13:57:51.619Z"
               },
               {
                 "lord": "Saturn",
-                "startDate": "1991-07-17T01:57:44.258Z",
-                "endDate": "1994-01-27T09:09:44.258Z"
+                "startDate": "1991-07-06T13:57:51.619Z",
+                "endDate": "1994-01-16T21:09:51.619Z"
               },
               {
                 "lord": "Mercury",
-                "startDate": "1994-01-27T09:09:44.258Z",
-                "endDate": "1996-05-04T06:45:44.258Z"
+                "startDate": "1994-01-16T21:09:51.619Z",
+                "endDate": "1996-04-23T18:45:51.619Z"
               },
               {
                 "lord": "Ketu",
-                "startDate": "1996-05-04T06:45:44.258Z",
-                "endDate": "1997-04-10T04:21:44.258Z"
+                "startDate": "1996-04-23T18:45:51.619Z",
+                "endDate": "1997-03-30T16:21:51.619Z"
               },
               {
                 "lord": "Venus",
-                "startDate": "1997-04-10T04:21:44.258Z",
-                "endDate": "1999-12-10T04:21:44.258Z"
+                "startDate": "1997-03-30T16:21:51.619Z",
+                "endDate": "1999-11-29T16:21:51.619Z"
               },
               {
                 "lord": "Sun",
-                "startDate": "1999-12-10T04:21:44.258Z",
-                "endDate": "2000-09-27T09:09:44.258Z"
+                "startDate": "1999-11-29T16:21:51.619Z",
+                "endDate": "2000-09-16T21:09:51.619Z"
               },
               {
                 "lord": "Moon",
-                "startDate": "2000-09-27T09:09:44.258Z",
-                "endDate": "2002-01-27T09:09:44.258Z"
+                "startDate": "2000-09-16T21:09:51.619Z",
+                "endDate": "2002-01-16T21:09:51.619Z"
               },
               {
                 "lord": "Mars",
-                "startDate": "2002-01-27T09:09:44.258Z",
-                "endDate": "2003-01-03T06:45:44.258Z"
+                "startDate": "2002-01-16T21:09:51.619Z",
+                "endDate": "2002-12-23T18:45:51.619Z"
               },
               {
                 "lord": "Rahu",
-                "startDate": "2003-01-03T06:45:44.258Z",
-                "endDate": "2005-05-28T21:09:44.258Z"
+                "startDate": "2002-12-23T18:45:51.619Z",
+                "endDate": "2005-05-18T09:09:51.619Z"
               }
             ]
           },
           {
             "lord": "Saturn",
-            "startDate": "2005-05-28T21:09:44.258Z",
-            "endDate": "2024-05-28T15:09:44.258Z",
+            "startDate": "2005-05-18T09:09:51.619Z",
+            "endDate": "2024-05-18T03:09:51.619Z",
             "years": 19,
             "antarDashas": [
               {
                 "lord": "Saturn",
-                "startDate": "2005-05-28T21:09:44.258Z",
-                "endDate": "2008-05-31T16:12:44.258Z"
+                "startDate": "2005-05-18T09:09:51.619Z",
+                "endDate": "2008-05-21T04:12:51.619Z"
               },
               {
                 "lord": "Mercury",
-                "startDate": "2008-05-31T16:12:44.258Z",
-                "endDate": "2011-02-08T19:21:44.258Z"
+                "startDate": "2008-05-21T04:12:51.619Z",
+                "endDate": "2011-01-29T07:21:51.619Z"
               },
               {
                 "lord": "Ketu",
-                "startDate": "2011-02-08T19:21:44.258Z",
-                "endDate": "2012-03-19T15:00:44.258Z"
+                "startDate": "2011-01-29T07:21:51.619Z",
+                "endDate": "2012-03-09T03:00:51.619Z"
               },
               {
                 "lord": "Venus",
-                "startDate": "2012-03-19T15:00:44.258Z",
-                "endDate": "2015-05-20T06:00:44.258Z"
+                "startDate": "2012-03-09T03:00:51.619Z",
+                "endDate": "2015-05-09T18:00:51.619Z"
               },
               {
                 "lord": "Sun",
-                "startDate": "2015-05-20T06:00:44.258Z",
-                "endDate": "2016-05-01T05:42:44.258Z"
+                "startDate": "2015-05-09T18:00:51.619Z",
+                "endDate": "2016-04-20T17:42:51.619Z"
               },
               {
                 "lord": "Moon",
-                "startDate": "2016-05-01T05:42:44.258Z",
-                "endDate": "2017-11-30T13:12:44.258Z"
+                "startDate": "2016-04-20T17:42:51.619Z",
+                "endDate": "2017-11-20T01:12:51.619Z"
               },
               {
                 "lord": "Mars",
-                "startDate": "2017-11-30T13:12:44.258Z",
-                "endDate": "2019-01-09T08:51:44.258Z"
+                "startDate": "2017-11-20T01:12:51.619Z",
+                "endDate": "2018-12-29T20:51:51.619Z"
               },
               {
                 "lord": "Rahu",
-                "startDate": "2019-01-09T08:51:44.258Z",
-                "endDate": "2021-11-15T07:57:44.258Z"
+                "startDate": "2018-12-29T20:51:51.619Z",
+                "endDate": "2021-11-04T19:57:51.619Z"
               },
               {
                 "lord": "Jupiter",
-                "startDate": "2021-11-15T07:57:44.258Z",
-                "endDate": "2024-05-28T15:09:44.258Z"
+                "startDate": "2021-11-04T19:57:51.619Z",
+                "endDate": "2024-05-18T03:09:51.619Z"
               }
             ]
           },
           {
             "lord": "Mercury",
-            "startDate": "2024-05-28T15:09:44.258Z",
-            "endDate": "2041-05-28T21:09:44.258Z",
+            "startDate": "2024-05-18T03:09:51.619Z",
+            "endDate": "2041-05-18T09:09:51.619Z",
             "years": 17,
             "antarDashas": [
               {
                 "lord": "Mercury",
-                "startDate": "2024-05-28T15:09:44.258Z",
-                "endDate": "2026-10-25T06:36:44.258Z"
+                "startDate": "2024-05-18T03:09:51.619Z",
+                "endDate": "2026-10-14T18:36:51.619Z"
               },
               {
                 "lord": "Ketu",
-                "startDate": "2026-10-25T06:36:44.258Z",
-                "endDate": "2027-10-22T11:33:44.258Z"
+                "startDate": "2026-10-14T18:36:51.619Z",
+                "endDate": "2027-10-11T23:33:51.619Z"
               },
               {
                 "lord": "Venus",
-                "startDate": "2027-10-22T11:33:44.258Z",
-                "endDate": "2030-08-22T08:33:44.258Z"
+                "startDate": "2027-10-11T23:33:51.619Z",
+                "endDate": "2030-08-11T20:33:51.619Z"
               },
               {
                 "lord": "Sun",
-                "startDate": "2030-08-22T08:33:44.258Z",
-                "endDate": "2031-06-28T19:39:44.258Z"
+                "startDate": "2030-08-11T20:33:51.619Z",
+                "endDate": "2031-06-18T07:39:51.619Z"
               },
               {
                 "lord": "Moon",
-                "startDate": "2031-06-28T19:39:44.258Z",
-                "endDate": "2032-11-27T06:09:44.258Z"
+                "startDate": "2031-06-18T07:39:51.619Z",
+                "endDate": "2032-11-16T18:09:51.619Z"
               },
               {
                 "lord": "Mars",
-                "startDate": "2032-11-27T06:09:44.258Z",
-                "endDate": "2033-11-24T11:06:44.258Z"
+                "startDate": "2032-11-16T18:09:51.619Z",
+                "endDate": "2033-11-13T23:06:51.619Z"
               },
               {
                 "lord": "Rahu",
-                "startDate": "2033-11-24T11:06:44.258Z",
-                "endDate": "2036-06-12T20:24:44.258Z"
+                "startDate": "2033-11-13T23:06:51.619Z",
+                "endDate": "2036-06-02T08:24:51.619Z"
               },
               {
                 "lord": "Jupiter",
-                "startDate": "2036-06-12T20:24:44.258Z",
-                "endDate": "2038-09-18T18:00:44.258Z"
+                "startDate": "2036-06-02T08:24:51.619Z",
+                "endDate": "2038-09-08T06:00:51.619Z"
               },
               {
                 "lord": "Saturn",
-                "startDate": "2038-09-18T18:00:44.258Z",
-                "endDate": "2041-05-28T21:09:44.258Z"
+                "startDate": "2038-09-08T06:00:51.619Z",
+                "endDate": "2041-05-18T09:09:51.619Z"
               }
             ]
           },
           {
             "lord": "Ketu",
-            "startDate": "2041-05-28T21:09:44.258Z",
-            "endDate": "2048-05-28T15:09:44.258Z",
+            "startDate": "2041-05-18T09:09:51.619Z",
+            "endDate": "2048-05-18T03:09:51.619Z",
             "years": 7,
             "antarDashas": [
               {
                 "lord": "Ketu",
-                "startDate": "2041-05-28T21:09:44.258Z",
-                "endDate": "2041-10-25T00:36:44.258Z"
+                "startDate": "2041-05-18T09:09:51.619Z",
+                "endDate": "2041-10-14T12:36:51.619Z"
               },
               {
                 "lord": "Venus",
-                "startDate": "2041-10-25T00:36:44.258Z",
-                "endDate": "2042-12-25T03:36:44.258Z"
+                "startDate": "2041-10-14T12:36:51.619Z",
+                "endDate": "2042-12-14T15:36:51.619Z"
               },
               {
                 "lord": "Sun",
-                "startDate": "2042-12-25T03:36:44.258Z",
-                "endDate": "2043-05-01T23:42:44.258Z"
+                "startDate": "2042-12-14T15:36:51.619Z",
+                "endDate": "2043-04-21T11:42:51.619Z"
               },
               {
                 "lord": "Moon",
-                "startDate": "2043-05-01T23:42:44.258Z",
-                "endDate": "2043-12-01T01:12:44.258Z"
+                "startDate": "2043-04-21T11:42:51.619Z",
+                "endDate": "2043-11-20T13:12:51.619Z"
               },
               {
                 "lord": "Mars",
-                "startDate": "2043-12-01T01:12:44.258Z",
-                "endDate": "2044-04-28T04:39:44.258Z"
+                "startDate": "2043-11-20T13:12:51.619Z",
+                "endDate": "2044-04-17T16:39:51.619Z"
               },
               {
                 "lord": "Rahu",
-                "startDate": "2044-04-28T04:39:44.258Z",
-                "endDate": "2045-05-16T16:57:44.258Z"
+                "startDate": "2044-04-17T16:39:51.619Z",
+                "endDate": "2045-05-06T04:57:51.619Z"
               },
               {
                 "lord": "Jupiter",
-                "startDate": "2045-05-16T16:57:44.258Z",
-                "endDate": "2046-04-22T14:33:44.258Z"
+                "startDate": "2045-05-06T04:57:51.619Z",
+                "endDate": "2046-04-12T02:33:51.619Z"
               },
               {
                 "lord": "Saturn",
-                "startDate": "2046-04-22T14:33:44.258Z",
-                "endDate": "2047-06-01T10:12:44.258Z"
+                "startDate": "2046-04-12T02:33:51.619Z",
+                "endDate": "2047-05-21T22:12:51.619Z"
               },
               {
                 "lord": "Mercury",
-                "startDate": "2047-06-01T10:12:44.258Z",
-                "endDate": "2048-05-28T15:09:44.258Z"
+                "startDate": "2047-05-21T22:12:51.619Z",
+                "endDate": "2048-05-18T03:09:51.619Z"
               }
             ]
           },
           {
             "lord": "Venus",
-            "startDate": "2048-05-28T15:09:44.258Z",
-            "endDate": "2068-05-28T15:09:44.258Z",
+            "startDate": "2048-05-18T03:09:51.619Z",
+            "endDate": "2068-05-18T03:09:51.619Z",
             "years": 20,
             "antarDashas": [
               {
                 "lord": "Venus",
-                "startDate": "2048-05-28T15:09:44.258Z",
-                "endDate": "2051-09-28T03:09:44.258Z"
+                "startDate": "2048-05-18T03:09:51.619Z",
+                "endDate": "2051-09-17T15:09:51.619Z"
               },
               {
                 "lord": "Sun",
-                "startDate": "2051-09-28T03:09:44.258Z",
-                "endDate": "2052-09-27T09:09:44.258Z"
+                "startDate": "2051-09-17T15:09:51.619Z",
+                "endDate": "2052-09-16T21:09:51.619Z"
               },
               {
                 "lord": "Moon",
-                "startDate": "2052-09-27T09:09:44.258Z",
-                "endDate": "2054-05-29T03:09:44.258Z"
+                "startDate": "2052-09-16T21:09:51.619Z",
+                "endDate": "2054-05-18T15:09:51.619Z"
               },
               {
                 "lord": "Mars",
-                "startDate": "2054-05-29T03:09:44.258Z",
-                "endDate": "2055-07-29T06:09:44.258Z"
+                "startDate": "2054-05-18T15:09:51.619Z",
+                "endDate": "2055-07-18T18:09:51.619Z"
               },
               {
                 "lord": "Rahu",
-                "startDate": "2055-07-29T06:09:44.258Z",
-                "endDate": "2058-07-29T00:09:44.258Z"
+                "startDate": "2055-07-18T18:09:51.619Z",
+                "endDate": "2058-07-18T12:09:51.619Z"
               },
               {
                 "lord": "Jupiter",
-                "startDate": "2058-07-29T00:09:44.258Z",
-                "endDate": "2061-03-29T00:09:44.258Z"
+                "startDate": "2058-07-18T12:09:51.619Z",
+                "endDate": "2061-03-18T12:09:51.619Z"
               },
               {
                 "lord": "Saturn",
-                "startDate": "2061-03-29T00:09:44.258Z",
-                "endDate": "2064-05-28T15:09:44.258Z"
+                "startDate": "2061-03-18T12:09:51.619Z",
+                "endDate": "2064-05-18T03:09:51.619Z"
               },
               {
                 "lord": "Mercury",
-                "startDate": "2064-05-28T15:09:44.258Z",
-                "endDate": "2067-03-29T12:09:44.258Z"
+                "startDate": "2064-05-18T03:09:51.619Z",
+                "endDate": "2067-03-19T00:09:51.619Z"
               },
               {
                 "lord": "Ketu",
-                "startDate": "2067-03-29T12:09:44.258Z",
-                "endDate": "2068-05-28T15:09:44.258Z"
+                "startDate": "2067-03-19T00:09:51.619Z",
+                "endDate": "2068-05-18T03:09:51.619Z"
               }
             ]
           },
           {
             "lord": "Sun",
-            "startDate": "2068-05-28T15:09:44.258Z",
-            "endDate": "2074-05-29T03:09:44.258Z",
+            "startDate": "2068-05-18T03:09:51.619Z",
+            "endDate": "2074-05-18T15:09:51.619Z",
             "years": 6,
             "antarDashas": [
               {
                 "lord": "Sun",
-                "startDate": "2068-05-28T15:09:44.258Z",
-                "endDate": "2068-09-15T04:57:44.258Z"
+                "startDate": "2068-05-18T03:09:51.619Z",
+                "endDate": "2068-09-04T16:57:51.619Z"
               },
               {
                 "lord": "Moon",
-                "startDate": "2068-09-15T04:57:44.258Z",
-                "endDate": "2069-03-16T19:57:44.258Z"
+                "startDate": "2068-09-04T16:57:51.619Z",
+                "endDate": "2069-03-06T07:57:51.619Z"
               },
               {
                 "lord": "Mars",
-                "startDate": "2069-03-16T19:57:44.258Z",
-                "endDate": "2069-07-22T16:03:44.258Z"
+                "startDate": "2069-03-06T07:57:51.619Z",
+                "endDate": "2069-07-12T04:03:51.619Z"
               },
               {
                 "lord": "Rahu",
-                "startDate": "2069-07-22T16:03:44.258Z",
-                "endDate": "2070-06-16T09:27:44.258Z"
+                "startDate": "2069-07-12T04:03:51.619Z",
+                "endDate": "2070-06-05T21:27:51.619Z"
               },
               {
                 "lord": "Jupiter",
-                "startDate": "2070-06-16T09:27:44.258Z",
-                "endDate": "2071-04-04T14:15:44.258Z"
+                "startDate": "2070-06-05T21:27:51.619Z",
+                "endDate": "2071-03-25T02:15:51.619Z"
               },
               {
                 "lord": "Saturn",
-                "startDate": "2071-04-04T14:15:44.258Z",
-                "endDate": "2072-03-16T13:57:44.258Z"
+                "startDate": "2071-03-25T02:15:51.619Z",
+                "endDate": "2072-03-06T01:57:51.619Z"
               },
               {
                 "lord": "Mercury",
-                "startDate": "2072-03-16T13:57:44.258Z",
-                "endDate": "2073-01-21T01:03:44.258Z"
+                "startDate": "2072-03-06T01:57:51.619Z",
+                "endDate": "2073-01-10T13:03:51.619Z"
               },
               {
                 "lord": "Ketu",
-                "startDate": "2073-01-21T01:03:44.258Z",
-                "endDate": "2073-05-28T21:09:44.258Z"
+                "startDate": "2073-01-10T13:03:51.619Z",
+                "endDate": "2073-05-18T09:09:51.619Z"
               },
               {
                 "lord": "Venus",
-                "startDate": "2073-05-28T21:09:44.258Z",
-                "endDate": "2074-05-29T03:09:44.258Z"
+                "startDate": "2073-05-18T09:09:51.619Z",
+                "endDate": "2074-05-18T15:09:51.619Z"
               }
             ]
           },
           {
             "lord": "Moon",
-            "startDate": "2074-05-29T03:09:44.258Z",
-            "endDate": "2084-05-28T15:09:44.258Z",
+            "startDate": "2074-05-18T15:09:51.619Z",
+            "endDate": "2084-05-18T03:09:51.619Z",
             "years": 10,
             "antarDashas": [
               {
                 "lord": "Moon",
-                "startDate": "2074-05-29T03:09:44.258Z",
-                "endDate": "2075-03-29T12:09:44.258Z"
+                "startDate": "2074-05-18T15:09:51.619Z",
+                "endDate": "2075-03-19T00:09:51.619Z"
               },
               {
                 "lord": "Mars",
-                "startDate": "2075-03-29T12:09:44.258Z",
-                "endDate": "2075-10-28T13:39:44.258Z"
+                "startDate": "2075-03-19T00:09:51.619Z",
+                "endDate": "2075-10-18T01:39:51.619Z"
               },
               {
                 "lord": "Rahu",
-                "startDate": "2075-10-28T13:39:44.258Z",
-                "endDate": "2077-04-28T10:39:44.258Z"
+                "startDate": "2075-10-18T01:39:51.619Z",
+                "endDate": "2077-04-17T22:39:51.619Z"
               },
               {
                 "lord": "Jupiter",
-                "startDate": "2077-04-28T10:39:44.258Z",
-                "endDate": "2078-08-28T10:39:44.258Z"
+                "startDate": "2077-04-17T22:39:51.619Z",
+                "endDate": "2078-08-17T22:39:51.619Z"
               },
               {
                 "lord": "Saturn",
-                "startDate": "2078-08-28T10:39:44.258Z",
-                "endDate": "2080-03-28T18:09:44.258Z"
+                "startDate": "2078-08-17T22:39:51.619Z",
+                "endDate": "2080-03-18T06:09:51.619Z"
               },
               {
                 "lord": "Mercury",
-                "startDate": "2080-03-28T18:09:44.258Z",
-                "endDate": "2081-08-28T04:39:44.258Z"
+                "startDate": "2080-03-18T06:09:51.619Z",
+                "endDate": "2081-08-17T16:39:51.619Z"
               },
               {
                 "lord": "Ketu",
-                "startDate": "2081-08-28T04:39:44.258Z",
-                "endDate": "2082-03-29T06:09:44.258Z"
+                "startDate": "2081-08-17T16:39:51.619Z",
+                "endDate": "2082-03-18T18:09:51.619Z"
               },
               {
                 "lord": "Venus",
-                "startDate": "2082-03-29T06:09:44.258Z",
-                "endDate": "2083-11-28T00:09:44.258Z"
+                "startDate": "2082-03-18T18:09:51.619Z",
+                "endDate": "2083-11-17T12:09:51.619Z"
               },
               {
                 "lord": "Sun",
-                "startDate": "2083-11-28T00:09:44.258Z",
-                "endDate": "2084-05-28T15:09:44.258Z"
+                "startDate": "2083-11-17T12:09:51.619Z",
+                "endDate": "2084-05-18T03:09:51.619Z"
               }
             ]
           },
           {
             "lord": "Mars",
-            "startDate": "2084-05-28T15:09:44.258Z",
-            "endDate": "2091-05-29T09:09:44.258Z",
+            "startDate": "2084-05-18T03:09:51.619Z",
+            "endDate": "2091-05-18T21:09:51.619Z",
             "years": 7,
             "antarDashas": [
               {
                 "lord": "Mars",
-                "startDate": "2084-05-28T15:09:44.258Z",
-                "endDate": "2084-10-24T18:36:44.258Z"
+                "startDate": "2084-05-18T03:09:51.619Z",
+                "endDate": "2084-10-14T06:36:51.619Z"
               },
               {
                 "lord": "Rahu",
-                "startDate": "2084-10-24T18:36:44.258Z",
-                "endDate": "2085-11-12T06:54:44.258Z"
+                "startDate": "2084-10-14T06:36:51.619Z",
+                "endDate": "2085-11-01T18:54:51.619Z"
               },
               {
                 "lord": "Jupiter",
-                "startDate": "2085-11-12T06:54:44.258Z",
-                "endDate": "2086-10-19T04:30:44.258Z"
+                "startDate": "2085-11-01T18:54:51.619Z",
+                "endDate": "2086-10-08T16:30:51.619Z"
               },
               {
                 "lord": "Saturn",
-                "startDate": "2086-10-19T04:30:44.258Z",
-                "endDate": "2087-11-28T00:09:44.258Z"
+                "startDate": "2086-10-08T16:30:51.619Z",
+                "endDate": "2087-11-17T12:09:51.619Z"
               },
               {
                 "lord": "Mercury",
-                "startDate": "2087-11-28T00:09:44.258Z",
-                "endDate": "2088-11-24T05:06:44.258Z"
+                "startDate": "2087-11-17T12:09:51.619Z",
+                "endDate": "2088-11-13T17:06:51.619Z"
               },
               {
                 "lord": "Ketu",
-                "startDate": "2088-11-24T05:06:44.258Z",
-                "endDate": "2089-04-22T08:33:44.258Z"
+                "startDate": "2088-11-13T17:06:51.619Z",
+                "endDate": "2089-04-11T20:33:51.619Z"
               },
               {
                 "lord": "Venus",
-                "startDate": "2089-04-22T08:33:44.258Z",
-                "endDate": "2090-06-22T11:33:44.258Z"
+                "startDate": "2089-04-11T20:33:51.619Z",
+                "endDate": "2090-06-11T23:33:51.619Z"
               },
               {
                 "lord": "Sun",
-                "startDate": "2090-06-22T11:33:44.258Z",
-                "endDate": "2090-10-28T07:39:44.258Z"
+                "startDate": "2090-06-11T23:33:51.619Z",
+                "endDate": "2090-10-17T19:39:51.619Z"
               },
               {
                 "lord": "Moon",
-                "startDate": "2090-10-28T07:39:44.258Z",
-                "endDate": "2091-05-29T09:09:44.258Z"
+                "startDate": "2090-10-17T19:39:51.619Z",
+                "endDate": "2091-05-18T21:09:51.619Z"
               }
             ]
           },
           {
             "lord": "Rahu",
-            "startDate": "2091-05-29T09:09:44.258Z",
-            "endDate": "2109-05-29T21:09:44.258Z",
+            "startDate": "2091-05-18T21:09:51.619Z",
+            "endDate": "2109-05-19T09:09:51.619Z",
             "years": 18,
             "antarDashas": [
               {
                 "lord": "Rahu",
-                "startDate": "2091-05-29T09:09:44.258Z",
-                "endDate": "2094-02-08T13:21:44.258Z"
+                "startDate": "2091-05-18T21:09:51.619Z",
+                "endDate": "2094-01-29T01:21:51.619Z"
               },
               {
                 "lord": "Jupiter",
-                "startDate": "2094-02-08T13:21:44.258Z",
-                "endDate": "2096-07-04T03:45:44.258Z"
+                "startDate": "2094-01-29T01:21:51.619Z",
+                "endDate": "2096-06-23T15:45:51.619Z"
               },
               {
                 "lord": "Saturn",
-                "startDate": "2096-07-04T03:45:44.258Z",
-                "endDate": "2099-05-11T02:51:44.258Z"
+                "startDate": "2096-06-23T15:45:51.619Z",
+                "endDate": "2099-04-30T14:51:51.619Z"
               },
               {
                 "lord": "Mercury",
-                "startDate": "2099-05-11T02:51:44.258Z",
-                "endDate": "2101-11-28T12:09:44.258Z"
+                "startDate": "2099-04-30T14:51:51.619Z",
+                "endDate": "2101-11-18T00:09:51.619Z"
               },
               {
                 "lord": "Ketu",
-                "startDate": "2101-11-28T12:09:44.258Z",
-                "endDate": "2102-12-17T00:27:44.258Z"
+                "startDate": "2101-11-18T00:09:51.619Z",
+                "endDate": "2102-12-06T12:27:51.619Z"
               },
               {
                 "lord": "Venus",
-                "startDate": "2102-12-17T00:27:44.258Z",
-                "endDate": "2105-12-16T18:27:44.258Z"
+                "startDate": "2102-12-06T12:27:51.619Z",
+                "endDate": "2105-12-06T06:27:51.619Z"
               },
               {
                 "lord": "Sun",
-                "startDate": "2105-12-16T18:27:44.258Z",
-                "endDate": "2106-11-10T11:51:44.258Z"
+                "startDate": "2105-12-06T06:27:51.619Z",
+                "endDate": "2106-10-30T23:51:51.619Z"
               },
               {
                 "lord": "Moon",
-                "startDate": "2106-11-10T11:51:44.258Z",
-                "endDate": "2108-05-11T08:51:44.258Z"
+                "startDate": "2106-10-30T23:51:51.619Z",
+                "endDate": "2108-04-30T20:51:51.619Z"
               },
               {
                 "lord": "Mars",
-                "startDate": "2108-05-11T08:51:44.258Z",
-                "endDate": "2109-05-29T21:09:44.258Z"
+                "startDate": "2108-04-30T20:51:51.619Z",
+                "endDate": "2109-05-19T09:09:51.619Z"
               }
             ]
           }
@@ -113137,477 +113137,477 @@
           {
             "lord": "Jupiter",
             "startDate": "1990-06-15T10:30:00.000Z",
-            "endDate": "2005-07-02T12:13:54.083Z",
+            "endDate": "2005-06-22T23:43:32.790Z",
             "years": 16,
             "antarDashas": [
               {
                 "lord": "Jupiter",
                 "startDate": "1990-06-15T10:30:00.000Z",
-                "endDate": "1991-08-20T17:01:54.083Z"
+                "endDate": "1991-08-11T04:31:32.790Z"
               },
               {
                 "lord": "Saturn",
-                "startDate": "1991-08-20T17:01:54.083Z",
-                "endDate": "1994-03-03T00:13:54.083Z"
+                "startDate": "1991-08-11T04:31:32.790Z",
+                "endDate": "1994-02-21T11:43:32.790Z"
               },
               {
                 "lord": "Mercury",
-                "startDate": "1994-03-03T00:13:54.083Z",
-                "endDate": "1996-06-07T21:49:54.083Z"
+                "startDate": "1994-02-21T11:43:32.790Z",
+                "endDate": "1996-05-29T09:19:32.790Z"
               },
               {
                 "lord": "Ketu",
-                "startDate": "1996-06-07T21:49:54.083Z",
-                "endDate": "1997-05-14T19:25:54.083Z"
+                "startDate": "1996-05-29T09:19:32.790Z",
+                "endDate": "1997-05-05T06:55:32.790Z"
               },
               {
                 "lord": "Venus",
-                "startDate": "1997-05-14T19:25:54.083Z",
-                "endDate": "2000-01-13T19:25:54.083Z"
+                "startDate": "1997-05-05T06:55:32.790Z",
+                "endDate": "2000-01-04T06:55:32.790Z"
               },
               {
                 "lord": "Sun",
-                "startDate": "2000-01-13T19:25:54.083Z",
-                "endDate": "2000-11-01T00:13:54.083Z"
+                "startDate": "2000-01-04T06:55:32.790Z",
+                "endDate": "2000-10-22T11:43:32.790Z"
               },
               {
                 "lord": "Moon",
-                "startDate": "2000-11-01T00:13:54.083Z",
-                "endDate": "2002-03-03T00:13:54.083Z"
+                "startDate": "2000-10-22T11:43:32.790Z",
+                "endDate": "2002-02-21T11:43:32.790Z"
               },
               {
                 "lord": "Mars",
-                "startDate": "2002-03-03T00:13:54.083Z",
-                "endDate": "2003-02-06T21:49:54.083Z"
+                "startDate": "2002-02-21T11:43:32.790Z",
+                "endDate": "2003-01-28T09:19:32.790Z"
               },
               {
                 "lord": "Rahu",
-                "startDate": "2003-02-06T21:49:54.083Z",
-                "endDate": "2005-07-02T12:13:54.083Z"
+                "startDate": "2003-01-28T09:19:32.790Z",
+                "endDate": "2005-06-22T23:43:32.790Z"
               }
             ]
           },
           {
             "lord": "Saturn",
-            "startDate": "2005-07-02T12:13:54.083Z",
-            "endDate": "2024-07-02T06:13:54.083Z",
+            "startDate": "2005-06-22T23:43:32.790Z",
+            "endDate": "2024-06-22T17:43:32.790Z",
             "years": 19,
             "antarDashas": [
               {
                 "lord": "Saturn",
-                "startDate": "2005-07-02T12:13:54.083Z",
-                "endDate": "2008-07-05T07:16:54.083Z"
+                "startDate": "2005-06-22T23:43:32.790Z",
+                "endDate": "2008-06-25T18:46:32.790Z"
               },
               {
                 "lord": "Mercury",
-                "startDate": "2008-07-05T07:16:54.083Z",
-                "endDate": "2011-03-15T10:25:54.083Z"
+                "startDate": "2008-06-25T18:46:32.790Z",
+                "endDate": "2011-03-05T21:55:32.790Z"
               },
               {
                 "lord": "Ketu",
-                "startDate": "2011-03-15T10:25:54.083Z",
-                "endDate": "2012-04-23T06:04:54.083Z"
+                "startDate": "2011-03-05T21:55:32.790Z",
+                "endDate": "2012-04-13T17:34:32.790Z"
               },
               {
                 "lord": "Venus",
-                "startDate": "2012-04-23T06:04:54.083Z",
-                "endDate": "2015-06-23T21:04:54.083Z"
+                "startDate": "2012-04-13T17:34:32.790Z",
+                "endDate": "2015-06-14T08:34:32.790Z"
               },
               {
                 "lord": "Sun",
-                "startDate": "2015-06-23T21:04:54.083Z",
-                "endDate": "2016-06-04T20:46:54.083Z"
+                "startDate": "2015-06-14T08:34:32.790Z",
+                "endDate": "2016-05-26T08:16:32.790Z"
               },
               {
                 "lord": "Moon",
-                "startDate": "2016-06-04T20:46:54.083Z",
-                "endDate": "2018-01-04T04:16:54.083Z"
+                "startDate": "2016-05-26T08:16:32.790Z",
+                "endDate": "2017-12-25T15:46:32.790Z"
               },
               {
                 "lord": "Mars",
-                "startDate": "2018-01-04T04:16:54.083Z",
-                "endDate": "2019-02-12T23:55:54.083Z"
+                "startDate": "2017-12-25T15:46:32.790Z",
+                "endDate": "2019-02-03T11:25:32.790Z"
               },
               {
                 "lord": "Rahu",
-                "startDate": "2019-02-12T23:55:54.083Z",
-                "endDate": "2021-12-19T23:01:54.083Z"
+                "startDate": "2019-02-03T11:25:32.790Z",
+                "endDate": "2021-12-10T10:31:32.790Z"
               },
               {
                 "lord": "Jupiter",
-                "startDate": "2021-12-19T23:01:54.083Z",
-                "endDate": "2024-07-02T06:13:54.083Z"
+                "startDate": "2021-12-10T10:31:32.790Z",
+                "endDate": "2024-06-22T17:43:32.790Z"
               }
             ]
           },
           {
             "lord": "Mercury",
-            "startDate": "2024-07-02T06:13:54.083Z",
-            "endDate": "2041-07-02T12:13:54.083Z",
+            "startDate": "2024-06-22T17:43:32.790Z",
+            "endDate": "2041-06-22T23:43:32.790Z",
             "years": 17,
             "antarDashas": [
               {
                 "lord": "Mercury",
-                "startDate": "2024-07-02T06:13:54.083Z",
-                "endDate": "2026-11-28T21:40:54.083Z"
+                "startDate": "2024-06-22T17:43:32.790Z",
+                "endDate": "2026-11-19T09:10:32.790Z"
               },
               {
                 "lord": "Ketu",
-                "startDate": "2026-11-28T21:40:54.083Z",
-                "endDate": "2027-11-26T02:37:54.083Z"
+                "startDate": "2026-11-19T09:10:32.790Z",
+                "endDate": "2027-11-16T14:07:32.790Z"
               },
               {
                 "lord": "Venus",
-                "startDate": "2027-11-26T02:37:54.083Z",
-                "endDate": "2030-09-25T23:37:54.083Z"
+                "startDate": "2027-11-16T14:07:32.790Z",
+                "endDate": "2030-09-16T11:07:32.790Z"
               },
               {
                 "lord": "Sun",
-                "startDate": "2030-09-25T23:37:54.083Z",
-                "endDate": "2031-08-02T10:43:54.083Z"
+                "startDate": "2030-09-16T11:07:32.790Z",
+                "endDate": "2031-07-23T22:13:32.790Z"
               },
               {
                 "lord": "Moon",
-                "startDate": "2031-08-02T10:43:54.083Z",
-                "endDate": "2032-12-31T21:13:54.083Z"
+                "startDate": "2031-07-23T22:13:32.790Z",
+                "endDate": "2032-12-22T08:43:32.790Z"
               },
               {
                 "lord": "Mars",
-                "startDate": "2032-12-31T21:13:54.083Z",
-                "endDate": "2033-12-29T02:10:54.083Z"
+                "startDate": "2032-12-22T08:43:32.790Z",
+                "endDate": "2033-12-19T13:40:32.790Z"
               },
               {
                 "lord": "Rahu",
-                "startDate": "2033-12-29T02:10:54.083Z",
-                "endDate": "2036-07-17T11:28:54.083Z"
+                "startDate": "2033-12-19T13:40:32.790Z",
+                "endDate": "2036-07-07T22:58:32.790Z"
               },
               {
                 "lord": "Jupiter",
-                "startDate": "2036-07-17T11:28:54.083Z",
-                "endDate": "2038-10-23T09:04:54.083Z"
+                "startDate": "2036-07-07T22:58:32.790Z",
+                "endDate": "2038-10-13T20:34:32.790Z"
               },
               {
                 "lord": "Saturn",
-                "startDate": "2038-10-23T09:04:54.083Z",
-                "endDate": "2041-07-02T12:13:54.083Z"
+                "startDate": "2038-10-13T20:34:32.790Z",
+                "endDate": "2041-06-22T23:43:32.790Z"
               }
             ]
           },
           {
             "lord": "Ketu",
-            "startDate": "2041-07-02T12:13:54.083Z",
-            "endDate": "2048-07-02T06:13:54.083Z",
+            "startDate": "2041-06-22T23:43:32.790Z",
+            "endDate": "2048-06-22T17:43:32.790Z",
             "years": 7,
             "antarDashas": [
               {
                 "lord": "Ketu",
-                "startDate": "2041-07-02T12:13:54.083Z",
-                "endDate": "2041-11-28T15:40:54.083Z"
+                "startDate": "2041-06-22T23:43:32.790Z",
+                "endDate": "2041-11-19T03:10:32.790Z"
               },
               {
                 "lord": "Venus",
-                "startDate": "2041-11-28T15:40:54.083Z",
-                "endDate": "2043-01-28T18:40:54.083Z"
+                "startDate": "2041-11-19T03:10:32.790Z",
+                "endDate": "2043-01-19T06:10:32.790Z"
               },
               {
                 "lord": "Sun",
-                "startDate": "2043-01-28T18:40:54.083Z",
-                "endDate": "2043-06-05T14:46:54.083Z"
+                "startDate": "2043-01-19T06:10:32.790Z",
+                "endDate": "2043-05-27T02:16:32.790Z"
               },
               {
                 "lord": "Moon",
-                "startDate": "2043-06-05T14:46:54.083Z",
-                "endDate": "2044-01-04T16:16:54.083Z"
+                "startDate": "2043-05-27T02:16:32.790Z",
+                "endDate": "2043-12-26T03:46:32.790Z"
               },
               {
                 "lord": "Mars",
-                "startDate": "2044-01-04T16:16:54.083Z",
-                "endDate": "2044-06-01T19:43:54.083Z"
+                "startDate": "2043-12-26T03:46:32.790Z",
+                "endDate": "2044-05-23T07:13:32.790Z"
               },
               {
                 "lord": "Rahu",
-                "startDate": "2044-06-01T19:43:54.083Z",
-                "endDate": "2045-06-20T08:01:54.083Z"
+                "startDate": "2044-05-23T07:13:32.790Z",
+                "endDate": "2045-06-10T19:31:32.790Z"
               },
               {
                 "lord": "Jupiter",
-                "startDate": "2045-06-20T08:01:54.083Z",
-                "endDate": "2046-05-27T05:37:54.083Z"
+                "startDate": "2045-06-10T19:31:32.790Z",
+                "endDate": "2046-05-17T17:07:32.790Z"
               },
               {
                 "lord": "Saturn",
-                "startDate": "2046-05-27T05:37:54.083Z",
-                "endDate": "2047-07-06T01:16:54.083Z"
+                "startDate": "2046-05-17T17:07:32.790Z",
+                "endDate": "2047-06-26T12:46:32.790Z"
               },
               {
                 "lord": "Mercury",
-                "startDate": "2047-07-06T01:16:54.083Z",
-                "endDate": "2048-07-02T06:13:54.083Z"
+                "startDate": "2047-06-26T12:46:32.790Z",
+                "endDate": "2048-06-22T17:43:32.790Z"
               }
             ]
           },
           {
             "lord": "Venus",
-            "startDate": "2048-07-02T06:13:54.083Z",
-            "endDate": "2068-07-02T06:13:54.083Z",
+            "startDate": "2048-06-22T17:43:32.790Z",
+            "endDate": "2068-06-22T17:43:32.790Z",
             "years": 20,
             "antarDashas": [
               {
                 "lord": "Venus",
-                "startDate": "2048-07-02T06:13:54.083Z",
-                "endDate": "2051-11-01T18:13:54.083Z"
+                "startDate": "2048-06-22T17:43:32.790Z",
+                "endDate": "2051-10-23T05:43:32.790Z"
               },
               {
                 "lord": "Sun",
-                "startDate": "2051-11-01T18:13:54.083Z",
-                "endDate": "2052-11-01T00:13:54.083Z"
+                "startDate": "2051-10-23T05:43:32.790Z",
+                "endDate": "2052-10-22T11:43:32.790Z"
               },
               {
                 "lord": "Moon",
-                "startDate": "2052-11-01T00:13:54.083Z",
-                "endDate": "2054-07-02T18:13:54.083Z"
+                "startDate": "2052-10-22T11:43:32.790Z",
+                "endDate": "2054-06-23T05:43:32.790Z"
               },
               {
                 "lord": "Mars",
-                "startDate": "2054-07-02T18:13:54.083Z",
-                "endDate": "2055-09-01T21:13:54.083Z"
+                "startDate": "2054-06-23T05:43:32.790Z",
+                "endDate": "2055-08-23T08:43:32.790Z"
               },
               {
                 "lord": "Rahu",
-                "startDate": "2055-09-01T21:13:54.083Z",
-                "endDate": "2058-09-01T15:13:54.083Z"
+                "startDate": "2055-08-23T08:43:32.790Z",
+                "endDate": "2058-08-23T02:43:32.790Z"
               },
               {
                 "lord": "Jupiter",
-                "startDate": "2058-09-01T15:13:54.083Z",
-                "endDate": "2061-05-02T15:13:54.083Z"
+                "startDate": "2058-08-23T02:43:32.790Z",
+                "endDate": "2061-04-23T02:43:32.790Z"
               },
               {
                 "lord": "Saturn",
-                "startDate": "2061-05-02T15:13:54.083Z",
-                "endDate": "2064-07-02T06:13:54.083Z"
+                "startDate": "2061-04-23T02:43:32.790Z",
+                "endDate": "2064-06-22T17:43:32.790Z"
               },
               {
                 "lord": "Mercury",
-                "startDate": "2064-07-02T06:13:54.083Z",
-                "endDate": "2067-05-03T03:13:54.083Z"
+                "startDate": "2064-06-22T17:43:32.790Z",
+                "endDate": "2067-04-23T14:43:32.790Z"
               },
               {
                 "lord": "Ketu",
-                "startDate": "2067-05-03T03:13:54.083Z",
-                "endDate": "2068-07-02T06:13:54.083Z"
+                "startDate": "2067-04-23T14:43:32.790Z",
+                "endDate": "2068-06-22T17:43:32.790Z"
               }
             ]
           },
           {
             "lord": "Sun",
-            "startDate": "2068-07-02T06:13:54.083Z",
-            "endDate": "2074-07-02T18:13:54.083Z",
+            "startDate": "2068-06-22T17:43:32.790Z",
+            "endDate": "2074-06-23T05:43:32.790Z",
             "years": 6,
             "antarDashas": [
               {
                 "lord": "Sun",
-                "startDate": "2068-07-02T06:13:54.083Z",
-                "endDate": "2068-10-19T20:01:54.083Z"
+                "startDate": "2068-06-22T17:43:32.790Z",
+                "endDate": "2068-10-10T07:31:32.790Z"
               },
               {
                 "lord": "Moon",
-                "startDate": "2068-10-19T20:01:54.083Z",
-                "endDate": "2069-04-20T11:01:54.083Z"
+                "startDate": "2068-10-10T07:31:32.790Z",
+                "endDate": "2069-04-10T22:31:32.790Z"
               },
               {
                 "lord": "Mars",
-                "startDate": "2069-04-20T11:01:54.083Z",
-                "endDate": "2069-08-26T07:07:54.083Z"
+                "startDate": "2069-04-10T22:31:32.790Z",
+                "endDate": "2069-08-16T18:37:32.790Z"
               },
               {
                 "lord": "Rahu",
-                "startDate": "2069-08-26T07:07:54.083Z",
-                "endDate": "2070-07-21T00:31:54.083Z"
+                "startDate": "2069-08-16T18:37:32.790Z",
+                "endDate": "2070-07-11T12:01:32.790Z"
               },
               {
                 "lord": "Jupiter",
-                "startDate": "2070-07-21T00:31:54.083Z",
-                "endDate": "2071-05-09T05:19:54.083Z"
+                "startDate": "2070-07-11T12:01:32.790Z",
+                "endDate": "2071-04-29T16:49:32.790Z"
               },
               {
                 "lord": "Saturn",
-                "startDate": "2071-05-09T05:19:54.083Z",
-                "endDate": "2072-04-20T05:01:54.083Z"
+                "startDate": "2071-04-29T16:49:32.790Z",
+                "endDate": "2072-04-10T16:31:32.790Z"
               },
               {
                 "lord": "Mercury",
-                "startDate": "2072-04-20T05:01:54.083Z",
-                "endDate": "2073-02-24T16:07:54.083Z"
+                "startDate": "2072-04-10T16:31:32.790Z",
+                "endDate": "2073-02-15T03:37:32.790Z"
               },
               {
                 "lord": "Ketu",
-                "startDate": "2073-02-24T16:07:54.083Z",
-                "endDate": "2073-07-02T12:13:54.083Z"
+                "startDate": "2073-02-15T03:37:32.790Z",
+                "endDate": "2073-06-22T23:43:32.790Z"
               },
               {
                 "lord": "Venus",
-                "startDate": "2073-07-02T12:13:54.083Z",
-                "endDate": "2074-07-02T18:13:54.083Z"
+                "startDate": "2073-06-22T23:43:32.790Z",
+                "endDate": "2074-06-23T05:43:32.790Z"
               }
             ]
           },
           {
             "lord": "Moon",
-            "startDate": "2074-07-02T18:13:54.083Z",
-            "endDate": "2084-07-02T06:13:54.083Z",
+            "startDate": "2074-06-23T05:43:32.790Z",
+            "endDate": "2084-06-22T17:43:32.790Z",
             "years": 10,
             "antarDashas": [
               {
                 "lord": "Moon",
-                "startDate": "2074-07-02T18:13:54.083Z",
-                "endDate": "2075-05-03T03:13:54.083Z"
+                "startDate": "2074-06-23T05:43:32.790Z",
+                "endDate": "2075-04-23T14:43:32.790Z"
               },
               {
                 "lord": "Mars",
-                "startDate": "2075-05-03T03:13:54.083Z",
-                "endDate": "2075-12-02T04:43:54.083Z"
+                "startDate": "2075-04-23T14:43:32.790Z",
+                "endDate": "2075-11-22T16:13:32.790Z"
               },
               {
                 "lord": "Rahu",
-                "startDate": "2075-12-02T04:43:54.083Z",
-                "endDate": "2077-06-02T01:43:54.083Z"
+                "startDate": "2075-11-22T16:13:32.790Z",
+                "endDate": "2077-05-23T13:13:32.790Z"
               },
               {
                 "lord": "Jupiter",
-                "startDate": "2077-06-02T01:43:54.083Z",
-                "endDate": "2078-10-02T01:43:54.083Z"
+                "startDate": "2077-05-23T13:13:32.790Z",
+                "endDate": "2078-09-22T13:13:32.790Z"
               },
               {
                 "lord": "Saturn",
-                "startDate": "2078-10-02T01:43:54.083Z",
-                "endDate": "2080-05-02T09:13:54.083Z"
+                "startDate": "2078-09-22T13:13:32.790Z",
+                "endDate": "2080-04-22T20:43:32.790Z"
               },
               {
                 "lord": "Mercury",
-                "startDate": "2080-05-02T09:13:54.083Z",
-                "endDate": "2081-10-01T19:43:54.083Z"
+                "startDate": "2080-04-22T20:43:32.790Z",
+                "endDate": "2081-09-22T07:13:32.790Z"
               },
               {
                 "lord": "Ketu",
-                "startDate": "2081-10-01T19:43:54.083Z",
-                "endDate": "2082-05-02T21:13:54.083Z"
+                "startDate": "2081-09-22T07:13:32.790Z",
+                "endDate": "2082-04-23T08:43:32.790Z"
               },
               {
                 "lord": "Venus",
-                "startDate": "2082-05-02T21:13:54.083Z",
-                "endDate": "2084-01-01T15:13:54.083Z"
+                "startDate": "2082-04-23T08:43:32.790Z",
+                "endDate": "2083-12-23T02:43:32.790Z"
               },
               {
                 "lord": "Sun",
-                "startDate": "2084-01-01T15:13:54.083Z",
-                "endDate": "2084-07-02T06:13:54.083Z"
+                "startDate": "2083-12-23T02:43:32.790Z",
+                "endDate": "2084-06-22T17:43:32.790Z"
               }
             ]
           },
           {
             "lord": "Mars",
-            "startDate": "2084-07-02T06:13:54.083Z",
-            "endDate": "2091-07-03T00:13:54.083Z",
+            "startDate": "2084-06-22T17:43:32.790Z",
+            "endDate": "2091-06-23T11:43:32.790Z",
             "years": 7,
             "antarDashas": [
               {
                 "lord": "Mars",
-                "startDate": "2084-07-02T06:13:54.083Z",
-                "endDate": "2084-11-28T09:40:54.083Z"
+                "startDate": "2084-06-22T17:43:32.790Z",
+                "endDate": "2084-11-18T21:10:32.790Z"
               },
               {
                 "lord": "Rahu",
-                "startDate": "2084-11-28T09:40:54.083Z",
-                "endDate": "2085-12-16T21:58:54.083Z"
+                "startDate": "2084-11-18T21:10:32.790Z",
+                "endDate": "2085-12-07T09:28:32.790Z"
               },
               {
                 "lord": "Jupiter",
-                "startDate": "2085-12-16T21:58:54.083Z",
-                "endDate": "2086-11-22T19:34:54.083Z"
+                "startDate": "2085-12-07T09:28:32.790Z",
+                "endDate": "2086-11-13T07:04:32.790Z"
               },
               {
                 "lord": "Saturn",
-                "startDate": "2086-11-22T19:34:54.083Z",
-                "endDate": "2088-01-01T15:13:54.083Z"
+                "startDate": "2086-11-13T07:04:32.790Z",
+                "endDate": "2087-12-23T02:43:32.790Z"
               },
               {
                 "lord": "Mercury",
-                "startDate": "2088-01-01T15:13:54.083Z",
-                "endDate": "2088-12-28T20:10:54.083Z"
+                "startDate": "2087-12-23T02:43:32.790Z",
+                "endDate": "2088-12-19T07:40:32.790Z"
               },
               {
                 "lord": "Ketu",
-                "startDate": "2088-12-28T20:10:54.083Z",
-                "endDate": "2089-05-26T23:37:54.083Z"
+                "startDate": "2088-12-19T07:40:32.790Z",
+                "endDate": "2089-05-17T11:07:32.790Z"
               },
               {
                 "lord": "Venus",
-                "startDate": "2089-05-26T23:37:54.083Z",
-                "endDate": "2090-07-27T02:37:54.083Z"
+                "startDate": "2089-05-17T11:07:32.790Z",
+                "endDate": "2090-07-17T14:07:32.790Z"
               },
               {
                 "lord": "Sun",
-                "startDate": "2090-07-27T02:37:54.083Z",
-                "endDate": "2090-12-01T22:43:54.083Z"
+                "startDate": "2090-07-17T14:07:32.790Z",
+                "endDate": "2090-11-22T10:13:32.790Z"
               },
               {
                 "lord": "Moon",
-                "startDate": "2090-12-01T22:43:54.083Z",
-                "endDate": "2091-07-03T00:13:54.083Z"
+                "startDate": "2090-11-22T10:13:32.790Z",
+                "endDate": "2091-06-23T11:43:32.790Z"
               }
             ]
           },
           {
             "lord": "Rahu",
-            "startDate": "2091-07-03T00:13:54.083Z",
-            "endDate": "2109-07-03T12:13:54.083Z",
+            "startDate": "2091-06-23T11:43:32.790Z",
+            "endDate": "2109-06-23T23:43:32.790Z",
             "years": 18,
             "antarDashas": [
               {
                 "lord": "Rahu",
-                "startDate": "2091-07-03T00:13:54.083Z",
-                "endDate": "2094-03-15T04:25:54.083Z"
+                "startDate": "2091-06-23T11:43:32.790Z",
+                "endDate": "2094-03-05T15:55:32.790Z"
               },
               {
                 "lord": "Jupiter",
-                "startDate": "2094-03-15T04:25:54.083Z",
-                "endDate": "2096-08-07T18:49:54.083Z"
+                "startDate": "2094-03-05T15:55:32.790Z",
+                "endDate": "2096-07-29T06:19:32.790Z"
               },
               {
                 "lord": "Saturn",
-                "startDate": "2096-08-07T18:49:54.083Z",
-                "endDate": "2099-06-14T17:55:54.083Z"
+                "startDate": "2096-07-29T06:19:32.790Z",
+                "endDate": "2099-06-05T05:25:32.790Z"
               },
               {
                 "lord": "Mercury",
-                "startDate": "2099-06-14T17:55:54.083Z",
-                "endDate": "2102-01-02T03:13:54.083Z"
+                "startDate": "2099-06-05T05:25:32.790Z",
+                "endDate": "2101-12-23T14:43:32.790Z"
               },
               {
                 "lord": "Ketu",
-                "startDate": "2102-01-02T03:13:54.083Z",
-                "endDate": "2103-01-20T15:31:54.083Z"
+                "startDate": "2101-12-23T14:43:32.790Z",
+                "endDate": "2103-01-11T03:01:32.790Z"
               },
               {
                 "lord": "Venus",
-                "startDate": "2103-01-20T15:31:54.083Z",
-                "endDate": "2106-01-20T09:31:54.083Z"
+                "startDate": "2103-01-11T03:01:32.790Z",
+                "endDate": "2106-01-10T21:01:32.790Z"
               },
               {
                 "lord": "Sun",
-                "startDate": "2106-01-20T09:31:54.083Z",
-                "endDate": "2106-12-15T02:55:54.083Z"
+                "startDate": "2106-01-10T21:01:32.790Z",
+                "endDate": "2106-12-05T14:25:32.790Z"
               },
               {
                 "lord": "Moon",
-                "startDate": "2106-12-15T02:55:54.083Z",
-                "endDate": "2108-06-14T23:55:54.083Z"
+                "startDate": "2106-12-05T14:25:32.790Z",
+                "endDate": "2108-06-05T11:25:32.790Z"
               },
               {
                 "lord": "Mars",
-                "startDate": "2108-06-14T23:55:54.083Z",
-                "endDate": "2109-07-03T12:13:54.083Z"
+                "startDate": "2108-06-05T11:25:32.790Z",
+                "endDate": "2109-06-23T23:43:32.790Z"
               }
             ]
           }

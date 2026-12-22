@@ -7,17 +7,13 @@ import { normalize360 } from '../utils/angle';
 import { nakshatraOf } from '../utils/constants';
 import type { AyanamsaType } from '../types/options';
 import type { GrahaPosition, GrahaName, PlanetaryPositions } from '../types/jyotish';
+import * as math from '../utils/math';
 
 /** Two-letter abbreviations for the 9 grahas. */
 export const GRAHA_ABBR: Record<GrahaName, string> = {
   Sun: 'Su', Moon: 'Mo', Mars: 'Ma', Mercury: 'Me',
   Jupiter: 'Ju', Venus: 'Ve', Saturn: 'Sa', Rahu: 'Ra', Ketu: 'Ke',
 };
-
-/** T in Julian centuries from J2000. */
-export function meanObliquity(T: number): number {
-  return 23.439291111 - 0.013004167 * T - 0.000000164 * T * T + 0.000000504 * T * T * T;
-}
 
 export { getTropicalPlanetLongitude };
 
@@ -67,7 +63,7 @@ function getTrueRahuLongitudeTropical(date: Date): number {
     + (T * T * T * T) / 863310000;
 
   const argRad = ((2 * D - 2 * F) * Math.PI) / 180;
-  const correction = -1.4979 * Math.sin(argRad);
+  const correction = -1.4979 * math.sin(argRad);
   return normalize360(meanΩ + correction);
 }
 

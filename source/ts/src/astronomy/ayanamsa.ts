@@ -32,15 +32,20 @@ function precessionArcsec(T: number): number {
 }
 
 const AYANAMSA_OFFSET_FROM_LAHIRI = {
-  trueChitra: -0.0006,
-  kp: -0.079605,
+  /** From Swiss Ephemeris `SE_SIDM_KRISHNAMURTI`: the same epoch and precession as Raman's, 1.349449° larger. */
+  kp: -0.103561,
+  /** Unverified: no outside source for this offset is known. */
   thirukanitham: +0.018456,
   /** Solved from Swiss Ephemeris `SE_SIDM_RAMAN` with nutation removed; the literature value is 3.6′ smaller and wrong. */
   raman: -1.453010,
 } as const;
 
+/**
+ * Mean longitude of date of Spica (Chitra) minus 180°, so the star stays at 0° Tula. Fitted to its Hipparcos place and
+ * proper motion, within 0.002″ from 1900 to 2100; no nutation or aberration, like the other systems.
+ */
 function trueChitraAyanamsa(T: number): number {
-  return LAHIRI_J2000_DEG + AYANAMSA_OFFSET_FROM_LAHIRI.trueChitra + precessionArcsec(T) / 3600;
+  return 23.841357 + (5024.5239 * T + 1.107 * T * T) / 3600;
 }
 
 function thirukanithamAyanamsa(T: number): number {

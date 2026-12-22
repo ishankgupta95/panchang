@@ -13,11 +13,13 @@ const (
 	Lahiri AyanamsaType = "lahiri"
 	// Raman is Lahiri minus 1.453010 degrees.
 	Raman AyanamsaType = "raman"
-	// Krishnamurti is the KP ayanamsa, Lahiri minus 0.079605 degrees.
+	// Krishnamurti is the KP ayanamsa, Lahiri minus 0.103561 degrees.
 	Krishnamurti AyanamsaType = "krishnamurti"
-	// TrueChitra is True Chitrapaksha, Lahiri minus 0.0006 degrees.
+	// TrueChitra is True Chitrapaksha, which keeps the star Spica at 180
+	// degrees: Lahiri minus 0.022444 degrees in 2000.
 	TrueChitra AyanamsaType = "true-chitra"
-	// Thirukanitham is Lahiri plus 0.018456 degrees.
+	// Thirukanitham is Lahiri plus 0.018456 degrees, an offset for which no
+	// outside source is known.
 	Thirukanitham AyanamsaType = "thirukanitham"
 )
 

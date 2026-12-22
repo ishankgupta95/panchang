@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/calendar/yearly.ts + src/calendar/convert.ts",
     "claim": "Go internal/calendar produces the same Ekadashi dates, Sankranti moments and observance days, eclipse lists, Hindu-calendar coordinates and regional New Year dates as the TypeScript, for the same places and years. The Sankranti `moment` pins the bisection midpoint sequence, which is where a truncating Go integer division would show and nowhere else (docs/porting.md §1.5).",
     "note": "1912 carries negative epoch milliseconds throughout, which is the only span in which Math.floor((lo+hi)/2) and a truncating (lo+hi)/2 differ. Longyearbyen and Alert exist to reach the three polar guards; guardHits counts each, so a span that stops reaching one fails rather than passing quietly."
@@ -96,10 +96,10 @@
     "bengal",
     "north-india"
   ],
-  "digest": "6cecdc346241b209e964f88f4e9c6d02326bf2f906a47319a683c2d13cdb78f9",
+  "digest": "911784d03da3deb7aa7706fa1c517c644e1ee2d6af2755819f75c95c9749e5ba",
   "convertDigest": "2999720924c4035bea5cc00a486fb6f10bf33a1f6af28d87bf0413632c13f7b2",
   "eraDigest": "d85b2575843fb8fe609983734720682b06bdd9ae31ba23f72576d5293662bed5",
-  "newYearDigest": "dd71ad6f99a7d8d82727bb45da9ba2b85561089634ad8cf4539770928f540f61",
+  "newYearDigest": "bb3b1742fea07c3c03a3cad896ff154ae6dbb9a896e2f553f78a30543a86f63e",
   "upcomingDigest": "1f6d6b968828a99127c69cdfdd849c11bfcdf2cf2c5074252897a2cebfa56cb1",
   "outcomeCounts": {
     "ok,ok,ok,ok": 14
@@ -111,7 +111,7 @@
     "sankrantiTransits": 168,
     "meshaCatch": 2,
     "meshaSolarAnchorCalls": 14,
-    "chaitraNull": 34,
+    "chaitraNull": 32,
     "hinduNewYearCalls": 375,
     "convertPolarThrow": 38,
     "convertCalls": 182
@@ -226,8 +226,8 @@
           "peak": -1822441558460,
           "start": -1822449834517,
           "end": -1822433285399,
-          "obscuration": 0.10930542700759627,
-          "magnitude": 0.18234818656982194,
+          "obscuration": 0.1093054270075945,
+          "magnitude": 0.18234818656982213,
           "visible": true,
           "sutakStart": -1822476823397,
           "sutakEnd": -1822438704546
@@ -492,7 +492,7 @@
           "start": 1772527464924,
           "end": 1772547785620,
           "obscuration": 1,
-          "magnitude": 1.1511902344335134,
+          "magnitude": 1.151190234433514,
           "visible": false,
           "sutakStart": 1772499003607,
           "sutakEnd": 1772543838273
@@ -637,7 +637,7 @@
           "start": 1815926255352,
           "end": 1815926902087,
           "obscuration": 0,
-          "magnitude": -1.0676789559701867,
+          "magnitude": -1.0676789559701862,
           "visible": true,
           "sutakStart": null,
           "sutakEnd": null
@@ -781,8 +781,8 @@
           "peak": 3733387979152,
           "start": 3733385204151,
           "end": 3733390508011,
-          "obscuration": 0.1715688555193346,
-          "magnitude": 0.2796412231893573,
+          "obscuration": 0.1715688555193361,
+          "magnitude": 0.2796412231893591,
           "visible": true,
           "sutakStart": 3733342004151,
           "sutakEnd": 3733390508011
@@ -793,8 +793,8 @@
           "peak": 3734612039305,
           "start": 3734603099940,
           "end": 3734620976837,
-          "obscuration": 0.046506954416634154,
-          "magnitude": 0.10231578527255586,
+          "obscuration": 0.04650695441663596,
+          "magnitude": 0.1023157852725572,
           "visible": true,
           "sutakStart": 3734577317682,
           "sutakEnd": 3734614354036
@@ -812,7 +812,7 @@
           "sutakEnd": 3749946445128
         }
       ],
-      "festivalCount": 268,
+      "festivalCount": 269,
       "festivalFirst": "3723993000000|smarta_ekadashi",
       "festivalLast": "3755183400000|guru_pushya"
     },
@@ -926,7 +926,7 @@
           "start": 1772527464924,
           "end": 1772547785620,
           "obscuration": 1,
-          "magnitude": 1.1511902344335134,
+          "magnitude": 1.151190234433514,
           "visible": false,
           "sutakStart": 1772499003607,
           "sutakEnd": 1772543838273
@@ -1058,8 +1058,8 @@
           "peak": 1831263183281,
           "start": 1831255662491,
           "end": 1831270706363,
-          "obscuration": 0.024655102884358977,
-          "magnitude": 0.06654943016718111,
+          "obscuration": 0.024655102884361346,
+          "magnitude": 0.06654943016718151,
           "visible": false,
           "sutakStart": 1831229101588,
           "sutakEnd": 1831264871462
@@ -1070,8 +1070,8 @@
           "peak": 1846520386066,
           "start": 1846511065239,
           "end": 1846529706619,
-          "obscuration": 0.3258414667653953,
-          "magnitude": 0.38957891351898616,
+          "obscuration": 0.325841466765397,
+          "magnitude": 0.38957891351898594,
           "visible": true,
           "sutakStart": 1846483734471,
           "sutakEnd": 1846524629456
@@ -1082,8 +1082,8 @@
           "peak": 1847841652779,
           "start": 1847839923573,
           "end": 1847843496522,
-          "obscuration": 0.05380134640751145,
-          "magnitude": 0.1268378121987515,
+          "obscuration": 0.05380134640751171,
+          "magnitude": 0.12683781219875148,
           "visible": true,
           "sutakStart": 1847796723573,
           "sutakEnd": 1847843496522
@@ -1095,7 +1095,7 @@
           "start": 1861884232593,
           "end": 1861904410415,
           "obscuration": 1,
-          "magnitude": 1.2465860732766911,
+          "magnitude": 1.2465860732766914,
           "visible": true,
           "sutakStart": 1861855658885,
           "sutakEnd": 1861900592763
@@ -1360,7 +1360,7 @@
           "start": 1772527464924,
           "end": 1772547785620,
           "obscuration": 1,
-          "magnitude": 1.1511902344335134,
+          "magnitude": 1.151190234433514,
           "visible": false,
           "sutakStart": 1772499003607,
           "sutakEnd": 1772543838273
@@ -1371,8 +1371,8 @@
           "peak": 1786557253605,
           "start": 1786554468352,
           "end": 1786559931957,
-          "obscuration": 0.09468813621767941,
-          "magnitude": 0.18596867889913007,
+          "obscuration": 0.0946881362176815,
+          "magnitude": 0.18596867889913313,
           "visible": true,
           "sutakStart": 1786511268352,
           "sutakEnd": 1786559931957
@@ -1504,7 +1504,7 @@
           "start": 1772527464924,
           "end": 1772547785620,
           "obscuration": 1,
-          "magnitude": 1.1511902344335134,
+          "magnitude": 1.151190234433514,
           "visible": true,
           "sutakStart": 1772499003607,
           "sutakEnd": 1772543838273
@@ -1631,8 +1631,8 @@
           "peak": 1743248213760,
           "start": 1743244908782,
           "end": 1743251512400,
-          "obscuration": 0.5303418293320725,
-          "magnitude": 0.6160354981917282,
+          "obscuration": 0.5303418293320729,
+          "magnitude": 0.6160354981917284,
           "visible": true,
           "sutakStart": 1743201708782,
           "sutakEnd": 1743251512400
@@ -1748,7 +1748,7 @@
           "start": 1772527464924,
           "end": 1772547785620,
           "obscuration": 1,
-          "magnitude": 1.1511902344335134,
+          "magnitude": 1.151190234433514,
           "visible": false,
           "sutakStart": 1772499003607,
           "sutakEnd": 1772543838273
@@ -1874,7 +1874,7 @@
           "start": 1772527464924,
           "end": 1772547785620,
           "obscuration": 1,
-          "magnitude": 1.1511902344335134,
+          "magnitude": 1.151190234433514,
           "visible": true,
           "sutakStart": 1772499003607,
           "sutakEnd": 1772543838273
@@ -1886,7 +1886,7 @@
           "start": 1786550991365,
           "end": 1786558135665,
           "obscuration": 0.9342514445437499,
-          "magnitude": 0.9405462295212805,
+          "magnitude": 0.9405462295212803,
           "visible": true,
           "sutakStart": 1786507791365,
           "sutakEnd": 1786558135665
@@ -2012,7 +2012,7 @@
           "start": 1815926255352,
           "end": 1815926902087,
           "obscuration": 0,
-          "magnitude": -1.0676789559701867,
+          "magnitude": -1.0676789559701862,
           "visible": false,
           "sutakStart": null,
           "sutakEnd": null
@@ -5715,7 +5715,7 @@
     },
     {
       "key": "Pune|2025|nepal",
-      "at": 1743292800000
+      "at": 1744588800000
     },
     {
       "key": "Pune|2025|tamil",
@@ -5815,7 +5815,7 @@
     },
     {
       "key": "Pune|2026|nepal",
-      "at": 1773878400000
+      "at": 1776124800000
     },
     {
       "key": "Pune|2026|tamil",
@@ -5915,7 +5915,7 @@
     },
     {
       "key": "Pune|2027|nepal",
-      "at": 1807056000000
+      "at": 1807660800000
     },
     {
       "key": "Pune|2027|tamil",
@@ -6015,7 +6015,7 @@
     },
     {
       "key": "Pune|2028|nepal",
-      "at": 1837728000000
+      "at": 1839196800000
     },
     {
       "key": "Pune|2028|tamil",
@@ -6215,7 +6215,7 @@
     },
     {
       "key": "Chennai|2025|nepal",
-      "at": 1743292800000
+      "at": 1744588800000
     },
     {
       "key": "Chennai|2025|tamil",
@@ -6315,7 +6315,7 @@
     },
     {
       "key": "Chennai|2026|nepal",
-      "at": 1773878400000
+      "at": 1776124800000
     },
     {
       "key": "Chennai|2026|tamil",
@@ -6415,7 +6415,7 @@
     },
     {
       "key": "Chennai|2027|nepal",
-      "at": 1807056000000
+      "at": 1807660800000
     },
     {
       "key": "Chennai|2027|tamil",
@@ -6515,7 +6515,7 @@
     },
     {
       "key": "Chennai|2028|nepal",
-      "at": 1837728000000
+      "at": 1839196800000
     },
     {
       "key": "Chennai|2028|tamil",
@@ -6715,7 +6715,7 @@
     },
     {
       "key": "Alert|2025|nepal",
-      "at": 1743292800000
+      "at": 1744588800000
     },
     {
       "key": "Alert|2025|tamil",
@@ -6815,7 +6815,7 @@
     },
     {
       "key": "Alert|2026|nepal",
-      "at": 1773964800000
+      "at": 1776124800000
     },
     {
       "key": "Alert|2026|tamil",
@@ -6915,7 +6915,7 @@
     },
     {
       "key": "Alert|2027|nepal",
-      "at": null
+      "at": 1807747200000
     },
     {
       "key": "Alert|2027|tamil",
@@ -7015,7 +7015,7 @@
     },
     {
       "key": "Alert|2028|nepal",
-      "at": 1837728000000
+      "at": 1839283200000
     },
     {
       "key": "Alert|2028|tamil",
@@ -7115,7 +7115,7 @@
     },
     {
       "key": "Alert|2029|nepal",
-      "at": null
+      "at": 1870819200000
     },
     {
       "key": "Alert|2029|tamil",

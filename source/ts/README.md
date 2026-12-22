@@ -6,10 +6,10 @@
 Pure TypeScript Hindu Panchang (almanac), Jyotish, and Birth Chart calculations.
 Zero runtime dependencies. Works offline in React Native (Hermes), Node.js, and browsers.
 
-**Fast** (~0.16 ms trimmed, ~0.30 ms full) · **Typed** (full TypeScript) · **Offline** (pure JS math) · **9,207 tests across 146 files**
+**Fast** (~0.16 ms trimmed, ~0.30 ms full) · **Typed** (full TypeScript) · **Offline** (pure JS math) · **9,263 tests across 149 files**
 
 > 📖 **Full documentation: [dharmagya.app/docs/panchang-ts](https://dharmagya.app/docs/panchang-ts)**
-> This README covers install, quick start, summaries of the 5.3 → 5.4 and 5.1 → 5.2 changes, the
+> This README covers install, quick start, summaries of the 5.4 → 5.5, 5.3 → 5.4 and 5.1 → 5.2 changes, the
 > 5.0 → 5.1 and 4.x → 5 migrations in full, and a per-feature quick reference. The complete
 > reference (every option, result field, table format, accuracy bound and performance note) and
 > the full upgrade guides live on the docs site.
@@ -186,6 +186,56 @@ pre-computed for Varanasi, which is a fourth point again.
 
 ---
 
+## Upgrading to 5.5
+
+Nothing is added, removed or renamed, and no signature changes. With the default ayanamsa the daily
+panchang keeps every time, index and English name; what moves is a few missing festivals, the
+ascendant and Nepal's new year. Charts and listings that use the KP or True Chitra ayanamsa move
+more. If you cache or snapshot output, rebuild it. The Go module (`source/go/v5`) carries the same
+changes byte for byte. Everything below was measured against 5.4.0 in 17 cities.
+
+- **Missing festivals are back.** Festival tables built on 5.4.0 lack these days, so rebuild them.
+  No other festival day moves, 1900 to 2100:
+
+  | Festival | Added | Why it was missing |
+  |---|---|---|
+  | Janmashtami | Mumbai and Dubai 2026-09-04; Guwahati and Singapore 2025-08-16; most of India 1963-08-12 and 2088-09-08; New York and Toronto 2042-09-06 and 2053-09-05; New York 2050-08-09; London 2034-09-05; other years in London, Los Angeles, Singapore, Sydney and Suva | Ashtami touched no midnight window. It now takes the day whose sunrise has Ashtami |
+  | Vasant Panchami | 1983-01-19 (01-18 in the Americas) | Magha was a lost month that year. Its festivals are now kept in the month that absorbed it |
+  | Maha Shivaratri | 1983-02-11 (02-10 in London and the Americas), in place of that day's `masik_shivaratri` | the same |
+  | Sama Upakarma | Kolkata and Kathmandu 2002-09-09; Toronto 2037-09-11; Singapore 2091-09-15 | Hasta touched no afternoon window |
+  | Rig Upakarma | Toronto 2028-07-26 | Hasta, the fallback, touched no sunrise |
+
+  Phagli can still be missing or doubled in some years.
+- **The ascendant, midheaven and house cusps** use the true obliquity of the ecliptic, as sunrise
+  already did; they used the mean one. The ascendant moves by up to about 8″ in India, 20″ in London
+  and 48″ at 60° latitude, and more near the polar circles. Everything built on it follows by the
+  same amount: Sripati cusps, Gulika and Mandi, the Varshaphala ascendant and sahams. A sign or a
+  pada changes only when the ascendant sat on its edge. Planets do not move.
+- **`ayanamsa: 'krishnamurti'`** is now the Swiss Ephemeris definition, 23.7602° at J2000. It was
+  86″ too large, so every sidereal longitude under it grows by 86″. About 1 in 60 sub-lords changes,
+  and Vimshottari dates move by up to 13 days. `computeKpCuspalSubLords` and `computePrashnaChart`
+  always use it.
+- **`ayanamsa: 'true-chitra'`** now keeps the star Spica at 180°. It was 74″ too large in 1900 and
+  83″ in 2100. Vimshottari dates move by up to 12 days.
+- **Daily panchang under those two**: nakshatra times move by up to 3 minutes and Sankranti by up to
+  36 minutes, which puts about 1 Sankranti in 40 on another day, and now and then a festival. Tithi
+  does not depend on the ayanamsa. `lahiri`, `raman` and `thirukanitham` do not change.
+- **`getHinduNewYear(year, 'nepal')`** returns Baisakh 1, the day of the Mesha Sankranti
+  (2026-04-14). It returned Chaitra Shukla Pratipada (2026-03-19).
+- **Five Hindi names** are corrected: आडल योग and विडाल योग (`aadal`, `vidaal`), and रज instead of राजा
+  in `raja_sankranti`, `raja_pahili` and `raja_basi`. The keys do not change.
+- **The same digits on every platform.** The package now carries its own `sin`, `cos` and the rest,
+  because browsers, Node and Go round the built-in ones differently. Against 5.4.0 some values move in
+  the last digits, by less than 1e-12, and no date, time or name changes with them. It costs up to
+  about 2% on a daily panchang, up to about 6% on the first sunrise in a new city, and 2 KB gzipped.
+- **Go only.** On arm64 two roundings could differ from TypeScript: a percentage exactly between two
+  hundredths, and the last digit of the true node. `ComputeSripatiLagnaWithCusps` no longer
+  crashes on a zero-value `Session`.
+
+[Known limits](#accuracy) lists the cases where no published rule settles the question.
+
+---
+
 ## Upgrading to 5.4
 
 Nothing is removed or renamed and no signature changes, but many published values move, so if you
@@ -197,9 +247,9 @@ changes byte for byte. **The full guide, with before-and-after dates for each ch
   day (the Tritiya vratas and Rath Yatra take the second), festivals chosen by a kala use the
   reference's madhyahna, aparahna, pradosha and nishita windows, and Pradosh, Chhath, Maha Navami,
   Masik Karthigai, Onam and others get rules of their own. Once-a-year festivals no longer repeat
-  on two consecutive days, as most did in some years; Phagli still can. Known gaps at Delhi, 1900 to
-  2100: Phagli in eight years, Janmashtami in 1963 and 2088, and Maha Shivaratri and Vasant Panchami
-  in 1983.
+  on two consecutive days, as most did in some years; Phagli still can. Known gaps in 5.4.0 at Delhi,
+  1900 to 2100: Phagli in eight years, Janmashtami in 1963 and 2088, and Maha Shivaratri and Vasant
+  Panchami in 1983. [5.5](#upgrading-to-55) fixes all of them but Phagli.
 - **Two new festival keys.** `holika_dahan` falls on the evening the reference's Bhadra ladder
   chooses, and in `getDailyPanchang`, the listings and the tables **`holi` is now the next day**
   (`getInstantPanchang` reports by the tithi at the instant, so it lists both during Phalguna
@@ -999,7 +1049,7 @@ InteractionManager.runAfterInteractions(() => {
 
 📖 [Full accuracy notes →](https://dharmagya.app/docs/panchang-ts/accuracy)
 
-9,207 tests across 146 files, including fixtures cross-verified against reference
+9,263 tests across 149 files, including fixtures cross-verified against reference
 panchang calculations spanning 2025-2026 across 10 Indian cities plus New York,
 London, Sydney, Dubai, Singapore (diaspora fixtures cover DST on
 `America/New_York`).
@@ -1011,6 +1061,8 @@ London, Sydney, Dubai, Singapore (diaspora fixtures cover DST on
 | Tithi / Nakshatra / Yoga / Karana names | Exact match vs reference |
 | Tithi / Nakshatra / Yoga / Karana end-times | ≤60 s vs the reference almanac across all 20 audited comparisons |
 | Ayanamsa (Lahiri) | Reproduces the reference almanac's published value to ~0.01″ across 1950-2050 |
+| Ayanamsa (KP) | Swiss Ephemeris definition, 23.7602° at J2000 |
+| Ayanamsa (True Chitrapaksha) | Keeps Spica at 180° to 0.01″, 1900-2100 (mean place, no aberration) |
 | Planetary positions (Sun-Saturn) | ±0.02° sidereal |
 | Planetary positions (Rahu/Ketu) | ≤0.5° mean node, ≤0.6° true node (typical) |
 | Lagna sidereal longitude | Cross-checked against Jagannath Hora reference charts |
@@ -1018,6 +1070,19 @@ London, Sydney, Dubai, Singapore (diaspora fixtures cover DST on
 | Ashtakoot total | ±1 point per pair across 30+ matched pairs |
 | Varjyam windows | count + position vs the reference almanac over a 61-day / two-nakshatra-cycle sweep, ≤2 min (62/62 windows) |
 | Sade Sati arc start/end | ±1-2 days vs authoritative ephemerides |
+
+**Known limits**, where no published rule settles the question:
+
+- **`thirukanitham`** is Lahiri plus 66″. No outside source for that offset is known, so treat it as unverified.
+- **Pradosh** is left out of a fortnight whose Trayodashi touches no evening window (3 at Delhi from 2000 to 2040).
+- **Guru Purnima** is the day with Purnima at sunrise, however briefly. In 2007 it lasted 37 minutes
+  and another almanac took the day before.
+- **Odisha's new year** uses a night cutoff fitted to Bhubaneswar dates. Elsewhere it follows the
+  local night, so distant cities can differ by a day.
+- **Nepal's new year** is the civil date of the Mesha transit. One projected table puts 2032 (transit
+  at 22:31) a day later.
+- **Sade Sati** joins retrograde exits shorter than 90 days into one arc, but a date inside such an
+  exit reads inactive, with `nextArcStart` at the return.
 
 **Festival dating** follows the reference almanac's day choice when a tithi
 touches two days: the first of two sunrise days (the later one for the Teej and

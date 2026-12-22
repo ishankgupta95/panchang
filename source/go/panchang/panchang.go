@@ -1786,7 +1786,7 @@ func (s *Session) ComputeSripatiLagna(birth time.Time, location types.GeoLocatio
 // under the same ayanamsa, so Cusps[0] is the ascendant itself. It errors in
 // the same cases as ComputeSripatiLagna.
 func (s *Session) ComputeSripatiLagnaWithCusps(birth time.Time, location types.GeoLocation, ayanamsaType types.AyanamsaType, lang types.Language) (types.SripatiLagnaInfo, error) {
-	return jyotish.ComputeSripatiLagnaWithCusps(s.eph, birth.UnixMilli(), location, ayanamsaType, lang)
+	return jyotish.ComputeSripatiLagnaWithCusps(s.ephemeris(), birth.UnixMilli(), location, ayanamsaType, lang)
 }
 
 // ComputeTarabala returns the tara of a transit nakshatra counted from the
@@ -1980,10 +1980,10 @@ func (s *Session) GetEclipseDuringDay(sunrise, nextSunrise time.Time, location t
 // GetHinduNewYear returns the day the Hindu year begins in gregorianYear for
 // the region: Chaitra Shukla Pratipada for most regions (the day containing it
 // when it touches no sunrise, as for Ugadi), or the Mesha Sankranti day for
-// Tamil Nadu, Kerala, Punjab, West Bengal, Assam and Odisha, where which civil
-// day the transit is reckoned to varies by region (Odisha's Pana Sankranti:
-// the transit's civil date, or the next one when the transit falls later than
-// 0.315 of the night after sunset). The value identifies a day, not a moment
+// Tamil Nadu, Kerala, Punjab, West Bengal, Assam, Odisha and Nepal, where which
+// civil day the transit is reckoned to varies by region (Nepal's Baisakh 1: the
+// transit's civil date; Odisha's Pana Sankranti: the same, or the next one when
+// the transit falls later than 0.315 of the night after sunset). The value identifies a day, not a moment
 // within it: the UTC midnight that falls within that local day in
 // options.Timezone, which is the date's own UTC midnight at or east of UTC and
 // the following one west of it, so read it in that zone.

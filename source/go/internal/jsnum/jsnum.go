@@ -14,10 +14,11 @@ const PI = float64(math.Pi)
 // Round is JavaScript's Math.round. It needs no guard for the special values:
 // Floor keeps ±0 (and ±0 - ±0 = +0 < 0.5 returns it, sign kept), ±Inf - ±Inf
 // is NaN so ±Inf comes back as ±Inf + 1, and NaN stays NaN. Keeping it that
-// small also keeps it cheap enough to inline into the trig reduction.
+// small also keeps it cheap enough to inline into the trig reduction. Inlined, x is often
+// the caller's product, and float64(x) stops gc fusing it into the subtraction.
 func Round(x float64) float64 {
 	f := math.Floor(x)
-	if float64(x-f) < 0.5 {
+	if float64(x)-f < 0.5 {
 		return f
 	}
 	return f + 1
@@ -121,56 +122,4 @@ func FormatInt(v int64) string {
 		return strconv.FormatInt(v, 10)
 	}
 	return FormatFloat(float64(v))
-}
-
-func Hypot2(a, b float64) float64 {
-	max := math.Abs(a)
-	if v := math.Abs(b); v > max {
-		max = v
-	}
-	if max == 0 || math.IsInf(max, 0) || math.IsNaN(max) {
-		return hypotDegenerate(max, a, b)
-	}
-	sum, compensation := 0.0, 0.0
-	sum, compensation = hypotAccumulate(a/max, sum, compensation)
-	sum, _ = hypotAccumulate(b/max, sum, compensation)
-	return math.Sqrt(sum) * max
-}
-
-func Hypot3(a, b, c float64) float64 {
-	max := math.Abs(a)
-	if v := math.Abs(b); v > max {
-		max = v
-	}
-	if v := math.Abs(c); v > max {
-		max = v
-	}
-	if max == 0 || math.IsInf(max, 0) || math.IsNaN(max) {
-		return hypotDegenerate(max, a, b, c)
-	}
-	sum, compensation := 0.0, 0.0
-	sum, compensation = hypotAccumulate(a/max, sum, compensation)
-	sum, compensation = hypotAccumulate(b/max, sum, compensation)
-	sum, _ = hypotAccumulate(c/max, sum, compensation)
-	return math.Sqrt(sum) * max
-}
-
-func hypotAccumulate(n, sum, compensation float64) (float64, float64) {
-	summand := float64(n*n) - compensation
-	preliminary := sum + summand
-	return preliminary, (preliminary - sum) - summand
-}
-
-func hypotDegenerate(max float64, values ...float64) float64 {
-	for _, v := range values {
-		if math.IsInf(v, 0) {
-			return math.Inf(1)
-		}
-	}
-	for _, v := range values {
-		if math.IsNaN(v) {
-			return math.NaN()
-		}
-	}
-	return 0
 }

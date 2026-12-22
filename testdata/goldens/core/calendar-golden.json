@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/core/{vara,rashi,masa,chandramasa,samvat}.ts",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the uncommitted fixes in src/core/nakshatra.ts, src/core/panchang.ts, src/jyotish/lagna.ts",
     "claim": "All five calendar-element modules are exact against the TypeScript, bit-identical numbers and identical strings, no bound. The two that reach the ephemeris publish indices, booleans and a quantised instant, each with a ~1e-8 s margin against the nearest boundary, so equality is the prediction rather than a lucky measurement.",

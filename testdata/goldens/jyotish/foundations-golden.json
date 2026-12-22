@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/jyotish/{dignity,aspects,matchingTables}.ts",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the uncommitted fixes in src/core/nakshatra.ts, src/core/panchang.ts, src/jyotish/lagna.ts",
     "claim": "Bit-identical to the TypeScript over the WHOLE domain of each: these three files contain no floating-point path at all, they are table lookups, integer modulo and comparisons, so there is nothing for a platform transcendental to perturb and no bound to state.",

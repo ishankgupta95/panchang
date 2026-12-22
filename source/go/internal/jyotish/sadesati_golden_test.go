@@ -282,8 +282,8 @@ func TestSadeSatiSaturnRashiMatchesTypeScript(t *testing.T) {
 				c.Ms, r, c.Rashi, lon, c.SiderealLongitude)
 		}
 	}
-	if worst > 1e-9 {
-		t.Errorf("Saturn sidereal longitude differs by up to %g deg, bound 1e-9", worst)
+	if worst != 0 {
+		t.Errorf("Saturn sidereal longitude differs by up to %g deg, want none", worst)
 	}
 	t.Logf("Saturn sidereal longitude: worst |delta| = %g deg over %d instants",
 		worst, len(g.SaturnRashis))

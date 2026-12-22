@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generator": "source/go/parity/goldens.src.ts (bash source/go/parity/goldens.sh)",
+    "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
     "source": "src/core/{choghadiya,hora,gowri,doGhati}.ts",
     "baseline": "master @ c38c606 (intended tag v5.1.1) + the uncommitted fixes in src/core/nakshatra.ts, src/core/panchang.ts, src/jyotish/lagna.ts",
     "claim": "The four slot systems are bit-identical to the TypeScript: same instants to the millisecond, same indices, same names. buildEqualSlots was pinned bit-identical at G1.13, so what this adds is the four label tables and the weekday indexing into them.",

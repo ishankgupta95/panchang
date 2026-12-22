@@ -8,6 +8,7 @@ import {
   eclipticToEquatorial,
 } from './topocentric';
 import type { GeoLocation } from '../types/location';
+import * as math from '../utils/math';
 
 const RAD_TO_DEG = 180 / Math.PI;
 const DAY_MS = 86_400_000;
@@ -24,11 +25,11 @@ function separationDegrees(
 ): number {
   const l1 = lon1Deg / RAD_TO_DEG, b1 = lat1Deg / RAD_TO_DEG;
   const l2 = lon2Deg / RAD_TO_DEG, b2 = lat2Deg / RAD_TO_DEG;
-  const c1 = Math.cos(b1), c2 = Math.cos(b2);
-  const x1 = c1 * Math.cos(l1), y1 = c1 * Math.sin(l1), z1 = Math.sin(b1);
-  const x2 = c2 * Math.cos(l2), y2 = c2 * Math.sin(l2), z2 = Math.sin(b2);
+  const c1 = math.cos(b1), c2 = math.cos(b2);
+  const x1 = c1 * math.cos(l1), y1 = c1 * math.sin(l1), z1 = math.sin(b1);
+  const x2 = c2 * math.cos(l2), y2 = c2 * math.sin(l2), z2 = math.sin(b2);
   const cx = y1 * z2 - z1 * y2, cy = z1 * x2 - x1 * z2, cz = x1 * y2 - y1 * x2;
-  return Math.atan2(Math.hypot(cx, cy, cz), x1 * x2 + y1 * y2 + z1 * z2) * RAD_TO_DEG;
+  return math.atan2(math.hypot(cx, cy, cz), x1 * x2 + y1 * y2 + z1 * z2) * RAD_TO_DEG;
 }
 
 /** Circular-overlap area: *obscuration*, not magnitude. */
@@ -41,8 +42,8 @@ export function discObscuration(
     return Math.min(1, (coverRadius * coverRadius) / (discRadius * discRadius));
   }
   const d = separation, r = discRadius, s = coverRadius;
-  const a1 = r * r * Math.acos(Math.max(-1, Math.min(1, (d * d + r * r - s * s) / (2 * d * r))));
-  const a2 = s * s * Math.acos(Math.max(-1, Math.min(1, (d * d + s * s - r * r) / (2 * d * s))));
+  const a1 = r * r * math.acos(Math.max(-1, Math.min(1, (d * d + r * r - s * s) / (2 * d * r))));
+  const a2 = s * s * math.acos(Math.max(-1, Math.min(1, (d * d + s * s - r * r) / (2 * d * s))));
   const a3 = 0.5 * Math.sqrt(Math.max(0,
     (-d + r + s) * (d + r - s) * (d - r + s) * (d + r + s)));
   return Math.min(1, (a1 + a2 - a3) / (Math.PI * r * r));
@@ -132,9 +133,9 @@ export function lunarShadowAt(date: Date): LunarShadow {
   const moon = getMoonPosition(date);
   const sunKm = sun.distance * AU_KM;
 
-  const parallaxMoon = Math.asin(EARTH_EQUATORIAL_RADIUS_KM / moon.distance) * RAD_TO_DEG;
-  const parallaxSun = Math.asin(EARTH_EQUATORIAL_RADIUS_KM / sunKm) * RAD_TO_DEG;
-  const semidiameterSun = Math.asin(SUN_RADIUS_KM / sunKm) * RAD_TO_DEG;
+  const parallaxMoon = math.asin(EARTH_EQUATORIAL_RADIUS_KM / moon.distance) * RAD_TO_DEG;
+  const parallaxSun = math.asin(EARTH_EQUATORIAL_RADIUS_KM / sunKm) * RAD_TO_DEG;
+  const semidiameterSun = math.asin(SUN_RADIUS_KM / sunKm) * RAD_TO_DEG;
 
   LUNAR_SHADOW.separation = separationDegrees(
     moon.longitude, moon.latitude, sun.longitude + 180, -sun.latitude,
@@ -142,7 +143,7 @@ export function lunarShadowAt(date: Date): LunarShadow {
   const shadowAxis = DANJON_ENLARGEMENT * (parallaxMoon + parallaxSun);
   LUNAR_SHADOW.umbra = shadowAxis - semidiameterSun;
   LUNAR_SHADOW.penumbra = shadowAxis + semidiameterSun;
-  LUNAR_SHADOW.moonSemidiameter = Math.asin(MOON_RADIUS_KM / moon.distance) * RAD_TO_DEG;
+  LUNAR_SHADOW.moonSemidiameter = math.asin(MOON_RADIUS_KM / moon.distance) * RAD_TO_DEG;
   return LUNAR_SHADOW;
 }
 
@@ -284,10 +285,10 @@ export function solarViewAt(date: Date, location: GeoLocation): SolarView {
     MOON_TOPOCENTRIC[i] = (MOON_VECTOR[i] as number) - (OBSERVER_VECTOR[i] as number);
   }
 
-  const sunDistance = Math.hypot(
+  const sunDistance = math.hypot(
     SUN_TOPOCENTRIC[0] as number, SUN_TOPOCENTRIC[1] as number, SUN_TOPOCENTRIC[2] as number,
   );
-  const moonDistance = Math.hypot(
+  const moonDistance = math.hypot(
     MOON_TOPOCENTRIC[0] as number, MOON_TOPOCENTRIC[1] as number, MOON_TOPOCENTRIC[2] as number,
   );
 
@@ -305,10 +306,10 @@ export function solarViewAt(date: Date, location: GeoLocation): SolarView {
     SUN_TOPOCENTRIC, location.latitude, location.longitude, gast,
   );
 
-  SOLAR_VIEW.separation = Math.atan2(Math.hypot(cx, cy, cz), dot) * RAD_TO_DEG;
-  SOLAR_VIEW.sunSemidiameter = Math.asin(SUN_RADIUS_AU / sunDistance) * RAD_TO_DEG;
+  SOLAR_VIEW.separation = math.atan2(math.hypot(cx, cy, cz), dot) * RAD_TO_DEG;
+  SOLAR_VIEW.sunSemidiameter = math.asin(SUN_RADIUS_AU / sunDistance) * RAD_TO_DEG;
   SOLAR_VIEW.moonSemidiameter =
-    Math.asin(MOON_RADIUS_KM / (moonDistance * AU_KM)) * RAD_TO_DEG;
+    math.asin(MOON_RADIUS_KM / (moonDistance * AU_KM)) * RAD_TO_DEG;
   SOLAR_VIEW.sunAltitude = geometricAltitude + refractionDegrees(geometricAltitude);
   SOLAR_VIEW.sunAzimuth = azimuthDegrees(
     SUN_TOPOCENTRIC, location.latitude, location.longitude, gast,
@@ -321,12 +322,12 @@ function azimuthDegrees(
 ): number {
   const phi = latitudeDeg / RAD_TO_DEG;
   const local = (gastDeg + longitudeDeg) / RAD_TO_DEG;
-  const sinPhi = Math.sin(phi), cosPhi = Math.cos(phi);
+  const sinPhi = math.sin(phi), cosPhi = math.cos(phi);
   const x = vec[0] as number, y = vec[1] as number, z = vec[2] as number;
-  const cosL = Math.cos(local), sinL = Math.sin(local);
+  const cosL = math.cos(local), sinL = math.sin(local);
   const east = -x * sinL + y * cosL;
   const north = -x * sinPhi * cosL - y * sinPhi * sinL + z * cosPhi;
-  const azimuth = Math.atan2(east, north) * RAD_TO_DEG;
+  const azimuth = math.atan2(east, north) * RAD_TO_DEG;
   return azimuth < 0 ? azimuth + 360 : azimuth;
 }
 

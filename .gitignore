@@ -44,7 +44,7 @@ generate/notes/vcompare/head/
 PLAN.md
 
 # Parity dumps: ~250 MB each, six of them.
-source/go/parity/out/
+parity/out/
 
 # Binaries `go build ./cmd/...` drops in the module root.
 source/go/dump

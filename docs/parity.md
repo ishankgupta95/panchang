@@ -1,39 +1,36 @@
-# source/go/parity: the cross-language parity harness
+# parity: the cross-language parity harness
 
 TS is canonical (D1). Everything outside `source/ts/src/astronomy/` is validated
-against the TypeScript package as an oracle, through the dump in this
-directory; `source/ts/src/astronomy/` validates against Tier 0 fixtures directly and
-never against TS (D2).
-
-Three files do the work:
+against the TypeScript package as an oracle, through the dump in `parity/`;
+`source/ts/src/astronomy/` validates against Tier 0 fixtures directly and never against TS (D2).
 
 | file | what it is |
 |---|---|
-| `dump.src.ts` | the oracle: serializes the full public surface at pinned inputs |
-| `dump.sh` | esbuild-bundles and runs it |
-| `diff.mjs` | the comparator, a copy of `generate/notes/diff.mjs` and the maintained one from here on |
-
-`generate/notes/` is left untouched. The harness lives here, tracked, because the
-untracked `generate/notes/dump.src.ts` was lost once already.
+| `run.mjs` | runs the stages; `ci/parity.sh` calls it |
+| `languages/<language>.json` | the commands and the file mapping of one language |
+| `bands.json` | the bands, and the pins of each language |
+| `dump.src.ts`, `dump.sh` | the oracle: the TypeScript's document |
+| `gate.mjs`, `tables-gate.mjs`, `difflib.mjs` | the comparison with a port's document and tables |
+| `api.src.ts`, `api.sh`, `api-gate.mjs` | the public API stage |
+| `goldens.src.ts`, `goldens.sh` | the generator of `testdata/goldens/` |
+| `diff.mjs` | a readable diff of any two documents |
 
 ## Running
 
 ```bash
-bash source/go/parity/dump.sh ts          # TS side  -> out/dump-ts.json + out/tables-ts/
-(cd source/go && go run ./internal/cmd/dump) > …   # Go side  (from G2 onward)
-node --max-old-space-size=8000 source/go/parity/diff.mjs out/dump-ts.json out/dump-go.json
-cmp out/tables-ts/festivals-2025.json out/tables-go/festivals-2025.json
+bash ci/parity.sh                     # every stage, every language
+bash ci/parity.sh full --lang go      # one stage, one language
 ```
 
-`out/` is gitignored. Each full run writes ~330 MB, so two dumps plus their
-tables is about 0.7 GB.
-
-Type-check the harness (no npm script touches it; the root tsconfig includes
-only `src`):
+To look at a difference by hand, compare the two documents a run leaves behind:
 
 ```bash
-npx --prefix source/ts tsc -p source/go/parity/tsconfig.json
+node --max-old-space-size=8000 parity/diff.mjs parity/out/dump-ts-full.json parity/out/dump-go-full.json
+cmp parity/out/tables-ts-full/festivals-2025.json parity/out/tables-go-full/festivals-2025.json
 ```
+
+`parity/out/` is gitignored and takes about 1.8 GB after a run of every stage.
+`npm run typecheck` in `source/ts` covers the harness too.
 
 ## What comes out
 
@@ -65,9 +62,9 @@ one diff run still notices a regression, and `cmp` says where it is.
 A band moves only after a written prediction of the delta and its cause
 (`docs/validation-tiers.md` discipline), never by observing an excess and accepting it.
 
-The `full` document byte pins have moved thirteen times. The first four were the festival registry and
+The `full` document byte pins have moved seventeen times. The first four were the festival registry and
 none of them the arithmetic: no numeric pin moved, the 105 byte TS-to-Go gap survived all four, and
-none touched the `g2` or `g3` pins, which exclude the festival block. The last nine are the 2026-09-24
+none touched the `g2` or `g3` pins, which exclude the festival block. The next nine are the 2026-09-24
 audit fixes and festival-rule corrections; the first five of those are the first to move numeric pins,
 and three of them also move the `g2` and `g3` pins (see below the table). In order:
 
@@ -86,8 +83,18 @@ and three of them also move the `g2` and `g3` pins (see below the table). In ord
 | -25984 | 255616740 to 255590756 | Masik Karthigai once per transit, Onam once a year, Karthigai Deepam added, vara rules follow masaSystem |
 | -470  | 255590756 to 255590286 | Pathu Porutham Yoni description (Tamil enemy-pair test) |
 | -4    | 255590286 to 255590282 | JSON separators on days whose festival list both festival changes touched |
+| +484  | 255590282 to 255590766 | festivals that were missing in some years: the 1983 lost month, Janmashtami, Sama and Rig Upakarma |
+| -49   | 255590766 to 255590717 | the ascendant, midheaven and cusps take true obliquity (Go -37) |
+| +3    | 255590717 to 255590720 | the library's own transcendental functions, in both languages (Go -138) |
+| +2984 | 255590720 to 255593704 | Hindi names of the Vidaal yoga (+3324) and the Raja days (-324), KP cusp digits (-16); the corrected ayanamsas and Nepali new year keep their width |
 
-The audit moves changed two numeric pins. `numericLeaves` went from 99 to 102: three Shadbala
+The row before the last closes the TS-to-Go gap: **the two documents are the same bytes at every stage**, and
+so are all twelve tables. `numericLeaves`, `changedNumericValues` and the worst delta are 0. The bands
+stay as they are, because they say what a port must reach, not what this one does. The same change
+moves `g2` to 250798256 and `g3` to 251403025; its cause is in `docs/porting.md` 1.4. The last row
+moves them to 250801580 and 251406333.
+
+The 2026-09-24 audit moves changed two numeric pins. `numericLeaves` went from 99 to 102: three Shadbala
 leaves at `e5-2088-reykjavik` whose existing ULP-level Paksha difference now rounds differently
 against the new Nathonatha values, each at most 5.7e-14. `changedNumericValues` went from 3141 to
 3138: +5 from those leaves and -8 from the removed duplicate eclipse's obscuration and magnitude
@@ -183,18 +190,18 @@ touching `generate/notes/`:
 
 ```bash
 # Record the TS answers (merges, so both harnesses can share one file).
-PT_REAL_MODULE=./dist/index.cjs VCOMPARE_OUT=source/go/parity/out/vcompare-ts.json \
-  PT_MODULE=source/go/parity/vcompare-record.cjs node generate/notes/vcompare/almanac.mjs
-PT_REAL_MODULE=./dist/index.cjs VCOMPARE_OUT=source/go/parity/out/vcompare-ts.json \
-  PT_MODULE=source/go/parity/vcompare-record.cjs node generate/notes/vcompare/eclipses.mjs
+PT_REAL_MODULE=./dist/index.cjs VCOMPARE_OUT=parity/out/vcompare-ts.json \
+  PT_MODULE=parity/vcompare-record.cjs node generate/notes/vcompare/almanac.mjs
+PT_REAL_MODULE=./dist/index.cjs VCOMPARE_OUT=parity/out/vcompare-ts.json \
+  PT_MODULE=parity/vcompare-record.cjs node generate/notes/vcompare/eclipses.mjs
 
 # Replay them. Must print exactly what the real module printed.
-VCOMPARE_RESPONSES=source/go/parity/out/vcompare-ts.json \
-  PT_MODULE=source/go/parity/vcompare-adapter.cjs node generate/notes/vcompare/almanac.mjs
+VCOMPARE_RESPONSES=parity/out/vcompare-ts.json \
+  PT_MODULE=parity/vcompare-adapter.cjs node generate/notes/vcompare/almanac.mjs
 
 # Same, against a Go-produced file.
-VCOMPARE_RESPONSES=source/go/parity/out/vcompare-go.json \
-  PT_MODULE=source/go/parity/vcompare-adapter.cjs node generate/notes/vcompare/eclipses.mjs
+VCOMPARE_RESPONSES=parity/out/vcompare-go.json \
+  PT_MODULE=parity/vcompare-adapter.cjs node generate/notes/vcompare/eclipses.mjs
 ```
 
 A missing key throws instead of returning `undefined`: both harnesses have an
@@ -225,10 +232,10 @@ measure wall time and a lookup table has none.
 `PARITY_G2=1` emits the reduced document Stage G2 can answer, on both sides:
 
 ```bash
-PARITY_G2=1 bash source/go/parity/dump.sh ts-g2
+PARITY_G2=1 bash parity/dump.sh ts-g2
 cd source/go && go run ./internal/cmd/dump > parity/out/dump-go-g2.json
-node --max-old-space-size=12000 source/go/parity/diff.mjs \
-  source/go/parity/out/dump-ts-g2.json source/go/parity/out/dump-go-g2.json
+node --max-old-space-size=12000 parity/diff.mjs \
+  parity/out/dump-ts-g2.json parity/out/dump-go-g2.json
 ```
 
 That is `_meta`, `daily`, `instant` and `polar`, with the festival block excluded

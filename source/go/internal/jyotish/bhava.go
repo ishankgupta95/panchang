@@ -80,8 +80,7 @@ func BhavaFromBasis(basis *NatalBasis, system types.HouseSystem) (types.BhavaCha
 
 	lstDeg := utils.Normalize360(
 		astronomy.GreenwichApparentSiderealDegrees(basis.Ctx, basis.BirthMs) + basis.Location.Longitude)
-	t := (astronomy.DateToJulianDay(basis.BirthMs) - 2451545.0) / 36525.0
-	epsRad := utils.DegToRad(MeanObliquity(t))
+	epsRad := astronomy.TrueObliquityRadians(basis.Ctx, basis.BirthMs)
 	mcTropical := computeMcTropical(lstDeg, epsRad)
 	ayanamsa, err := astronomy.ComputeAyanamsa(basis.BirthMs, basis.AyanamsaType)
 	if err != nil {
@@ -141,7 +140,7 @@ func buildCusps(
 
 func computeMcTropical(lstDeg, epsRad float64) float64 {
 	theta := utils.DegToRad(lstDeg)
-	mc := math.Atan2(math.Sin(theta), math.Cos(theta)*math.Cos(epsRad))
+	mc := utils.Atan2(utils.Sin(theta), utils.Cos(theta)*utils.Cos(epsRad))
 	return utils.Normalize360(utils.RadToDeg(mc))
 }
 
@@ -191,35 +190,35 @@ func placidusCusps(mcTropical, ayanamsa, lstDeg, latitudeDeg, epsRad float64) ([
 }
 
 func computeAscTropical(thetaRad, phiRad, epsRad float64) float64 {
-	num := math.Cos(thetaRad)
-	den := -float64(math.Sin(epsRad)*math.Tan(phiRad)) - float64(math.Cos(epsRad)*math.Sin(thetaRad)) // FMA barriers
-	return utils.Normalize360(utils.RadToDeg(math.Atan2(num, den)))
+	num := utils.Cos(thetaRad)
+	den := -float64(utils.Sin(epsRad)*utils.Tan(phiRad)) - float64(utils.Cos(epsRad)*utils.Sin(thetaRad)) // FMA barriers
+	return utils.Normalize360(utils.RadToDeg(utils.Atan2(num, den)))
 }
 
 func solvePlacidus(cusp int, thetaRad, phiRad, epsRad, initialGuessDeg float64) (float64, error) {
 	lambdaRad := utils.DegToRad(initialGuessDeg)
-	tanPhi := math.Tan(phiRad)
-	sinEps := math.Sin(epsRad)
-	cosEps := math.Cos(epsRad)
+	tanPhi := utils.Tan(phiRad)
+	sinEps := utils.Sin(epsRad)
+	cosEps := utils.Cos(epsRad)
 	tolRad := utils.DegToRad(1e-7)
 	maxSteps := placidusMaxSteps
-	if math.Abs(tanPhi*math.Tan(epsRad)) < 1 {
+	if math.Abs(tanPhi*utils.Tan(epsRad)) < 1 {
 		maxSteps = placidusMaxStepsBelowPolarCircle
 	}
 
 	for i := 0; i < maxSteps; i++ {
-		sinLambda := math.Sin(lambdaRad)
-		cosLambda := math.Cos(lambdaRad)
-		alpha := math.Atan2(sinLambda*cosEps, cosLambda)
-		delta := math.Asin(sinLambda * sinEps)
+		sinLambda := utils.Sin(lambdaRad)
+		cosLambda := utils.Cos(lambdaRad)
+		alpha := utils.Atan2(sinLambda*cosEps, cosLambda)
+		delta := utils.Asin(sinLambda * sinEps)
 
-		cosArg := -tanPhi * math.Tan(delta)
+		cosArg := -tanPhi * utils.Tan(delta)
 		if cosArg <= -1 || cosArg >= 1 {
 			return 0, types.Codef(types.ErrCircumpolar,
 				"Placidus cusp %d undefined at latitude %s° (circumpolar). Use 'whole-sign' or 'equal'.",
 				cusp, jsnum.ToFixed(utils.RadToDeg(phiRad), 2))
 		}
-		sda := math.Acos(cosArg)
+		sda := utils.Acos(cosArg)
 		sna := jsnum.PI - sda
 
 		var targetAlpha float64
