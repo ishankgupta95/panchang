@@ -65,6 +65,8 @@ public final class Ephemeris {
      */
     final Store<Long, Optional<LunarEclipse>> lunar;
     final Store<SolarKey, Optional<LocalSolarEclipse>> localSolar;
+    /** The Chaitra new moon of {@code core/Samvat.java}, by Gregorian year. */
+    private final Store<Integer, Long> chaitra;
 
     public Ephemeris() {
         this(Integer.MAX_VALUE);
@@ -83,6 +85,11 @@ public final class Ephemeris {
         latitudes = new Store<>(Math.min(256, most));
         lunar = new Store<>(Math.min(64, most));
         localSolar = new Store<>(Math.min(64, most));
+        chaitra = new Store<>(Math.min(512, most));
+    }
+
+    public long chaitraNewMoon(int gregYear, Supplier<Long> calculate) {
+        return chaitra.get(gregYear, calculate);
     }
 
     record PlanetKey(PlanetBody body, long ms) {

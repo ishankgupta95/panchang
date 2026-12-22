@@ -1,6 +1,9 @@
 package io.github.ishankgupta95.panchang.testing;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import io.github.ishankgupta95.panchang.internal.json.Json;
+import io.github.ishankgupta95.panchang.internal.json.JsonValues;
 import java.util.List;
 import java.util.Map;
 
@@ -22,6 +25,11 @@ public record Golden(Object value) {
             throw new IllegalArgumentException("no key " + key);
         }
         return new Golden(map.get(key));
+    }
+
+    /** That a result has this JSON: the same keys in the same order, and the same numbers. */
+    public void check(Object result, String what) {
+        assertEquals(JsonValues.compact(value), JsonValues.compact(result), what);
     }
 
     public double num() {

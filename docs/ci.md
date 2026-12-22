@@ -19,7 +19,7 @@ cost:
 |---|---|---|---|
 | **hygiene** | did a rule that regresses silently regress? em/en dashes, absolute developer paths, links to documents that do not ship, the vendor name. First step of the `typescript` job, since it needs no toolchain and takes a second | `hygiene.sh` | every PR |
 | **tree correspondence** | did a `source/ts/src/` file or an exported name arrive without a counterpart in a port, or a port's file without a justification? | `tree.sh` → `internal/cmd/treecheck` → `internal/treecheck` and `internal/symcheck` | every PR, as `TestTreeCorrespondence` inside `go test` |
-| **parity** | does each port still agree with the TypeScript, leaf for leaf, inside the parity bands? | `parity.sh` → `parity/run.mjs` → `parity/gate.mjs` + `parity/tables-gate.mjs` over `parity/bands.json` | every PR, stages `meta` and `full` |
+| **parity** | does each port still agree with the TypeScript, leaf for leaf, inside the parity bands? | `parity.sh` → `parity/run.mjs` → `parity/gate.mjs` + `parity/tables-gate.mjs` over `parity/bands.json` | every PR, stages `meta`, `g2` and `full` |
 | **public API** | does every public function pass its arguments and options on? | `parity.sh api` → `parity/api-gate.mjs` over `testdata/goldens/api/` | every PR, and as `TestPublicAPIGolden` inside `go test` |
 | **data tables** | are the Rust and Java data tables still what the generator writes, and do they read back as the TypeScript's values? | `tables.sh` → `generate/tables/tables.sh`, then `rustc` and `javac` | every PR, in the `parity` job |
 | **Rust** | is it formatted, free of lints and of the platform's math, and does it give the goldens? | `rust.sh` | every PR, there also on Rust 1.75 |
@@ -56,7 +56,7 @@ One file, `.github/workflows/ci.yml`, with five gate jobs and nothing else:
 |---|---|---|
 | `typescript` | hygiene, then the npm package: typecheck, lint, the suite, the Hermes syntax check, and that `dist/` packs | 7 min |
 | `go` | the Go module: gofmt, vet, the full suite, and `-race` on the three packages that start goroutines | 6 min |
-| `parity` | the two implementations agreeing, leaf for leaf, inside the bands, and the Rust and Java data tables | 5 min |
+| `parity` | the implementations agreeing, leaf for leaf, inside the bands, and the Rust and Java data tables | 5 min |
 | `rust` | the Rust crate: `ci/rust.sh`, then a build and the tests on the oldest Rust it supports | 1 min, not measured yet |
 | `java` | the Java library: `ci/java.sh` on JDK 17 | 1 min, not measured yet |
 

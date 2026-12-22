@@ -131,6 +131,7 @@ import { computeAspects } from '../source/ts/src/jyotish/aspects';
 import { GRAHA_ABBR, computePlanetaryPositions } from '../source/ts/src/jyotish/planets';
 import * as ownMath from '../source/ts/src/utils/math';
 import { astronomyEdgesGolden } from './astronomyEdges.src';
+import { coreEdgesGolden } from './coreEdges.src';
 import { edgesGolden } from './edges.src';
 import { javascriptGolden } from './javascript.src';
 import { timezoneGolden } from './timezones.src';
@@ -1750,6 +1751,9 @@ function writeTimezoneAndEdgesGoldens(): void {
   write('edges-golden.json', 'src/astronomy/{topocentric,sun,moon,sunrise,moonrise,lunation,newMoon,moonPhase,eclipse}.ts',
     'Bad input is refused with the same code and text, and what the searches find in their corners is the same.',
     astronomyEdgesGolden(), 'astronomy');
+  write('edges-golden.json', 'src/core/panchang.ts and all it calls',
+    'The labels of a day are the same JSON, and so are the first and last days, bad input and days that cannot be formed.',
+    coreEdgesGolden(), 'core');
 }
 
 function writeJavascriptGolden(): void {

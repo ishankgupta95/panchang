@@ -5,6 +5,7 @@
 //! threads can share one `Ephemeris`: two may calculate the same value at once, and get the same.
 
 use std::collections::HashMap;
+use std::convert::Infallible;
 use std::hash::{Hash, Hasher};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
@@ -13,6 +14,7 @@ use super::eclipse_geometry::{LocalSolarEclipse, LunarEclipse};
 use super::frame::Nutation;
 use super::planet::{PlanetBody, PlanetPosition};
 use super::rise_set::{DayEventPair, DayFrame, Direction, PositionTrack, RiseSetBody, RiseSetKey};
+use crate::types::PanchangError;
 
 pub struct Ephemeris {
     /// By Julian centuries of TT. More than one entry is required: `rise_set.rs` reads a Moon and a Sun
@@ -41,6 +43,8 @@ pub struct Ephemeris {
     /// mostly lands on the same millisecond.
     pub(super) lunar: Store<i64, Option<LunarEclipse>>,
     pub(super) local_solar: Store<(i64, [u64; 3]), Option<LocalSolarEclipse>>,
+    /// The Chaitra new moon of `core/samvat.rs`, by Gregorian year.
+    chaitra: Store<i32, i64>,
 }
 
 impl Ephemeris {
@@ -64,7 +68,17 @@ impl Ephemeris {
             latitudes: Store::new(most.min(256)),
             lunar: Store::new(most.min(64)),
             local_solar: Store::new(most.min(64)),
+            chaitra: Store::new(most.min(512)),
         }
+    }
+
+    /// Kept only when it is found, as in the TypeScript.
+    pub fn chaitra_new_moon(
+        &self,
+        greg_year: i32,
+        calculate: impl FnOnce() -> Result<i64, PanchangError>,
+    ) -> Result<i64, PanchangError> {
+        self.chaitra.try_get(greg_year, calculate)
     }
 }
 
@@ -160,19 +174,27 @@ impl<K: Eq + Hash, V: Clone> Store<K, V> {
     }
 
     pub fn get(&self, key: K, calculate: impl FnOnce() -> V) -> V {
+        match self.try_get(key, || Ok::<V, Infallible>(calculate())) {
+            Ok(value) => value,
+            Err(never) => match never {},
+        }
+    }
+
+    /// Keeps no error.
+    fn try_get<E>(&self, key: K, calculate: impl FnOnce() -> Result<V, E>) -> Result<V, E> {
         let mut mix = Mix(0);
         key.hash(&mut mix);
         let stripe = &self.stripes[mix.finish() as usize % self.stripes.len()].0;
         if let Some(value) = locked(stripe).get(&key) {
-            return value.clone();
+            return Ok(value.clone());
         }
-        let value = calculate();
+        let value = calculate()?;
         let mut entries = locked(stripe);
         if entries.len() >= self.limit / self.stripes.len() {
             entries.clear();
         }
         entries.insert(key, value.clone());
-        value
+        Ok(value)
     }
 
     pub fn len(&self) -> usize {
@@ -231,5 +253,13 @@ mod tests {
         assert_eq!(store.get(4, || 8), 8);
         assert_eq!(store.len(), 1);
         assert_eq!(store.get(2, || 40), 40);
+    }
+
+    #[test]
+    fn a_store_keeps_no_error() {
+        let store: Store<i64, i64> = Store::new(3);
+        assert_eq!(store.try_get(1, || Err("no")), Err("no"));
+        assert_eq!(store.try_get(1, || Ok::<i64, &str>(2)), Ok(2));
+        assert_eq!(store.try_get(1, || Err("it is kept")), Ok(2));
     }
 }

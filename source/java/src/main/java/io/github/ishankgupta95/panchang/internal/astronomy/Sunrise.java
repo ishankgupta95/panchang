@@ -9,13 +9,16 @@ import io.github.ishankgupta95.panchang.types.PanchangException;
 import io.github.ishankgupta95.panchang.types.PanchangException.PanchangErrorCode;
 
 public final class Sunrise {
+    /** How far ahead the TypeScript looks for a rise or set when it is not told. */
+    public static final double DEFAULT_LIMIT_DAYS = 2;
+
     private Sunrise() {
     }
 
     /**
-     * First sunrise at or after the given UTC search start; {@code NO_SUNRISE} under midnight sun or polar night. The
-     * TypeScript looks 2 days ahead when {@code limitDays} is not given. A search that would reach 2^52 ms from 1970,
-     * where the solver cannot resolve a millisecond, gives {@code INVALID_DATE}.
+     * First sunrise at or after the given UTC search start; {@code NO_SUNRISE} under midnight sun or polar night. A
+     * search that would reach 2^52 ms from 1970, where the solver cannot resolve a millisecond, gives
+     * {@code INVALID_DATE}.
      */
     public static long computeSunrise(
         Ephemeris ephemeris, long searchFromMs, GeoLocation location, double limitDays) {
@@ -29,9 +32,8 @@ public final class Sunrise {
     }
 
     /**
-     * First sunset at or after the given UTC search start; {@code NO_SUNSET} under midnight sun or polar night. The
-     * TypeScript looks 2 days ahead when {@code limitDays} is not given. A search that would reach 2^52 ms from 1970
-     * gives {@code INVALID_DATE}.
+     * First sunset at or after the given UTC search start; {@code NO_SUNSET} under midnight sun or polar night. A
+     * search that would reach 2^52 ms from 1970 gives {@code INVALID_DATE}.
      */
     public static long computeSunset(
         Ephemeris ephemeris, long searchFromMs, GeoLocation location, double limitDays) {

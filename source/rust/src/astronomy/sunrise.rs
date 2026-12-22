@@ -5,8 +5,11 @@ use crate::jsnum::{iso_string, to_text};
 use crate::types::{GeoLocation, PanchangError, PanchangErrorCode};
 use crate::utils::validation::validate_location;
 
+/// How far ahead the TypeScript looks for a rise or set when it is not told.
+pub const DEFAULT_LIMIT_DAYS: f64 = 2.0;
+
 /// First sunrise at or after the given UTC search start; `NO_SUNRISE` under midnight sun or polar night.
-/// The TypeScript looks 2 days ahead when `limit_days` is not given. A search that would reach 2^52 ms
+/// A search that would reach 2^52 ms
 /// from 1970, where the solver cannot resolve a millisecond, gives `INVALID_DATE`.
 pub fn compute_sunrise(
     ephemeris: &Ephemeris,
@@ -36,7 +39,7 @@ pub fn compute_sunrise(
 }
 
 /// First sunset at or after the given UTC search start; `NO_SUNSET` under midnight sun or polar night.
-/// The TypeScript looks 2 days ahead when `limit_days` is not given. A search that would reach 2^52 ms
+/// A search that would reach 2^52 ms
 /// from 1970 gives `INVALID_DATE`.
 pub fn compute_sunset(
     ephemeris: &Ephemeris,

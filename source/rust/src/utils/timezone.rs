@@ -221,20 +221,38 @@ pub fn civil_day_value(
 pub fn format_in_zone(ms: i64, offset_minutes: i32) -> Result<String, PanchangError> {
     validate_date(ms, Years::Any)?;
     let t = utc_fields(ms + minutes(offset_minutes));
-    let year = t.full_year.to_string();
-    let sign = if offset_minutes < 0 { '-' } else { '+' };
     let offset = offset_minutes.unsigned_abs();
-    Ok(format!(
-        "{year:0>4}-{:02}-{:02}T{:02}:{:02}:{:02}.{:03}{sign}{:02}:{:02}",
-        t.month + 1,
-        t.date,
-        t.hours,
-        t.minutes,
-        t.seconds,
-        t.milliseconds,
-        offset / 60,
-        offset % 60,
-    ))
+    // A day has about 200 of these: `format!` made them half the time of a day already calculated.
+    let mut out = String::with_capacity(29);
+    match u32::try_from(t.full_year) {
+        Ok(year) => push_padded(&mut out, year, 1000),
+        Err(_) => out += &format!("{:0>4}", t.full_year.to_string()),
+    }
+    for (mark, value, unit) in [
+        ('-', t.month as u32 + 1, 10),
+        ('-', t.date as u32, 10),
+        ('T', t.hours as u32, 10),
+        (':', t.minutes as u32, 10),
+        (':', t.seconds as u32, 10),
+        ('.', t.milliseconds as u32, 100),
+        (if offset_minutes < 0 { '-' } else { '+' }, offset / 60, 10),
+        (':', offset % 60, 10),
+    ] {
+        out.push(mark);
+        push_padded(&mut out, value, unit);
+    }
+    Ok(out)
+}
+
+/// The digits of `value`, with zeros before it down from the place of `unit`.
+fn push_padded(out: &mut String, value: u32, mut unit: u32) {
+    while value / unit >= 10 {
+        unit *= 10;
+    }
+    while unit > 0 {
+        out.push(char::from(b'0' + (value / unit % 10) as u8));
+        unit /= 10;
+    }
 }
 
 fn validate_offset(offset: i32) -> Result<(), PanchangError> {

@@ -1,7 +1,8 @@
 //! A Hindu calendar (panchang) and Jyotish engine with its own ephemeris.
 //!
 //! This is the Rust port of the TypeScript package `panchang-ts`, whose results it reproduces
-//! exactly. It is not complete and has no public API yet.
+//! exactly. It is not complete: a [`Session`] gives the daily and the instant panchang, and the rest of
+//! the API is still to come.
 
 // Nothing public calls the private modules until the API exists.
 #![cfg_attr(not(feature = "internals"), allow(dead_code))]
@@ -53,6 +54,7 @@ mod muhurta;
 #[doc(hidden)]
 pub mod muhurta;
 
+mod session;
 pub mod types;
 
 #[cfg(not(feature = "internals"))]
@@ -60,6 +62,8 @@ mod utils;
 #[cfg(feature = "internals")]
 #[doc(hidden)]
 pub mod utils;
+
+pub use session::Session;
 
 #[cfg(any(test, feature = "internals"))]
 #[doc(hidden)]
