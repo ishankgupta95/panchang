@@ -58,7 +58,7 @@ rustc --edition 2021 -o "$WORK/tables-rust" "$WORK/rust/main.rs"
 "$WORK/tables-rust" > "$WORK/rust.txt"
 
 mkdir "$WORK/classes"
-find "$WORK/java" -name '*.java' > "$WORK/sources"
+find "$WORK/java" "$WORK/stand-in" -name '*.java' > "$WORK/sources"
 javac --release 17 -encoding UTF-8 -d "$WORK/classes" "@$WORK/sources"
 java -cp "$WORK/classes" Main > "$WORK/java.txt"
 

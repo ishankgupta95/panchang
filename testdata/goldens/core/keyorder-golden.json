@@ -813,6 +813,82 @@
       "varshaLagna",
       "planets",
       "bhava"
+    ],
+    "ChandraBalamInfo": [
+      "house",
+      "quality",
+      "englishName",
+      "name"
+    ],
+    "TarabalaInfo": [
+      "taraIndex",
+      "englishName",
+      "name",
+      "quality"
+    ],
+    "SpecialYogaInfo": [
+      "name",
+      "type"
+    ],
+    "BhadraInfo": [
+      "start",
+      "end",
+      "startLocal",
+      "endLocal",
+      "location",
+      "locationName",
+      "vasa",
+      "isActive"
+    ],
+    "BhadraVasaSegment": [
+      "start",
+      "end",
+      "location",
+      "locationName",
+      "startLocal",
+      "endLocal"
+    ],
+    "FestivalInfo": [
+      "key",
+      "name",
+      "type",
+      "description"
+    ],
+    "FestivalInfoWithoutDescription": [
+      "key",
+      "name",
+      "type"
+    ],
+    "DailyEclipseInfo": [
+      "kind",
+      "subtype",
+      "start",
+      "peak",
+      "end",
+      "startLocal",
+      "peakLocal",
+      "endLocal",
+      "visibleFromLocation",
+      "obscuration",
+      "magnitude",
+      "sutakStart",
+      "sutakEnd",
+      "sutakStartLocal",
+      "sutakEndLocal",
+      "description"
+    ],
+    "EclipseInfo": [
+      "kind",
+      "subtype",
+      "start",
+      "peak",
+      "end",
+      "visibleFromLocation",
+      "obscuration",
+      "magnitude",
+      "sutakStart",
+      "sutakEnd",
+      "description"
     ]
   }
 }

@@ -1,5 +1,6 @@
 package io.github.ishankgupta95.panchang.internal.jyotish;
 
+import io.github.ishankgupta95.panchang.types.Jyotish.GrahaName;
 import java.util.List;
 
 /**
@@ -8,27 +9,6 @@ import java.util.List;
  */
 public final class AshtakavargaTables {
     private AshtakavargaTables() {}
-
-    public enum AshtakavargaReceiver {
-        SUN("Sun"),
-        MOON("Moon"),
-        MARS("Mars"),
-        MERCURY("Mercury"),
-        JUPITER("Jupiter"),
-        VENUS("Venus"),
-        SATURN("Saturn");
-
-        private final String value;
-
-        AshtakavargaReceiver(String value) {
-            this.value = value;
-        }
-
-        /** The name used in results. */
-        public String value() {
-            return value;
-        }
-    }
 
     public enum AshtakavargaContributor {
         SUN("Sun"),
@@ -59,10 +39,9 @@ public final class AshtakavargaTables {
         AshtakavargaContributor.LAGNA
     );
 
-    public static final List<AshtakavargaReceiver> ASHTAKAVARGA_RECEIVERS = List.of(
-        AshtakavargaReceiver.SUN, AshtakavargaReceiver.MOON, AshtakavargaReceiver.MARS,
-        AshtakavargaReceiver.MERCURY, AshtakavargaReceiver.JUPITER, AshtakavargaReceiver.VENUS,
-        AshtakavargaReceiver.SATURN
+    public static final List<GrahaName> ASHTAKAVARGA_RECEIVERS = List.of(
+        GrahaName.SUN, GrahaName.MOON, GrahaName.MARS, GrahaName.MERCURY, GrahaName.JUPITER,
+        GrahaName.VENUS, GrahaName.SATURN
     );
 
     /**

@@ -1,0 +1,4030 @@
+{
+ "_meta": {
+  "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
+  "source": "src/utils/timezone.ts, on the 2025b zone data in Node",
+  "claim": "A port given these offsets returns what the TypeScript returns, in every zone of 2025. Digests are over one line a call."
+ },
+ "zones": 597,
+ "rules": [
+  {
+   "rule": [
+    0
+   ],
+   "zones": [
+    "Africa/Abidjan",
+    "Africa/Accra",
+    "Africa/Bamako",
+    "Africa/Banjul",
+    "Africa/Bissau",
+    "Africa/Conakry",
+    "Africa/Dakar",
+    "Africa/Freetown",
+    "Africa/Lome",
+    "Africa/Monrovia",
+    "Africa/Nouakchott",
+    "Africa/Ouagadougou",
+    "Africa/Sao_Tome",
+    "Africa/Timbuktu",
+    "America/Danmarkshavn",
+    "Atlantic/Reykjavik",
+    "Atlantic/St_Helena",
+    "Etc/GMT",
+    "Etc/GMT+0",
+    "Etc/GMT-0",
+    "Etc/GMT0",
+    "Etc/Greenwich",
+    "Etc/UCT",
+    "Etc/UTC",
+    "Etc/Universal",
+    "Etc/Zulu",
+    "GMT",
+    "GMT+0",
+    "GMT-0",
+    "GMT0",
+    "Greenwich",
+    "Iceland",
+    "UCT",
+    "UTC",
+    "Universal",
+    "Zulu"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "7357be4d0d42faa55ae92a08a46887e90e95fd77ae1c1ec99050fcb61ddc1fa8",
+   "steps": "2ea8760514947bdfc277476ae7fbcfa99abba8016c53007fa540cde988e0e031",
+   "window": "5174fb198b2518441f4a12fcd9c9348f839091015d69690645e5ed189e90f5bb"
+  },
+  {
+   "rule": [
+    180
+   ],
+   "zones": [
+    "Africa/Addis_Ababa",
+    "Africa/Asmara",
+    "Africa/Asmera",
+    "Africa/Dar_es_Salaam",
+    "Africa/Djibouti",
+    "Africa/Kampala",
+    "Africa/Mogadishu",
+    "Africa/Nairobi",
+    "Antarctica/Syowa",
+    "Asia/Aden",
+    "Asia/Amman",
+    "Asia/Baghdad",
+    "Asia/Bahrain",
+    "Asia/Damascus",
+    "Asia/Istanbul",
+    "Asia/Kuwait",
+    "Asia/Qatar",
+    "Asia/Riyadh",
+    "Etc/GMT-3",
+    "Europe/Istanbul",
+    "Europe/Kirov",
+    "Europe/Minsk",
+    "Europe/Moscow",
+    "Europe/Simferopol",
+    "Europe/Volgograd",
+    "Indian/Antananarivo",
+    "Indian/Comoro",
+    "Indian/Mayotte",
+    "Turkey",
+    "W-SU"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "ca9532f460d4c0dceff626d831193590624f2bed80a0900f7606ccc9efa4379a",
+   "steps": "36d773e0c9637ed9db6fbdad22ea8c29ad9bbaaf5eb2b45601a5a626e1826b40",
+   "window": "71769bc041f652287253f6d7195b6ce0013ad1afea0ee8088b6ef216978767f1"
+  },
+  {
+   "rule": [
+    60
+   ],
+   "zones": [
+    "Africa/Algiers",
+    "Africa/Bangui",
+    "Africa/Brazzaville",
+    "Africa/Douala",
+    "Africa/Kinshasa",
+    "Africa/Lagos",
+    "Africa/Libreville",
+    "Africa/Luanda",
+    "Africa/Malabo",
+    "Africa/Ndjamena",
+    "Africa/Niamey",
+    "Africa/Porto-Novo",
+    "Africa/Tunis",
+    "Etc/GMT-1"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "6e8a3a5d2b90dd06d56e9eaa349a7544171a3b32ea5a968754542a81ea4b3386",
+   "steps": "12a728c8b7431ef1c0368622259ec9daecfc25967255e07a1b4a3da344a04b25",
+   "window": "a3b959b8a43758105565cb83210ddc56465b64c6055f7f4a8000bd1ace9ccec9"
+  },
+  {
+   "rule": [
+    120
+   ],
+   "zones": [
+    "Africa/Blantyre",
+    "Africa/Bujumbura",
+    "Africa/Gaborone",
+    "Africa/Harare",
+    "Africa/Johannesburg",
+    "Africa/Juba",
+    "Africa/Khartoum",
+    "Africa/Kigali",
+    "Africa/Lubumbashi",
+    "Africa/Lusaka",
+    "Africa/Maputo",
+    "Africa/Maseru",
+    "Africa/Mbabane",
+    "Africa/Tripoli",
+    "Africa/Windhoek",
+    "Etc/GMT-2",
+    "Europe/Kaliningrad",
+    "Libya"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "a149406e0c722e50bef0755750eb401ea4b538ad60f0f01aa1e71a973369e98b",
+   "steps": "e186ba947eedbba84abb83e62b438e2ce14f1b9c3e32c71659feb837ca8927ab",
+   "window": "eb5aa3cf6a80e83c0fb8f20bfdd400e0754bf9dbd11c00fec345613c7c5a7783"
+  },
+  {
+   "rule": [
+    120,
+    [
+     1745532000000,
+     180
+    ],
+    [
+     1761858000000,
+     120
+    ]
+   ],
+   "zones": [
+    "Africa/Cairo",
+    "Egypt"
+   ],
+   "edges": [
+    "1745532000000 2025-04-24T23:59:59.999+02:00 2025-04-25T01:00:00.000+03:00",
+    "1761858000000 2025-10-30T23:59:59.999+03:00 2025-10-30T23:00:00.000+02:00"
+   ],
+   "wall": "326682858b327762ab0422befd3c51fd94fade32c0513ff46f5d3ebccdf57881",
+   "days": "7f9e3205ec8049e9676c87c65724faca3c65a241e0c67eb2079d40a9129784a8",
+   "steps": "e83e5b726330b600bb7fd01e1c461a3d8623b4f64960d1408523b36e62eb769e",
+   "window": "eb5aa3cf6a80e83c0fb8f20bfdd400e0754bf9dbd11c00fec345613c7c5a7783"
+  },
+  {
+   "rule": [
+    60,
+    [
+     1740276000000,
+     0
+    ],
+    [
+     1743904800000,
+     60
+    ]
+   ],
+   "zones": [
+    "Africa/Casablanca",
+    "Africa/El_Aaiun"
+   ],
+   "edges": [
+    "1740276000000 2025-02-23T02:59:59.999+01:00 2025-02-23T02:00:00.000+00:00",
+    "1743904800000 2025-04-06T01:59:59.999+00:00 2025-04-06T03:00:00.000+01:00"
+   ],
+   "wall": "b8e660c867476d76f5ae9c25d82581079f0cbc90917d3e8e2a2cefc21d6f7c55",
+   "days": "548431285f11619936c46125b5de286f52db783b576f9e5b8c38a8803e051cd8",
+   "steps": "2ea0a09f94d5fb6f8b49260028ef7eb11d4eb969db2e7723c726f3bddd03d9cd",
+   "window": "a3b959b8a43758105565cb83210ddc56465b64c6055f7f4a8000bd1ace9ccec9"
+  },
+  {
+   "rule": [
+    60,
+    [
+     1743296400000,
+     120
+    ],
+    [
+     1761440400000,
+     60
+    ]
+   ],
+   "zones": [
+    "Africa/Ceuta",
+    "Arctic/Longyearbyen",
+    "Atlantic/Jan_Mayen",
+    "CET",
+    "Europe/Amsterdam",
+    "Europe/Andorra",
+    "Europe/Belgrade",
+    "Europe/Berlin",
+    "Europe/Bratislava",
+    "Europe/Brussels",
+    "Europe/Budapest",
+    "Europe/Busingen",
+    "Europe/Copenhagen",
+    "Europe/Gibraltar",
+    "Europe/Ljubljana",
+    "Europe/Luxembourg",
+    "Europe/Madrid",
+    "Europe/Malta",
+    "Europe/Monaco",
+    "Europe/Oslo",
+    "Europe/Paris",
+    "Europe/Podgorica",
+    "Europe/Prague",
+    "Europe/Rome",
+    "Europe/San_Marino",
+    "Europe/Sarajevo",
+    "Europe/Skopje",
+    "Europe/Stockholm",
+    "Europe/Tirane",
+    "Europe/Vaduz",
+    "Europe/Vatican",
+    "Europe/Vienna",
+    "Europe/Warsaw",
+    "Europe/Zagreb",
+    "Europe/Zurich",
+    "MET",
+    "Poland"
+   ],
+   "edges": [
+    "1743296400000 2025-03-30T01:59:59.999+01:00 2025-03-30T03:00:00.000+02:00",
+    "1761440400000 2025-10-26T02:59:59.999+02:00 2025-10-26T02:00:00.000+01:00"
+   ],
+   "wall": "b36ea9160fcb02ab5ab7d1fa4879be4684c9da70b9ce6f01810a7d23f6e39d12",
+   "days": "3f7e1731f184618435bca53fdb1dd41ee03346f7115c5302c6fe7c2253a5b17d",
+   "steps": "7c6ad42974c03112b0027f7dec3cf5c02883968318ead5c2685e64d8b7d8a9f1",
+   "window": "a3b959b8a43758105565cb83210ddc56465b64c6055f7f4a8000bd1ace9ccec9"
+  },
+  {
+   "rule": [
+    -600,
+    [
+     1741521600000,
+     -540
+    ],
+    [
+     1762081200000,
+     -600
+    ]
+   ],
+   "zones": [
+    "America/Adak",
+    "America/Atka",
+    "US/Aleutian"
+   ],
+   "edges": [
+    "1741521600000 2025-03-09T01:59:59.999-10:00 2025-03-09T03:00:00.000-09:00",
+    "1762081200000 2025-11-02T01:59:59.999-09:00 2025-11-02T01:00:00.000-10:00"
+   ],
+   "wall": "26d083be5ad364c8956ea59069f83c5481c72b3c80687efc348387c797b7a76d",
+   "days": "7ead459c49e8ce2ed94203e93d6b56c0961db387554d6c289a51e7157f2884ad",
+   "steps": "66b159d1bee844b11da1725780db0c3300d071daa51ed39153daec2fa503146e",
+   "window": "529e4c8949981b4ab98a5f6b03219eb1a176b18f73a828e6f239ba14bb9ed5be"
+  },
+  {
+   "rule": [
+    -540,
+    [
+     1741518000000,
+     -480
+    ],
+    [
+     1762077600000,
+     -540
+    ]
+   ],
+   "zones": [
+    "America/Anchorage",
+    "America/Juneau",
+    "America/Metlakatla",
+    "America/Nome",
+    "America/Sitka",
+    "America/Yakutat",
+    "US/Alaska"
+   ],
+   "edges": [
+    "1741518000000 2025-03-09T01:59:59.999-09:00 2025-03-09T03:00:00.000-08:00",
+    "1762077600000 2025-11-02T01:59:59.999-08:00 2025-11-02T01:00:00.000-09:00"
+   ],
+   "wall": "e93ba0b1b9771de800e6e21b34fd3330b88e229d09d4f88bbddd416a44241785",
+   "days": "d673a89c32e07cae27c5f5203f2f72ce0fe49b09428cb9900f29bd5ba28eed76",
+   "steps": "5a1f4fd3b73a2dedb6c23726863f7078b1e64788a46f00b7c60e9d84c60b3b9c",
+   "window": "3170761b0481b4b7c06a02d5ece14d4c4fba7d41fbe8f38763119e9d67e6c214"
+  },
+  {
+   "rule": [
+    -240
+   ],
+   "zones": [
+    "America/Anguilla",
+    "America/Antigua",
+    "America/Aruba",
+    "America/Barbados",
+    "America/Blanc-Sablon",
+    "America/Boa_Vista",
+    "America/Campo_Grande",
+    "America/Caracas",
+    "America/Cuiaba",
+    "America/Curacao",
+    "America/Dominica",
+    "America/Grenada",
+    "America/Guadeloupe",
+    "America/Guyana",
+    "America/Kralendijk",
+    "America/La_Paz",
+    "America/Lower_Princes",
+    "America/Manaus",
+    "America/Marigot",
+    "America/Martinique",
+    "America/Montserrat",
+    "America/Port_of_Spain",
+    "America/Porto_Velho",
+    "America/Puerto_Rico",
+    "America/Santo_Domingo",
+    "America/St_Barthelemy",
+    "America/St_Kitts",
+    "America/St_Lucia",
+    "America/St_Thomas",
+    "America/St_Vincent",
+    "America/Tortola",
+    "America/Virgin",
+    "Brazil/West",
+    "Etc/GMT+4"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "e6de1d1ce6124bd37514057f5a231a4cb56aadf740d4e7a2aca24e96949f4e24",
+   "steps": "4640ebeb699fd4df71934e16c1e431b5c3cc38d3c182d67efdd69d4d164d7c57",
+   "window": "44bd62a12252c8f8dd51a56a29f353f96ba001b911f469906c03098378269425"
+  },
+  {
+   "rule": [
+    -180
+   ],
+   "zones": [
+    "America/Araguaina",
+    "America/Argentina/Buenos_Aires",
+    "America/Argentina/Catamarca",
+    "America/Argentina/ComodRivadavia",
+    "America/Argentina/Cordoba",
+    "America/Argentina/Jujuy",
+    "America/Argentina/La_Rioja",
+    "America/Argentina/Mendoza",
+    "America/Argentina/Rio_Gallegos",
+    "America/Argentina/Salta",
+    "America/Argentina/San_Juan",
+    "America/Argentina/San_Luis",
+    "America/Argentina/Tucuman",
+    "America/Argentina/Ushuaia",
+    "America/Asuncion",
+    "America/Bahia",
+    "America/Belem",
+    "America/Buenos_Aires",
+    "America/Catamarca",
+    "America/Cayenne",
+    "America/Cordoba",
+    "America/Coyhaique",
+    "America/Fortaleza",
+    "America/Jujuy",
+    "America/Maceio",
+    "America/Mendoza",
+    "America/Montevideo",
+    "America/Paramaribo",
+    "America/Punta_Arenas",
+    "America/Recife",
+    "America/Rosario",
+    "America/Santarem",
+    "America/Sao_Paulo",
+    "Antarctica/Palmer",
+    "Antarctica/Rothera",
+    "Atlantic/Stanley",
+    "Brazil/East",
+    "Etc/GMT+3"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "d99e1f533966a376d9f39ffb02196f16bff9a57406634d061f6d4f9c34b6a3f7",
+   "steps": "32f3a6c3d21044723c859b1eae97369be26e31603f3d050d29707d93c994f626",
+   "window": "ffecc5fbaa35ba6441a22a5650ecc80cabb31f6efa3acbe3f24811c27c5cb158"
+  },
+  {
+   "rule": [
+    -300
+   ],
+   "zones": [
+    "America/Atikokan",
+    "America/Bogota",
+    "America/Cancun",
+    "America/Cayman",
+    "America/Coral_Harbour",
+    "America/Eirunepe",
+    "America/Guayaquil",
+    "America/Jamaica",
+    "America/Lima",
+    "America/Panama",
+    "America/Porto_Acre",
+    "America/Rio_Branco",
+    "Brazil/Acre",
+    "EST",
+    "Etc/GMT+5",
+    "Jamaica"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "6c71602336a24bd2d59daeba0753c71da06949f8c452f29f20a418a029d77f4e",
+   "steps": "4528cff4a2312a207430b9b96d239dc7c0a93c6c7a702e0083d1bc41f4015251",
+   "window": "5fdd608172743d402c867c1e3ea82a9f65d3ba757746a108e1f5dfe7e86f2842"
+  },
+  {
+   "rule": [
+    -360
+   ],
+   "zones": [
+    "America/Bahia_Banderas",
+    "America/Belize",
+    "America/Chihuahua",
+    "America/Costa_Rica",
+    "America/El_Salvador",
+    "America/Guatemala",
+    "America/Managua",
+    "America/Merida",
+    "America/Mexico_City",
+    "America/Monterrey",
+    "America/Regina",
+    "America/Swift_Current",
+    "America/Tegucigalpa",
+    "Canada/Saskatchewan",
+    "Etc/GMT+6",
+    "Mexico/General",
+    "Pacific/Galapagos"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "56b35beb31e4716f2c56f11bc72402f3b25a40d568c292dc5b0b22e56ff5c0ad",
+   "steps": "f69bcb3ad978fde22c9daccc8a1c12e2a98e76e2f29a18f5a0cd9b4c83e7e481",
+   "window": "996aa8bb077c36b85f7f1654d53bcc5c614d3f31a7eb44975eb1c759e90a1a9b"
+  },
+  {
+   "rule": [
+    -420,
+    [
+     1741510800000,
+     -360
+    ],
+    [
+     1762070400000,
+     -420
+    ]
+   ],
+   "zones": [
+    "America/Boise",
+    "America/Cambridge_Bay",
+    "America/Ciudad_Juarez",
+    "America/Denver",
+    "America/Edmonton",
+    "America/Inuvik",
+    "America/Shiprock",
+    "America/Yellowknife",
+    "Canada/Mountain",
+    "MST7MDT",
+    "Navajo",
+    "US/Mountain"
+   ],
+   "edges": [
+    "1741510800000 2025-03-09T01:59:59.999-07:00 2025-03-09T03:00:00.000-06:00",
+    "1762070400000 2025-11-02T01:59:59.999-06:00 2025-11-02T01:00:00.000-07:00"
+   ],
+   "wall": "02adb5d8e0a65e4f8cb48a7528f09447de6f270c7e22000da5289ac2e1eabf19",
+   "days": "6556d9b73ad104ae3b6a2e78bb0ea633f05594b2272fefb1e39385c0f3cc0935",
+   "steps": "e8a5dde216e52ce21cab4e0300854807e86a8b13624a77e69a3714adf026b0b8",
+   "window": "08d1e1a837fb918cc8f46eba2b1c7c7f1f52e31409e24b6c52c61e19f6ae07e8"
+  },
+  {
+   "rule": [
+    -360,
+    [
+     1741507200000,
+     -300
+    ],
+    [
+     1762066800000,
+     -360
+    ]
+   ],
+   "zones": [
+    "America/Chicago",
+    "America/Indiana/Knox",
+    "America/Indiana/Tell_City",
+    "America/Knox_IN",
+    "America/Matamoros",
+    "America/Menominee",
+    "America/North_Dakota/Beulah",
+    "America/North_Dakota/Center",
+    "America/North_Dakota/New_Salem",
+    "America/Ojinaga",
+    "America/Rainy_River",
+    "America/Rankin_Inlet",
+    "America/Resolute",
+    "America/Winnipeg",
+    "CST6CDT",
+    "Canada/Central",
+    "US/Central",
+    "US/Indiana-Starke"
+   ],
+   "edges": [
+    "1741507200000 2025-03-09T01:59:59.999-06:00 2025-03-09T03:00:00.000-05:00",
+    "1762066800000 2025-11-02T01:59:59.999-05:00 2025-11-02T01:00:00.000-06:00"
+   ],
+   "wall": "a4cafc7242034abeb7dbb35d7ff97ba2c370c20e47a0ca6365d88e73a8781316",
+   "days": "261994b0bb35bfd08af4bf0d95006abf44a65ca6d78c44af42f45f76bbcd1184",
+   "steps": "49834799e87953fe66f13581d6ad41a58e00045dc92adb46d83eaf789046d78a",
+   "window": "996aa8bb077c36b85f7f1654d53bcc5c614d3f31a7eb44975eb1c759e90a1a9b"
+  },
+  {
+   "rule": [
+    -420
+   ],
+   "zones": [
+    "America/Creston",
+    "America/Dawson",
+    "America/Dawson_Creek",
+    "America/Fort_Nelson",
+    "America/Hermosillo",
+    "America/Mazatlan",
+    "America/Phoenix",
+    "America/Whitehorse",
+    "Canada/Yukon",
+    "Etc/GMT+7",
+    "MST",
+    "Mexico/BajaSur",
+    "US/Arizona"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "e949ae99c6ce15e6c231b4693b4c938ea71c7925724a0f238a37f7a957beeb5c",
+   "steps": "3397574af95d86fcad0731f72bf919eabad082ad10bfc3fa4e6e2808c553026c",
+   "window": "08d1e1a837fb918cc8f46eba2b1c7c7f1f52e31409e24b6c52c61e19f6ae07e8"
+  },
+  {
+   "rule": [
+    -300,
+    [
+     1741503600000,
+     -240
+    ],
+    [
+     1762063200000,
+     -300
+    ]
+   ],
+   "zones": [
+    "America/Detroit",
+    "America/Fort_Wayne",
+    "America/Grand_Turk",
+    "America/Indiana/Indianapolis",
+    "America/Indiana/Marengo",
+    "America/Indiana/Petersburg",
+    "America/Indiana/Vevay",
+    "America/Indiana/Vincennes",
+    "America/Indiana/Winamac",
+    "America/Indianapolis",
+    "America/Iqaluit",
+    "America/Kentucky/Louisville",
+    "America/Kentucky/Monticello",
+    "America/Louisville",
+    "America/Montreal",
+    "America/Nassau",
+    "America/New_York",
+    "America/Nipigon",
+    "America/Pangnirtung",
+    "America/Port-au-Prince",
+    "America/Thunder_Bay",
+    "America/Toronto",
+    "Canada/Eastern",
+    "EST5EDT",
+    "US/East-Indiana",
+    "US/Eastern",
+    "US/Michigan"
+   ],
+   "edges": [
+    "1741503600000 2025-03-09T01:59:59.999-05:00 2025-03-09T03:00:00.000-04:00",
+    "1762063200000 2025-11-02T01:59:59.999-04:00 2025-11-02T01:00:00.000-05:00"
+   ],
+   "wall": "0795f03d654be908d4d3247abc124fb75ef21aa8983f5e8b8c9b4bc8b1ef5df5",
+   "days": "401976c51ad2d82de48012e8d714a9a7336b3157fa0dfd00ab3c833fccad4cb3",
+   "steps": "d0155d3bb00582b0e856d19fd90987a5cb8096ba88fc5892305a5b0662d98d86",
+   "window": "5fdd608172743d402c867c1e3ea82a9f65d3ba757746a108e1f5dfe7e86f2842"
+  },
+  {
+   "rule": [
+    -480,
+    [
+     1741514400000,
+     -420
+    ],
+    [
+     1762074000000,
+     -480
+    ]
+   ],
+   "zones": [
+    "America/Ensenada",
+    "America/Los_Angeles",
+    "America/Santa_Isabel",
+    "America/Tijuana",
+    "America/Vancouver",
+    "Canada/Pacific",
+    "Mexico/BajaNorte",
+    "PST8PDT",
+    "US/Pacific"
+   ],
+   "edges": [
+    "1741514400000 2025-03-09T01:59:59.999-08:00 2025-03-09T03:00:00.000-07:00",
+    "1762074000000 2025-11-02T01:59:59.999-07:00 2025-11-02T01:00:00.000-08:00"
+   ],
+   "wall": "a3c62e1ceab4aedd16f45ae6645e599211f92bd0bf21fb1711b76083b540b94c",
+   "days": "b144b1b27cd7b57a3a4ad98d8dd29beea0c99d9b699c16f86abbb1a429c5b4ff",
+   "steps": "76bb9ebc9dd173447605a6d69054e44403d03396ceabca3425e7a891627b812f",
+   "window": "b41ff7619918f387118faa92a797e45223189b3732b40be4ebcc7fb1b25927c7"
+  },
+  {
+   "rule": [
+    -240,
+    [
+     1741500000000,
+     -180
+    ],
+    [
+     1762059600000,
+     -240
+    ]
+   ],
+   "zones": [
+    "America/Glace_Bay",
+    "America/Goose_Bay",
+    "America/Halifax",
+    "America/Moncton",
+    "America/Thule",
+    "Atlantic/Bermuda",
+    "Canada/Atlantic"
+   ],
+   "edges": [
+    "1741500000000 2025-03-09T01:59:59.999-04:00 2025-03-09T03:00:00.000-03:00",
+    "1762059600000 2025-11-02T01:59:59.999-03:00 2025-11-02T01:00:00.000-04:00"
+   ],
+   "wall": "2b01d2980d59b05e48968cfb73cf951ebff48ab749bd8f6f563d75c00a86534e",
+   "days": "6d92c80f307c4abfd40fd30c15ee0b069f2ee46d2c2e4889ed3f06a10bce8497",
+   "steps": "d46d57dcb45a75a6dca2b04bd44ac21c17a718e6246042e8c6734a95e682154c",
+   "window": "44bd62a12252c8f8dd51a56a29f353f96ba001b911f469906c03098378269425"
+  },
+  {
+   "rule": [
+    -120,
+    [
+     1743296400000,
+     -60
+    ],
+    [
+     1761440400000,
+     -120
+    ]
+   ],
+   "zones": [
+    "America/Godthab",
+    "America/Nuuk",
+    "America/Scoresbysund"
+   ],
+   "edges": [
+    "1743296400000 2025-03-29T22:59:59.999-02:00 2025-03-30T00:00:00.000-01:00",
+    "1761440400000 2025-10-25T23:59:59.999-01:00 2025-10-25T23:00:00.000-02:00"
+   ],
+   "wall": "fe9074976b80d28ea153cbc018179c8a7f02fa2fe276c13879535b855feb53ce",
+   "days": "1c2c8350efd2564f10c534a4677a025eb7cbafca1e62d47bf68e3a5db4d5f9cc",
+   "steps": "7ca93f768d914f8c8266ef87df8ad4d300da8428cd90eee2ae2909e179d67aae",
+   "window": "027589165ef0eed5ee8e2fbf947501404ede7eb131f5855a60810ab52ac2465f"
+  },
+  {
+   "rule": [
+    -300,
+    [
+     1741496400000,
+     -240
+    ],
+    [
+     1762059600000,
+     -300
+    ]
+   ],
+   "zones": [
+    "America/Havana",
+    "Cuba"
+   ],
+   "edges": [
+    "1741496400000 2025-03-08T23:59:59.999-05:00 2025-03-09T01:00:00.000-04:00",
+    "1762059600000 2025-11-02T00:59:59.999-04:00 2025-11-02T00:00:00.000-05:00"
+   ],
+   "wall": "216511ea01484a15baa3820d13f3e6e7008d170cb18f8df6b6f6642d39422591",
+   "days": "401976c51ad2d82de48012e8d714a9a7336b3157fa0dfd00ab3c833fccad4cb3",
+   "steps": "59b8eb9d6a2a3633d2054d2f3b4fff10f51e1cd9cd0184682bd5e073939f9da9",
+   "window": "5fdd608172743d402c867c1e3ea82a9f65d3ba757746a108e1f5dfe7e86f2842"
+  },
+  {
+   "rule": [
+    -180,
+    [
+     1741496400000,
+     -120
+    ],
+    [
+     1762056000000,
+     -180
+    ]
+   ],
+   "zones": [
+    "America/Miquelon"
+   ],
+   "edges": [
+    "1741496400000 2025-03-09T01:59:59.999-03:00 2025-03-09T03:00:00.000-02:00",
+    "1762056000000 2025-11-02T01:59:59.999-02:00 2025-11-02T01:00:00.000-03:00"
+   ],
+   "wall": "d9c686614e0ba1a7990ac98aee673cc485cf0befe97c01c1d99f1fbfbe74cffc",
+   "days": "688c4f3405580a7d843f06e6ea6e665923650b417ebc65184da0ad42922f6d57",
+   "steps": "84390e29881d676c4bcacc495da0b13b9e70986a49ea7ea685f6e90aec844b0f",
+   "window": "ffecc5fbaa35ba6441a22a5650ecc80cabb31f6efa3acbe3f24811c27c5cb158"
+  },
+  {
+   "rule": [
+    -120
+   ],
+   "zones": [
+    "America/Noronha",
+    "Atlantic/South_Georgia",
+    "Brazil/DeNoronha",
+    "Etc/GMT+2"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "2e4c28924602a1d0e4716ddd4f371a495267522cb3b937f587f1b1a8b46b173a",
+   "steps": "8147de3ce783f7087ffdecd32defb1b4ce06c053019d4cd54b41cef2faac442b",
+   "window": "027589165ef0eed5ee8e2fbf947501404ede7eb131f5855a60810ab52ac2465f"
+  },
+  {
+   "rule": [
+    -180,
+    [
+     1743908400000,
+     -240
+    ],
+    [
+     1757217600000,
+     -180
+    ]
+   ],
+   "zones": [
+    "America/Santiago",
+    "Chile/Continental"
+   ],
+   "edges": [
+    "1743908400000 2025-04-05T23:59:59.999-03:00 2025-04-05T23:00:00.000-04:00",
+    "1757217600000 2025-09-06T23:59:59.999-04:00 2025-09-07T01:00:00.000-03:00"
+   ],
+   "wall": "f43babd30928ebabca1ce771ca42f25667a2e8c0390d5d34dfbcd1c4c562e01a",
+   "days": "bc0eb8464c382a5906804a2fbf362fd9c7965903de09acb0b4577882fe8917bf",
+   "steps": "6cc33a1ac112a6583506e1f8af3370ef7bc9a0cfacca253ebe3059263fa02040",
+   "window": "ffecc5fbaa35ba6441a22a5650ecc80cabb31f6efa3acbe3f24811c27c5cb158"
+  },
+  {
+   "rule": [
+    -210,
+    [
+     1741498200000,
+     -150
+    ],
+    [
+     1762057800000,
+     -210
+    ]
+   ],
+   "zones": [
+    "America/St_Johns",
+    "Canada/Newfoundland"
+   ],
+   "edges": [
+    "1741498200000 2025-03-09T01:59:59.999-03:30 2025-03-09T03:00:00.000-02:30",
+    "1762057800000 2025-11-02T01:59:59.999-02:30 2025-11-02T01:00:00.000-03:30"
+   ],
+   "wall": "532f63973cbb56253b171e16728afe4761610041450d64f8ce3743b1453cc2d7",
+   "days": "63035a63e213564e8451e936d4e591139f657286016ba9d1799bf6a7693686a8",
+   "steps": "7ea033dd71d199e5c912765c70e3214c8d0e9599cae19a85263c3e39cbe8ea0a",
+   "window": "368b60a93d68fb5142720acf7c22526678226c0e384c1a5da5e6f92550ef2117"
+  },
+  {
+   "rule": [
+    480
+   ],
+   "zones": [
+    "Antarctica/Casey",
+    "Asia/Brunei",
+    "Asia/Choibalsan",
+    "Asia/Chongqing",
+    "Asia/Chungking",
+    "Asia/Harbin",
+    "Asia/Hong_Kong",
+    "Asia/Irkutsk",
+    "Asia/Kuala_Lumpur",
+    "Asia/Kuching",
+    "Asia/Macao",
+    "Asia/Macau",
+    "Asia/Makassar",
+    "Asia/Manila",
+    "Asia/Shanghai",
+    "Asia/Singapore",
+    "Asia/Taipei",
+    "Asia/Ujung_Pandang",
+    "Asia/Ulaanbaatar",
+    "Asia/Ulan_Bator",
+    "Australia/Perth",
+    "Australia/West",
+    "Etc/GMT-8",
+    "Hongkong",
+    "PRC",
+    "ROC",
+    "Singapore"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "c3461c88142c3583b611138e0ad77ca8c86caa68c68e06d68951201b25e1edca",
+   "steps": "40035b24933fe43f261d6e97b64ca96d9c032d8b98c72e95d2e559cb9cc72de3",
+   "window": "a27741b274db144c9a31760348ebae6d18c28873ee2b11448d65b94a883fe946"
+  },
+  {
+   "rule": [
+    420
+   ],
+   "zones": [
+    "Antarctica/Davis",
+    "Asia/Bangkok",
+    "Asia/Barnaul",
+    "Asia/Ho_Chi_Minh",
+    "Asia/Hovd",
+    "Asia/Jakarta",
+    "Asia/Krasnoyarsk",
+    "Asia/Novokuznetsk",
+    "Asia/Novosibirsk",
+    "Asia/Phnom_Penh",
+    "Asia/Pontianak",
+    "Asia/Saigon",
+    "Asia/Tomsk",
+    "Asia/Vientiane",
+    "Etc/GMT-7",
+    "Indian/Christmas"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "8e8e89d7b17a1c9f5afdfb45fcb4700ba650e192c0bd42a524ec14295c69cd72",
+   "steps": "6c6a7f5fdfb250cbc262dbb1464bc62e9508586522c75e77dad0d66c4be76517",
+   "window": "293bfb2e34b9617f273f8591ac334ff4788b3b797c663d9b88df54f4cc4c57e9"
+  },
+  {
+   "rule": [
+    600
+   ],
+   "zones": [
+    "Antarctica/DumontDUrville",
+    "Asia/Ust-Nera",
+    "Asia/Vladivostok",
+    "Australia/Brisbane",
+    "Australia/Lindeman",
+    "Australia/Queensland",
+    "Etc/GMT-10",
+    "Pacific/Chuuk",
+    "Pacific/Guam",
+    "Pacific/Port_Moresby",
+    "Pacific/Saipan",
+    "Pacific/Truk",
+    "Pacific/Yap"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "e5c6e19ec622f0fe3d31bc0bbfbca7efea47326108bf6dc1181478c932b2790e",
+   "steps": "224aed1b27d5037f6509b94c5842cfb26324ad9cfa39ea4793fcaa894ad8b023",
+   "window": "d2734fafae614aa379a6b66becab6059d6750d079cd6a7ef6ee6c059c4156e7a"
+  },
+  {
+   "rule": [
+    660,
+    [
+     1743868800000,
+     600
+    ],
+    [
+     1759593600000,
+     660
+    ]
+   ],
+   "zones": [
+    "Antarctica/Macquarie",
+    "Australia/ACT",
+    "Australia/Canberra",
+    "Australia/Currie",
+    "Australia/Hobart",
+    "Australia/Melbourne",
+    "Australia/NSW",
+    "Australia/Sydney",
+    "Australia/Tasmania",
+    "Australia/Victoria"
+   ],
+   "edges": [
+    "1743868800000 2025-04-06T02:59:59.999+11:00 2025-04-06T02:00:00.000+10:00",
+    "1759593600000 2025-10-05T01:59:59.999+10:00 2025-10-05T03:00:00.000+11:00"
+   ],
+   "wall": "204f17a441528ea5a21d68d0c34d8c9f7dd8d0982122cc7c18ef41b1875fa21e",
+   "days": "b687d0ff9877f1bae0b70016c39e181ee1ba0dd899af5ea874b07bc618dbc2e8",
+   "steps": "a3612cd2785be4de3f80a9b1cbd86c24467a4977f7bc1fa9501f3faada6177b0",
+   "window": "e6cd40d8f8d59bbf7fe64cad56aedb47f9eda798a00118c5b10b9afca152ad05"
+  },
+  {
+   "rule": [
+    300
+   ],
+   "zones": [
+    "Antarctica/Mawson",
+    "Antarctica/Vostok",
+    "Asia/Almaty",
+    "Asia/Aqtau",
+    "Asia/Aqtobe",
+    "Asia/Ashgabat",
+    "Asia/Ashkhabad",
+    "Asia/Atyrau",
+    "Asia/Dushanbe",
+    "Asia/Karachi",
+    "Asia/Oral",
+    "Asia/Qostanay",
+    "Asia/Qyzylorda",
+    "Asia/Samarkand",
+    "Asia/Tashkent",
+    "Asia/Yekaterinburg",
+    "Etc/GMT-5",
+    "Indian/Kerguelen",
+    "Indian/Maldives"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "8955f391a28188af993775a338d7c8c0b99488380186f46444787f2be3757755",
+   "steps": "5fe568a85fdb2af019f3bc3d30b8c691bcec224b00e11fe26ffcb56d31cea933",
+   "window": "0c38f67778accb7189ba1c98a90e622bf65e16ed18776dda3a00c9f4bb4ac821"
+  },
+  {
+   "rule": [
+    780,
+    [
+     1743861600000,
+     720
+    ],
+    [
+     1758981600000,
+     780
+    ]
+   ],
+   "zones": [
+    "Antarctica/McMurdo",
+    "Antarctica/South_Pole",
+    "NZ",
+    "Pacific/Auckland"
+   ],
+   "edges": [
+    "1743861600000 2025-04-06T02:59:59.999+13:00 2025-04-06T02:00:00.000+12:00",
+    "1758981600000 2025-09-28T01:59:59.999+12:00 2025-09-28T03:00:00.000+13:00"
+   ],
+   "wall": "5fb86c00fe4eabb1294c99baa4286da16a05905c754ab11c65baa6e7b6bba90f",
+   "days": "c5d38326dd543cfd63e9506c799af0000b9288bdd7f3c115f79b5d53ca8069da",
+   "steps": "c1def3b1621de499be04e2ce2e7e8680fd7e5968a65d70fb2488b26373813721",
+   "window": "1cc44ea4af2ef141c5d176610de403123e31d4491f303f65c8d00d1b050d401e"
+  },
+  {
+   "rule": [
+    0,
+    [
+     1743296400000,
+     120
+    ],
+    [
+     1761440400000,
+     0
+    ]
+   ],
+   "zones": [
+    "Antarctica/Troll"
+   ],
+   "edges": [
+    "1743296400000 2025-03-30T00:59:59.999+00:00 2025-03-30T03:00:00.000+02:00",
+    "1761440400000 2025-10-26T02:59:59.999+02:00 2025-10-26T01:00:00.000+00:00"
+   ],
+   "wall": "e7457d90b53175358bf3b9a888946d4d9ee6e58c7615f5ff5d422bfcd0aabbfb",
+   "days": "f81ed93f9940307de38a9d6209f0070896d9bebc891327a3ca48849b3da29eae",
+   "steps": "5b6a59dfdd22e95735c7920a314284f7674dc7429c4c7332a9a5134405a98af7",
+   "window": "5174fb198b2518441f4a12fcd9c9348f839091015d69690645e5ed189e90f5bb"
+  },
+  {
+   "rule": [
+    720
+   ],
+   "zones": [
+    "Asia/Anadyr",
+    "Asia/Kamchatka",
+    "Etc/GMT-12",
+    "Kwajalein",
+    "Pacific/Fiji",
+    "Pacific/Funafuti",
+    "Pacific/Kwajalein",
+    "Pacific/Majuro",
+    "Pacific/Nauru",
+    "Pacific/Tarawa",
+    "Pacific/Wake",
+    "Pacific/Wallis"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "e5b9922165c142e61423c631593c0821f09ba992e078c7ea0c1e55bc44711a05",
+   "steps": "32bcb04d47ed0de50bb9e0ed544d71cfc72ae51493864ad30319bd7cec1b4b8a",
+   "window": "a06960f3b5975216ac83e59f6f5542bf09854ccbf9b437da1310e5b932b27ec8"
+  },
+  {
+   "rule": [
+    240
+   ],
+   "zones": [
+    "Asia/Baku",
+    "Asia/Dubai",
+    "Asia/Muscat",
+    "Asia/Tbilisi",
+    "Asia/Yerevan",
+    "Etc/GMT-4",
+    "Europe/Astrakhan",
+    "Europe/Samara",
+    "Europe/Saratov",
+    "Europe/Ulyanovsk",
+    "Indian/Mahe",
+    "Indian/Mauritius",
+    "Indian/Reunion"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "f4ccb33872e6caab2cfbd7182260c8943e4e4f880316c2416b9179c7abab1f6d",
+   "steps": "ed71e5c68cd78a090ee3e808cefd5674e78c74d6f956f62529072ecd05f5af5e",
+   "window": "89c6d591f29e18446d8db905d2247818a07efb0733aa61bd49f0d13ce508a314"
+  },
+  {
+   "rule": [
+    120,
+    [
+     1743285600000,
+     180
+    ],
+    [
+     1761426000000,
+     120
+    ]
+   ],
+   "zones": [
+    "Asia/Beirut"
+   ],
+   "edges": [
+    "1743285600000 2025-03-29T23:59:59.999+02:00 2025-03-30T01:00:00.000+03:00",
+    "1761426000000 2025-10-25T23:59:59.999+03:00 2025-10-25T23:00:00.000+02:00"
+   ],
+   "wall": "4300f55683d98a9c2d06acbad0e3b4f3cff0c3dc4b359aadd8be6a6c86bfabab",
+   "days": "44d23a739bc2c2e62da1bb3d5f0621a297ea9d7bf8af1617ae70b62b1002cc7d",
+   "steps": "a80c30f9a4baf75edf7c4904c0a0e525c35906724dd8830833216c0a2d18ad10",
+   "window": "eb5aa3cf6a80e83c0fb8f20bfdd400e0754bf9dbd11c00fec345613c7c5a7783"
+  },
+  {
+   "rule": [
+    360
+   ],
+   "zones": [
+    "Asia/Bishkek",
+    "Asia/Dacca",
+    "Asia/Dhaka",
+    "Asia/Kashgar",
+    "Asia/Omsk",
+    "Asia/Thimbu",
+    "Asia/Thimphu",
+    "Asia/Urumqi",
+    "Etc/GMT-6",
+    "Indian/Chagos"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "93dc62a7bab0bbdf8eb0063959b7d57404edc5cb7bb6b85299e6855d02590c91",
+   "steps": "0fd1e27b40f6c6589b66c7c8cc4bc28475fc43cc9680529c7b8f515ba895c0b3",
+   "window": "f6bd94eb9ef38429b4d1d0bef1af5e7f6a70b66eb8ac351702ab02471e880e81"
+  },
+  {
+   "rule": [
+    330
+   ],
+   "zones": [
+    "Asia/Calcutta",
+    "Asia/Colombo",
+    "Asia/Kolkata"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "308779f8c1e302be78cba9fe64bf6aef8c61686fb8171ce38dfff46532ad8378",
+   "steps": "b8bd1b865760f6b8d8ff04899dd7ccafc3b828f15ff0021f8d09c6bbbb9f53d5",
+   "window": "16ad73e72926e6099a53c2e84b4f31baf600852c8113f56350e2e252d9fdab91"
+  },
+  {
+   "rule": [
+    540
+   ],
+   "zones": [
+    "Asia/Chita",
+    "Asia/Dili",
+    "Asia/Jayapura",
+    "Asia/Khandyga",
+    "Asia/Pyongyang",
+    "Asia/Seoul",
+    "Asia/Tokyo",
+    "Asia/Yakutsk",
+    "Etc/GMT-9",
+    "Japan",
+    "Pacific/Palau",
+    "ROK"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "a1f7d334f3db9c8b1e38d311029db0d84f4b210da4cd53f45d0ddd9a0c0c0475",
+   "steps": "77c05f19fe83d41b71b4395785497b757e2b1ae741cdda087c326b6104c6ac71",
+   "window": "56713332813ae10a7dbb87d0bc8c7b3683b6e7edcb918e8ec70d4376e68f9267"
+  },
+  {
+   "rule": [
+    120,
+    [
+     1743296400000,
+     180
+    ],
+    [
+     1761440400000,
+     120
+    ]
+   ],
+   "zones": [
+    "Asia/Famagusta",
+    "Asia/Nicosia",
+    "EET",
+    "Europe/Athens",
+    "Europe/Bucharest",
+    "Europe/Helsinki",
+    "Europe/Kiev",
+    "Europe/Kyiv",
+    "Europe/Mariehamn",
+    "Europe/Nicosia",
+    "Europe/Riga",
+    "Europe/Sofia",
+    "Europe/Tallinn",
+    "Europe/Uzhgorod",
+    "Europe/Vilnius",
+    "Europe/Zaporozhye"
+   ],
+   "edges": [
+    "1743296400000 2025-03-30T02:59:59.999+02:00 2025-03-30T04:00:00.000+03:00",
+    "1761440400000 2025-10-26T03:59:59.999+03:00 2025-10-26T03:00:00.000+02:00"
+   ],
+   "wall": "08aae59f54f6cc08cc7641cd8f862dc19c3112b44ceeaf785c3c65707e806d48",
+   "days": "e71c080bd64c4a6db25cc8d2a73ea31fe8f48fbbf940f563db4b912727f05972",
+   "steps": "6bfac265d8e669c88345f557f5a773d0562e235e99a2bddf640b682c48db5b34",
+   "window": "eb5aa3cf6a80e83c0fb8f20bfdd400e0754bf9dbd11c00fec345613c7c5a7783"
+  },
+  {
+   "rule": [
+    120,
+    [
+     1744416000000,
+     180
+    ],
+    [
+     1761346800000,
+     120
+    ]
+   ],
+   "zones": [
+    "Asia/Gaza",
+    "Asia/Hebron"
+   ],
+   "edges": [
+    "1744416000000 2025-04-12T01:59:59.999+02:00 2025-04-12T03:00:00.000+03:00",
+    "1761346800000 2025-10-25T01:59:59.999+03:00 2025-10-25T01:00:00.000+02:00"
+   ],
+   "wall": "cfc369b7b7d3467c5a0a01315f27b29cc3912ca176007a5858da7f8643ebb565",
+   "days": "8715bdd709fdccad3c3c6591ba4bc08d9486625ed90de2e13970b8dba26692ef",
+   "steps": "98c30011126dfa4ddfcb2407455a8d4e1971fb0df0f7954d9f52f07f6850b8ca",
+   "window": "eb5aa3cf6a80e83c0fb8f20bfdd400e0754bf9dbd11c00fec345613c7c5a7783"
+  },
+  {
+   "rule": [
+    120,
+    [
+     1743120000000,
+     180
+    ],
+    [
+     1761433200000,
+     120
+    ]
+   ],
+   "zones": [
+    "Asia/Jerusalem",
+    "Asia/Tel_Aviv",
+    "Israel"
+   ],
+   "edges": [
+    "1743120000000 2025-03-28T01:59:59.999+02:00 2025-03-28T03:00:00.000+03:00",
+    "1761433200000 2025-10-26T01:59:59.999+03:00 2025-10-26T01:00:00.000+02:00"
+   ],
+   "wall": "05a0bf3cdd6856c6d64bbe5c93f2502905c65cd3c364438b8e545609788bb982",
+   "days": "653dbeb70e86541f2aa451d6f6f490421e26bb0f7f66d25b8984af0456f91d09",
+   "steps": "78182503fa1bfc7f06b96039028cd8c5f59659948a5ac1206b30dd1a2cc1ff63",
+   "window": "eb5aa3cf6a80e83c0fb8f20bfdd400e0754bf9dbd11c00fec345613c7c5a7783"
+  },
+  {
+   "rule": [
+    270
+   ],
+   "zones": [
+    "Asia/Kabul"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "cb5aa65b807efed3cb44fb9534ff7bd1607d375f1ef6f68bf857c5e50bc34b78",
+   "steps": "5d5e69efb9f56c2df49316dbaad61349f117fb7d29317a64441aaed45f208441",
+   "window": "e54ac895325b89a30d3112214f6077a42f45e317de37710f603cedfa75c274c0"
+  },
+  {
+   "rule": [
+    345
+   ],
+   "zones": [
+    "Asia/Kathmandu",
+    "Asia/Katmandu"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "5d08f3806a1c38088c3bc1f53696f29db557b374dfd9724d42f97c49885bb72e",
+   "steps": "2465fe88480210983963014bf8446a28be8576060dd9b2bc504f20e4357bb95e",
+   "window": "ebc5683403ad3fa8a0b640654f7219c1e837337e07a0c845acbbcb7b17bf67b0"
+  },
+  {
+   "rule": [
+    660
+   ],
+   "zones": [
+    "Asia/Magadan",
+    "Asia/Sakhalin",
+    "Asia/Srednekolymsk",
+    "Etc/GMT-11",
+    "Pacific/Bougainville",
+    "Pacific/Efate",
+    "Pacific/Guadalcanal",
+    "Pacific/Kosrae",
+    "Pacific/Noumea",
+    "Pacific/Pohnpei",
+    "Pacific/Ponape"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "885bf96a8c43d2f60bca99a7b8d478170e58d16f40580a66c2ebdca014b74b02",
+   "steps": "eec9c2b35255fcd861ceeec923e3a8b3a43b938d8e3f11c4e611b8dc13b50ee0",
+   "window": "e6cd40d8f8d59bbf7fe64cad56aedb47f9eda798a00118c5b10b9afca152ad05"
+  },
+  {
+   "rule": [
+    390
+   ],
+   "zones": [
+    "Asia/Rangoon",
+    "Asia/Yangon",
+    "Indian/Cocos"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "4716204428bc7338db90f1d159689fb6f0372233cc357e49bf562ced89b74988",
+   "steps": "f35e31383df8371779e3c96e0c7fbd5742dac01a5c7368494af124edd420f3d6",
+   "window": "776146f662c5c4095013867725165e4760c42c4b4a82b2ea9ca7247725410646"
+  },
+  {
+   "rule": [
+    210
+   ],
+   "zones": [
+    "Asia/Tehran",
+    "Iran"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "5487e9eba8c330a1299ffa6537c37eff484af8e66776a21e877f06708a80f9b2",
+   "steps": "f946c0a771a99c9159f8f9ee9db56ec2edd19ad038c0312e1435fe9780570f10",
+   "window": "b2b9cb24f7754d8e1d0cf82cd716e994d4cb6cfb9af6b3afff18e04008e2e751"
+  },
+  {
+   "rule": [
+    -60,
+    [
+     1743296400000,
+     0
+    ],
+    [
+     1761440400000,
+     -60
+    ]
+   ],
+   "zones": [
+    "Atlantic/Azores"
+   ],
+   "edges": [
+    "1743296400000 2025-03-29T23:59:59.999-01:00 2025-03-30T01:00:00.000+00:00",
+    "1761440400000 2025-10-26T00:59:59.999+00:00 2025-10-26T00:00:00.000-01:00"
+   ],
+   "wall": "97fccd0002018c3364f63f857957abc954cca757628b18c921da3417e4c9e478",
+   "days": "e86897021a6db6fda2301dbe8069c9dfbdb5f14b120abf9b08247b801059c6d8",
+   "steps": "95576fe7cd1707d9fe1fc7f15795676445c74bddcfcca23585163b4b1cbcde61",
+   "window": "369f76e6cfae1f12a31c3ed2d22e3a556ce2d70a12786d69b0081d19242c6220"
+  },
+  {
+   "rule": [
+    0,
+    [
+     1743296400000,
+     60
+    ],
+    [
+     1761440400000,
+     0
+    ]
+   ],
+   "zones": [
+    "Atlantic/Canary",
+    "Atlantic/Faeroe",
+    "Atlantic/Faroe",
+    "Atlantic/Madeira",
+    "Eire",
+    "Europe/Belfast",
+    "Europe/Dublin",
+    "Europe/Guernsey",
+    "Europe/Isle_of_Man",
+    "Europe/Jersey",
+    "Europe/Lisbon",
+    "Europe/London",
+    "GB",
+    "GB-Eire",
+    "Portugal",
+    "WET"
+   ],
+   "edges": [
+    "1743296400000 2025-03-30T00:59:59.999+00:00 2025-03-30T02:00:00.000+01:00",
+    "1761440400000 2025-10-26T01:59:59.999+01:00 2025-10-26T01:00:00.000+00:00"
+   ],
+   "wall": "ff526538e38ded0001d589661e429804653f87498c798e6cd7542f2a14e1a420",
+   "days": "5c0227e15a08da37f37fff881d7621db68f2aec1e82142db49fc07395290225a",
+   "steps": "a34cbc03cbbdd282b4b53d4500366779a7aa877333eb001d428cdd7297c3e322",
+   "window": "5174fb198b2518441f4a12fcd9c9348f839091015d69690645e5ed189e90f5bb"
+  },
+  {
+   "rule": [
+    -60
+   ],
+   "zones": [
+    "Atlantic/Cape_Verde",
+    "Etc/GMT+1"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "c76482137dbea8e6981eadb682227f47ffe3eaa54ce648a438654630919c8cfe",
+   "steps": "1ee0691123b5f0df3d46546b2ce66e3ac822dea271303dbb5a7b2a6aa87b453d",
+   "window": "369f76e6cfae1f12a31c3ed2d22e3a556ce2d70a12786d69b0081d19242c6220"
+  },
+  {
+   "rule": [
+    630,
+    [
+     1743870600000,
+     570
+    ],
+    [
+     1759595400000,
+     630
+    ]
+   ],
+   "zones": [
+    "Australia/Adelaide",
+    "Australia/Broken_Hill",
+    "Australia/South",
+    "Australia/Yancowinna"
+   ],
+   "edges": [
+    "1743870600000 2025-04-06T02:59:59.999+10:30 2025-04-06T02:00:00.000+09:30",
+    "1759595400000 2025-10-05T01:59:59.999+09:30 2025-10-05T03:00:00.000+10:30"
+   ],
+   "wall": "09ed2b4badde8f9a4c1a311b75bb42393654213c0ba34615d99e98420331efd3",
+   "days": "711a9cd162ff22e2038dcb17f49567b8e6fcd7362612bee74414f9ae0237f960",
+   "steps": "2a0b146368769bf5f6fd45399572d7d255c6efa404d73ce8de89a04901d47271",
+   "window": "b3f56d4016f66f9de40422e74b71cb8aaae8024c02bbe2553f36636fb4b2fe3b"
+  },
+  {
+   "rule": [
+    570
+   ],
+   "zones": [
+    "Australia/Darwin",
+    "Australia/North"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "c29071becc1af286f265b72bcb8c34999bd642a2c3c87626134127a80e461612",
+   "steps": "66e52fb2e832d67ac6f000a8d46f0c6de0ab2bc2827ab2698e413d6d2f627413",
+   "window": "21f2083751a32ad427b722b7fe4b8a6a0cefcdcc06fa34ef34a707d311287754"
+  },
+  {
+   "rule": [
+    525
+   ],
+   "zones": [
+    "Australia/Eucla"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "40465f42d482b15cb0b4bb5f5c45be0fcf51df9820883cf32763316f01609b75",
+   "steps": "eb796b18adecadd6c11cbfe31a173ed67f731c5062327e1f36fb3ec9de21d630",
+   "window": "f9fdf80eca7720f873718a726d8b4f3a59ff7ce33b465357a1cf8953c64fe6cf"
+  },
+  {
+   "rule": [
+    660,
+    [
+     1743865200000,
+     630
+    ],
+    [
+     1759591800000,
+     660
+    ]
+   ],
+   "zones": [
+    "Australia/LHI",
+    "Australia/Lord_Howe"
+   ],
+   "edges": [
+    "1743865200000 2025-04-06T01:59:59.999+11:00 2025-04-06T01:30:00.000+10:30",
+    "1759591800000 2025-10-05T01:59:59.999+10:30 2025-10-05T02:30:00.000+11:00"
+   ],
+   "wall": "5a8a2c7c05c31702caaae10ebc712bd3cec83c250b8990532d7f6f54583628ba",
+   "days": "59cf8ada05415737725b5f8266ebe440dd25de47bf9921f2d8e971f74b25f1ab",
+   "steps": "ea479750783906a2d8a960cb6d47cdf468d721cedee457b432b7c28bdf027ac7",
+   "window": "e6cd40d8f8d59bbf7fe64cad56aedb47f9eda798a00118c5b10b9afca152ad05"
+  },
+  {
+   "rule": [
+    -300,
+    [
+     1743908400000,
+     -360
+    ],
+    [
+     1757217600000,
+     -300
+    ]
+   ],
+   "zones": [
+    "Chile/EasterIsland",
+    "Pacific/Easter"
+   ],
+   "edges": [
+    "1743908400000 2025-04-05T21:59:59.999-05:00 2025-04-05T21:00:00.000-06:00",
+    "1757217600000 2025-09-06T21:59:59.999-06:00 2025-09-06T23:00:00.000-05:00"
+   ],
+   "wall": "c59a164a9ebfc59a734e2105a8b92ee4cf97b097c81a8cd10b45ce8f15af3b43",
+   "days": "74f0fda5243964e07389944decfa57b4cd6acd80731267c33e00c9ccf675b6d5",
+   "steps": "5f4d0d11095b38333ad2081494f67fafde3098fd767028791e98b2d5328df74c",
+   "window": "5fdd608172743d402c867c1e3ea82a9f65d3ba757746a108e1f5dfe7e86f2842"
+  },
+  {
+   "rule": [
+    -600
+   ],
+   "zones": [
+    "Etc/GMT+10",
+    "HST",
+    "Pacific/Honolulu",
+    "Pacific/Johnston",
+    "Pacific/Rarotonga",
+    "Pacific/Tahiti",
+    "US/Hawaii"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "96eb2b21fe346f1b1ac741214595b2b2c13af5b767fb34b99719efec3657487d",
+   "steps": "8c0c1e2793d27f3713649294e65cb6ba8a3edd836fdc4877322bce99974443ce",
+   "window": "529e4c8949981b4ab98a5f6b03219eb1a176b18f73a828e6f239ba14bb9ed5be"
+  },
+  {
+   "rule": [
+    -660
+   ],
+   "zones": [
+    "Etc/GMT+11",
+    "Pacific/Midway",
+    "Pacific/Niue",
+    "Pacific/Pago_Pago",
+    "Pacific/Samoa",
+    "US/Samoa"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "7667a6d11bb5957e09e9304eaccbe8dbd4b64e539ac51ba86e9d68b6bd13ccd1",
+   "steps": "a502525cc1768adfa107f038cf4cdbeb30c38c484b2a4928fcb1c6fdbd3f9d97",
+   "window": "4493d7f0e8f9a93edf048350b9820ee0fd3dbacb559f85de4c8ca94360e06be5"
+  },
+  {
+   "rule": [
+    -720
+   ],
+   "zones": [
+    "Etc/GMT+12"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "5a66b24a7aa7f302ac9da23cdce795cea4debe1eb3101380892e75a184b9ecca",
+   "steps": "1641d7a486dc607abc3906d6fd7dca9985e98f19c6738be65e11d4ed8f8caa4a",
+   "window": "5640a9af4c78580f327f1f0066f066e78f6140f623781bd4aa38afca93e71ed7"
+  },
+  {
+   "rule": [
+    -480
+   ],
+   "zones": [
+    "Etc/GMT+8",
+    "Pacific/Pitcairn"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "7a4e063c14ffb8875fd958ed9cc2b208f05d5a520daecc18a1f67d8c5f608cac",
+   "steps": "cf6dbd576044be5ebb20d3a82101291fc8cb7f31f8879c4c4d549e0773917c7d",
+   "window": "b41ff7619918f387118faa92a797e45223189b3732b40be4ebcc7fb1b25927c7"
+  },
+  {
+   "rule": [
+    -540
+   ],
+   "zones": [
+    "Etc/GMT+9",
+    "Pacific/Gambier"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "de526eca320c4174e40733d4bb7ccc84b4bb120277024d330cee1da1e4806884",
+   "steps": "445c248a3fea98cdb2c80d050dc1c65c541d4f5ca865e88251ea04941ea7e67b",
+   "window": "3170761b0481b4b7c06a02d5ece14d4c4fba7d41fbe8f38763119e9d67e6c214"
+  },
+  {
+   "rule": [
+    780
+   ],
+   "zones": [
+    "Etc/GMT-13",
+    "Pacific/Apia",
+    "Pacific/Enderbury",
+    "Pacific/Fakaofo",
+    "Pacific/Kanton",
+    "Pacific/Tongatapu"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "1576c3401f9ae438937e0b75ebd1dae6fd665b77152fed591f463bb50b550c12",
+   "steps": "60358049c205da682dca861a5e98b3d0a562b8e517de015184960216e56338c9",
+   "window": "1cc44ea4af2ef141c5d176610de403123e31d4491f303f65c8d00d1b050d401e"
+  },
+  {
+   "rule": [
+    840
+   ],
+   "zones": [
+    "Etc/GMT-14",
+    "Pacific/Kiritimati"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "ff4cd2149d1c6ffddda099eb7c9f64247e4d9811317ca52acbb62f1d0b24ac51",
+   "steps": "9b2cb9cd5ff79bea8924024146b41aec46413c870df2450160ef61f280ed9462",
+   "window": "0e184edbb2d0cdc9d3076bfaf9fbdae33f1c95464b5c34a2cdc2dce2dc0472b0"
+  },
+  {
+   "rule": [
+    120,
+    [
+     1743292800000,
+     180
+    ],
+    [
+     1761436800000,
+     120
+    ]
+   ],
+   "zones": [
+    "Europe/Chisinau",
+    "Europe/Tiraspol"
+   ],
+   "edges": [
+    "1743292800000 2025-03-30T01:59:59.999+02:00 2025-03-30T03:00:00.000+03:00",
+    "1761436800000 2025-10-26T02:59:59.999+03:00 2025-10-26T02:00:00.000+02:00"
+   ],
+   "wall": "115bb30f77cc4a37bbbd09b8166482439eaded39f713f60ec0c8f94955f8671a",
+   "days": "44d23a739bc2c2e62da1bb3d5f0621a297ea9d7bf8af1617ae70b62b1002cc7d",
+   "steps": "6bfac265d8e669c88345f557f5a773d0562e235e99a2bddf640b682c48db5b34",
+   "window": "eb5aa3cf6a80e83c0fb8f20bfdd400e0754bf9dbd11c00fec345613c7c5a7783"
+  },
+  {
+   "rule": [
+    825,
+    [
+     1743861600000,
+     765
+    ],
+    [
+     1758981600000,
+     825
+    ]
+   ],
+   "zones": [
+    "NZ-CHAT",
+    "Pacific/Chatham"
+   ],
+   "edges": [
+    "1743861600000 2025-04-06T03:44:59.999+13:45 2025-04-06T02:45:00.000+12:45",
+    "1758981600000 2025-09-28T02:44:59.999+12:45 2025-09-28T03:45:00.000+13:45"
+   ],
+   "wall": "da1971f1ece6b953b6989c848b2fa59ac9b3d48dad029abcf48c80689d1ac4e3",
+   "days": "be9e83e039dbabbae1cf99ef75655aee20913972f77e7fd88764692009ce6588",
+   "steps": "7c24917c9d277e84d3956b56168ef75949fcf2a59ab170240a4b8713d50f83fe",
+   "window": "36ef6d7b695b44b71f0893ec3c61b7fb02c7a18962199e634fcd33d219032c92"
+  },
+  {
+   "rule": [
+    -570
+   ],
+   "zones": [
+    "Pacific/Marquesas"
+   ],
+   "edges": [],
+   "wall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "days": "4af465a064b9eee6cd5618353b1161b0fcd654c8a31a17492148b942e992e29b",
+   "steps": "6fb79549929711ea2b388290764d38f2d883f787bdf065662106524fa47bd6a1",
+   "window": "8f3340c068ed60b1cd5675776b893777942e6ef9e72bc43d1abca577d1976715"
+  },
+  {
+   "rule": [
+    720,
+    [
+     1743865200000,
+     660
+    ],
+    [
+     1759590000000,
+     720
+    ]
+   ],
+   "zones": [
+    "Pacific/Norfolk"
+   ],
+   "edges": [
+    "1743865200000 2025-04-06T02:59:59.999+12:00 2025-04-06T02:00:00.000+11:00",
+    "1759590000000 2025-10-05T01:59:59.999+11:00 2025-10-05T03:00:00.000+12:00"
+   ],
+   "wall": "a16665bbb6da712931c9da9a9ea66fe014ecaa11a0db3ab1285a86efab940557",
+   "days": "512dd9fea14ab6f30bdbe6f8440817ceef73167fcfb51d1e4ba4bc8372981f25",
+   "steps": "5b8fbbd033b0465b28e76c8b54f21e797fd5d0586afa1b40bc08bf45735c4a17",
+   "window": "a06960f3b5975216ac83e59f6f5542bf09854ccbf9b437da1310e5b932b27ec8"
+  }
+ ],
+ "unusual": [
+  {
+   "zone": "Pacific/Apia",
+   "year": 2011,
+   "rule": [
+    -600,
+    [
+     1301752800000,
+     -660
+    ],
+    [
+     1316872800000,
+     -600
+    ],
+    [
+     1325239200000,
+     840
+    ]
+   ],
+   "edges": [
+    "1301752800000 2011-04-02T03:59:59.999-10:00 2011-04-02T03:00:00.000-11:00",
+    "1316872800000 2011-09-24T02:59:59.999-11:00 2011-09-24T04:00:00.000-10:00",
+    "1325239200000 2011-12-29T23:59:59.999-10:00 2011-12-31T00:00:00.000+14:00"
+   ],
+   "wall": [
+    "1301711400000 none 1301747400000 -600",
+    "1301711400000 -600 1301747400000 -600",
+    "1301711400000 -660 1301747400000 -600",
+    "1301711400000 0 1301747400000 -600",
+    "1301713200000 none 1301749200000 -600",
+    "1301713200000 -600 1301749200000 -600",
+    "1301713200000 -660 1301752800000 -660",
+    "1301713200000 0 1301749200000 -600",
+    "1301715000000 none 1301751000000 -600",
+    "1301715000000 -600 1301751000000 -600",
+    "1301715000000 -660 1301754600000 -660",
+    "1301715000000 0 1301751000000 -600",
+    "1301716740000 none 1301752740000 -600",
+    "1301716740000 -600 1301752740000 -600",
+    "1301716740000 -660 1301756340000 -660",
+    "1301716740000 0 1301752740000 -600",
+    "1301716800000 none 1301756400000 -660",
+    "1301716800000 -600 1301756400000 -660",
+    "1301716800000 -660 1301756400000 -660",
+    "1301716800000 0 1301756400000 -660",
+    "1301716860000 none 1301756460000 -660",
+    "1301716860000 -600 1301756460000 -660",
+    "1301716860000 -660 1301756460000 -660",
+    "1301716860000 0 1301756460000 -660",
+    "1301718540000 none 1301758140000 -660",
+    "1301718540000 -600 1301758140000 -660",
+    "1301718540000 -660 1301758140000 -660",
+    "1301718540000 0 1301758140000 -660",
+    "1301718600000 none 1301758200000 -660",
+    "1301718600000 -600 1301758200000 -660",
+    "1301718600000 -660 1301758200000 -660",
+    "1301718600000 0 1301758200000 -660",
+    "1301718660000 none 1301758260000 -660",
+    "1301718660000 -600 1301758260000 -660",
+    "1301718660000 -660 1301758260000 -660",
+    "1301718660000 0 1301758260000 -660",
+    "1301720340000 none 1301759940000 -660",
+    "1301720340000 -600 1301759940000 -660",
+    "1301720340000 -660 1301759940000 -660",
+    "1301720340000 0 1301759940000 -660",
+    "1301720400000 none 1301760000000 -660",
+    "1301720400000 -600 1301760000000 -660",
+    "1301720400000 -660 1301760000000 -660",
+    "1301720400000 0 1301760000000 -660",
+    "1301720460000 none 1301760060000 -660",
+    "1301720460000 -600 1301760060000 -660",
+    "1301720460000 -660 1301760060000 -660",
+    "1301720460000 0 1301760060000 -660",
+    "1301722200000 none 1301761800000 -660",
+    "1301722200000 -600 1301761800000 -660",
+    "1301722200000 -660 1301761800000 -660",
+    "1301722200000 0 1301761800000 -660",
+    "1301723940000 none 1301763540000 -660",
+    "1301723940000 -600 1301763540000 -660",
+    "1301723940000 -660 1301763540000 -660",
+    "1301723940000 0 1301763540000 -660",
+    "1301724000000 none 1301763600000 -660",
+    "1301724000000 -600 1301763600000 -660",
+    "1301724000000 -660 1301763600000 -660",
+    "1301724000000 0 1301763600000 -660",
+    "1301803200000 none 1301842800000 -660",
+    "1301803200000 -600 1301842800000 -660",
+    "1301803200000 -660 1301842800000 -660",
+    "1301803200000 0 1301842800000 -660",
+    "1316827800000 none 1316867400000 -660",
+    "1316827800000 -660 1316867400000 -660",
+    "1316827800000 -600 1316867400000 -660",
+    "1316827800000 0 1316867400000 -660",
+    "1316829600000 none 1316869200000 -660",
+    "1316829600000 -660 1316869200000 -660",
+    "1316829600000 -600 1316869200000 -660",
+    "1316829600000 0 1316869200000 -660",
+    "1316831400000 none 1316871000000 -660",
+    "1316831400000 -660 1316871000000 -660",
+    "1316831400000 -600 1316871000000 -660",
+    "1316831400000 0 1316871000000 -660",
+    "1316833140000 none 1316872740000 -660",
+    "1316833140000 -660 1316872740000 -660",
+    "1316833140000 -600 1316872740000 -660",
+    "1316833140000 0 1316872740000 -660",
+    "1316833200000 none 1316872800000 -600",
+    "1316833200000 -660 1316872800000 -600",
+    "1316833200000 -600 1316872800000 -600",
+    "1316833200000 0 1316872800000 -600",
+    "1316833260000 none 1316872860000 -600",
+    "1316833260000 -660 1316872860000 -600",
+    "1316833260000 -600 1316872860000 -600",
+    "1316833260000 0 1316872860000 -600",
+    "1316834940000 none 1316874540000 -600",
+    "1316834940000 -660 1316874540000 -600",
+    "1316834940000 -600 1316874540000 -600",
+    "1316834940000 0 1316874540000 -600",
+    "1316835000000 none 1316874600000 -600",
+    "1316835000000 -660 1316874600000 -600",
+    "1316835000000 -600 1316874600000 -600",
+    "1316835000000 0 1316874600000 -600",
+    "1316835060000 none 1316874660000 -600",
+    "1316835060000 -660 1316874660000 -600",
+    "1316835060000 -600 1316874660000 -600",
+    "1316835060000 0 1316874660000 -600",
+    "1316836740000 none 1316876340000 -600",
+    "1316836740000 -660 1316876340000 -600",
+    "1316836740000 -600 1316876340000 -600",
+    "1316836740000 0 1316876340000 -600",
+    "1316836800000 none 1316872800000 -600",
+    "1316836800000 -660 1316872800000 -600",
+    "1316836800000 -600 1316872800000 -600",
+    "1316836800000 0 1316872800000 -600",
+    "1316836860000 none 1316872860000 -600",
+    "1316836860000 -660 1316872860000 -600",
+    "1316836860000 -600 1316872860000 -600",
+    "1316836860000 0 1316872860000 -600",
+    "1316838600000 none 1316874600000 -600",
+    "1316838600000 -660 1316874600000 -600",
+    "1316838600000 -600 1316874600000 -600",
+    "1316838600000 0 1316874600000 -600",
+    "1316840340000 none 1316876340000 -600",
+    "1316840340000 -660 1316876340000 -600",
+    "1316840340000 -600 1316876340000 -600",
+    "1316840340000 0 1316876340000 -600",
+    "1316840400000 none 1316876400000 -600",
+    "1316840400000 -660 1316876400000 -600",
+    "1316840400000 -600 1316876400000 -600",
+    "1316840400000 0 1316876400000 -600",
+    "1316919600000 none 1316955600000 -600",
+    "1316919600000 -660 1316955600000 -600",
+    "1316919600000 -600 1316955600000 -600",
+    "1316919600000 0 1316955600000 -600",
+    "1325197800000 none 1325233800000 -600",
+    "1325197800000 -600 1325233800000 -600",
+    "1325197800000 840 1325233800000 -600",
+    "1325197800000 0 1325233800000 -600",
+    "1325199600000 none 1325235600000 -600",
+    "1325199600000 -600 1325235600000 -600",
+    "1325199600000 840 1325235600000 -600",
+    "1325199600000 0 1325235600000 -600",
+    "1325201400000 none 1325237400000 -600",
+    "1325201400000 -600 1325237400000 -600",
+    "1325201400000 840 1325237400000 -600",
+    "1325201400000 0 1325237400000 -600",
+    "1325203140000 none 1325239140000 -600",
+    "1325203140000 -600 1325239140000 -600",
+    "1325203140000 840 1325239140000 -600",
+    "1325203140000 0 1325239140000 -600",
+    "1325203200000 none 1325239200000 840",
+    "1325203200000 -600 1325239200000 840",
+    "1325203200000 840 1325239200000 840",
+    "1325203200000 0 1325239200000 840",
+    "1325203260000 none 1325239260000 840",
+    "1325203260000 -600 1325239260000 840",
+    "1325203260000 840 1325239260000 840",
+    "1325203260000 0 1325239260000 840",
+    "1325204940000 none 1325240940000 840",
+    "1325204940000 -600 1325240940000 840",
+    "1325204940000 840 1325240940000 840",
+    "1325204940000 0 1325240940000 840",
+    "1325205000000 none 1325241000000 840",
+    "1325205000000 -600 1325241000000 840",
+    "1325205000000 840 1325241000000 840",
+    "1325205000000 0 1325241000000 840",
+    "1325205060000 none 1325241060000 840",
+    "1325205060000 -600 1325241060000 840",
+    "1325205060000 840 1325241060000 840",
+    "1325205060000 0 1325241060000 840",
+    "1325206740000 none 1325242740000 840",
+    "1325206740000 -600 1325242740000 840",
+    "1325206740000 840 1325242740000 840",
+    "1325206740000 0 1325242740000 840",
+    "1325206800000 none 1325242800000 840",
+    "1325206800000 -600 1325242800000 840",
+    "1325206800000 840 1325242800000 840",
+    "1325206800000 0 1325242800000 840",
+    "1325206860000 none 1325242860000 840",
+    "1325206860000 -600 1325242860000 840",
+    "1325206860000 840 1325242860000 840",
+    "1325206860000 0 1325242860000 840",
+    "1325208600000 none 1325244600000 840",
+    "1325208600000 -600 1325244600000 840",
+    "1325208600000 840 1325244600000 840",
+    "1325208600000 0 1325244600000 840",
+    "1325210340000 none 1325246340000 840",
+    "1325210340000 -600 1325246340000 840",
+    "1325210340000 840 1325246340000 840",
+    "1325210340000 0 1325246340000 840",
+    "1325210400000 none 1325246400000 840",
+    "1325210400000 -600 1325246400000 840",
+    "1325210400000 840 1325246400000 840",
+    "1325210400000 0 1325246400000 840",
+    "1325289600000 none 1325239200000 840",
+    "1325289600000 -600 1325239200000 840",
+    "1325289600000 840 1325239200000 840",
+    "1325289600000 0 1325239200000 840"
+   ],
+   "window": [
+    "1293876000000 1325325599999"
+   ],
+   "days": "98362dbc3ecf2bb6f4f8c813869efa52f3a1dd6249194f42e2ac1b0b39652405",
+   "steps": "e5dc1ca731207fa677b6d5b9fa9a01e9336da1db8b576b1531997ce770ddb862"
+  },
+  {
+   "zone": "Pacific/Kwajalein",
+   "year": 1993,
+   "rule": [
+    -720,
+    [
+     745934400000,
+     720
+    ]
+   ],
+   "edges": [
+    "745934400000 1993-08-20T23:59:59.999-12:00 1993-08-22T00:00:00.000+12:00"
+   ],
+   "wall": [
+    "745885800000 none 745929000000 -720",
+    "745885800000 -720 745929000000 -720",
+    "745885800000 720 745929000000 -720",
+    "745885800000 0 745929000000 -720",
+    "745887600000 none 745930800000 -720",
+    "745887600000 -720 745930800000 -720",
+    "745887600000 720 745930800000 -720",
+    "745887600000 0 745930800000 -720",
+    "745889400000 none 745932600000 -720",
+    "745889400000 -720 745932600000 -720",
+    "745889400000 720 745932600000 -720",
+    "745889400000 0 745932600000 -720",
+    "745891140000 none 745934340000 -720",
+    "745891140000 -720 745934340000 -720",
+    "745891140000 720 745934340000 -720",
+    "745891140000 0 745934340000 -720",
+    "745891200000 none 745934400000 720",
+    "745891200000 -720 745934400000 720",
+    "745891200000 720 745934400000 720",
+    "745891200000 0 745934400000 720",
+    "745891260000 none 745934460000 720",
+    "745891260000 -720 745934460000 720",
+    "745891260000 720 745934460000 720",
+    "745891260000 0 745934460000 720",
+    "745892940000 none 745936140000 720",
+    "745892940000 -720 745936140000 720",
+    "745892940000 720 745936140000 720",
+    "745892940000 0 745936140000 720",
+    "745893000000 none 745936200000 720",
+    "745893000000 -720 745936200000 720",
+    "745893000000 720 745936200000 720",
+    "745893000000 0 745936200000 720",
+    "745893060000 none 745936260000 720",
+    "745893060000 -720 745936260000 720",
+    "745893060000 720 745936260000 720",
+    "745893060000 0 745936260000 720",
+    "745894740000 none 745937940000 720",
+    "745894740000 -720 745937940000 720",
+    "745894740000 720 745937940000 720",
+    "745894740000 0 745937940000 720",
+    "745894800000 none 745938000000 720",
+    "745894800000 -720 745938000000 720",
+    "745894800000 720 745938000000 720",
+    "745894800000 0 745938000000 720",
+    "745894860000 none 745938060000 720",
+    "745894860000 -720 745938060000 720",
+    "745894860000 720 745938060000 720",
+    "745894860000 0 745938060000 720",
+    "745896600000 none 745939800000 720",
+    "745896600000 -720 745939800000 720",
+    "745896600000 720 745939800000 720",
+    "745896600000 0 745939800000 720",
+    "745898340000 none 745941540000 720",
+    "745898340000 -720 745941540000 720",
+    "745898340000 720 745941540000 720",
+    "745898340000 0 745941540000 720",
+    "745898400000 none 745941600000 720",
+    "745898400000 -720 745941600000 720",
+    "745898400000 720 745941600000 720",
+    "745898400000 0 745941600000 720",
+    "745977600000 none 745934400000 720",
+    "745977600000 -720 745934400000 720",
+    "745977600000 720 745934400000 720",
+    "745977600000 0 745934400000 720"
+   ],
+   "window": [
+    "725889600000 757339199999"
+   ],
+   "days": "0dbf928275ebc413614881b40d6f5fa5895fcc2bcc41b17d9ab52d9fe5f59705",
+   "steps": "0377614dec6466fdd14ac16d6c958ff262bb6ae4bd037df3b59a3c56c28de3d1"
+  },
+  {
+   "zone": "Africa/Monrovia",
+   "year": 1972,
+   "rule": [
+    -44,
+    [
+     63593070000,
+     0
+    ]
+   ],
+   "edges": [
+    "63593070000 1972-01-07T00:00:29.999-00:44 1972-01-07T00:44:30.000+00:00"
+   ],
+   "wall": [
+    "63585030000 none 63587670000 -44",
+    "63585030000 -44 63587670000 -44",
+    "63585030000 0 63587670000 -44",
+    "63585030000 0 63587670000 -44",
+    "63586830000 none 63589470000 -44",
+    "63586830000 -44 63589470000 -44",
+    "63586830000 0 63589470000 -44",
+    "63586830000 0 63589470000 -44",
+    "63588630000 none 63591270000 -44",
+    "63588630000 -44 63591270000 -44",
+    "63588630000 0 63591270000 -44",
+    "63588630000 0 63591270000 -44",
+    "63590370000 none 63593010000 -44",
+    "63590370000 -44 63593010000 -44",
+    "63590370000 0 63593010000 -44",
+    "63590370000 0 63593010000 -44",
+    "63590430000 none 63593070000 0",
+    "63590430000 -44 63593070000 0",
+    "63590430000 0 63593070000 0",
+    "63590430000 0 63593070000 0",
+    "63590490000 none 63593130000 0",
+    "63590490000 -44 63593130000 0",
+    "63590490000 0 63593130000 0",
+    "63590490000 0 63593130000 0",
+    "63592170000 none 63594810000 0",
+    "63592170000 -44 63594810000 0",
+    "63592170000 0 63594810000 0",
+    "63592170000 0 63594810000 0",
+    "63592230000 none 63594870000 0",
+    "63592230000 -44 63594870000 0",
+    "63592230000 0 63594870000 0",
+    "63592230000 0 63594870000 0",
+    "63592290000 none 63594930000 0",
+    "63592290000 -44 63594930000 0",
+    "63592290000 0 63594930000 0",
+    "63592290000 0 63594930000 0",
+    "63593970000 none 63593970000 0",
+    "63593970000 -44 63593970000 0",
+    "63593970000 0 63593970000 0",
+    "63593970000 0 63593970000 0",
+    "63594030000 none 63594030000 0",
+    "63594030000 -44 63594030000 0",
+    "63594030000 0 63594030000 0",
+    "63594030000 0 63594030000 0",
+    "63594090000 none 63594090000 0",
+    "63594090000 -44 63594090000 0",
+    "63594090000 0 63594090000 0",
+    "63594090000 0 63594090000 0",
+    "63595830000 none 63595830000 0",
+    "63595830000 -44 63595830000 0",
+    "63595830000 0 63595830000 0",
+    "63595830000 0 63595830000 0",
+    "63597570000 none 63597570000 0",
+    "63597570000 -44 63597570000 0",
+    "63597570000 0 63597570000 0",
+    "63597570000 0 63597570000 0",
+    "63597630000 none 63597630000 0",
+    "63597630000 -44 63597630000 0",
+    "63597630000 0 63597630000 0",
+    "63597630000 0 63597630000 0",
+    "63676830000 none 63676830000 0",
+    "63676830000 -44 63676830000 0",
+    "63676830000 0 63676830000 0",
+    "63676830000 0 63676830000 0"
+   ],
+   "window": [
+    "63074640000 94694399999"
+   ],
+   "days": "9e04a5d051bd70838dcd622c624aa3ded1370a347df197d5cd4046996c35cc22",
+   "steps": "c17bd30ffc37dd96235d1f6e80892c7ff8d3df6ae6ea7cae41646a8cadc33511"
+  },
+  {
+   "zone": "America/Caracas",
+   "year": 2007,
+   "rule": [
+    -240,
+    [
+     1197183600000,
+     -270
+    ]
+   ],
+   "edges": [
+    "1197183600000 2007-12-09T02:59:59.999-04:00 2007-12-09T02:30:00.000-04:30"
+   ],
+   "wall": [
+    "1197163800000 none 1197178200000 -240",
+    "1197163800000 -240 1197178200000 -240",
+    "1197163800000 -270 1197178200000 -240",
+    "1197163800000 0 1197178200000 -240",
+    "1197165600000 none 1197180000000 -240",
+    "1197165600000 -240 1197180000000 -240",
+    "1197165600000 -270 1197180000000 -240",
+    "1197165600000 0 1197180000000 -240",
+    "1197167400000 none 1197181800000 -240",
+    "1197167400000 -240 1197181800000 -240",
+    "1197167400000 -270 1197183600000 -270",
+    "1197167400000 0 1197181800000 -240",
+    "1197169140000 none 1197183540000 -240",
+    "1197169140000 -240 1197183540000 -240",
+    "1197169140000 -270 1197185340000 -270",
+    "1197169140000 0 1197183540000 -240",
+    "1197169200000 none 1197185400000 -270",
+    "1197169200000 -240 1197185400000 -270",
+    "1197169200000 -270 1197185400000 -270",
+    "1197169200000 0 1197185400000 -270",
+    "1197169260000 none 1197185460000 -270",
+    "1197169260000 -240 1197185460000 -270",
+    "1197169260000 -270 1197185460000 -270",
+    "1197169260000 0 1197185460000 -270",
+    "1197170940000 none 1197187140000 -270",
+    "1197170940000 -240 1197187140000 -270",
+    "1197170940000 -270 1197187140000 -270",
+    "1197170940000 0 1197187140000 -270",
+    "1197171000000 none 1197187200000 -270",
+    "1197171000000 -240 1197187200000 -270",
+    "1197171000000 -270 1197187200000 -270",
+    "1197171000000 0 1197187200000 -270",
+    "1197171060000 none 1197187260000 -270",
+    "1197171060000 -240 1197187260000 -270",
+    "1197171060000 -270 1197187260000 -270",
+    "1197171060000 0 1197187260000 -270",
+    "1197172740000 none 1197188940000 -270",
+    "1197172740000 -240 1197188940000 -270",
+    "1197172740000 -270 1197188940000 -270",
+    "1197172740000 0 1197188940000 -270",
+    "1197172800000 none 1197189000000 -270",
+    "1197172800000 -240 1197189000000 -270",
+    "1197172800000 -270 1197189000000 -270",
+    "1197172800000 0 1197189000000 -270",
+    "1197172860000 none 1197189060000 -270",
+    "1197172860000 -240 1197189060000 -270",
+    "1197172860000 -270 1197189060000 -270",
+    "1197172860000 0 1197189060000 -270",
+    "1197174600000 none 1197190800000 -270",
+    "1197174600000 -240 1197190800000 -270",
+    "1197174600000 -270 1197190800000 -270",
+    "1197174600000 0 1197190800000 -270",
+    "1197176340000 none 1197192540000 -270",
+    "1197176340000 -240 1197192540000 -270",
+    "1197176340000 -270 1197192540000 -270",
+    "1197176340000 0 1197192540000 -270",
+    "1197176400000 none 1197192600000 -270",
+    "1197176400000 -240 1197192600000 -270",
+    "1197176400000 -270 1197192600000 -270",
+    "1197176400000 0 1197192600000 -270",
+    "1197255600000 none 1197271800000 -270",
+    "1197255600000 -240 1197271800000 -270",
+    "1197255600000 -270 1197271800000 -270",
+    "1197255600000 0 1197271800000 -270"
+   ],
+   "window": [
+    "1167624000000 1199161799999"
+   ],
+   "days": "ef7442dbc62eb2e6ae3217f25c390ebc4fe77b0348db3758c3b8e0c14483ab55",
+   "steps": "505fef1cc6d03f533f223a589de303eb8259b080c27c772be873f81f8231d5a5"
+  },
+  {
+   "zone": "Asia/Pyongyang",
+   "year": 2015,
+   "rule": [
+    540,
+    [
+     1439564400000,
+     510
+    ]
+   ],
+   "edges": [
+    "1439564400000 2015-08-14T23:59:59.999+09:00 2015-08-14T23:30:00.000+08:30"
+   ],
+   "wall": [
+    "1439591400000 none 1439559000000 540",
+    "1439591400000 540 1439559000000 540",
+    "1439591400000 510 1439559000000 540",
+    "1439591400000 0 1439559000000 540",
+    "1439593200000 none 1439560800000 540",
+    "1439593200000 540 1439560800000 540",
+    "1439593200000 510 1439560800000 540",
+    "1439593200000 0 1439560800000 540",
+    "1439595000000 none 1439562600000 540",
+    "1439595000000 540 1439562600000 540",
+    "1439595000000 510 1439564400000 510",
+    "1439595000000 0 1439562600000 540",
+    "1439596740000 none 1439564340000 540",
+    "1439596740000 540 1439564340000 540",
+    "1439596740000 510 1439566140000 510",
+    "1439596740000 0 1439564340000 540",
+    "1439596800000 none 1439566200000 510",
+    "1439596800000 540 1439566200000 510",
+    "1439596800000 510 1439566200000 510",
+    "1439596800000 0 1439566200000 510",
+    "1439596860000 none 1439566260000 510",
+    "1439596860000 540 1439566260000 510",
+    "1439596860000 510 1439566260000 510",
+    "1439596860000 0 1439566260000 510",
+    "1439598540000 none 1439567940000 510",
+    "1439598540000 540 1439567940000 510",
+    "1439598540000 510 1439567940000 510",
+    "1439598540000 0 1439567940000 510",
+    "1439598600000 none 1439568000000 510",
+    "1439598600000 540 1439568000000 510",
+    "1439598600000 510 1439568000000 510",
+    "1439598600000 0 1439568000000 510",
+    "1439598660000 none 1439568060000 510",
+    "1439598660000 540 1439568060000 510",
+    "1439598660000 510 1439568060000 510",
+    "1439598660000 0 1439568060000 510",
+    "1439600340000 none 1439569740000 510",
+    "1439600340000 540 1439569740000 510",
+    "1439600340000 510 1439569740000 510",
+    "1439600340000 0 1439569740000 510",
+    "1439600400000 none 1439569800000 510",
+    "1439600400000 540 1439569800000 510",
+    "1439600400000 510 1439569800000 510",
+    "1439600400000 0 1439569800000 510",
+    "1439600460000 none 1439569860000 510",
+    "1439600460000 540 1439569860000 510",
+    "1439600460000 510 1439569860000 510",
+    "1439600460000 0 1439569860000 510",
+    "1439602200000 none 1439571600000 510",
+    "1439602200000 540 1439571600000 510",
+    "1439602200000 510 1439571600000 510",
+    "1439602200000 0 1439571600000 510",
+    "1439603940000 none 1439573340000 510",
+    "1439603940000 540 1439573340000 510",
+    "1439603940000 510 1439573340000 510",
+    "1439603940000 0 1439573340000 510",
+    "1439604000000 none 1439573400000 510",
+    "1439604000000 540 1439573400000 510",
+    "1439604000000 510 1439573400000 510",
+    "1439604000000 0 1439573400000 510",
+    "1439683200000 none 1439652600000 510",
+    "1439683200000 540 1439652600000 510",
+    "1439683200000 510 1439652600000 510",
+    "1439683200000 0 1439652600000 510"
+   ],
+   "window": [
+    "1420038000000 1451575799999"
+   ],
+   "days": "c4a756c43f717428890eb2e695b9bc29d7bc63bfaa9c5fc8c826785c4cefbdee",
+   "steps": "a73592d6b4db955284df46e29ced551e192b9abb0d003dae25bcbf5817b577b8"
+  },
+  {
+   "zone": "Asia/Kolkata",
+   "year": 1945,
+   "rule": [
+    390,
+    [
+     -764145000000,
+     330
+    ]
+   ],
+   "edges": [
+    "-764145000000 1945-10-14T23:59:59.999+06:30 1945-10-14T23:00:00.000+05:30"
+   ],
+   "wall": [
+    "-764127000000 none -764150400000 390",
+    "-764127000000 390 -764150400000 390",
+    "-764127000000 330 -764150400000 390",
+    "-764127000000 0 -764150400000 390",
+    "-764125200000 none -764148600000 390",
+    "-764125200000 390 -764148600000 390",
+    "-764125200000 330 -764145000000 330",
+    "-764125200000 0 -764148600000 390",
+    "-764123400000 none -764146800000 390",
+    "-764123400000 390 -764146800000 390",
+    "-764123400000 330 -764143200000 330",
+    "-764123400000 0 -764146800000 390",
+    "-764121660000 none -764145060000 390",
+    "-764121660000 390 -764145060000 390",
+    "-764121660000 330 -764141460000 330",
+    "-764121660000 0 -764145060000 390",
+    "-764121600000 none -764141400000 330",
+    "-764121600000 390 -764141400000 330",
+    "-764121600000 330 -764141400000 330",
+    "-764121600000 0 -764141400000 330",
+    "-764121540000 none -764141340000 330",
+    "-764121540000 390 -764141340000 330",
+    "-764121540000 330 -764141340000 330",
+    "-764121540000 0 -764141340000 330",
+    "-764119860000 none -764139660000 330",
+    "-764119860000 390 -764139660000 330",
+    "-764119860000 330 -764139660000 330",
+    "-764119860000 0 -764139660000 330",
+    "-764119800000 none -764139600000 330",
+    "-764119800000 390 -764139600000 330",
+    "-764119800000 330 -764139600000 330",
+    "-764119800000 0 -764139600000 330",
+    "-764119740000 none -764139540000 330",
+    "-764119740000 390 -764139540000 330",
+    "-764119740000 330 -764139540000 330",
+    "-764119740000 0 -764139540000 330",
+    "-764118060000 none -764137860000 330",
+    "-764118060000 390 -764137860000 330",
+    "-764118060000 330 -764137860000 330",
+    "-764118060000 0 -764137860000 330",
+    "-764118000000 none -764137800000 330",
+    "-764118000000 390 -764137800000 330",
+    "-764118000000 330 -764137800000 330",
+    "-764118000000 0 -764137800000 330",
+    "-764117940000 none -764137740000 330",
+    "-764117940000 390 -764137740000 330",
+    "-764117940000 330 -764137740000 330",
+    "-764117940000 0 -764137740000 330",
+    "-764116200000 none -764136000000 330",
+    "-764116200000 390 -764136000000 330",
+    "-764116200000 330 -764136000000 330",
+    "-764116200000 0 -764136000000 330",
+    "-764114460000 none -764134260000 330",
+    "-764114460000 390 -764134260000 330",
+    "-764114460000 330 -764134260000 330",
+    "-764114460000 0 -764134260000 330",
+    "-764114400000 none -764134200000 330",
+    "-764114400000 390 -764134200000 330",
+    "-764114400000 330 -764134200000 330",
+    "-764114400000 0 -764134200000 330",
+    "-764035200000 none -764055000000 330",
+    "-764035200000 390 -764055000000 330",
+    "-764035200000 330 -764055000000 330",
+    "-764035200000 0 -764055000000 330"
+   ],
+   "window": [
+    "-788941800000 -757402200001"
+   ],
+   "days": "89542e4a71c3efc1c1fb5c3b4471c7e42d970016d5c6a551b7daeb67677e4a8a",
+   "steps": "e62925f34913e560333449979b366279ba9762fe32ab82dc4c98c6606b31d3a3"
+  },
+  {
+   "zone": "Europe/London",
+   "year": 1968,
+   "rule": [
+    0,
+    [
+     -59004000000,
+     60
+    ]
+   ],
+   "edges": [
+    "-59004000000 1968-02-18T01:59:59.999+00:00 1968-02-18T03:00:00.000+01:00"
+   ],
+   "wall": [
+    "-59009400000 none -59009400000 0",
+    "-59009400000 0 -59009400000 0",
+    "-59009400000 60 -59009400000 0",
+    "-59009400000 0 -59009400000 0",
+    "-59007600000 none -59007600000 0",
+    "-59007600000 0 -59007600000 0",
+    "-59007600000 60 -59007600000 0",
+    "-59007600000 0 -59007600000 0",
+    "-59005800000 none -59005800000 0",
+    "-59005800000 0 -59005800000 0",
+    "-59005800000 60 -59005800000 0",
+    "-59005800000 0 -59005800000 0",
+    "-59004060000 none -59004060000 0",
+    "-59004060000 0 -59004060000 0",
+    "-59004060000 60 -59004060000 0",
+    "-59004060000 0 -59004060000 0",
+    "-59004000000 none -59004000000 60",
+    "-59004000000 0 -59004000000 60",
+    "-59004000000 60 -59004000000 60",
+    "-59004000000 0 -59004000000 60",
+    "-59003940000 none -59003940000 60",
+    "-59003940000 0 -59003940000 60",
+    "-59003940000 60 -59003940000 60",
+    "-59003940000 0 -59003940000 60",
+    "-59002260000 none -59002260000 60",
+    "-59002260000 0 -59002260000 60",
+    "-59002260000 60 -59002260000 60",
+    "-59002260000 0 -59002260000 60",
+    "-59002200000 none -59002200000 60",
+    "-59002200000 0 -59002200000 60",
+    "-59002200000 60 -59002200000 60",
+    "-59002200000 0 -59002200000 60",
+    "-59002140000 none -59002140000 60",
+    "-59002140000 0 -59002140000 60",
+    "-59002140000 60 -59002140000 60",
+    "-59002140000 0 -59002140000 60",
+    "-59000460000 none -59000460000 60",
+    "-59000460000 0 -59000460000 60",
+    "-59000460000 60 -59000460000 60",
+    "-59000460000 0 -59000460000 60",
+    "-59000400000 none -59004000000 60",
+    "-59000400000 0 -59004000000 60",
+    "-59000400000 60 -59004000000 60",
+    "-59000400000 0 -59004000000 60",
+    "-59000340000 none -59003940000 60",
+    "-59000340000 0 -59003940000 60",
+    "-59000340000 60 -59003940000 60",
+    "-59000340000 0 -59003940000 60",
+    "-58998600000 none -59002200000 60",
+    "-58998600000 0 -59002200000 60",
+    "-58998600000 60 -59002200000 60",
+    "-58998600000 0 -59002200000 60",
+    "-58996860000 none -59000460000 60",
+    "-58996860000 0 -59000460000 60",
+    "-58996860000 60 -59000460000 60",
+    "-58996860000 0 -59000460000 60",
+    "-58996800000 none -59000400000 60",
+    "-58996800000 0 -59000400000 60",
+    "-58996800000 60 -59000400000 60",
+    "-58996800000 0 -59000400000 60",
+    "-58917600000 none -58921200000 60",
+    "-58917600000 0 -58921200000 60",
+    "-58917600000 60 -58921200000 60",
+    "-58917600000 0 -58921200000 60"
+   ],
+   "window": [
+    "-63158400000 -31539600001"
+   ],
+   "days": "2d8b78d531e23ba1311a0d1b520c671ab553d997034c54b83a0214f60132cfa0",
+   "steps": "afc682fe5b22e335d52f5df7c356dbdcadd4e4df0d7a75641c7417c3017933e9"
+  },
+  {
+   "zone": "America/New_York",
+   "year": 2090,
+   "rule": [
+    -300,
+    [
+     3792985200000,
+     -240
+    ],
+    [
+     3813544800000,
+     -300
+    ]
+   ],
+   "edges": [
+    "3792985200000 2090-03-12T01:59:59.999-05:00 2090-03-12T03:00:00.000-04:00",
+    "3813544800000 2090-11-05T01:59:59.999-04:00 2090-11-05T01:00:00.000-05:00"
+   ],
+   "wall": [
+    "3792961800000 none 3792979800000 -300",
+    "3792961800000 -300 3792979800000 -300",
+    "3792961800000 -240 3792979800000 -300",
+    "3792961800000 0 3792979800000 -300",
+    "3792963600000 none 3792981600000 -300",
+    "3792963600000 -300 3792981600000 -300",
+    "3792963600000 -240 3792981600000 -300",
+    "3792963600000 0 3792981600000 -300",
+    "3792965400000 none 3792983400000 -300",
+    "3792965400000 -300 3792983400000 -300",
+    "3792965400000 -240 3792983400000 -300",
+    "3792965400000 0 3792983400000 -300",
+    "3792967140000 none 3792985140000 -300",
+    "3792967140000 -300 3792985140000 -300",
+    "3792967140000 -240 3792985140000 -300",
+    "3792967140000 0 3792985140000 -300",
+    "3792967200000 none 3792985200000 -240",
+    "3792967200000 -300 3792985200000 -240",
+    "3792967200000 -240 3792985200000 -240",
+    "3792967200000 0 3792985200000 -240",
+    "3792967260000 none 3792985260000 -240",
+    "3792967260000 -300 3792985260000 -240",
+    "3792967260000 -240 3792985260000 -240",
+    "3792967260000 0 3792985260000 -240",
+    "3792968940000 none 3792986940000 -240",
+    "3792968940000 -300 3792986940000 -240",
+    "3792968940000 -240 3792986940000 -240",
+    "3792968940000 0 3792986940000 -240",
+    "3792969000000 none 3792987000000 -240",
+    "3792969000000 -300 3792987000000 -240",
+    "3792969000000 -240 3792987000000 -240",
+    "3792969000000 0 3792987000000 -240",
+    "3792969060000 none 3792987060000 -240",
+    "3792969060000 -300 3792987060000 -240",
+    "3792969060000 -240 3792987060000 -240",
+    "3792969060000 0 3792987060000 -240",
+    "3792970740000 none 3792988740000 -240",
+    "3792970740000 -300 3792988740000 -240",
+    "3792970740000 -240 3792988740000 -240",
+    "3792970740000 0 3792988740000 -240",
+    "3792970800000 none 3792985200000 -240",
+    "3792970800000 -300 3792985200000 -240",
+    "3792970800000 -240 3792985200000 -240",
+    "3792970800000 0 3792985200000 -240",
+    "3792970860000 none 3792985260000 -240",
+    "3792970860000 -300 3792985260000 -240",
+    "3792970860000 -240 3792985260000 -240",
+    "3792970860000 0 3792985260000 -240",
+    "3792972600000 none 3792987000000 -240",
+    "3792972600000 -300 3792987000000 -240",
+    "3792972600000 -240 3792987000000 -240",
+    "3792972600000 0 3792987000000 -240",
+    "3792974340000 none 3792988740000 -240",
+    "3792974340000 -300 3792988740000 -240",
+    "3792974340000 -240 3792988740000 -240",
+    "3792974340000 0 3792988740000 -240",
+    "3792974400000 none 3792988800000 -240",
+    "3792974400000 -300 3792988800000 -240",
+    "3792974400000 -240 3792988800000 -240",
+    "3792974400000 0 3792988800000 -240",
+    "3793053600000 none 3793068000000 -240",
+    "3793053600000 -300 3793068000000 -240",
+    "3793053600000 -240 3793068000000 -240",
+    "3793053600000 0 3793068000000 -240",
+    "3813525000000 none 3813539400000 -240",
+    "3813525000000 -240 3813539400000 -240",
+    "3813525000000 -300 3813539400000 -240",
+    "3813525000000 0 3813539400000 -240",
+    "3813526800000 none 3813541200000 -240",
+    "3813526800000 -240 3813541200000 -240",
+    "3813526800000 -300 3813544800000 -300",
+    "3813526800000 0 3813541200000 -240",
+    "3813528600000 none 3813543000000 -240",
+    "3813528600000 -240 3813543000000 -240",
+    "3813528600000 -300 3813546600000 -300",
+    "3813528600000 0 3813543000000 -240",
+    "3813530340000 none 3813544740000 -240",
+    "3813530340000 -240 3813544740000 -240",
+    "3813530340000 -300 3813548340000 -300",
+    "3813530340000 0 3813544740000 -240",
+    "3813530400000 none 3813548400000 -300",
+    "3813530400000 -240 3813548400000 -300",
+    "3813530400000 -300 3813548400000 -300",
+    "3813530400000 0 3813548400000 -300",
+    "3813530460000 none 3813548460000 -300",
+    "3813530460000 -240 3813548460000 -300",
+    "3813530460000 -300 3813548460000 -300",
+    "3813530460000 0 3813548460000 -300",
+    "3813532140000 none 3813550140000 -300",
+    "3813532140000 -240 3813550140000 -300",
+    "3813532140000 -300 3813550140000 -300",
+    "3813532140000 0 3813550140000 -300",
+    "3813532200000 none 3813550200000 -300",
+    "3813532200000 -240 3813550200000 -300",
+    "3813532200000 -300 3813550200000 -300",
+    "3813532200000 0 3813550200000 -300",
+    "3813532260000 none 3813550260000 -300",
+    "3813532260000 -240 3813550260000 -300",
+    "3813532260000 -300 3813550260000 -300",
+    "3813532260000 0 3813550260000 -300",
+    "3813533940000 none 3813551940000 -300",
+    "3813533940000 -240 3813551940000 -300",
+    "3813533940000 -300 3813551940000 -300",
+    "3813533940000 0 3813551940000 -300",
+    "3813534000000 none 3813552000000 -300",
+    "3813534000000 -240 3813552000000 -300",
+    "3813534000000 -300 3813552000000 -300",
+    "3813534000000 0 3813552000000 -300",
+    "3813534060000 none 3813552060000 -300",
+    "3813534060000 -240 3813552060000 -300",
+    "3813534060000 -300 3813552060000 -300",
+    "3813534060000 0 3813552060000 -300",
+    "3813535800000 none 3813553800000 -300",
+    "3813535800000 -240 3813553800000 -300",
+    "3813535800000 -300 3813553800000 -300",
+    "3813535800000 0 3813553800000 -300",
+    "3813537540000 none 3813555540000 -300",
+    "3813537540000 -240 3813555540000 -300",
+    "3813537540000 -300 3813555540000 -300",
+    "3813537540000 0 3813555540000 -300",
+    "3813537600000 none 3813555600000 -300",
+    "3813537600000 -240 3813555600000 -300",
+    "3813537600000 -300 3813555600000 -300",
+    "3813537600000 0 3813555600000 -300",
+    "3813616800000 none 3813634800000 -300",
+    "3813616800000 -240 3813634800000 -300",
+    "3813616800000 -300 3813634800000 -300",
+    "3813616800000 0 3813634800000 -300"
+   ],
+   "window": [
+    "3786930000000 3818465999999"
+   ],
+   "days": "12cca4b7feac46d59fd4858851a7f895b256abc75d1d0179a7f2944ce0cdc729",
+   "steps": "efa23d97445da202e6fae6ebc5222cb66815f150414132105af2fc559f21c466"
+  },
+  {
+   "zone": "Australia/Lord_Howe",
+   "year": 2090,
+   "rule": [
+    660,
+    [
+     3794742000000,
+     630
+    ],
+    [
+     3810468600000,
+     660
+    ]
+   ],
+   "edges": [
+    "3794742000000 2090-04-02T01:59:59.999+11:00 2090-04-02T01:30:00.000+10:30",
+    "3810468600000 2090-10-01T01:59:59.999+10:30 2090-10-01T02:30:00.000+11:00"
+   ],
+   "wall": [
+    "3794776200000 none 3794736600000 660",
+    "3794776200000 660 3794736600000 660",
+    "3794776200000 630 3794736600000 660",
+    "3794776200000 0 3794736600000 660",
+    "3794778000000 none 3794738400000 660",
+    "3794778000000 660 3794738400000 660",
+    "3794778000000 630 3794738400000 660",
+    "3794778000000 0 3794738400000 660",
+    "3794779800000 none 3794740200000 660",
+    "3794779800000 660 3794740200000 660",
+    "3794779800000 630 3794742000000 630",
+    "3794779800000 0 3794740200000 660",
+    "3794781540000 none 3794741940000 660",
+    "3794781540000 660 3794741940000 660",
+    "3794781540000 630 3794743740000 630",
+    "3794781540000 0 3794741940000 660",
+    "3794781600000 none 3794743800000 630",
+    "3794781600000 660 3794743800000 630",
+    "3794781600000 630 3794743800000 630",
+    "3794781600000 0 3794743800000 630",
+    "3794781660000 none 3794743860000 630",
+    "3794781660000 660 3794743860000 630",
+    "3794781660000 630 3794743860000 630",
+    "3794781660000 0 3794743860000 630",
+    "3794783340000 none 3794745540000 630",
+    "3794783340000 660 3794745540000 630",
+    "3794783340000 630 3794745540000 630",
+    "3794783340000 0 3794745540000 630",
+    "3794783400000 none 3794745600000 630",
+    "3794783400000 660 3794745600000 630",
+    "3794783400000 630 3794745600000 630",
+    "3794783400000 0 3794745600000 630",
+    "3794783460000 none 3794745660000 630",
+    "3794783460000 660 3794745660000 630",
+    "3794783460000 630 3794745660000 630",
+    "3794783460000 0 3794745660000 630",
+    "3794785140000 none 3794747340000 630",
+    "3794785140000 660 3794747340000 630",
+    "3794785140000 630 3794747340000 630",
+    "3794785140000 0 3794747340000 630",
+    "3794785200000 none 3794747400000 630",
+    "3794785200000 660 3794747400000 630",
+    "3794785200000 630 3794747400000 630",
+    "3794785200000 0 3794747400000 630",
+    "3794785260000 none 3794747460000 630",
+    "3794785260000 660 3794747460000 630",
+    "3794785260000 630 3794747460000 630",
+    "3794785260000 0 3794747460000 630",
+    "3794787000000 none 3794749200000 630",
+    "3794787000000 660 3794749200000 630",
+    "3794787000000 630 3794749200000 630",
+    "3794787000000 0 3794749200000 630",
+    "3794788740000 none 3794750940000 630",
+    "3794788740000 660 3794750940000 630",
+    "3794788740000 630 3794750940000 630",
+    "3794788740000 0 3794750940000 630",
+    "3794788800000 none 3794751000000 630",
+    "3794788800000 660 3794751000000 630",
+    "3794788800000 630 3794751000000 630",
+    "3794788800000 0 3794751000000 630",
+    "3794868000000 none 3794830200000 630",
+    "3794868000000 660 3794830200000 630",
+    "3794868000000 630 3794830200000 630",
+    "3794868000000 0 3794830200000 630",
+    "3810501000000 none 3810463200000 630",
+    "3810501000000 630 3810463200000 630",
+    "3810501000000 660 3810463200000 630",
+    "3810501000000 0 3810463200000 630",
+    "3810502800000 none 3810465000000 630",
+    "3810502800000 630 3810465000000 630",
+    "3810502800000 660 3810465000000 630",
+    "3810502800000 0 3810465000000 630",
+    "3810504600000 none 3810466800000 630",
+    "3810504600000 630 3810466800000 630",
+    "3810504600000 660 3810466800000 630",
+    "3810504600000 0 3810466800000 630",
+    "3810506340000 none 3810468540000 630",
+    "3810506340000 630 3810468540000 630",
+    "3810506340000 660 3810468540000 630",
+    "3810506340000 0 3810468540000 630",
+    "3810506400000 none 3810468600000 660",
+    "3810506400000 630 3810468600000 660",
+    "3810506400000 660 3810468600000 660",
+    "3810506400000 0 3810468600000 660",
+    "3810506460000 none 3810468660000 660",
+    "3810506460000 630 3810468660000 660",
+    "3810506460000 660 3810468660000 660",
+    "3810506460000 0 3810468660000 660",
+    "3810508140000 none 3810470340000 660",
+    "3810508140000 630 3810470340000 660",
+    "3810508140000 660 3810470340000 660",
+    "3810508140000 0 3810470340000 660",
+    "3810508200000 none 3810468600000 660",
+    "3810508200000 630 3810468600000 660",
+    "3810508200000 660 3810468600000 660",
+    "3810508200000 0 3810468600000 660",
+    "3810508260000 none 3810468660000 660",
+    "3810508260000 630 3810468660000 660",
+    "3810508260000 660 3810468660000 660",
+    "3810508260000 0 3810468660000 660",
+    "3810509940000 none 3810470340000 660",
+    "3810509940000 630 3810470340000 660",
+    "3810509940000 660 3810470340000 660",
+    "3810509940000 0 3810470340000 660",
+    "3810510000000 none 3810470400000 660",
+    "3810510000000 630 3810470400000 660",
+    "3810510000000 660 3810470400000 660",
+    "3810510000000 0 3810470400000 660",
+    "3810510060000 none 3810470460000 660",
+    "3810510060000 630 3810470460000 660",
+    "3810510060000 660 3810470460000 660",
+    "3810510060000 0 3810470460000 660",
+    "3810511800000 none 3810472200000 660",
+    "3810511800000 630 3810472200000 660",
+    "3810511800000 660 3810472200000 660",
+    "3810511800000 0 3810472200000 660",
+    "3810513540000 none 3810473940000 660",
+    "3810513540000 630 3810473940000 660",
+    "3810513540000 660 3810473940000 660",
+    "3810513540000 0 3810473940000 660",
+    "3810513600000 none 3810474000000 660",
+    "3810513600000 630 3810474000000 660",
+    "3810513600000 660 3810474000000 660",
+    "3810513600000 0 3810474000000 660",
+    "3810592800000 none 3810553200000 660",
+    "3810592800000 630 3810553200000 660",
+    "3810592800000 660 3810553200000 660",
+    "3810592800000 0 3810553200000 660"
+   ],
+   "window": [
+    "3786872400000 3818408399999"
+   ],
+   "days": "de303b446426731678fb485778951848048637cd950c980a68f21e41b43a508e",
+   "steps": "d26c0f460cb3517886c1e13883fb16ae890ef393c8ad605e4f987a05dd78b2bc"
+  }
+ ],
+ "names": [
+  [
+   "Asia/Kolkata",
+   330
+  ],
+  [
+   "asia/kolkata",
+   330
+  ],
+  [
+   "ASIA/KOLKATA",
+   330
+  ],
+  [
+   "America/New_York",
+   -240
+  ],
+  [
+   "america/new_york",
+   -240
+  ],
+  [
+   "UTC",
+   0
+  ],
+  [
+   "utc",
+   0
+  ],
+  [
+   "Etc/GMT+5",
+   -300
+  ],
+  [
+   "etc/gmt-14",
+   840
+  ],
+  [
+   "+05:30",
+   330
+  ],
+  [
+   "+0530",
+   330
+  ],
+  [
+   "+05",
+   300
+  ],
+  [
+   "-05",
+   -300
+  ],
+  [
+   "-0330",
+   -210
+  ],
+  [
+   "-00:30",
+   -30
+  ],
+  [
+   "+23:59",
+   1439
+  ],
+  [
+   "+00:00",
+   0
+  ],
+  [
+   "",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   " ",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "Local",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "local",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "Z",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "UTC+5",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "GMT+5",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "+5",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "+5:30",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "+24:00",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "+05:60",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "+05:30:00",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "05:30",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "−05:00",
+   -300
+  ],
+  [
+   "Asia/Kolkata ",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   " Asia/Kolkata",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "Asia//Kolkata",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "/Asia/Kolkata",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "Asia/Kolkata/",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "Asia",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "Asia/",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "./UTC",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "../zoneinfo/UTC",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "Asia/../UTC",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "posix/UTC",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "right/UTC",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "posixrules",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "localtime",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "Factory",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "Not/AZone",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "zone.tab",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "tzdata.zi",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "Asia/Kōlkata",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "Asia/Kolkata",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ],
+  [
+   "Etc/Unknown",
+   "TIMEZONE_RESOLUTION_FAILED"
+  ]
+ ],
+ "offsets": [
+  [
+   -721,
+   "INVALID_TIMEZONE"
+  ],
+  [
+   -720,
+   -720
+  ],
+  [
+   -1,
+   -1
+  ],
+  [
+   0,
+   0
+  ],
+  [
+   330,
+   330
+  ],
+  [
+   840,
+   840
+  ],
+  [
+   841,
+   "INVALID_TIMEZONE"
+  ]
+ ],
+ "fixed": [
+  {
+   "offset": -720,
+   "wall": [
+    1000043200000,
+    -720
+   ],
+   "year": [
+    1735732800000,
+    1767268799999
+   ],
+   "steps": [
+    1000000000000,
+    1000086400000,
+    1000172800000
+   ],
+   "midnight": [
+    999950400000,
+    -43200000,
+    -618148800000
+   ],
+   "display": 999956800000,
+   "inDay": 1684800000,
+   "value": 1728000000
+  },
+  {
+   "offset": -300,
+   "wall": [
+    1000018000000,
+    -300
+   ],
+   "year": [
+    1735707600000,
+    1767243599999
+   ],
+   "steps": [
+    1000000000000,
+    1000086400000,
+    1000172800000
+   ],
+   "midnight": [
+    999925200000,
+    -68400000,
+    -618174000000
+   ],
+   "display": 999982000000,
+   "inDay": 1659600000,
+   "value": 1728000000
+  },
+  {
+   "offset": 0,
+   "wall": [
+    1000000000000,
+    0
+   ],
+   "year": [
+    1735689600000,
+    1767225599999
+   ],
+   "steps": [
+    1000000000000,
+    1000086400000,
+    1000172800000
+   ],
+   "midnight": [
+    999993600000,
+    -86400000,
+    -618105600000
+   ],
+   "display": 1000000000000,
+   "inDay": 1641600000,
+   "value": 1641600000
+  },
+  {
+   "offset": 330,
+   "wall": [
+    999980200000,
+    330
+   ],
+   "year": [
+    1735669800000,
+    1767205799999
+   ],
+   "steps": [
+    1000000000000,
+    1000086400000,
+    1000172800000
+   ],
+   "midnight": [
+    999973800000,
+    -19800000,
+    -618125400000
+   ],
+   "display": 1000019800000,
+   "inDay": 1641600000,
+   "value": 1641600000
+  },
+  {
+   "offset": 840,
+   "wall": [
+    999949600000,
+    840
+   ],
+   "year": [
+    1735639200000,
+    1767175199999
+   ],
+   "steps": [
+    1000000000000,
+    1000086400000,
+    1000172800000
+   ],
+   "midnight": [
+    999943200000,
+    -50400000,
+    -618156000000
+   ],
+   "display": 1000050400000,
+   "inDay": 1641600000,
+   "value": 1641600000
+  }
+ ],
+ "formats": [
+  [
+   0,
+   0,
+   "1970-01-01T00:00:00.000+00:00"
+  ],
+  [
+   0,
+   330,
+   "1970-01-01T05:30:00.000+05:30"
+  ],
+  [
+   0,
+   345,
+   "1970-01-01T05:45:00.000+05:45"
+  ],
+  [
+   0,
+   -300,
+   "1969-12-31T19:00:00.000-05:00"
+  ],
+  [
+   0,
+   -210,
+   "1969-12-31T20:30:00.000-03:30"
+  ],
+  [
+   0,
+   840,
+   "1970-01-01T14:00:00.000+14:00"
+  ],
+  [
+   0,
+   -720,
+   "1969-12-31T12:00:00.000-12:00"
+  ],
+  [
+   0,
+   1,
+   "1970-01-01T00:01:00.000+00:01"
+  ],
+  [
+   0,
+   -1,
+   "1969-12-31T23:59:00.000-00:01"
+  ],
+  [
+   0,
+   59,
+   "1970-01-01T00:59:00.000+00:59"
+  ],
+  [
+   0,
+   -59,
+   "1969-12-31T23:01:00.000-00:59"
+  ],
+  [
+   0,
+   3660,
+   "1970-01-03T13:00:00.000+61:00"
+  ],
+  [
+   0,
+   -3660,
+   "1969-12-29T11:00:00.000-61:00"
+  ],
+  [
+   0,
+   5999,
+   "1970-01-05T03:59:00.000+99:59"
+  ],
+  [
+   0,
+   6000,
+   "1970-01-05T04:00:00.000+100:00"
+  ],
+  [
+   0,
+   -6001,
+   "1969-12-27T19:59:00.000-100:01"
+  ],
+  [
+   -1,
+   0,
+   "1969-12-31T23:59:59.999+00:00"
+  ],
+  [
+   -1,
+   330,
+   "1970-01-01T05:29:59.999+05:30"
+  ],
+  [
+   -1,
+   345,
+   "1970-01-01T05:44:59.999+05:45"
+  ],
+  [
+   -1,
+   -300,
+   "1969-12-31T18:59:59.999-05:00"
+  ],
+  [
+   -1,
+   -210,
+   "1969-12-31T20:29:59.999-03:30"
+  ],
+  [
+   -1,
+   840,
+   "1970-01-01T13:59:59.999+14:00"
+  ],
+  [
+   -1,
+   -720,
+   "1969-12-31T11:59:59.999-12:00"
+  ],
+  [
+   -1,
+   1,
+   "1970-01-01T00:00:59.999+00:01"
+  ],
+  [
+   -1,
+   -1,
+   "1969-12-31T23:58:59.999-00:01"
+  ],
+  [
+   -1,
+   59,
+   "1970-01-01T00:58:59.999+00:59"
+  ],
+  [
+   -1,
+   -59,
+   "1969-12-31T23:00:59.999-00:59"
+  ],
+  [
+   -1,
+   3660,
+   "1970-01-03T12:59:59.999+61:00"
+  ],
+  [
+   -1,
+   -3660,
+   "1969-12-29T10:59:59.999-61:00"
+  ],
+  [
+   -1,
+   5999,
+   "1970-01-05T03:58:59.999+99:59"
+  ],
+  [
+   -1,
+   6000,
+   "1970-01-05T03:59:59.999+100:00"
+  ],
+  [
+   -1,
+   -6001,
+   "1969-12-27T19:58:59.999-100:01"
+  ],
+  [
+   999,
+   0,
+   "1970-01-01T00:00:00.999+00:00"
+  ],
+  [
+   999,
+   330,
+   "1970-01-01T05:30:00.999+05:30"
+  ],
+  [
+   999,
+   345,
+   "1970-01-01T05:45:00.999+05:45"
+  ],
+  [
+   999,
+   -300,
+   "1969-12-31T19:00:00.999-05:00"
+  ],
+  [
+   999,
+   -210,
+   "1969-12-31T20:30:00.999-03:30"
+  ],
+  [
+   999,
+   840,
+   "1970-01-01T14:00:00.999+14:00"
+  ],
+  [
+   999,
+   -720,
+   "1969-12-31T12:00:00.999-12:00"
+  ],
+  [
+   999,
+   1,
+   "1970-01-01T00:01:00.999+00:01"
+  ],
+  [
+   999,
+   -1,
+   "1969-12-31T23:59:00.999-00:01"
+  ],
+  [
+   999,
+   59,
+   "1970-01-01T00:59:00.999+00:59"
+  ],
+  [
+   999,
+   -59,
+   "1969-12-31T23:01:00.999-00:59"
+  ],
+  [
+   999,
+   3660,
+   "1970-01-03T13:00:00.999+61:00"
+  ],
+  [
+   999,
+   -3660,
+   "1969-12-29T11:00:00.999-61:00"
+  ],
+  [
+   999,
+   5999,
+   "1970-01-05T03:59:00.999+99:59"
+  ],
+  [
+   999,
+   6000,
+   "1970-01-05T04:00:00.999+100:00"
+  ],
+  [
+   999,
+   -6001,
+   "1969-12-27T19:59:00.999-100:01"
+  ],
+  [
+   -999,
+   0,
+   "1969-12-31T23:59:59.001+00:00"
+  ],
+  [
+   -999,
+   330,
+   "1970-01-01T05:29:59.001+05:30"
+  ],
+  [
+   -999,
+   345,
+   "1970-01-01T05:44:59.001+05:45"
+  ],
+  [
+   -999,
+   -300,
+   "1969-12-31T18:59:59.001-05:00"
+  ],
+  [
+   -999,
+   -210,
+   "1969-12-31T20:29:59.001-03:30"
+  ],
+  [
+   -999,
+   840,
+   "1970-01-01T13:59:59.001+14:00"
+  ],
+  [
+   -999,
+   -720,
+   "1969-12-31T11:59:59.001-12:00"
+  ],
+  [
+   -999,
+   1,
+   "1970-01-01T00:00:59.001+00:01"
+  ],
+  [
+   -999,
+   -1,
+   "1969-12-31T23:58:59.001-00:01"
+  ],
+  [
+   -999,
+   59,
+   "1970-01-01T00:58:59.001+00:59"
+  ],
+  [
+   -999,
+   -59,
+   "1969-12-31T23:00:59.001-00:59"
+  ],
+  [
+   -999,
+   3660,
+   "1970-01-03T12:59:59.001+61:00"
+  ],
+  [
+   -999,
+   -3660,
+   "1969-12-29T10:59:59.001-61:00"
+  ],
+  [
+   -999,
+   5999,
+   "1970-01-05T03:58:59.001+99:59"
+  ],
+  [
+   -999,
+   6000,
+   "1970-01-05T03:59:59.001+100:00"
+  ],
+  [
+   -999,
+   -6001,
+   "1969-12-27T19:58:59.001-100:01"
+  ],
+  [
+   1736818784172,
+   0,
+   "2025-01-14T01:39:44.172+00:00"
+  ],
+  [
+   1736818784172,
+   330,
+   "2025-01-14T07:09:44.172+05:30"
+  ],
+  [
+   1736818784172,
+   345,
+   "2025-01-14T07:24:44.172+05:45"
+  ],
+  [
+   1736818784172,
+   -300,
+   "2025-01-13T20:39:44.172-05:00"
+  ],
+  [
+   1736818784172,
+   -210,
+   "2025-01-13T22:09:44.172-03:30"
+  ],
+  [
+   1736818784172,
+   840,
+   "2025-01-14T15:39:44.172+14:00"
+  ],
+  [
+   1736818784172,
+   -720,
+   "2025-01-13T13:39:44.172-12:00"
+  ],
+  [
+   1736818784172,
+   1,
+   "2025-01-14T01:40:44.172+00:01"
+  ],
+  [
+   1736818784172,
+   -1,
+   "2025-01-14T01:38:44.172-00:01"
+  ],
+  [
+   1736818784172,
+   59,
+   "2025-01-14T02:38:44.172+00:59"
+  ],
+  [
+   1736818784172,
+   -59,
+   "2025-01-14T00:40:44.172-00:59"
+  ],
+  [
+   1736818784172,
+   3660,
+   "2025-01-16T14:39:44.172+61:00"
+  ],
+  [
+   1736818784172,
+   -3660,
+   "2025-01-11T12:39:44.172-61:00"
+  ],
+  [
+   1736818784172,
+   5999,
+   "2025-01-18T05:38:44.172+99:59"
+  ],
+  [
+   1736818784172,
+   6000,
+   "2025-01-18T05:39:44.172+100:00"
+  ],
+  [
+   1736818784172,
+   -6001,
+   "2025-01-09T21:38:44.172-100:01"
+  ],
+  [
+   -30610310400000,
+   0,
+   "0999-12-31T00:00:00.000+00:00"
+  ],
+  [
+   -30610310400000,
+   330,
+   "0999-12-31T05:30:00.000+05:30"
+  ],
+  [
+   -30610310400000,
+   345,
+   "0999-12-31T05:45:00.000+05:45"
+  ],
+  [
+   -30610310400000,
+   -300,
+   "0999-12-30T19:00:00.000-05:00"
+  ],
+  [
+   -30610310400000,
+   -210,
+   "0999-12-30T20:30:00.000-03:30"
+  ],
+  [
+   -30610310400000,
+   840,
+   "0999-12-31T14:00:00.000+14:00"
+  ],
+  [
+   -30610310400000,
+   -720,
+   "0999-12-30T12:00:00.000-12:00"
+  ],
+  [
+   -30610310400000,
+   1,
+   "0999-12-31T00:01:00.000+00:01"
+  ],
+  [
+   -30610310400000,
+   -1,
+   "0999-12-30T23:59:00.000-00:01"
+  ],
+  [
+   -30610310400000,
+   59,
+   "0999-12-31T00:59:00.000+00:59"
+  ],
+  [
+   -30610310400000,
+   -59,
+   "0999-12-30T23:01:00.000-00:59"
+  ],
+  [
+   -30610310400000,
+   3660,
+   "1000-01-02T13:00:00.000+61:00"
+  ],
+  [
+   -30610310400000,
+   -3660,
+   "0999-12-28T11:00:00.000-61:00"
+  ],
+  [
+   -30610310400000,
+   5999,
+   "1000-01-04T03:59:00.000+99:59"
+  ],
+  [
+   -30610310400000,
+   6000,
+   "1000-01-04T04:00:00.000+100:00"
+  ],
+  [
+   -30610310400000,
+   -6001,
+   "0999-12-26T19:59:00.000-100:01"
+  ],
+  [
+   -62135596800000,
+   0,
+   "0001-01-01T00:00:00.000+00:00"
+  ],
+  [
+   -62135596800000,
+   330,
+   "0001-01-01T05:30:00.000+05:30"
+  ],
+  [
+   -62135596800000,
+   345,
+   "0001-01-01T05:45:00.000+05:45"
+  ],
+  [
+   -62135596800000,
+   -300,
+   "0000-12-31T19:00:00.000-05:00"
+  ],
+  [
+   -62135596800000,
+   -210,
+   "0000-12-31T20:30:00.000-03:30"
+  ],
+  [
+   -62135596800000,
+   840,
+   "0001-01-01T14:00:00.000+14:00"
+  ],
+  [
+   -62135596800000,
+   -720,
+   "0000-12-31T12:00:00.000-12:00"
+  ],
+  [
+   -62135596800000,
+   1,
+   "0001-01-01T00:01:00.000+00:01"
+  ],
+  [
+   -62135596800000,
+   -1,
+   "0000-12-31T23:59:00.000-00:01"
+  ],
+  [
+   -62135596800000,
+   59,
+   "0001-01-01T00:59:00.000+00:59"
+  ],
+  [
+   -62135596800000,
+   -59,
+   "0000-12-31T23:01:00.000-00:59"
+  ],
+  [
+   -62135596800000,
+   3660,
+   "0001-01-03T13:00:00.000+61:00"
+  ],
+  [
+   -62135596800000,
+   -3660,
+   "0000-12-29T11:00:00.000-61:00"
+  ],
+  [
+   -62135596800000,
+   5999,
+   "0001-01-05T03:59:00.000+99:59"
+  ],
+  [
+   -62135596800000,
+   6000,
+   "0001-01-05T04:00:00.000+100:00"
+  ],
+  [
+   -62135596800000,
+   -6001,
+   "0000-12-27T19:59:00.000-100:01"
+  ],
+  [
+   -62311939200000,
+   0,
+   "00-5-06-01T00:00:00.000+00:00"
+  ],
+  [
+   -62311939200000,
+   330,
+   "00-5-06-01T05:30:00.000+05:30"
+  ],
+  [
+   -62311939200000,
+   345,
+   "00-5-06-01T05:45:00.000+05:45"
+  ],
+  [
+   -62311939200000,
+   -300,
+   "00-5-05-31T19:00:00.000-05:00"
+  ],
+  [
+   -62311939200000,
+   -210,
+   "00-5-05-31T20:30:00.000-03:30"
+  ],
+  [
+   -62311939200000,
+   840,
+   "00-5-06-01T14:00:00.000+14:00"
+  ],
+  [
+   -62311939200000,
+   -720,
+   "00-5-05-31T12:00:00.000-12:00"
+  ],
+  [
+   -62311939200000,
+   1,
+   "00-5-06-01T00:01:00.000+00:01"
+  ],
+  [
+   -62311939200000,
+   -1,
+   "00-5-05-31T23:59:00.000-00:01"
+  ],
+  [
+   -62311939200000,
+   59,
+   "00-5-06-01T00:59:00.000+00:59"
+  ],
+  [
+   -62311939200000,
+   -59,
+   "00-5-05-31T23:01:00.000-00:59"
+  ],
+  [
+   -62311939200000,
+   3660,
+   "00-5-06-03T13:00:00.000+61:00"
+  ],
+  [
+   -62311939200000,
+   -3660,
+   "00-5-05-29T11:00:00.000-61:00"
+  ],
+  [
+   -62311939200000,
+   5999,
+   "00-5-06-05T03:59:00.000+99:59"
+  ],
+  [
+   -62311939200000,
+   6000,
+   "00-5-06-05T04:00:00.000+100:00"
+  ],
+  [
+   -62311939200000,
+   -6001,
+   "00-5-05-27T19:59:00.000-100:01"
+  ],
+  [
+   -451724688000000,
+   0,
+   "-12345-06-01T00:00:00.000+00:00"
+  ],
+  [
+   -451724688000000,
+   330,
+   "-12345-06-01T05:30:00.000+05:30"
+  ],
+  [
+   -451724688000000,
+   345,
+   "-12345-06-01T05:45:00.000+05:45"
+  ],
+  [
+   -451724688000000,
+   -300,
+   "-12345-05-31T19:00:00.000-05:00"
+  ],
+  [
+   -451724688000000,
+   -210,
+   "-12345-05-31T20:30:00.000-03:30"
+  ],
+  [
+   -451724688000000,
+   840,
+   "-12345-06-01T14:00:00.000+14:00"
+  ],
+  [
+   -451724688000000,
+   -720,
+   "-12345-05-31T12:00:00.000-12:00"
+  ],
+  [
+   -451724688000000,
+   1,
+   "-12345-06-01T00:01:00.000+00:01"
+  ],
+  [
+   -451724688000000,
+   -1,
+   "-12345-05-31T23:59:00.000-00:01"
+  ],
+  [
+   -451724688000000,
+   59,
+   "-12345-06-01T00:59:00.000+00:59"
+  ],
+  [
+   -451724688000000,
+   -59,
+   "-12345-05-31T23:01:00.000-00:59"
+  ],
+  [
+   -451724688000000,
+   3660,
+   "-12345-06-03T13:00:00.000+61:00"
+  ],
+  [
+   -451724688000000,
+   -3660,
+   "-12345-05-29T11:00:00.000-61:00"
+  ],
+  [
+   -451724688000000,
+   5999,
+   "-12345-06-05T03:59:00.000+99:59"
+  ],
+  [
+   -451724688000000,
+   6000,
+   "-12345-06-05T04:00:00.000+100:00"
+  ],
+  [
+   -451724688000000,
+   -6001,
+   "-12345-05-27T19:59:00.000-100:01"
+  ],
+  [
+   327416428800000,
+   0,
+   "12345-06-01T00:00:00.000+00:00"
+  ],
+  [
+   327416428800000,
+   330,
+   "12345-06-01T05:30:00.000+05:30"
+  ],
+  [
+   327416428800000,
+   345,
+   "12345-06-01T05:45:00.000+05:45"
+  ],
+  [
+   327416428800000,
+   -300,
+   "12345-05-31T19:00:00.000-05:00"
+  ],
+  [
+   327416428800000,
+   -210,
+   "12345-05-31T20:30:00.000-03:30"
+  ],
+  [
+   327416428800000,
+   840,
+   "12345-06-01T14:00:00.000+14:00"
+  ],
+  [
+   327416428800000,
+   -720,
+   "12345-05-31T12:00:00.000-12:00"
+  ],
+  [
+   327416428800000,
+   1,
+   "12345-06-01T00:01:00.000+00:01"
+  ],
+  [
+   327416428800000,
+   -1,
+   "12345-05-31T23:59:00.000-00:01"
+  ],
+  [
+   327416428800000,
+   59,
+   "12345-06-01T00:59:00.000+00:59"
+  ],
+  [
+   327416428800000,
+   -59,
+   "12345-05-31T23:01:00.000-00:59"
+  ],
+  [
+   327416428800000,
+   3660,
+   "12345-06-03T13:00:00.000+61:00"
+  ],
+  [
+   327416428800000,
+   -3660,
+   "12345-05-29T11:00:00.000-61:00"
+  ],
+  [
+   327416428800000,
+   5999,
+   "12345-06-05T03:59:00.000+99:59"
+  ],
+  [
+   327416428800000,
+   6000,
+   "12345-06-05T04:00:00.000+100:00"
+  ],
+  [
+   327416428800000,
+   -6001,
+   "12345-05-27T19:59:00.000-100:01"
+  ]
+ ],
+ "utcDates": [
+  [
+   2025,
+   0,
+   1,
+   1735689600000
+  ],
+  [
+   2025,
+   12,
+   1,
+   1767225600000
+  ],
+  [
+   2025,
+   -1,
+   0,
+   1732924800000
+  ],
+  [
+   50,
+   0,
+   1,
+   -60589296000000
+  ],
+  [
+   0,
+   0,
+   1,
+   -62167219200000
+  ],
+  [
+   -1,
+   5,
+   31,
+   -62183116800000
+  ],
+  [
+   2024,
+   1,
+   30,
+   1709251200000
+  ]
+ ],
+ "paddedYears": [
+  [
+   2025,
+   2025,
+   1735516800000,
+   1767398399999
+  ],
+  [
+   1900,
+   2100,
+   -2208988800000,
+   4133980799999
+  ],
+  [
+   1899,
+   1900,
+   -2240697600000,
+   -2177280000001
+  ],
+  [
+   2100,
+   2101,
+   4102272000000,
+   4165689599999
+  ],
+  [
+   50,
+   60,
+   -60589468800000,
+   -60241968000001
+  ]
+ ],
+ "clamped": [
+  [
+   -10000000000000,
+   -2208988800000
+  ],
+  [
+   -2208988800001,
+   -2208988800000
+  ],
+  [
+   -2208988800000,
+   -2208988800000
+  ],
+  [
+   0,
+   0
+  ],
+  [
+   4133980799999,
+   4133980799999
+  ],
+  [
+   4133980800000,
+   4133980799999
+  ],
+  [
+   10000000000000,
+   4133980799999
+  ]
+ ]
+}

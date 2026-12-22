@@ -89,31 +89,20 @@ public final class JsNum {
      * {@code new Date(ms).toISOString()}, for a valid instant. A year outside 0 to 9999 has a sign and six digits.
      */
     public static String isoString(long ms) {
-        long days = Math.floorDiv(ms, 86_400_000L);
-        long time = Math.floorMod(ms, 86_400_000L);
-        // Civil date from a day count, in years that begin in March, so that a leap day comes last.
-        long shifted = days + 719_468;
-        long era = Math.floorDiv(shifted, 146_097L);
-        long dayOfEra = Math.floorMod(shifted, 146_097L);
-        long yearOfEra = (dayOfEra - dayOfEra / 1460 + dayOfEra / 36_524 - dayOfEra / 146_096) / 365;
-        long dayOfYear = dayOfEra - (365 * yearOfEra + yearOfEra / 4 - yearOfEra / 100);
-        long fromMarch = (5 * dayOfYear + 2) / 153;
-        long day = dayOfYear - (153 * fromMarch + 2) / 5 + 1;
-        long month = fromMarch < 10 ? fromMarch + 3 : fromMarch - 9;
-        long year = yearOfEra + era * 400 + (month <= 2 ? 1 : 0);
-
+        JsDate.Fields t = JsDate.fields(ms);
+        long year = t.fullYear();
         StringBuilder out = new StringBuilder(27);
         if (0 <= year && year <= 9999) {
             padded(out, year, 4);
         } else {
             padded(out.append(year < 0 ? '-' : '+'), Math.abs(year), 6);
         }
-        padded(out.append('-'), month, 2);
-        padded(out.append('-'), day, 2);
-        padded(out.append('T'), time / 3_600_000, 2);
-        padded(out.append(':'), time / 60_000 % 60, 2);
-        padded(out.append(':'), time / 1000 % 60, 2);
-        padded(out.append('.'), time % 1000, 3);
+        padded(out.append('-'), t.month() + 1, 2);
+        padded(out.append('-'), t.date(), 2);
+        padded(out.append('T'), t.hours(), 2);
+        padded(out.append(':'), t.minutes(), 2);
+        padded(out.append(':'), t.seconds(), 2);
+        padded(out.append('.'), t.milliseconds(), 3);
         return out.append('Z').toString();
     }
 

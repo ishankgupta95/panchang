@@ -15,6 +15,10 @@ readme = "README.md"
 publish = false
 
 [features]
+default = ["tz"]
+# Time zones by name, such as "Asia/Kolkata", from the system's zone files. Without it only an offset
+# in minutes, or one such as "+05:30", can be given.
+tz = []
 # Opens the private modules to the parity programs. Not part of the public API.
 internals = []
 

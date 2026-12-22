@@ -1,4 +1,4 @@
-# The programs parity/run.mjs starts. Never published: they are not in the library's package.
+# The programs parity/run.mjs and ci/timezones.sh start. Never published: they are not in the library's package.
 [package]
 name = "panchang-parity"
 version = "0.0.0"
@@ -14,6 +14,10 @@ internals = ["panchang/internals"]
 
 [[bin]]
 name = "dump"
+required-features = ["internals"]
+
+[[bin]]
+name = "zones"
 required-features = ["internals"]
 
 [lints.rust]

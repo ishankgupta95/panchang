@@ -124,9 +124,23 @@ pub fn time_clip(t: f64) -> Option<i64> {
     }
 }
 
-/// `new Date(ms).toISOString()`, for a valid instant. A year outside 0 to 9999 has a sign and six
-/// digits.
-pub fn iso_string(ms: i64) -> String {
+/// What the UTC accessors of a `Date` give, index bases included.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct UtcFields {
+    pub full_year: i64,
+    /// 0 = January.
+    pub month: i64,
+    /// 1 to 31.
+    pub date: i64,
+    pub hours: i64,
+    pub minutes: i64,
+    pub seconds: i64,
+    pub milliseconds: i64,
+    /// 0 = Sunday.
+    pub day: i64,
+}
+
+pub fn utc_fields(ms: i64) -> UtcFields {
     let days = ms.div_euclid(86_400_000);
     let time = ms.rem_euclid(86_400_000);
     // Civil date from a day count, in years that begin in March, so that a leap day comes last.
@@ -137,35 +151,62 @@ pub fn iso_string(ms: i64) -> String {
         (day_of_era - day_of_era / 1460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
     let day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
     let from_march = (5 * day_of_year + 2) / 153;
-    let day = day_of_year - (153 * from_march + 2) / 5 + 1;
-    let month = if from_march < 10 {
-        from_march + 3
-    } else {
-        from_march - 9
-    };
-    let year = year_of_era + era * 400 + i64::from(month <= 2);
+    let month = (from_march + 2) % 12;
+    UtcFields {
+        full_year: year_of_era + era * 400 + i64::from(month < 2),
+        month,
+        date: day_of_year - (153 * from_march + 2) / 5 + 1,
+        hours: time / 3_600_000,
+        minutes: time / 60_000 % 60,
+        seconds: time / 1000 % 60,
+        milliseconds: time % 1000,
+        // 1970 began on a Thursday.
+        day: (days + 4).rem_euclid(7),
+    }
+}
+
+/// UTC midnight of a civil date: `month` is 0-based, and a month or a day out of range runs over into
+/// its neighbours. `Date.UTC` without its reading of the years 0 to 99, for which see `JsDate::utc`.
+pub fn utc_ms(year: i32, month: i32, day: i32) -> i64 {
+    let year = i64::from(year) + i64::from(month.div_euclid(12));
+    let month = i64::from(month.rem_euclid(12));
+    // The inverse of `utc_fields`, in the same years that begin in March.
+    let from_march = (month + 10) % 12;
+    let year = year - i64::from(month < 2);
+    let era = year.div_euclid(400);
+    let year_of_era = year.rem_euclid(400);
+    let day_of_era =
+        365 * year_of_era + year_of_era / 4 - year_of_era / 100 + (153 * from_march + 2) / 5;
+    let days = era * 146_097 + day_of_era - 719_468 + i64::from(day) - 1;
+    // Far past what a `Date` holds, and far enough from the end of an `i64` to add to.
+    days.clamp(-50_000_000_000, 50_000_000_000) * 86_400_000
+}
+
+/// `new Date(ms).toISOString()`, for a valid instant. A year outside 0 to 9999 has a sign and six
+/// digits.
+pub fn iso_string(ms: i64) -> String {
+    let t = utc_fields(ms);
+    let year = t.full_year;
     let year = if (0..=9999).contains(&year) {
         format!("{year:04}")
     } else {
         format!("{year:+07}")
     };
     format!(
-        "{year}-{month:02}-{day:02}T{:02}:{:02}:{:02}.{:03}Z",
-        time / 3_600_000,
-        time / 60_000 % 60,
-        time / 1000 % 60,
-        time % 1000
+        "{year}-{:02}-{:02}T{:02}:{:02}:{:02}.{:03}Z",
+        t.month + 1,
+        t.date,
+        t.hours,
+        t.minutes,
+        t.seconds,
+        t.milliseconds
     )
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::testing::{javascript_inputs, read_golden, Digest, Sha256};
-
-    fn bits(text: &str) -> f64 {
-        f64::from_bits(u64::from_str_radix(text, 16).unwrap())
-    }
+    use crate::testing::{bits, javascript_inputs, read_golden, Digest, Sha256};
 
     /// The golden has one NaN for all.
     fn hex(x: f64) -> String {

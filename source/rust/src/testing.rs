@@ -22,6 +22,11 @@ pub fn read_golden(path: &str) -> Json {
         .unwrap_or_else(|e| panic!("{path}: {e}"))
 }
 
+/// A double written as its 64 bits in hexadecimal.
+pub fn bits(text: &str) -> f64 {
+    f64::from_bits(u64::from_str_radix(text, 16).unwrap_or_else(|e| panic!("{text}: {e}")))
+}
+
 /// Access to a golden that must have the asked shape: anything else ends the test.
 impl Json {
     pub fn get(&self, key: &str) -> &Json {
