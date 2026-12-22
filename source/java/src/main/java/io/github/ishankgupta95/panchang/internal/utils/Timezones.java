@@ -227,15 +227,34 @@ public final class Timezones {
         Validation.validateDate(ms, Validation.Years.ANY);
         JsDate.Fields t = JsDate.fields(ms + offsetMinutes * MINUTE_MS);
         long offset = Math.abs((long) offsetMinutes);
-        return pad(t.fullYear(), 4) + "-" + pad(t.month() + 1, 2) + "-" + pad(t.date(), 2)
-            + "T" + pad(t.hours(), 2) + ":" + pad(t.minutes(), 2) + ":" + pad(t.seconds(), 2)
-            + "." + pad(t.milliseconds(), 3)
-            + (offsetMinutes < 0 ? "-" : "+") + pad(offset / 60, 2) + ":" + pad(offset % 60, 2);
+        // A day has about 200 of these: Long.toString and repeat made them half the time of a day already calculated.
+        StringBuilder out = new StringBuilder(29);
+        if (t.fullYear() >= 0) {
+            appendPadded(out, t.fullYear(), 1000);
+        } else {
+            String year = Long.toString(t.fullYear());
+            out.append("0".repeat(Math.max(0, 4 - year.length()))).append(year);
+        }
+        appendPadded(out.append('-'), t.month() + 1, 10);
+        appendPadded(out.append('-'), t.date(), 10);
+        appendPadded(out.append('T'), t.hours(), 10);
+        appendPadded(out.append(':'), t.minutes(), 10);
+        appendPadded(out.append(':'), t.seconds(), 10);
+        appendPadded(out.append('.'), t.milliseconds(), 100);
+        appendPadded(out.append(offsetMinutes < 0 ? '-' : '+'), offset / 60, 10);
+        appendPadded(out.append(':'), offset % 60, 10);
+        return out.toString();
     }
 
-    private static String pad(long value, int width) {
-        String text = Long.toString(value);
-        return "0".repeat(Math.max(0, width - text.length())) + text;
+    /** The digits of {@code value}, with zeros before it down from the place of {@code unit}. */
+    private static void appendPadded(StringBuilder out, long value, long unit) {
+        long place = unit;
+        while (value / place >= 10) {
+            place *= 10;
+        }
+        for (; place > 0; place /= 10) {
+            out.append((char) ('0' + value / place % 10));
+        }
     }
 
     private static void validateOffset(int offset) {

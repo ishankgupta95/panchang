@@ -134,5 +134,6 @@ jobs:
           cache: maven
           cache-dependency-path: source/java/pom.xml
       - run: bash ci/tables.sh
-      # Not g2 and g3: `full` strictly contains them.
+      # g2 for Rust and Java, which have not reached `full`. For Go it is part of `full`, as g3 is.
+      - run: bash ci/parity.sh g2
       - run: bash ci/parity.sh meta full api

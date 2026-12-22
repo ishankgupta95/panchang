@@ -22,7 +22,12 @@ public final class Digest {
 
     /** A line of text instead of a double. */
     public void push(String line) {
-        sha.update((line + "\n").getBytes(StandardCharsets.UTF_8));
+        pushText(line + "\n");
+    }
+
+    /** Text as it is, with no end of line. */
+    public void pushText(String text) {
+        sha.update(text.getBytes(StandardCharsets.UTF_8));
     }
 
     public void push(double value) {

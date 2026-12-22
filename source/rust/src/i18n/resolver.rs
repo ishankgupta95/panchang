@@ -1,7 +1,9 @@
 use super::en::EN;
 use super::hi::HI;
 use super::types::PanchangTranslations;
-use crate::types::{Language, Text};
+use crate::types::{
+    BhadraLocation, ChoghadiyaQuality, Language, PanchakaType, SpecialYogaType, Text,
+};
 
 /// The TypeScript gives English for any other language; here there is no other.
 pub fn get_translations(lang: Language) -> &'static PanchangTranslations {
@@ -68,6 +70,77 @@ pub fn resolve_chandra_masa_name(index: i32, lang: Language, adhika: bool) -> Te
     } else {
         name.into()
     }
+}
+
+/// The name of a festival, or a text about one; a key without either comes back itself.
+pub fn resolve_festival_name(key: &str, lang: Language) -> Text {
+    let t = get_translations(lang);
+    if let Some((_, name)) = t.festival_names.iter().find(|(known, _)| *known == key) {
+        return (*name).into();
+    }
+    match key {
+        "purnima" => t.misc.purnima.into(),
+        "amavasya" => t.misc.amavasya.into(),
+        "adhika" => t.misc.adhika.into(),
+        "ekadashi" => t.misc.ekadashi.into(),
+        "pradosha" => t.misc.pradosha.into(),
+        "sankranti" => t.misc.sankranti.into(),
+        _ => key.to_string().into(),
+    }
+}
+
+/// `qualityNames[quality]`: here a table with a field for each name cannot be asked by a member.
+pub fn resolve_quality_name(quality: ChoghadiyaQuality, lang: Language) -> Text {
+    let names = &get_translations(lang).quality_names;
+    match quality {
+        ChoghadiyaQuality::Auspicious => names.auspicious,
+        ChoghadiyaQuality::Inauspicious => names.inauspicious,
+        ChoghadiyaQuality::Neutral => names.neutral,
+    }
+    .into()
+}
+
+/// `specialYogaNames[type]`.
+pub fn resolve_special_yoga_name(r#type: SpecialYogaType, lang: Language) -> Text {
+    let names = &get_translations(lang).special_yoga_names;
+    match r#type {
+        SpecialYogaType::AmritSiddhi => names.amrit_siddhi,
+        SpecialYogaType::SarvarthaSiddhi => names.sarvartha_siddhi,
+        SpecialYogaType::RaviPushya => names.ravi_pushya,
+        SpecialYogaType::GuruPushya => names.guru_pushya,
+        SpecialYogaType::Dwipushkar => names.dwipushkar,
+        SpecialYogaType::Tripushkar => names.tripushkar,
+        SpecialYogaType::Jwalamukhi => names.jwalamukhi,
+        SpecialYogaType::Aadal => names.aadal,
+        SpecialYogaType::Vidaal => names.vidaal,
+        SpecialYogaType::Ravi => names.ravi,
+    }
+    .into()
+}
+
+/// `bhadraLocationNames[location]`.
+pub fn resolve_bhadra_location_name(location: BhadraLocation, lang: Language) -> Text {
+    let names = &get_translations(lang).bhadra_location_names;
+    match location {
+        BhadraLocation::Earth => names.earth,
+        BhadraLocation::Heaven => names.heaven,
+        BhadraLocation::Paatal => names.paatal,
+    }
+    .into()
+}
+
+/// `panchakaTypeNames[type]`.
+pub fn resolve_panchaka_type_name(r#type: PanchakaType, lang: Language) -> Text {
+    let names = &get_translations(lang).panchaka_type_names;
+    match r#type {
+        PanchakaType::Roga => names.roga,
+        PanchakaType::Raja => names.raja,
+        PanchakaType::Agni => names.agni,
+        PanchakaType::Chora => names.chora,
+        PanchakaType::Mrityu => names.mrityu,
+        PanchakaType::Samanya => names.samanya,
+    }
+    .into()
 }
 
 #[cfg(test)]

@@ -8,6 +8,7 @@ use std::sync::Mutex;
 use crate::astronomy::ephemeris::Ephemeris;
 use crate::jsnum;
 use crate::json::Json;
+use crate::json_writer::{JsonWriter, WriteJson};
 
 /// The repository root: the tests read `testdata/`, so they need a checkout.
 pub fn repo_root() -> PathBuf {
@@ -26,6 +27,27 @@ pub fn read_golden(path: &str) -> Json {
         .unwrap_or_else(|e| panic!("{path}: {e}"))
 }
 
+/// A result as its JSON, to compare with a golden: the same keys in the same order, and equal numbers.
+pub fn as_json(value: &(impl WriteJson + ?Sized)) -> Json {
+    let mut out = JsonWriter::compact();
+    value.write_json(&mut out);
+    Json::parse(&out.finish()).unwrap()
+}
+
+/// The instant of a text as `iso_string` writes it.
+pub fn iso_ms(text: &str) -> i64 {
+    let field = |from: usize, to: usize| text[from..to].parse::<i64>().unwrap();
+    let day = jsnum::utc_ms(
+        field(0, 4) as i32,
+        field(5, 7) as i32 - 1,
+        field(8, 10) as i32,
+    );
+    let ms =
+        day + ((field(11, 13) * 60 + field(14, 16)) * 60 + field(17, 19)) * 1000 + field(20, 23);
+    assert_eq!(jsnum::iso_string(ms), text);
+    ms
+}
+
 /// A double written as its 64 bits in hexadecimal.
 pub fn bits(text: &str) -> f64 {
     f64::from_bits(u64::from_str_radix(text, 16).unwrap_or_else(|e| panic!("{text}: {e}")))
@@ -42,6 +64,13 @@ impl Json {
             Json::Number(n) => *n,
             other => panic!("not a number: {other:?}"),
         }
+    }
+
+    /// A number that is a whole one, such as an instant.
+    pub fn whole(&self) -> i64 {
+        let x = self.num();
+        assert_eq!(x, x.trunc(), "not whole");
+        x as i64
     }
 
     pub fn str(&self) -> &str {

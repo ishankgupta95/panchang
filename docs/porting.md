@@ -71,6 +71,14 @@ the goldens test the functions without the machine's zone data.
 The TypeScript keeps its caches in module-level variables. A port has no globals: they belong to the
 session, in `Ephemeris` in Rust and Java, which every function of `astronomy/` takes first.
 
+| lives as long as | what |
+|---|---|
+| a `Session`, shared by threads | `Ephemeris` with all its stores, also the new moon each year's samvat starts at; and `Zones` |
+| one day or one instant | `LongitudeCache`, and what the festival rules remember |
+| one day only | `NewMoonCache`. An instant has none and searches each time, as in the TypeScript |
+
+A function of `core/` takes `Ephemeris` and `Zones` only when it, or something it calls, needs them.
+
 - The value must be a function of the key and of nothing else, and the key the exact input. Two starts
   a millisecond apart can end a millisecond apart, so a rounded key makes an answer depend on what was
   asked before.
@@ -79,11 +87,32 @@ session, in `Ephemeris` in Rust and Java, which every function of `astronomy/` t
   twice, and get the same bits. Never change a value that is kept.
 - A key of rise and set takes -0 for 0, as the TypeScript's text key does. The key of a solar eclipse
   keeps them apart.
+- Many threads that ask one session for the same days wait for the same locks. For different days they
+  do not.
 - **`NewMoonCache` is the exception.** It answers by containment, so it can move a new moon by up to
   2 ms. It lives as long as one call of the TypeScript's and never in a session. `LongitudeCache` is
   per call too, because its counters are.
 - Searches near the ends of the range of `Date` work with instants outside it. The TypeScript gets an
   Invalid Date there and then NaN; a port gives NaN for a longitude and "none" for a result.
+
+## Days and festivals
+
+- **Some results have no day, and that is no error.** `getDailyPanchang` gives `null` when there is no
+  sunrise, and only the codes `NO_SUNRISE` and `NO_SUNSET` mean that. Any other error goes on to the
+  caller. `dayFestivals.ts` also has places that swallow every error: keep the two kinds apart.
+- **The order of checks is part of the answer.** A bad `janmaRashi` on a day with no sunrise gives
+  `null` and not an error, because the day is looked at first.
+- **0 is a value.** `janmaRashi: 0` is Mesha and `janmaNakshatra: 0` is Ashwini. Missing needs a value of
+  its own. `sections` missing means all, and an empty list means none.
+- **Work the TypeScript puts off must stay put off.** The next day's month, the lost month and the
+  samples of the days around are functions there, called by a few rules. A port that calls them early
+  asks `NewMoonCache` in another order, and pays for searches no rule needs.
+- **The solar month of Nepal is one ahead** of the Sun's rashi, for the weekday vows only.
+- Festival rules run in the order of their list, and a day's eclipse comes before all of them.
+- `getDailyLabels` must give what the whole day gives. Share its code with `getDailyPanchang` up to
+  the festivals, as the TypeScript does.
+- **A day has about 200 local times in text.** A general number format made them half the time of a day
+  already calculated. `formatInZone` writes its digits itself.
 
 ## The published JSON
 
@@ -893,7 +922,9 @@ might be accumulated rounding".
   to its cache line. `Store` has stripes with a lock each, as Go's does. A new cache should be a `Store`.
 - A cache that counts its hits behind `&self` needs a `Cell`, so `LongitudeCache` is not `Sync`.
   `Ephemeris` is.
-- Everything is private. The feature `internals` opens the modules to the programs in
+- A module of `types/` is not public, only what is in it: with a public module `types::panchang`, a user
+  who writes `use panchang::types::*` can no longer name the crate.
+- Everything but `Session` and `types` is private. The feature `internals` opens the modules to the programs in
   `source/rust/parity`, which is a crate of its own and never published.
 
 # Part 4: Java
@@ -909,6 +940,9 @@ might be accumulated rounding".
 - **`ZoneId` is not `Intl`.** It takes `UTC+5` and `Z`, minds the letter case, stops at 18 hours, has 13
   `SystemV/` names of its own and lacks `EST`, `MST`, `HST`, `ROC`, `GMT+0` and `GMT-0`. `Zones` looks
   names up in a list of its own. Its data is the JDK's, not the system's.
+- `Instant.toEpochMilli` throws `ArithmeticException` far from 1970. `Session` turns it into
+  `INVALID_DATE`.
+- `replace` takes every occurrence and JavaScript's takes the first; `replaceFirst` reads a pattern.
 - **`34 / 60` is 0**, and `1 / 85` too. Write one side as a double.
 - `ConcurrentHashMap` takes no `null`. A search that can find nothing is kept as an `OptionalLong` or an
   `Optional`. It can pass its limit by a few entries when several threads add at once.

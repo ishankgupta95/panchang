@@ -45,14 +45,17 @@ macro_rules! string_enum {
     };
 }
 
-pub mod elements;
-pub mod errors;
-pub mod js_date;
-pub mod jyotish;
-pub mod location;
-pub mod options;
-pub mod panchang;
-pub mod timezone;
+pub(crate) use string_enum;
+
+pub(crate) mod elements;
+pub(crate) mod errors;
+pub(crate) mod js_date;
+pub(crate) mod jyotish;
+pub(crate) mod location;
+pub(crate) mod options;
+pub(crate) mod panchang;
+pub(crate) mod reference;
+pub(crate) mod timezone;
 #[cfg(not(feature = "internals"))]
 pub(crate) mod unlocalized;
 #[cfg(feature = "internals")]
@@ -66,6 +69,7 @@ pub use jyotish::*;
 pub use location::*;
 pub use options::*;
 pub use panchang::*;
+pub use reference::*;
 pub use timezone::*;
 
 #[cfg(test)]

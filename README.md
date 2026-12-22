@@ -33,7 +33,7 @@ the narrower one wins.
 ```
 source/ts/        the npm package
 source/go/        the Go module: panchang/ and types/ are the public API, internal/ the port
-source/rust/      the Rust crate, not finished: no public API yet
+source/rust/      the Rust crate, not finished: days and instants so far
 source/java/      the Java library, the same
 testdata/         golden files, shared by every language
 generate/         cross-language generators and their research notes

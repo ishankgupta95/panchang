@@ -1,5 +1,9 @@
 package io.github.ishankgupta95.panchang.internal.i18n;
 
+import io.github.ishankgupta95.panchang.types.Elements.BhadraLocation;
+import io.github.ishankgupta95.panchang.types.Elements.ChoghadiyaQuality;
+import io.github.ishankgupta95.panchang.types.Elements.PanchakaType;
+import io.github.ishankgupta95.panchang.types.Elements.SpecialYogaType;
 import io.github.ishankgupta95.panchang.types.Options.Language;
 
 public final class Resolver {
@@ -63,5 +67,73 @@ public final class Resolver {
         PanchangTranslations t = getTranslations(lang);
         String name = t.chandraMasaNames().get(index);
         return adhika ? t.misc().adhika() + " " + name : name;
+    }
+
+    /** The name of a festival, or a text about one; a key without either comes back itself. */
+    public static String resolveFestivalName(String key, Language lang) {
+        PanchangTranslations t = getTranslations(lang);
+        String name = t.festivalNames().get(key);
+        if (name != null) {
+            return name;
+        }
+        return switch (key) {
+            case "purnima" -> t.misc().purnima();
+            case "amavasya" -> t.misc().amavasya();
+            case "adhika" -> t.misc().adhika();
+            case "ekadashi" -> t.misc().ekadashi();
+            case "pradosha" -> t.misc().pradosha();
+            case "sankranti" -> t.misc().sankranti();
+            default -> key;
+        };
+    }
+
+    /** {@code qualityNames[quality]}: a record cannot be asked by a member. */
+    public static String resolveQualityName(ChoghadiyaQuality quality, Language lang) {
+        PanchangTranslations.QualityNames names = getTranslations(lang).qualityNames();
+        return switch (quality) {
+            case AUSPICIOUS -> names.auspicious();
+            case INAUSPICIOUS -> names.inauspicious();
+            case NEUTRAL -> names.neutral();
+        };
+    }
+
+    /** {@code specialYogaNames[type]}. */
+    public static String resolveSpecialYogaName(SpecialYogaType type, Language lang) {
+        PanchangTranslations.SpecialYogaNames names = getTranslations(lang).specialYogaNames();
+        return switch (type) {
+            case AMRIT_SIDDHI -> names.amritSiddhi();
+            case SARVARTHA_SIDDHI -> names.sarvarthaSiddhi();
+            case RAVI_PUSHYA -> names.raviPushya();
+            case GURU_PUSHYA -> names.guruPushya();
+            case DWIPUSHKAR -> names.dwipushkar();
+            case TRIPUSHKAR -> names.tripushkar();
+            case JWALAMUKHI -> names.jwalamukhi();
+            case AADAL -> names.aadal();
+            case VIDAAL -> names.vidaal();
+            case RAVI -> names.ravi();
+        };
+    }
+
+    /** {@code bhadraLocationNames[location]}. */
+    public static String resolveBhadraLocationName(BhadraLocation location, Language lang) {
+        PanchangTranslations.BhadraLocationNames names = getTranslations(lang).bhadraLocationNames();
+        return switch (location) {
+            case EARTH -> names.earth();
+            case HEAVEN -> names.heaven();
+            case PAATAL -> names.paatal();
+        };
+    }
+
+    /** {@code panchakaTypeNames[type]}. */
+    public static String resolvePanchakaTypeName(PanchakaType type, Language lang) {
+        PanchangTranslations.PanchakaTypeNames names = getTranslations(lang).panchakaTypeNames();
+        return switch (type) {
+            case ROGA -> names.roga();
+            case RAJA -> names.raja();
+            case AGNI -> names.agni();
+            case CHORA -> names.chora();
+            case MRITYU -> names.mrityu();
+            case SAMANYA -> names.samanya();
+        };
     }
 }

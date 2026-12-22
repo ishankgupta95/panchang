@@ -171,11 +171,37 @@
     },
     "java": {
       "name": "Java",
-      "stages": {}
+      "stages": {
+        "g2": {
+          "darwin/arm64": {
+            "invariants": 0,
+            "timeLeaves": 0,
+            "numericLeaves": 0,
+            "changedNumericValues": 0,
+            "worstNumericLeaf": null,
+            "worstNumericAbs": 0,
+            "worstNumericPath": null,
+            "bytes": 250801580
+          }
+        }
+      }
     },
     "rust": {
       "name": "Rust",
-      "stages": {}
+      "stages": {
+        "g2": {
+          "darwin/arm64": {
+            "invariants": 0,
+            "timeLeaves": 0,
+            "numericLeaves": 0,
+            "changedNumericValues": 0,
+            "worstNumericLeaf": null,
+            "worstNumericAbs": 0,
+            "worstNumericPath": null,
+            "bytes": 250801580
+          }
+        }
+      }
     }
   },
   "_hostNote": [
