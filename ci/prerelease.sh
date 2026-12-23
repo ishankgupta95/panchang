@@ -48,6 +48,8 @@ ports() {
   bash ci/java.sh
   step "time zones: every zone as Rust and Java read it here, against Node"
   bash ci/timezones.sh
+  step "packages: what each language publishes, used from outside the repository"
+  bash ci/packages.sh
   step "parity: all stages"
   node --test parity/gate.test.mjs
   bash ci/parity.sh

@@ -7,13 +7,11 @@ network and no dependencies.
 This is the Java port of [`panchang-ts`](../ts). The TypeScript is canonical, and this library gives the same
 results, byte for byte as JSON. That is checked on every change.
 
-**Not published yet.** Until it is, install it from a checkout with `mvn install`:
-
 ```xml
 <dependency>
   <groupId>io.github.ishankgupta95</groupId>
   <artifactId>panchang</artifactId>
-  <version>5.5.0</version>
+  <version>5.6.0</version>
 </dependency>
 ```
 

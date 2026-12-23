@@ -116,11 +116,8 @@ if panchang.IsCode(err, types.ErrInvalidDate) {
 ## Parity with the TypeScript
 
 A harness compares the two leaf for leaf over a document of roughly 255 MB on every
-change, so a divergence fails the build rather than reaching a caller. They agree bit
-for bit on every published instant, boundary, festival and muhurta, and to within
-3.4e-13 degrees on sidereal longitudes. That residue is the handful of places where
-two languages cannot produce the same double, each one bounded rather than waved
-through: [`docs/parity.md`](../../docs/parity.md).
+change, so a divergence fails the build rather than reaching a caller. The two write the
+same bytes, and so do the Rust and Java ports: [`docs/parity.md`](../../docs/parity.md).
 
 ```bash
 cd source/go && go test ./... -race     # 560 tests across 14 packages, what CI runs

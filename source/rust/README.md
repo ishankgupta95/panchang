@@ -8,11 +8,8 @@ This is the Rust port of [`panchang-ts`](https://github.com/ishankgupta95/pancha
 TypeScript is canonical, and this crate gives the same results, byte for byte as JSON. That is checked on
 every change.
 
-**Not published yet.** Until it is, depend on the repository:
-
-```toml
-[dependencies]
-panchang = { git = "https://github.com/ishankgupta95/panchang" }
+```bash
+cargo add panchang
 ```
 
 Rust 1.75 or newer.
@@ -74,16 +71,16 @@ The names are those of the TypeScript without `get` and `compute`: `getDailyPanc
 
 ## Worth knowing
 
-**An instant is a [`JsDate`](types::JsDate)**, milliseconds since 1970 in UTC. It converts from and to
+**An instant is a [`JsDate`](https://docs.rs/panchang/latest/panchang/types/struct.JsDate.html)**, milliseconds since 1970 in UTC. It converts from and to
 `std::time::SystemTime`. The panchang of a day is for the civil day the instant falls on in the time zone
 of the options: midnight UTC on 4 July is still 3 July in New York. In the year, month and day of
-[`JsDate::utc`](types::JsDate::utc) a month counts from 0, as in JavaScript.
+[`JsDate::utc`](https://docs.rs/panchang/latest/panchang/types/struct.JsDate.html#method.utc) a month counts from 0, as in JavaScript.
 
 **The library never asks what time it is.** Where a dasha needs to know which period is running, you give
-the instant. [`JsDate::now`](types::JsDate::now) is the one function that reads the clock.
+the instant. [`JsDate::now`](https://docs.rs/panchang/latest/panchang/types/struct.JsDate.html#method.now) is the one function that reads the clock.
 
 **`None` is not an error.** A polar day has no sunrise, a day may have no moonrise, a table may not have a
-date. What cannot be answered at all is an `Err` with a [`code`](types::PanchangError::code). Go by the
+date. What cannot be answered at all is an `Err` with a [`code`](https://docs.rs/panchang/latest/panchang/types/struct.PanchangError.html#structfield.code). Go by the
 code, never by the text.
 
 **A long call can be stopped.** [`Session::stopping_when`] takes a function that says when. It is asked
@@ -112,3 +109,12 @@ arithmetic.
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+[`Session`]: https://docs.rs/panchang/latest/panchang/struct.Session.html
+[`yogas`]: https://docs.rs/panchang/latest/panchang/fn.yogas.html
+[`rahu_kalam`]: https://docs.rs/panchang/latest/panchang/fn.rahu_kalam.html
+[`tables`]: https://docs.rs/panchang/latest/panchang/tables/index.html
+[`types`]: https://docs.rs/panchang/latest/panchang/types/index.html
+[`Session::daily_panchang`]: https://docs.rs/panchang/latest/panchang/struct.Session.html#method.daily_panchang
+[`Session::stopping_when`]: https://docs.rs/panchang/latest/panchang/struct.Session.html#method.stopping_when
+[`to_json`]: https://docs.rs/panchang/latest/panchang/fn.to_json.html

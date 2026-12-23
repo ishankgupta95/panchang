@@ -403,7 +403,7 @@ bash ci/prerelease.sh
 
 That is also the release gate. It takes about 4 minutes on an M-series Mac with 14 cores. The npm suite comes
 first and alone, on purpose. The rest measures no time, so it runs side by side in six chains: coverage;
-goldens; Rust, Java, time zones, parity and tables; Go; the Go series generator; the TypeScript one.
+goldens; Rust, Java, time zones, packages, parity and tables; Go; the Go series generator; the TypeScript one.
 
 What decides the time is the longest piece, not the sum. When it grows, look for one test file or one
 generator that runs alone at the end, and split it. That is why the slowest sweeps have a file for each
@@ -431,6 +431,7 @@ bash ci/hygiene.sh                                          # 1 s
 bash ci/tree.sh                                             # under 1 s
 bash ci/rust.sh                                             # 9 s, 25 s after a change
 bash ci/java.sh                                             # 24 s, needs Maven and a JDK, 17 or later
+bash ci/packages.sh                                         # 5 s, after ci/java.sh: each package from outside
 bash ci/timezones.sh                                        # 16 s, after ci/java.sh
 bash ci/goldens.sh                                          # 57 s, pinning host only
 node --test parity/gate.test.mjs                            # 0.6 s

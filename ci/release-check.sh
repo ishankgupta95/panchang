@@ -33,6 +33,16 @@ else
   fail "source/ts/package.json says $pkg, not $VERSION; bump it in the commit being released, not after"
 fi
 
+# The other packages, and the two lock files, which npm and cargo write.
+says() {
+  if [ "$2" = "$VERSION" ]; then ok "$1 says $2"; else fail "$1 says ${2:-nothing}, not $VERSION"; fi
+}
+says source/ts/package-lock.json "$(node -p 'const l = require("./source/ts/package-lock.json"); l.version === l.packages[""].version ? l.version : "two versions"')"
+says source/rust/Cargo.toml "$(sed -n '/^\[package\]/,/^\[features\]/s/^version = "\(.*\)"$/\1/p' source/rust/Cargo.toml)"
+says source/rust/Cargo.lock "$(grep -A1 '^name = "panchang"$' source/rust/Cargo.lock | sed -n 's/^version = "\(.*\)"$/\1/p')"
+says source/java/pom.xml "$(sed -n 's|^  <version>\(.*\)</version>$|\1|p' source/java/pom.xml)"
+if grep -q '^publish = false' source/rust/Cargo.toml; then fail "source/rust/Cargo.toml says publish = false"; fi
+
 for tag in "v$VERSION" "source/go/v$VERSION"; do
   if [ -n "$(git tag -l "$tag")" ]; then
     at="$(git rev-parse --short "$tag^{commit}")"
@@ -74,13 +84,19 @@ cat <<'GATES'
     there and mean nothing on another architecture.
 GATES
 
-printf '\n  the commands, for you to run:\n\n'
+printf '\n  the commands, for you to run, in this order (docs/release.md, "The procedure"):\n\n'
 cat <<CMDS
+      # 1. Maven Central, up to its own check. Upload the zip at https://central.sonatype.com/publishing and wait for
+      #    "Validated". Do not press Publish yet: until then it can be dropped.
+      bash ci/java.sh && bash ci/java-bundle.sh
+      # 2. The tags. The Go one is that package's release; its prefix is the module's directory.
       git tag -a v$VERSION $COMMIT -m "v$VERSION"
-      git tag -a source/go/v$VERSION $COMMIT -m "go v$VERSION (panchang-ts v$VERSION)"   # the tag prefix is the module's directory; see docs/release.md
-      # and publish npm from the package root, which is no longer the repo root:
+      git tag -a source/go/v$VERSION $COMMIT -m "go v$VERSION (panchang-ts v$VERSION)"
       git push origin v$VERSION source/go/v$VERSION
-      (cd source/ts && npm run build && npm publish --access public)
+      # 3. The others. Each is permanent.
+      (cd source/ts && npm publish --access public)
+      (cd source/rust && cargo publish --package panchang)
+      #    and press Publish for Maven Central.
 CMDS
 
 printf '\n'

@@ -4,6 +4,7 @@ package io.github.ishankgupta95.panchang.types;
 public class PanchangException extends RuntimeException {
     private static final long serialVersionUID = 1L;
 
+    /** What went wrong. */
     private final PanchangErrorCode code;
 
     /**
