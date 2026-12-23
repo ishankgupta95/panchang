@@ -19,13 +19,14 @@ const OUT = join(HERE, 'out');
 
 const readJson = (...path) => JSON.parse(readFileSync(join(HERE, ...path), 'utf8'));
 
-/** Resolves with the exit code. `stdoutPath` sends the child's stdout to a file. */
-function run(command, args, { cwd = REPO, env = {}, stdoutPath } = {}) {
+/** Resolves with the exit code. `stdoutPath` sends the child's stdout to a file, `printed` its output to a list. */
+function run(command, args, { cwd = REPO, env = {}, stdoutPath, printed } = {}) {
   return new Promise((resolve, reject) => {
     const fd = stdoutPath ? openSync(stdoutPath, 'w') : null;
     const child = spawn(command, args, {
-      cwd, env: { ...process.env, ...env }, stdio: ['ignore', fd ?? 'inherit', 'inherit'],
+      cwd, env: { ...process.env, ...env }, stdio: ['ignore', printed ? 'pipe' : fd ?? 'inherit', printed ? 'pipe' : 'inherit'],
     });
+    if (printed) for (const stream of [child.stdout, child.stderr]) stream.on('data', (d) => printed.push(d));
     const finish = (settle, value) => { if (fd !== null) closeSync(fd); settle(value); };
     child.on('error', (e) => finish(reject, new Stop(2, `${command}: ${e.message}`)));
     child.on('close', (code) => finish(resolve, code ?? 2));
@@ -67,14 +68,21 @@ async function dumpStage(stage, langs, flags) {
     must('ts: dump', 2, run('bash', [join(HERE, 'dump.sh'), `ts-${stage}`], { env: { PARITY_STAGE: stage } })),
     ...langs.map((l) => produce(l, 'dump', `dump-${l}-${stage}.json`, { PARITY_STAGE: stage, PARITY_LABEL: `${l}-${stage}` })),
   ]);
-  for (const l of langs) {
-    heading(`${stage}: ${l} against ts`);
-    await must(`${stage} gate, ${l}`, 1,
-      run('node', ['--max-old-space-size=4096', join(HERE, 'gate.mjs'), stage, l, ...flags]));
-    if (stage === 'full') {
-      await must(`table gate, ${l}`, 1, run('node', [join(HERE, 'tables-gate.mjs'), l, ...flags]));
+  // Side by side, each printed whole.
+  const gates = await Promise.allSettled(langs.map(async (l) => {
+    const printed = [];
+    try {
+      await must(`${stage} gate, ${l}`, 1,
+        run('node', ['--max-old-space-size=4096', join(HERE, 'gate.mjs'), stage, l, ...flags], { printed }));
+      if (stage === 'full') {
+        await must(`table gate, ${l}`, 1, run('node', [join(HERE, 'tables-gate.mjs'), l, ...flags], { printed }));
+      }
+    } finally {
+      heading(`${stage}: ${l} against ts`);
+      process.stdout.write(Buffer.concat(printed));
     }
-  }
+  }));
+  for (const g of gates) if (g.status === 'rejected') throw g.reason;
 }
 
 async function apiStage(langs) {

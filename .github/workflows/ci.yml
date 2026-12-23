@@ -75,8 +75,8 @@ jobs:
       # vet's stdversion analyzer is what asserts go.mod's declared minimum.
       - run: go vet ./...
       - run: go test ./...
-      # Only these three start goroutines; ci/hygiene.sh enforces that they stay the only ones.
-      - run: go test -race ./internal/store/... ./internal/core/... ./internal/astronomy/...
+      - run: bash ci/go-race.sh
+        working-directory: .
 
   rust:
     name: rust

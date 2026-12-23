@@ -3,8 +3,11 @@ package gen
 import (
 	"math"
 	"math/big"
+	"runtime"
 	"strconv"
 	"strings"
+	"sync"
+	"sync/atomic"
 
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/jsnum"
 )
@@ -21,10 +24,51 @@ func probesN(seed uint32, n int) []float64 {
 	return out
 }
 
+// truncate splits the probes over the cores. Each tail is still one sum in one order, and only their maximum
+// is combined, so the result is the same bits for every number of cores.
 func truncate[T any](terms []T, termValue func(term T, t float64) float64, budget float64, ts []float64) (count int, err float64) {
 	n := len(terms)
+	workers := min(runtime.GOMAXPROCS(0), len(ts))
+	maxTails := make([][]float64, workers)
+	// In blocks, because the cores are not all as fast as each other.
+	const block = 250
+	var next atomic.Int64
+	var wg sync.WaitGroup
+	for w := range maxTails {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			maxTails[w] = make([]float64, n+1)
+			tail := make([]float64, n+1)
+			for {
+				from := int(next.Add(block)) - block
+				if from >= len(ts) {
+					return
+				}
+				raiseMaxTails(maxTails[w], tail, terms, termValue, ts[from:min(from+block, len(ts))])
+			}
+		}()
+	}
+	wg.Wait()
 	maxTail := make([]float64, n+1)
-	tail := make([]float64, n+1)
+	for _, part := range maxTails {
+		for i, v := range part {
+			if v > maxTail[i] {
+				maxTail[i] = v
+			}
+		}
+	}
+	for k := 1; k <= n; k++ {
+		if maxTail[k] <= budget {
+			return k, maxTail[k]
+		}
+	}
+	return n, maxTail[n]
+}
+
+// raiseMaxTails raises maxTail[k] to the largest |sum of terms[k:]| over ts. tail is room to work in.
+func raiseMaxTails[T any](maxTail, tail []float64, terms []T, termValue func(term T, t float64) float64, ts []float64) {
+	n := len(terms)
 	for _, t := range ts {
 		tail[n] = 0
 		for i := n - 1; i >= 0; i-- {
@@ -36,12 +80,6 @@ func truncate[T any](terms []T, termValue func(term T, t float64) float64, budge
 			}
 		}
 	}
-	for k := 1; k <= n; k++ {
-		if maxTail[k] <= budget {
-			return k, maxTail[k]
-		}
-	}
-	return n, maxTail[n]
 }
 
 var ratTen = big.NewRat(10, 1)

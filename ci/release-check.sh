@@ -77,9 +77,8 @@ cat <<'GATES'
   gates that must be green on this commit (run them, this script does not):
       bash ci/prerelease.sh
 
-    That is all of them. Run nothing else meanwhile: the npm suite comes first and
-    alone, because tests/perf/perf.test.ts makes ratio assertions and fails under
-    contention. The rest runs side by side after it.
+    That is all of them. Run nothing else meanwhile: the tests with a time limit
+    come first and alone, because they fail under contention. The rest runs side by side after it.
     Run it on darwin/arm64: the goldens and the generated series are pinned
     there and mean nothing on another architecture.
 GATES

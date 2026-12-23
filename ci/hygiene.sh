@@ -32,11 +32,12 @@ check "no reference to a document that does not ship" \
 check "no vendor name" \
   $(grep -liE 'drik[ ._-]*panchang' "${tracked[@]}" 2>/dev/null)
 
-# CI races only these three packages, so a goroutine outside them would never be raced.
-check "goroutines only in the packages CI races" \
+# ci/go-race.sh races only these, so a goroutine or a parallel test outside them would never be raced.
+# fused_test.go runs compilers side by side and none of the library.
+check "goroutines only where ci/go-race.sh looks" \
   $(git ls-files 'source/go/**/*.go' \
-    | grep -vE '^source/go/internal/(store|core|astronomy)/' \
-    | xargs grep -lE '(^|[^[:alnum:]_])go func|sync\.' 2>/dev/null)
+    | grep -vE '^source/go/internal/((store|core|astronomy)/|gen/numeric(_test)?\.go|gen/gen_test\.go|calendar/yearly_test\.go|jsnum/fused_test\.go)' \
+    | xargs grep -lE '(^|[^[:alnum:]_])go func|sync\.|t\.Parallel\(' 2>/dev/null)
 
 if [ "$fails" -gt 0 ]; then
   printf '\nhygiene: %d rule(s) broken\n' "$fails"

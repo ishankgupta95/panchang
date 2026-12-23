@@ -48,7 +48,7 @@ docs/             parity, porting, CI, releases
 bash ci/prerelease.sh
 ```
 
-Every gate. The npm suite runs alone, because its speed tests fail when anything else uses the
+Every gate. The npm speed tests run alone, because they fail when anything else uses the
 CPU; the rest runs side by side after it. Two gates compare bytes that
 this machine's floating point pinned, so they only mean anything on the architecture
 the goldens were generated on. [`docs/ci.md`](docs/ci.md) says which and why CI cannot
