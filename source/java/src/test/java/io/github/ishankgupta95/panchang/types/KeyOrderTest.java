@@ -220,7 +220,12 @@ class KeyOrderTest {
     void enumsHaveTheMembersOfTheTypeScript() throws IOException {
         check("elements.ts", List.of(
             Elements.ChoghadiyaQuality.class, Elements.EclipseSubtype.class, Elements.PanchakaType.class));
-        check("errors.ts", List.of(PanchangException.PanchangErrorCode.class));
+        // The ports have one code more: what a caller who stops a long calculation gets.
+        List<String> codes = new ArrayList<>(union(
+            Files.readString(TestData.repoRoot().resolve("source/ts/src/types/errors.ts")), "PanchangErrorCode"));
+        codes.add("CANCELLED");
+        assertEquals(codes,
+            Arrays.stream(PanchangException.PanchangErrorCode.values()).map(StringEnum::value).toList());
         check("jyotish.ts", List.of(
             GrahaName.class, Jyotish.DashaLord.class, Jyotish.Divisional.class, Jyotish.MangalDoshaSeverity.class,
             Jyotish.KaalSarpSubtype.class, Jyotish.YogaType.class, Jyotish.YogaName.class, KarakaName.class,

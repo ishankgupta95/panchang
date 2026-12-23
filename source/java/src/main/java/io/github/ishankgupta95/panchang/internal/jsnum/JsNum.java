@@ -85,6 +85,11 @@ public final class JsNum {
         return Math.abs(t) <= 8.64e15 ? (long) t : INVALID_DATE;
     }
 
+    /** Whether a {@code Date} holds the instant. In the TypeScript arithmetic on one it does not hold is NaN. */
+    public static boolean isDate(long ms) {
+        return timeClip(ms) != INVALID_DATE;
+    }
+
     /**
      * {@code new Date(ms).toISOString()}, for a valid instant. A year outside 0 to 9999 has a sign and six digits.
      */

@@ -32,7 +32,11 @@ public class PanchangException extends RuntimeException {
         SEARCH_DIVERGED("SEARCH_DIVERGED"),
         CIRCUMPOLAR("CIRCUMPOLAR"),
         PLACIDUS_DIVERGED("PLACIDUS_DIVERGED"),
-        SAHAM_DEPENDENCY_ERROR("SAHAM_DEPENDENCY_ERROR");
+        SAHAM_DEPENDENCY_ERROR("SAHAM_DEPENDENCY_ERROR"),
+        /**
+         * The caller stopped a long calculation. The TypeScript has no such code: a call there cannot be stopped.
+         */
+        CANCELLED("CANCELLED");
 
         private final String value;
 

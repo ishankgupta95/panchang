@@ -22,56 +22,11 @@ use super::varshaphala::compute_varshaphala;
 use super::yogas::compute_yogas;
 use crate::astronomy::ephemeris::Ephemeris;
 use crate::json::Json;
-use crate::json_writer::{JsonWriter, WriteJson};
-use crate::testing::{for_each_in_parallel, member, read_golden, Sha256};
+use crate::testing::{cases, check, for_each_in_parallel, member, read_golden};
 use crate::types::*;
 
 const LAHIRI: AyanamsaType = AyanamsaType::Lahiri;
 const EN: Language = Language::En;
-
-/// One call of a case: the digest of its JSON, or a refusal with the same code and text. Where the
-/// TypeScript crashes, or answers with a hole in the value, the code is `INVALID_INPUT`.
-fn check<T: WriteJson>(case: &Json, call: &str, got: Result<T, PanchangError>) {
-    match (got, case.get(call).field("refused")) {
-        (Ok(got), None) => {
-            let mut json = JsonWriter::compact();
-            got.write_json(&mut json);
-            let mut digest = Sha256::default();
-            digest.update(json.finish().as_bytes());
-            assert_eq!(digest.hex(), case.get(call).str(), "{call}: {case:?}");
-        }
-        (Err(error), Some(want)) => {
-            let (code, text) = (want.items()[0].str(), want.items()[1].str());
-            let own_text = matches!(code, "TypeError" | "hole");
-            let code = match code {
-                "TypeError" | "hole" | "RangeError" => "INVALID_INPUT",
-                code => code,
-            };
-            assert_eq!(error.code().as_str(), code, "{call}: {case:?}");
-            if !own_text {
-                assert_eq!(error.to_string(), text, "{call}: {case:?}");
-            }
-        }
-        (Ok(_), Some(want)) => panic!("{call} not refused: {want:?}, {case:?}"),
-        (Err(error), None) => panic!("{call}: {error}: {case:?}"),
-    }
-}
-
-/// The cases of that name. Every key of one that is no input is a call, so none can be missed.
-fn cases<'a>(
-    golden: &'a Json,
-    name: &str,
-    count: usize,
-    inputs: usize,
-    calls: usize,
-) -> &'a [Json] {
-    let cases = golden.get(name).items();
-    assert_eq!(cases.len(), count, "{name}");
-    for case in cases {
-        assert_eq!(case.entries().len(), inputs + calls, "{name}");
-    }
-    cases
-}
 
 fn number(json: &Json) -> f64 {
     match json {

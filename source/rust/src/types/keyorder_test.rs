@@ -244,7 +244,13 @@ fn enums_have_the_members_of_the_typescript() {
         )*};
     }
     check!(elements: ChoghadiyaQuality EclipseSubtype PanchakaType);
-    check!(errors: PanchangErrorCode);
+    // The ports have one code more: what a caller who stops a long calculation gets.
+    let mut codes = union(&errors, "PanchangErrorCode");
+    codes.push("CANCELLED".to_string());
+    let got: Vec<&str> = { PanchangErrorCode::ALL.iter() }
+        .map(|c| c.as_str())
+        .collect();
+    assert_eq!(got, codes);
     check!(jyotish: GrahaName DashaLord Divisional MangalDoshaSeverity KaalSarpSubtype YogaType);
     check!(jyotish: YogaName KarakaName SpecialLagnaKind);
     check!(options: AyanamsaType Language MasaSystem HouseSystem FestivalRegion);

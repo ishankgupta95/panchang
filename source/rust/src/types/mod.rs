@@ -53,11 +53,13 @@ macro_rules! string_enum {
 
 pub(crate) use string_enum;
 
+pub(crate) mod calendar;
 pub(crate) mod elements;
 pub(crate) mod errors;
 pub(crate) mod js_date;
 pub(crate) mod jyotish;
 pub(crate) mod location;
+pub(crate) mod muhurta;
 pub(crate) mod options;
 pub(crate) mod panchang;
 pub(crate) mod reference;
@@ -68,15 +70,23 @@ pub(crate) mod unlocalized;
 #[doc(hidden)]
 pub mod unlocalized;
 
+pub use calendar::*;
 pub use elements::*;
 pub use errors::*;
 pub use js_date::*;
 pub use jyotish::*;
 pub use location::*;
+pub use muhurta::*;
 pub use options::*;
 pub use panchang::*;
 pub use reference::*;
 pub use timezone::*;
+
+// The table types stand beside their readers, as in the TypeScript.
+pub use crate::calendar::eclipses_table_types::*;
+pub use crate::calendar::festivals_table_types::*;
+pub use crate::calendar::moon_phases_table_types::*;
+pub use crate::muhurta::muhurta_table_types::*;
 
 #[cfg(test)]
 mod keyorder_test;

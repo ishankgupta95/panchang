@@ -14,6 +14,12 @@ mod astronomy;
 pub mod astronomy;
 
 #[cfg(not(feature = "internals"))]
+mod calendar;
+#[cfg(feature = "internals")]
+#[doc(hidden)]
+pub mod calendar;
+
+#[cfg(not(feature = "internals"))]
 mod core;
 #[cfg(feature = "internals")]
 #[doc(hidden)]
@@ -30,6 +36,11 @@ mod json;
 #[cfg(feature = "internals")]
 #[doc(hidden)]
 pub mod json;
+#[cfg(not(feature = "internals"))]
+mod json_reader;
+#[cfg(feature = "internals")]
+#[doc(hidden)]
+pub mod json_reader;
 #[cfg(not(feature = "internals"))]
 mod json_writer;
 #[cfg(feature = "internals")]

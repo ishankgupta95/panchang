@@ -1,5 +1,7 @@
 package io.github.ishankgupta95.panchang.internal.jyotish;
 
+import static io.github.ishankgupta95.panchang.testing.Edges.check;
+import static io.github.ishankgupta95.panchang.testing.Edges.location;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -7,6 +9,7 @@ import io.github.ishankgupta95.panchang.internal.astronomy.Ephemeris;
 import io.github.ishankgupta95.panchang.internal.jsnum.JsNum;
 import io.github.ishankgupta95.panchang.internal.json.JsonValues;
 import io.github.ishankgupta95.panchang.internal.json.JsonWriter;
+import io.github.ishankgupta95.panchang.testing.Edges;
 import io.github.ishankgupta95.panchang.testing.Golden;
 import io.github.ishankgupta95.panchang.types.Elements.RashiInfo;
 import io.github.ishankgupta95.panchang.types.GeoLocation;
@@ -25,12 +28,8 @@ import io.github.ishankgupta95.panchang.types.Options.BirthChartOptions;
 import io.github.ishankgupta95.panchang.types.Options.HouseSystem;
 import io.github.ishankgupta95.panchang.types.Options.Language;
 import io.github.ishankgupta95.panchang.types.PanchangException;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.HexFormat;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Supplier;
@@ -44,43 +43,8 @@ class EdgesTest {
     private static final Language EN = Language.EN;
     private static final BirthChartOptions DEFAULTS = BirthChartOptions.defaults();
 
-    /**
-     * One call of a case: the digest of its JSON, or a refusal with the same code and text. Where the TypeScript
-     * crashes, or answers with a hole in the value, the code is {@code INVALID_INPUT}.
-     */
-    private static void check(Golden c, String call, Supplier<Object> got) {
-        String what = call + ": " + c.value();
-        if (c.get(call).value() instanceof String digest) {
-            JsonWriter json = JsonWriter.compact();
-            JsonValues.write(json, got.get());
-            assertEquals(digest, sha256(json.finish()), what);
-            return;
-        }
-        List<Golden> refused = c.get(call).get("refused").items();
-        String code = refused.get(0).str();
-        PanchangException error = assertThrows(PanchangException.class, got::get, what);
-        boolean ownText = code.equals("TypeError") || code.equals("hole");
-        assertEquals(ownText || code.equals("RangeError") ? "INVALID_INPUT" : code, error.code().value(), what);
-        if (!ownText) {
-            assertEquals(refused.get(1).str(), error.getMessage(), what);
-        }
-    }
-
-    private static String sha256(String text) {
-        try {
-            return HexFormat.of().formatHex(
-                MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8)));
-        } catch (NoSuchAlgorithmException e) {
-            throw new AssertionError(e);
-        }
-    }
-
-    /** The cases of that name. Every key of one that is no input is a call, so none can be missed. */
     private static List<Golden> cases(String name, int count, int inputs, int calls) {
-        List<Golden> cases = GOLDEN.get(name).items();
-        assertEquals(count, cases.size(), name);
-        cases.forEach(c -> assertEquals(inputs + calls, c.keys().size(), name));
-        return cases;
+        return Edges.cases(GOLDEN, name, count, inputs, calls);
     }
 
     private static double number(Golden json) {
@@ -89,11 +53,6 @@ class EdgesTest {
 
     private static long instant(Golden json) {
         return json.value() instanceof String ? JsNum.INVALID_DATE : json.whole();
-    }
-
-    private static GeoLocation location(Golden json) {
-        Double elevation = json.keys().contains("elevation") ? (Double) json.get("elevation").num() : null;
-        return new GeoLocation(json.get("latitude").num(), json.get("longitude").num(), elevation);
     }
 
     @Test

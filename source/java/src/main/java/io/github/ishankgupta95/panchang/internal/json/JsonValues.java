@@ -3,6 +3,7 @@ package io.github.ishankgupta95.panchang.internal.json;
 import io.github.ishankgupta95.panchang.internal.jsnum.JsNum;
 import io.github.ishankgupta95.panchang.types.Elements.GandaMulaInfo;
 import io.github.ishankgupta95.panchang.types.Elements.PanchakaInfo;
+import io.github.ishankgupta95.panchang.types.JsonName;
 import io.github.ishankgupta95.panchang.types.OmittedWhenNull;
 import io.github.ishankgupta95.panchang.types.StringEnum;
 import java.lang.reflect.InvocationTargetException;
@@ -25,12 +26,22 @@ public final class JsonValues {
         return out.finish();
     }
 
+    /** With an indent of two spaces. */
+    public static String indented(Object value) {
+        JsonWriter out = JsonWriter.indented();
+        write(out, value);
+        return out.finish();
+    }
+
     public static void write(JsonWriter out, Object value) {
         if (value == null) {
             out.nullValue();
         } else if (value instanceof String text) {
             out.string(text);
         } else if (value instanceof Integer number) {
+            out.number(number);
+        } else if (value instanceof Long number) {
+            // Exact up to 2^53, far past any instant.
             out.number(number);
         } else if (value instanceof Double number) {
             out.number(number);
@@ -73,7 +84,8 @@ public final class JsonValues {
         for (RecordComponent component : result.getClass().getRecordComponents()) {
             Object value = read(component, result);
             if (value != null || !component.isAnnotationPresent(OmittedWhenNull.class)) {
-                out.key(component.getName());
+                JsonName name = component.getAnnotation(JsonName.class);
+                out.key(name == null ? component.getName() : name.value());
                 write(out, value);
             }
         }

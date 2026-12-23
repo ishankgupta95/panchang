@@ -1,6 +1,6 @@
 use super::validation::{validate_date, Years};
 use super::zones::Zones;
-use crate::jsnum::{utc_fields, utc_ms};
+use crate::jsnum::{is_date, utc_fields, utc_ms};
 use crate::types::{JsDate, PanchangError, PanchangErrorCode, Timezone};
 
 const MINUTE_MS: i64 = 60_000;
@@ -20,7 +20,8 @@ pub fn resolve_utc_offset(
             validate_offset(*offset)?;
             Ok(*offset)
         }
-        Timezone::Name(name) => match zones.get(name) {
+        // `Intl` refuses an invalid date, and the TypeScript blames the zone.
+        Timezone::Name(name) => match zones.get(name).filter(|_| is_date(reference_ms)) {
             Some(zone) => Ok(zone.offset_minutes(reference_ms)),
             None => Err(PanchangError::new(
                 format!(

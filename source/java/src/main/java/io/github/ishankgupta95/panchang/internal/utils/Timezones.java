@@ -1,6 +1,7 @@
 package io.github.ishankgupta95.panchang.internal.utils;
 
 import io.github.ishankgupta95.panchang.internal.jsnum.JsDate;
+import io.github.ishankgupta95.panchang.internal.jsnum.JsNum;
 import io.github.ishankgupta95.panchang.types.PanchangException;
 import io.github.ishankgupta95.panchang.types.PanchangException.PanchangErrorCode;
 import io.github.ishankgupta95.panchang.types.Timezone;
@@ -22,7 +23,8 @@ public final class Timezones {
         }
         String name = ((Timezone.Name) timezone).name();
         LongToIntFunction zone = zones.get(name);
-        if (zone == null) {
+        // `Intl` refuses an invalid date, and the TypeScript blames the zone.
+        if (zone == null || !JsNum.isDate(referenceMs)) {
             throw new PanchangException("Cannot resolve timezone \"" + name + "\". Pass an IANA name, or a UTC offset "
                 + "in minutes (e.g. 330 for IST +05:30, -300 for EST -05:00).",
                 PanchangErrorCode.TIMEZONE_RESOLUTION_FAILED);

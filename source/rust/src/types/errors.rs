@@ -18,6 +18,9 @@ string_enum! {
         Circumpolar = "CIRCUMPOLAR",
         PlacidusDiverged = "PLACIDUS_DIVERGED",
         SahamDependencyError = "SAHAM_DEPENDENCY_ERROR",
+        /// The caller stopped a long calculation. The TypeScript has no such code: a call there cannot
+        /// be stopped.
+        Cancelled = "CANCELLED",
     }
 }
 

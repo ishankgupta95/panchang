@@ -115,10 +115,7 @@ import {
 import {
   readMoonPhasesForYear, readMoonPhasesForDate, readMoonPhasesYearRange,
 } from '../source/ts/src/calendar/moonPhasesTable';
-import type {
-  AnyFestivalsFile, FestivalsFileV1, FestivalsTableLanguage,
-} from '../source/ts/src/calendar/festivalsTableTypes';
-import type { AnyMoonPhasesFile, MoonPhasesFileV1 } from '../source/ts/src/calendar/moonPhasesTableTypes';
+import type { FestivalsTableLanguage } from '../source/ts/src/calendar/festivalsTableTypes';
 import {
   readMuhurtaForYear, readMuhurtaForDate, readBestMuhurtaDays,
   readMuhurtaYearRange, readMuhurtaOccasion,
@@ -131,6 +128,7 @@ import { computeAspects } from '../source/ts/src/jyotish/aspects';
 import { GRAHA_ABBR, computePlanetaryPositions } from '../source/ts/src/jyotish/planets';
 import * as ownMath from '../source/ts/src/utils/math';
 import { astronomyEdgesGolden } from './astronomyEdges.src';
+import { calendarEdgesGolden, V1_FESTIVALS, V1_MOON_PHASES } from './calendarEdges.src';
 import { coreEdgesGolden } from './coreEdges.src';
 import { edgesGolden } from './edges.src';
 import { jyotishEdgesGolden } from './jyotishEdges.src';
@@ -1758,6 +1756,9 @@ function writeTimezoneAndEdgesGoldens(): void {
   write('edges-golden.json', 'src/jyotish/*.ts',
     'Polar places, the ends of the years, bad input and charts made by hand give the same JSON, or are refused.',
     jyotishEdgesGolden(), 'jyotish');
+  write('edges-golden.json', 'src/calendar/*.ts and src/muhurta/*.ts',
+    'Options, bad input, far years and table files made by hand give the same JSON, or are refused. `broken` is the ports\' own: the TypeScript reads a table file without a check.',
+    calendarEdgesGolden(), 'calendar');
 }
 
 function writeJavascriptGolden(): void {
@@ -5812,54 +5813,15 @@ function writeTablesGolden(): void {
     });
   }
 
-  const v1Festivals: FestivalsFileV1 = {
-    _meta: {
-      referenceLocation: 'v1', latitude: 18.5204, longitude: 73.8567,
-      timezoneOffsetMinutes: 330, ayanamsa: 'lahiri', masaSystem: 'purnimanta',
-      region: 'all', languages: ['en', 'hi'], startYear: 2025, endYear: 2025,
-      generatedAt: MU_PINNED_GENERATED_AT, note: 'v1 fixture',
-    },
-    years: {
-      '2025': [
-        { date: '2025-01-14', festivals: [
-          { name: { en: 'Makar Sankranti', hi: 'मकर संक्रांति' }, type: 'sankranti',
-            description: { en: 'Sun enters Capricorn.', hi: 'सूर्य मकर राशि में।' } },
-          { name: { en: 'Pongal' }, type: 'major' },
-        ] },
-        { date: '2025-03-14', festivals: [
-          { name: { hi: 'होली' }, type: 'major' },
-        ] },
-      ],
-    },
-  };
-  const v1Phases: MoonPhasesFileV1 = {
-    _meta: {
-      referenceLocation: 'v1', timezoneOffsetMinutes: 330,
-      languages: ['en', 'hi'], startYear: 2025, endYear: 2025,
-      generatedAt: MU_PINNED_GENERATED_AT, note: 'v1 fixture',
-    },
-    years: {
-      '2025': [
-        { date: '2025-01-13', phases: [
-          { name: { en: 'Full Moon', hi: 'पूर्णिमा' }, phase: 'full',
-            time: '2025-01-13T22:26:00.000Z',
-            description: { en: 'Full moon (Purnima).', hi: 'पूर्णिमा, पूर्ण चंद्रमा।' } },
-        ] },
-        { date: '2025-01-29', phases: [
-          { name: { hi: 'अमावस्या' }, phase: 'new', time: '2025-01-29T12:36:00.000Z' },
-        ] },
-      ],
-    },
-  };
   const v1 = {
-    festivalsEn: readFestivalsForYear(v1Festivals as AnyFestivalsFile, 2025, 'en'),
-    festivalsHi: readFestivalsForYear(v1Festivals as AnyFestivalsFile, 2025, 'hi'),
-    festivalsByDate: readFestivalsForDate(v1Festivals as AnyFestivalsFile, '2025-01-14', 'en'),
-    festivalsOutOfRange: readFestivalsForYear(v1Festivals as AnyFestivalsFile, 2026, 'en') === null,
-    phasesEn: readMoonPhasesForYear(v1Phases as AnyMoonPhasesFile, 2025, 'en'),
-    phasesHi: readMoonPhasesForYear(v1Phases as AnyMoonPhasesFile, 2025, 'hi'),
-    phasesByDate: readMoonPhasesForDate(v1Phases as AnyMoonPhasesFile, '2025-01-29', 'hi'),
-    range: readFestivalsYearRange(v1Festivals as AnyFestivalsFile),
+    festivalsEn: readFestivalsForYear(V1_FESTIVALS, 2025, 'en'),
+    festivalsHi: readFestivalsForYear(V1_FESTIVALS, 2025, 'hi'),
+    festivalsByDate: readFestivalsForDate(V1_FESTIVALS, '2025-01-14', 'en'),
+    festivalsOutOfRange: readFestivalsForYear(V1_FESTIVALS, 2026, 'en') === null,
+    phasesEn: readMoonPhasesForYear(V1_MOON_PHASES, 2025, 'en'),
+    phasesHi: readMoonPhasesForYear(V1_MOON_PHASES, 2025, 'hi'),
+    phasesByDate: readMoonPhasesForDate(V1_MOON_PHASES, '2025-01-29', 'hi'),
+    range: readFestivalsYearRange(V1_FESTIVALS),
   };
   tblHits['v1Read']!++;
   h.update(`v1 ${JSON.stringify(v1)}\n`);

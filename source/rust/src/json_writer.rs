@@ -66,6 +66,13 @@ impl WriteJson for i32 {
     }
 }
 
+/// Exact up to 2^53, far past any instant.
+impl WriteJson for i64 {
+    fn write_json(&self, out: &mut JsonWriter) {
+        out.number(*self as f64);
+    }
+}
+
 impl WriteJson for f64 {
     fn write_json(&self, out: &mut JsonWriter) {
         out.number(*self);

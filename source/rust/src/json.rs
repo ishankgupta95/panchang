@@ -1,5 +1,6 @@
 //! `JSON.parse` for the table files and the test data. No TypeScript counterpart.
 
+use std::collections::HashMap;
 use std::fmt;
 
 /// A JSON value. An object keeps its keys in the order of the text.
@@ -55,6 +56,8 @@ impl Json {
 
 /// Deeper nesting is refused, because it would overflow the stack.
 const MAX_DEPTH: usize = 512;
+
+const FEW_KEYS: usize = 32;
 
 struct Reader<'a> {
     text: &'a str,
@@ -124,6 +127,8 @@ impl Reader<'_> {
 
     fn object(&mut self) -> Result<Json, JsonError> {
         let mut entries: Vec<(String, Json)> = Vec::new();
+        // Where each key is, once there are so many that looking through them is slow.
+        let mut places: HashMap<String, usize> = HashMap::new();
         if self.take(b'}') {
             return Ok(Json::Object(entries));
         }
@@ -139,9 +144,23 @@ impl Reader<'_> {
             self.space();
             let value = self.value()?;
             // A repeated key keeps its first place and takes the last value, as in JavaScript.
-            match entries.iter_mut().find(|(k, _)| *k == key) {
-                Some(entry) => entry.1 = value,
-                None => entries.push((key, value)),
+            let place = if entries.len() < FEW_KEYS {
+                entries.iter().position(|(k, _)| *k == key)
+            } else {
+                if places.is_empty() {
+                    let known = entries.iter().enumerate();
+                    places.extend(known.map(|(i, (k, _))| (k.clone(), i)));
+                }
+                places.get(&key).copied()
+            };
+            match place {
+                Some(i) => entries[i].1 = value,
+                None => {
+                    if !places.is_empty() {
+                        places.insert(key.clone(), entries.len());
+                    }
+                    entries.push((key, value));
+                }
             }
             self.space();
             if self.take(b'}') {
@@ -303,6 +322,14 @@ mod tests {
             Json::parse(r#"{"a":1,"b":2,"a":3}"#),
             Json::parse(r#"{"a":3,"b":2}"#)
         );
+    }
+
+    #[test]
+    fn a_repeated_key_among_many_keeps_its_place_and_the_last_value() {
+        let entries: Vec<_> = (0..200).map(|i| format!("\"k{}\":{i}", i % 100)).collect();
+        let json = Json::parse(&format!("{{{}}}", entries.join(","))).unwrap();
+        let want = (0..100).map(|i| (format!("k{i}"), Json::Number(f64::from(i + 100))));
+        assert_eq!(json, Json::Object(want.collect()));
     }
 
     #[test]

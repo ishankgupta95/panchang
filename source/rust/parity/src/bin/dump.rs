@@ -3,16 +3,30 @@
 
 use std::collections::BTreeMap;
 use std::io::Write;
+use std::path::Path;
 use std::process::ExitCode;
 use std::sync::Mutex;
 
 use panchang::astronomy::ayanamsa::compute_ayanamsa;
 use panchang::astronomy::ephemeris::Ephemeris;
 use panchang::astronomy::moon::get_sidereal_moon_longitude;
+use panchang::astronomy::moon_phase::compute_moon_phases_for_year;
 use panchang::astronomy::moonrise::{get_moonrise, get_moonset};
 use panchang::astronomy::sun::get_sidereal_sun_longitude;
 use panchang::astronomy::sunrise::{compute_sunrise, compute_sunset, DEFAULT_LIMIT_DAYS};
-use panchang::jsnum::iso_string;
+use panchang::calendar::build_eclipses_table::build_eclipses_table;
+use panchang::calendar::build_festivals_table::build_festivals_table;
+use panchang::calendar::build_moon_phases_table::build_moon_phases_table;
+use panchang::calendar::convert::{
+    convert_gregorian_to_hindu, convert_hindu_to_gregorian, get_hindu_new_year, get_kali_yuga_year,
+};
+use panchang::calendar::yearly::{
+    compute_eclipses_for_year, compute_ekadashi_dates_for_year, compute_festivals_for_year,
+    compute_sankrantis_for_year,
+};
+use panchang::core::panchaka::{classify_panchaka, compute_panchaka, is_panchaka_dosha};
+use panchang::core::samvat::compute_samvat;
+use panchang::jsnum::{iso_string, utc_ms};
 use panchang::json::Json;
 use panchang::json_writer::{JsonWriter, WriteJson};
 use panchang::jyotish::argala::compute_argala;
@@ -20,39 +34,57 @@ use panchang::jyotish::arudha::compute_arudhas;
 use panchang::jyotish::ashtakavarga::compute_ashtakavarga;
 use panchang::jyotish::aspects::compute_aspects;
 use panchang::jyotish::bhava::compute_bhava;
+use panchang::jyotish::chandra_balam::compute_chandra_balam;
 use panchang::jyotish::charts::{compute_navamsa, compute_rashi_chart};
 use panchang::jyotish::dasha::{
     compute_ashtottari_dasha, compute_chara_dasha, compute_narayan_dasha,
     compute_narayan_dasha_variable, compute_vimshottari_dasha_from_birth,
     compute_vimshottari_pratyantar, compute_vimshottari_pratyantar_in, compute_yogini_dasha,
+    ASHTOTTARI_ORDER, ASHTOTTARI_YEARS, CHARA_RASHI_YEARS, YOGINI_ORDER, YOGINI_PLANET,
+    YOGINI_YEARS,
 };
+use panchang::jyotish::dignity::compute_dignity;
 use panchang::jyotish::divisionals::compute_divisional_chart;
 use panchang::jyotish::doshas::{
     compute_kaal_sarp, compute_mangal_compatibility, compute_mangal_dosha, compute_pitru_dosha,
 };
 use panchang::jyotish::karakas::{compute_jaimini8_karakas, compute_jaimini_karakas};
-use panchang::jyotish::kp_sub_lord::{compute_kp_cuspal_sub_lords, compute_kp_significators};
+use panchang::jyotish::kp_sub_lord::{
+    compute_kp_cuspal_sub_lords, compute_kp_significators, compute_kp_sub_lord,
+};
 use panchang::jyotish::lagna::{
     compute_bhava_lagna, compute_ghati_lagna, compute_hora_lagna, compute_lagna,
     compute_sripati_lagna, compute_sripati_lagna_with_cusps,
 };
 use panchang::jyotish::matching::compute_ashtakoot;
 use panchang::jyotish::pathu_porutham::compute_pathu_porutham;
-use panchang::jyotish::planets::compute_planetary_positions;
+use panchang::jyotish::planets::{compute_planetary_positions, GRAHA_ABBR};
 use panchang::jyotish::prashna::compute_prashna_chart;
 use panchang::jyotish::sade_sati::compute_sade_sati;
+use panchang::jyotish::sahams_tables::ALL_SAHAM_NAMES;
 use panchang::jyotish::shadbala::{compute_bhava_bala, compute_shadbala};
+use panchang::jyotish::tarabala::compute_tarabala;
 use panchang::jyotish::tithi_pravesha::compute_tithi_pravesha;
 use panchang::jyotish::upagrahas::compute_upagrahas;
 use panchang::jyotish::varshaphala::compute_varshaphala;
 use panchang::jyotish::yogas::compute_yogas;
-use panchang::testing::{for_each_in_parallel, read_test_data};
+use panchang::muhurta::build_muhurta_table::build_muhurta_table;
+use panchang::muhurta::engine::{compute_auspicious_dates_in_range, score_muhurta};
+use panchang::muhurta::rules::{StockMuhurtaRule, STOCK_MUHURTA_RULES, VIVAH_RULE};
+use panchang::muhurta::vara_tithi_yogas::compute_vara_tithi_yogas;
+use panchang::testing::{for_each_in_parallel, iso_ms, read_test_data, Sha256};
 use panchang::types::{
     ArgalaOptions, AshtakavargaOptions, AshtakootOptions, AspectsOptions, AyanamsaType,
-    BirthChartOptions, ComputeYogasOptions, Divisional, FestivalRegion, GeoLocation, GrahaName,
-    HouseSystem, InstantPanchangOptions, JsDate, Language, MasaSystem, NatalMoon, NodeAspects,
-    NodeType, PanchangError, PanchangOptions, PanchangSection, Timezone, YogaType,
+    BirthChartOptions, BuildEclipsesTableOptions, BuildFestivalsTableOptions,
+    BuildMoonPhasesTableOptions, BuildMuhurtaTableOptions, ComputeYogasOptions, ConvertOptions,
+    Divisional, FestivalRegion, GeoLocation, GrahaName, HinduDateCoords, HouseSystem,
+    InstantPanchangOptions, JsDate, Language, MasaSystem, MuhurtaRule, MuhurtaScoreOptions,
+    NatalMoon, NodeAspects, NodeType, PanchangError, PanchangOptions, PanchangSection, Timezone,
+    YearlyListingOptions, YogaType,
 };
+use panchang::utils::cancel::NEVER;
+use panchang::utils::timezone::format_in_zone;
+use panchang::utils::zones::Zones;
 use panchang::Session;
 
 struct Location {
@@ -108,7 +140,7 @@ struct Epoch {
     name: &'static str,
     start_ms: i64,
     days: i64,
-    year: u32,
+    year: i32,
 }
 
 const EPOCHS: [Epoch; 3] = [
@@ -290,8 +322,14 @@ fn write_meta(doc: &mut Doc, stage: Stage) {
     doc.texts("shapes", &SHAPES);
     doc.texts("instantShapes", &INSTANT_SHAPES);
 
-    doc.object("g2");
+    doc.0.key("g2");
+    if let Stage::Full = stage {
+        doc.0.null();
+    } else {
+        doc.0.begin_object();
+    }
     match stage {
+        Stage::Full => {}
         Stage::Meta => {
             doc.text("mode", "PARITY_STAGE=meta: this header alone");
             doc.text(
@@ -360,9 +398,11 @@ fn write_meta(doc: &mut Doc, stage: Stage) {
             );
         }
     }
-    doc.0.end_object();
+    if !matches!(stage, Stage::Full) {
+        doc.0.end_object();
+    }
 
-    if let Stage::G3 = stage {
+    if let Stage::G3 | Stage::Full = stage {
         doc.0.key("chartEvents");
         doc.0.begin_array();
         for event in &CHART_EVENTS {
@@ -421,10 +461,10 @@ fn iso_day(ms: i64) -> String {
     iso_string(ms)[..10].to_string()
 }
 
-/// The options of a shape, in the order of [`SHAPES`].
-fn shapes(timezone: &Timezone) -> [PanchangOptions; 5] {
+/// The options of a shape, in the order of [`SHAPES`]. Only the stage full has every section.
+fn shapes(timezone: &Timezone, full: bool) -> [PanchangOptions; 5] {
     let mut plain = PanchangOptions::new(timezone.clone());
-    plain.sections = Some(SECTIONS.to_vec());
+    plain.sections = (!full).then(|| SECTIONS.to_vec());
     let mut shapes = [(); 5].map(|()| plain.clone());
     shapes[1].sections = Some(Vec::new());
     shapes[1].compute_end_times = false;
@@ -451,37 +491,50 @@ fn instant_shapes() -> [InstantPanchangOptions; 2] {
     [InstantPanchangOptions::default(), full]
 }
 
-fn write_daily(doc: &mut Doc, session: &Session, location: &Location, epoch: &Epoch) {
-    let shapes = shapes(&location.timezone());
+/// The time zone data and the caches of all threads, and whether the stage is full.
+struct Shared {
+    session: Session,
+    ephemeris: Ephemeris,
+    zones: Zones,
+    full: bool,
+}
+
+fn write_daily(doc: &mut Doc, shared: &Shared, location: &Location, epoch: &Epoch) {
+    let shapes = shapes(&location.timezone(), shared.full);
     for day in 0..epoch.days {
         let ms = epoch.start_ms + day * DAY_MS;
         for (name, options) in SHAPES.iter().zip(&shapes) {
             put(
                 doc,
                 &format!("{}|{}|{}|{name}", location.name, epoch.name, iso_day(ms)),
-                session.daily_panchang(JsDate::from_ms(ms), &location.geo(), options),
+                shared
+                    .session
+                    .daily_panchang(JsDate::from_ms(ms), &location.geo(), options),
             );
         }
     }
 }
 
-/// `getInstantPanchang` has no `sections` option, so its festivals are blanked afterwards.
+/// `getInstantPanchang` has no `sections` option, so its festivals are blanked afterwards, but not in
+/// the stage full.
 fn put_instant(
     doc: &mut Doc,
     key: &str,
-    session: &Session,
+    shared: &Shared,
     ms: i64,
     location: &Location,
     options: &InstantPanchangOptions,
 ) {
-    let mut result = session.instant_panchang(JsDate::from_ms(ms), &location.geo(), options);
-    if let Ok(Some(value)) = &mut result {
+    let mut result = shared
+        .session
+        .instant_panchang(JsDate::from_ms(ms), &location.geo(), options);
+    if let (Ok(Some(value)), false) = (&mut result, shared.full) {
         value.festivals.clear();
     }
     put(doc, key, result);
 }
 
-fn write_instant(doc: &mut Doc, session: &Session, location: &Location, epoch: &Epoch) {
+fn write_instant(doc: &mut Doc, shared: &Shared, location: &Location, epoch: &Epoch) {
     let start = epoch.start_ms;
     for ms in [
         start + 17 * 60_000,
@@ -491,26 +544,33 @@ fn write_instant(doc: &mut Doc, session: &Session, location: &Location, epoch: &
     ] {
         for (name, options) in INSTANT_SHAPES.iter().zip(&instant_shapes()) {
             let key = format!("{}|{}|{}|{name}", location.name, epoch.name, iso_string(ms));
-            put_instant(doc, &key, session, ms, location, options);
+            put_instant(doc, &key, shared, ms, location, options);
         }
     }
 }
 
-fn write_polar(doc: &mut Doc, session: &Session, name: &str, start_ms: i64) {
+fn write_polar(doc: &mut Doc, shared: &Shared, name: &str, start_ms: i64) {
     let ephemeris = Ephemeris::new();
     let geo = POLAR.geo();
-    let [options, ..] = shapes(&POLAR.timezone());
+    let [options, ..] = shapes(&POLAR.timezone(), shared.full);
     for day in 0..POLAR_DAYS {
         let ms = start_ms + day * DAY_MS;
         doc.object(&format!("{name}|{}", iso_day(ms)));
         put(
             doc,
             "daily",
-            session.daily_panchang(JsDate::from_ms(ms), &geo, &options),
+            shared
+                .session
+                .daily_panchang(JsDate::from_ms(ms), &geo, &options),
         );
         let plain = InstantPanchangOptions::default();
-        put_instant(doc, "instant", session, ms, &POLAR, &plain);
+        put_instant(doc, "instant", shared, ms, &POLAR, &plain);
         put_rise_and_set(doc, &ephemeris, ms, &geo);
+        if shared.full {
+            let options = ConvertOptions::new(POLAR.timezone());
+            let hindu = convert_gregorian_to_hindu(&ephemeris, &shared.zones, ms, &geo, &options);
+            put(doc, "convert", hindu);
+        }
         doc.0.end_object();
     }
 }
@@ -750,9 +810,375 @@ fn write_matching(doc: &mut Doc) {
     }
 }
 
+fn write_yearly(doc: &mut Doc, shared: &Shared, location: &Location, epoch: &Epoch) {
+    let (e, zones, year) = (&shared.ephemeris, &shared.zones, epoch.year);
+    let at = &location.geo();
+    let options = &YearlyListingOptions::new(location.timezone());
+    doc.object(&format!("{}|{year}", location.name));
+    let festivals = compute_festivals_for_year(e, zones, year, at, options, NEVER);
+    put(doc, "festivals", festivals);
+    let ekadashi = compute_ekadashi_dates_for_year(e, zones, year, at, options, NEVER);
+    put(doc, "ekadashi", ekadashi);
+    let sankrantis = compute_sankrantis_for_year(e, zones, year, at, options, NEVER);
+    put(doc, "sankrantis", sankrantis);
+    let timezone = &options.timezone;
+    let eclipses = compute_eclipses_for_year(e, zones, year, at, timezone, NEVER);
+    put(doc, "eclipses", eclipses);
+    let moon_phases = compute_moon_phases_for_year(e, year, timezone, zones);
+    put(doc, "moonPhases", moon_phases);
+    doc.0.end_object();
+}
+
+/// From 1 January 2025.
+const MUHURTA_DAYS: i64 = 60;
+
+fn write_scores(doc: &mut Doc, shared: &Shared, id: &str, rule: &StockMuhurtaRule) {
+    let (at, rule) = (LOCATIONS[0].geo(), MuhurtaRule::from(rule));
+    let options = MuhurtaScoreOptions::new(330);
+    for day in 0..MUHURTA_DAYS {
+        let ms = EPOCHS[1].start_ms + day * DAY_MS;
+        let score = score_muhurta(&shared.ephemeris, &shared.zones, ms, &at, &rule, &options);
+        put(doc, &format!("{id}|{}", iso_day(ms)), score);
+    }
+}
+
+fn write_vivah_days(doc: &mut Doc, shared: &Shared, key: &str, include_failures: bool) {
+    let start = EPOCHS[1].start_ms;
+    let end = start + (MUHURTA_DAYS - 1) * DAY_MS;
+    let options = MuhurtaScoreOptions {
+        include_failures,
+        ..MuhurtaScoreOptions::new(330)
+    };
+    let days = compute_auspicious_dates_in_range(
+        &shared.ephemeris,
+        &shared.zones,
+        &MuhurtaRule::from(&VIVAH_RULE),
+        start,
+        end,
+        &LOCATIONS[0].geo(),
+        &options,
+        NEVER,
+    );
+    put(doc, key, days);
+}
+
+/// Every 15th day in the Hindu calendar, and `back` from there: null where there was no way there.
+fn write_conversions(doc: &mut Doc, shared: &Shared, l: &Location, epoch: &Epoch, back: bool) {
+    let (e, zones, at) = (&shared.ephemeris, &shared.zones, l.geo());
+    let options = ConvertOptions::new(l.timezone());
+    for day in (0..epoch.days).step_by(15) {
+        let ms = epoch.start_ms + day * DAY_MS;
+        let key = format!("{}|{}", l.name, iso_day(ms));
+        let hindu = convert_gregorian_to_hindu(e, zones, ms, &at, &options);
+        if !back {
+            put(doc, &key, hindu);
+        } else if let Ok(hindu) = hindu {
+            let coords = HinduDateCoords::from(&hindu);
+            let dates = convert_hindu_to_gregorian(e, zones, &coords, &at, &options);
+            put(doc, &key, dates);
+        } else {
+            doc.0.key(&key);
+            doc.0.null();
+        }
+    }
+}
+
+/// The names the TypeScript still knows for three regions. The ports do not have them.
+const LEGACY_REGIONS: [(&str, FestivalRegion); 3] = [
+    ("tamil", FestivalRegion::TamilNadu),
+    ("bengal", FestivalRegion::WestBengal),
+    ("north-india", FestivalRegion::All),
+];
+
+fn write_new_years(doc: &mut Doc, shared: &Shared, location: &Location, epoch: &Epoch) {
+    let (e, zones, at) = (&shared.ephemeris, &shared.zones, location.geo());
+    let options = ConvertOptions::new(location.timezone());
+    let regions = FestivalRegion::ALL.iter().map(|r| (r.as_str(), *r));
+    for (name, region) in regions.chain(LEGACY_REGIONS) {
+        let key = format!("{}|{}|{name}", location.name, epoch.year);
+        let date = get_hindu_new_year(e, zones, epoch.year, region, &at, &options);
+        put(doc, &key, date);
+    }
+}
+
+fn write_samvat(doc: &mut Doc, e: &Ephemeris, epoch: &Epoch) {
+    for (month, day) in [(0, 1), (2, 15), (2, 25), (3, 5), (11, 31)] {
+        let ms = utc_ms(epoch.year, month, day);
+        doc.object(&format!("{}|{}", epoch.year, iso_day(ms)));
+        put(doc, "samvat", compute_samvat(e, ms));
+        put(doc, "kaliYuga", get_kali_yuga_year(e, ms));
+        doc.0.end_object();
+    }
+}
+
+/// An object with the names of `keys`.
+fn put_by_name<K: AsRef<str>, V: WriteJson>(doc: &mut Doc, key: &str, keys: &[K], values: &[V]) {
+    assert_eq!(keys.len(), values.len());
+    doc.object(key);
+    for (name, value) in keys.iter().zip(values) {
+        doc.value(name.as_ref(), value);
+    }
+    doc.0.end_object();
+}
+
+fn write_constants(doc: &mut Doc) {
+    put_by_name(doc, "GRAHA_ABBR", GrahaName::ALL, &GRAHA_ABBR);
+    doc.value("ASHTOTTARI_ORDER", &ASHTOTTARI_ORDER);
+    put_by_name(
+        doc,
+        "ASHTOTTARI_YEARS",
+        &ASHTOTTARI_ORDER,
+        &ASHTOTTARI_YEARS,
+    );
+    doc.value("YOGINI_ORDER", &YOGINI_ORDER);
+    put_by_name(doc, "YOGINI_YEARS", &YOGINI_ORDER, &YOGINI_YEARS);
+    put_by_name(doc, "YOGINI_PLANET", &YOGINI_ORDER, &YOGINI_PLANET);
+    doc.value("CHARA_RASHI_YEARS", &CHARA_RASHI_YEARS);
+    // Sets in the TypeScript, which JSON shows as objects with nothing in them.
+    for set in ["VISHAMA_PADA_RASHIS", "SAMA_PADA_RASHIS"] {
+        doc.object(set);
+        doc.0.end_object();
+    }
+    doc.value("ALL_SAHAM_NAMES", &ALL_SAHAM_NAMES);
+
+    doc.object("STOCK_MUHURTA_RULES");
+    for (id, rule) in STOCK_MUHURTA_RULES {
+        doc.object(id);
+        doc.text("occasion", rule.occasion);
+        doc.text("name", rule.name);
+        for (key, indices) in [
+            ("auspiciousTithis", rule.auspicious_tithis),
+            ("inauspiciousTithis", rule.inauspicious_tithis),
+            ("auspiciousNakshatras", rule.auspicious_nakshatras),
+            ("inauspiciousNakshatras", rule.inauspicious_nakshatras),
+            ("auspiciousVaras", rule.auspicious_varas),
+            ("inauspiciousVaras", rule.inauspicious_varas),
+        ] {
+            if let Some(indices) = indices {
+                doc.value(key, indices);
+            }
+        }
+        doc.text("bhadra", rule.bhadra.as_str());
+        for (key, flag) in [
+            ("excludeEkadashi", rule.exclude_ekadashi),
+            ("excludeAdhikaMasa", rule.exclude_adhika_masa),
+            ("excludeEclipse", rule.exclude_eclipse),
+            ("excludeGandaMula", rule.exclude_ganda_mula),
+        ] {
+            if let Some(flag) = flag {
+                doc.value(key, &flag);
+            }
+        }
+        doc.0.end_object();
+    }
+    doc.0.end_object();
+}
+
+const FORMAT_CASES: [(&str, i32); 10] = [
+    ("2025-01-14T01:39:44.172Z", 330),
+    ("2025-01-14T01:39:44.172Z", 0),
+    ("2025-01-14T01:39:44.172Z", -300),
+    ("2025-01-14T01:39:44.172Z", -270),
+    ("2025-06-30T23:59:59.999Z", 840),
+    ("2025-06-30T23:59:59.999Z", -720),
+    ("1912-06-01T00:00:00.000Z", 330),
+    ("0999-03-04T12:34:56.789Z", 60),
+    ("0099-12-31T23:00:00.000Z", -60),
+    ("2088-06-01T00:00:00.000Z", 345),
+];
+
+/// `0, step, step + step, …` below 360, added up as the TypeScript does.
+fn degrees(step: f64) -> impl Iterator<Item = f64> {
+    let next = move |x: &f64| Some(x + step);
+    std::iter::successors(Some(0.0), next).take_while(|x| *x < 360.0)
+}
+
+fn write_helpers(doc: &mut Doc) {
+    doc.object("formatInZone");
+    for (iso, offset) in FORMAT_CASES {
+        let text = format_in_zone(iso_ms(iso), offset);
+        put(doc, &format!("{iso}|{offset}"), text);
+    }
+    doc.0.end_object();
+
+    doc.object("varaTithiYogas");
+    for (vara, tithi) in pairs(7, 30) {
+        let yogas = compute_vara_tithi_yogas(vara, tithi);
+        put(doc, &format!("{vara}|{tithi}"), yogas);
+    }
+    doc.0.end_object();
+
+    let sub_lords: Result<Vec<_>, _> = degrees(0.37).map(compute_kp_sub_lord).collect();
+    put(doc, "kpSubLord", sub_lords);
+
+    doc.object("panchaka");
+    for (i, x) in degrees(1.13).enumerate() {
+        // `toFixed(2)`: the sums are nowhere near a half of a hundredth.
+        let key = format!("{}.{:02}", i * 113 / 100, i * 113 % 100);
+        doc.value(&key, &compute_panchaka(x));
+    }
+    for vara in 0..7 {
+        let of_vara = classify_panchaka(vara).expect("a weekday");
+        doc.object(&format!("classify|{vara}"));
+        doc.text("type", of_vara.as_str());
+        doc.value("isDosha", &is_panchaka_dosha(of_vara));
+        doc.0.end_object();
+    }
+    doc.0.end_object();
+
+    doc.object("dignity");
+    for graha in GrahaName::ALL {
+        for rashi in 0..12 {
+            let dignity = compute_dignity(*graha, rashi);
+            put(doc, &format!("{graha}|{rashi}"), dignity);
+        }
+    }
+    doc.0.end_object();
+
+    doc.object("chandraBalam");
+    for (janma, transit) in pairs(12, 12) {
+        for language in Language::ALL {
+            let balam = compute_chandra_balam(janma, transit, *language);
+            put(doc, &format!("{janma}|{transit}|{language}"), balam);
+        }
+    }
+    doc.0.end_object();
+
+    doc.object("tarabala");
+    for (janma, transit) in pairs(27, 27) {
+        for language in Language::ALL {
+            let balam = compute_tarabala(janma, transit, *language);
+            put(doc, &format!("{janma}|{transit}|{language}"), balam);
+        }
+    }
+    doc.0.end_object();
+}
+
+/// All pairs of numbers below the two limits, the second moving first.
+fn pairs(a: i32, b: i32) -> impl Iterator<Item = (i32, i32)> {
+    (0..a).flat_map(move |i| (0..b).map(move |j| (i, j)))
+}
+
+/// The text of a table of eclipses without the digits of its two kinds of fraction.
+fn mask_eclipse_floats(json: &str) -> String {
+    let mut masked = String::with_capacity(json.len());
+    for line in json.split_inclusive('\n') {
+        let key = ["\"obscuration\": ", "\"magnitude\": "];
+        let key = key.iter().find(|key| line.trim_start().starts_with(*key));
+        match key.map(|key| line.find(key).unwrap() + key.len()) {
+            Some(end) => {
+                masked += &line[..end];
+                masked += "<float>";
+                masked += if line.ends_with(",\n") { ",\n" } else { "\n" };
+            }
+            None => masked += line,
+        }
+    }
+    masked
+}
+
+/// Writes the four files of a year, and their digests into the document.
+fn write_tables(doc: &mut Doc, shared: &Shared, dir: &Path, year: i32) {
+    let (e, zones, at) = (&shared.ephemeris, &shared.zones, LOCATIONS[0].geo());
+    let place = || "Pune".to_string();
+    let stamp = || PINNED_GENERATED_AT.to_string();
+    let festivals = BuildFestivalsTableOptions {
+        reference_location: place(),
+        generated_at: stamp(),
+        ..BuildFestivalsTableOptions::new(at, 330, year, year)
+    };
+    let eclipses = BuildEclipsesTableOptions {
+        reference_location: place(),
+        generated_at: stamp(),
+        ..BuildEclipsesTableOptions::new(at, 330, year, year)
+    };
+    let moon_phases = BuildMoonPhasesTableOptions {
+        reference_location: place(),
+        generated_at: stamp(),
+        ..BuildMoonPhasesTableOptions::new(330, year, year)
+    };
+    let vivah = MuhurtaRule::from(&VIVAH_RULE);
+    let muhurta = BuildMuhurtaTableOptions {
+        reference_location: place(),
+        generated_at: stamp(),
+        ..BuildMuhurtaTableOptions::new(vivah, at, 330, year, year)
+    };
+    let festivals = build_festivals_table(e, zones, &festivals, NEVER);
+    let eclipses = build_eclipses_table(e, zones, &eclipses, NEVER);
+    let moon_phases = build_moon_phases_table(e, zones, &moon_phases);
+    let muhurta = build_muhurta_table(e, zones, &muhurta, NEVER);
+    for (name, json) in [
+        ("festivals", festivals.map(|file| file.to_json())),
+        ("eclipses", eclipses.map(|file| file.to_json())),
+        ("moonPhases", moon_phases.map(|file| file.to_json())),
+        ("muhurta", muhurta.map(|file| file.to_json())),
+    ] {
+        let json = json.expect("a table that can be built");
+        let file = format!("{name}-{year}.json");
+        std::fs::write(dir.join(&file), &json).expect("a folder that can be written to");
+        let mut digest = Sha256::default();
+        if name == "eclipses" {
+            digest.update(mask_eclipse_floats(&json).as_bytes());
+            doc.text(&format!("{file}|floats-masked"), &digest.hex());
+        } else {
+            digest.update(json.as_bytes());
+            doc.text(&file, &digest.hex());
+        }
+    }
+}
+
+/// What only the stage full has after the charts.
+fn full_sections(shared: &Shared, runs: &[(&Location, &Epoch)]) -> String {
+    let e = &shared.ephemeris;
+    let mut text = ",\"muhurta\":{\"scores\":".to_string();
+    text += &object_of(STOCK_MUHURTA_RULES, |doc, (id, rule)| {
+        write_scores(doc, shared, id, rule);
+    });
+    text += ",";
+    let ranges = [("vivahPasses", false), ("vivahAll", true)];
+    text += &members_of(&ranges, |doc, (key, failures)| {
+        write_vivah_days(doc, shared, key, *failures);
+    });
+    text += "},\"convert\":{\"gregorianToHindu\":";
+    text += &object_of(runs, |doc, (l, epoch)| {
+        write_conversions(doc, shared, l, epoch, false);
+    });
+    text += ",\"roundTrip\":";
+    text += &object_of(runs, |doc, (l, epoch)| {
+        write_conversions(doc, shared, l, epoch, true);
+    });
+    text += ",\"hinduNewYear\":";
+    let two: Vec<_> = { runs.iter() }
+        .filter(|(l, _)| [LOCATIONS[0].name, LOCATIONS[2].name].contains(&l.name))
+        .collect();
+    text += &object_of(&two, |doc, (l, epoch)| {
+        write_new_years(doc, shared, l, epoch);
+    });
+    text += ",\"samvat\":";
+    text += &object_of(&EPOCHS, |doc, epoch| write_samvat(doc, e, epoch));
+    text += "},\"constants\":";
+    text += &object_of(&[()], |doc, ()| write_constants(doc));
+    text += ",\"helpers\":";
+    text += &object_of(&[()], |doc, ()| write_helpers(doc));
+
+    let variable = |name: &str| std::env::var(name).expect("PARITY_OUT and PARITY_LABEL");
+    let dir =
+        Path::new(&variable("PARITY_OUT")).join(format!("tables-{}", variable("PARITY_LABEL")));
+    std::fs::create_dir_all(&dir).expect("a folder for the tables");
+    text += ",\"tables\":";
+    text += &object_of(&EPOCHS, |doc, epoch| {
+        write_tables(doc, shared, &dir, epoch.year);
+    });
+    text
+}
+
 /// An object whose members the jobs write, a run of them each. All threads use one session, as a
 /// program would.
 fn object_of<J: Sync>(jobs: &[J], write: impl Fn(&mut Doc, &J) + Sync) -> String {
+    format!("{{{}}}", members_of(jobs, write))
+}
+
+fn members_of<J: Sync>(jobs: &[J], write: impl Fn(&mut Doc, &J) + Sync) -> String {
     let done = Mutex::new(BTreeMap::new());
     let numbered: Vec<(usize, &J)> = jobs.iter().enumerate().collect();
     for_each_in_parallel(&numbered, |(i, job)| {
@@ -766,7 +1192,7 @@ fn object_of<J: Sync>(jobs: &[J], write: impl Fn(&mut Doc, &J) + Sync) -> String
             .insert(*i, text[1..text.len() - 1].to_string());
     });
     let parts: Vec<String> = done.into_inner().unwrap().into_values().collect();
-    format!("{{{}}}", parts.join(","))
+    parts.join(",")
 }
 
 #[derive(Clone, Copy)]
@@ -774,6 +1200,7 @@ enum Stage {
     Meta,
     G2,
     G3,
+    Full,
 }
 
 fn main() -> ExitCode {
@@ -781,8 +1208,9 @@ fn main() -> ExitCode {
         "meta" => Stage::Meta,
         "g2" => Stage::G2,
         "g3" => Stage::G3,
+        "full" => Stage::Full,
         other => {
-            eprintln!("dump: PARITY_STAGE must be meta, g2 or g3, got \"{other}\"");
+            eprintln!("dump: PARITY_STAGE must be meta, g2, g3 or full, got \"{other}\"");
             return ExitCode::FAILURE;
         }
     };
@@ -793,33 +1221,45 @@ fn main() -> ExitCode {
     let mut text = doc.0.finish();
     if !matches!(stage, Stage::Meta) {
         text.pop();
-        let session = Session::new();
+        let shared = &Shared {
+            session: Session::new(),
+            ephemeris: Ephemeris::new(),
+            zones: Zones::system(),
+            full: matches!(stage, Stage::Full),
+        };
         let epochs: Vec<(&Location, &Epoch)> = LOCATIONS
             .iter()
             .flat_map(|location| EPOCHS.iter().map(move |epoch| (location, epoch)))
             .collect();
         text += ",\"daily\":";
-        text += &object_of(&epochs, |doc, (l, e)| write_daily(doc, &session, l, e));
+        text += &object_of(&epochs, |doc, (l, e)| write_daily(doc, shared, l, e));
         text += ",\"instant\":";
-        text += &object_of(&epochs, |doc, (l, e)| write_instant(doc, &session, l, e));
+        text += &object_of(&epochs, |doc, (l, e)| write_instant(doc, shared, l, e));
+        if shared.full {
+            text += ",\"yearly\":";
+            text += &object_of(&epochs, |doc, (l, e)| write_yearly(doc, shared, l, e));
+        }
         text += ",\"polar\":";
         text += &object_of(&POLAR_WINDOWS, |doc, (name, start_ms)| {
-            write_polar(doc, &session, name, *start_ms);
+            write_polar(doc, shared, name, *start_ms);
         });
-        if let Stage::G3 = stage {
-            let ephemeris = Ephemeris::new();
+        if let Stage::G3 | Stage::Full = stage {
+            let ephemeris = &shared.ephemeris;
             text += ",\"charts\":";
             text += &object_of(&CHART_EVENTS, |doc, event| {
                 doc.object(event.name);
-                write_chart(doc, &ephemeris, event).expect("a chart that can be cast");
+                write_chart(doc, ephemeris, event).expect("a chart that can be cast");
                 doc.0.end_object();
             });
             text += ",\"chartPairs\":";
             text += &object_of(&[()], |doc, ()| {
-                write_chart_pairs(doc, &ephemeris).expect("charts that can be cast");
+                write_chart_pairs(doc, ephemeris).expect("charts that can be cast");
             });
             text += ",\"matching\":";
             text += &object_of(&[()], |doc, ()| write_matching(doc));
+        }
+        if shared.full {
+            text += &full_sections(shared, &epochs);
         }
         text.push('}');
     }

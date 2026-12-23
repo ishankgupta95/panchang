@@ -141,6 +141,29 @@ A function of `core/` takes `Ephemeris` and `Zones` only when it, or something i
   be good. Where it crashes, or leaves a hole in the value, give `INVALID_INPUT`, and never crash.
   `goldens/jyotish/edges-golden.json` has these charts, polar places and the ends of the years.
 
+## Listings, tables and muhurta
+
+- **A year may lie outside the supported ones and still give an answer.** Ekadashi and sankranti check only
+  that the days are JavaScript dates, so the year 1001 has a list and the year 300000 an empty one.
+- **A sum can pass 2^53.** `(lo + hi) / 2` of two instants near the end of JavaScript's dates is rounded
+  before it is halved. Add as whole numbers, turn the sum into a double, then halve and round down.
+- **A listing belongs to the local year, its search does not.** The scan for a sankranti begins a day early and ends a
+  day late, and a sankranti in the night of 31 December is on the day of the next year.
+- **A search for eclipses that starts during one can miss it.** That is why the range looks a second time, from a day
+  before its start, and then has to drop an eclipse it already has.
+- **A dictionary of a table is filled in the order of the search**, not of the written days. The muhurta
+  builder scores a year best day first and sorts by date afterwards, so its first factors are those of the best day.
+- **Sorts keep the order of ties.** The best days of a table are sorted by score and then by date text.
+- `occasionName` comes last in the `_meta` of a muhurta file, and only if the rule has a name. An empty name is one.
+- **The readers of a port look, the TypeScript's cast.** A table file that is not one gives `INVALID_INPUT` with the place
+  in it, such as `years.2025[0].date`. `null` counts as missing, unknown keys are passed over, and an index
+  outside the dictionary is left out, as in the TypeScript.
+- **A long listing can be stopped.** A port asks its caller before each civil day and each eclipse, and then gives
+  the error `CANCELLED`, a code the TypeScript does not have. No part of the answer comes with it.
+- **A `Set` is `{}` in JSON.** The parity document has two of them.
+- The three old region names (`tamil`, `bengal`, `north-india`) exist only in the TypeScript. The dump
+  of a port maps them itself.
+
 ## The published JSON
 
 - Keys come in the order the TypeScript inserts them, which is the order of the object it returns

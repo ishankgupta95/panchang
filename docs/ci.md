@@ -146,7 +146,7 @@ The generator stops on an export or an exported type that `spec.ts` does not lis
 
 ### 2.2 Goldens: `bash ci/goldens.sh`, and why it is not in CI
 
-`parity/goldens.sh` regenerates all **39** `testdata/goldens/**/*-golden.json` from
+`parity/goldens.sh` regenerates all **42** `testdata/goldens/**/*-golden.json` from
 the *TypeScript* tree. Rerunning it must be a no-op; this asserts that by
 checksum, so it works on a tree where `go/` is not yet tracked by git.
 
@@ -287,8 +287,7 @@ default would be noise; revisit if a single package passes roughly 400 s on the 
 in g3's and g3's in full's, full's numeric leaves cover both, and `tables-gate.mjs`
 only runs on `full` anyway, so one stage buys back two thirds of the dump work and
 two of the three 2.5 GB gate passes. `ci/prerelease.sh` still runs them all.
-A port that has not reached `full` runs its highest stage instead: `g3` for Rust and Java, which
-contains g2.
+A port that has not reached `full` needs a step for its highest stage instead.
 
 ---
 
@@ -421,11 +420,11 @@ The individual pieces, when a single one is what you want:
 bash ci/hygiene.sh                                          # 1 s
 bash ci/tree.sh                                             # under 1 s
 bash ci/rust.sh                                             # 10 s
-bash ci/java.sh                                             # 13 s, needs Maven and a JDK, 17 or later
+bash ci/java.sh                                             # 18 s, needs Maven and a JDK, 17 or later
 bash ci/timezones.sh                                        # 16 s, after ci/java.sh
 bash ci/goldens.sh                                          # 149 s, pinning host only
 node --test parity/gate.test.mjs                            # 0.6 s
-bash ci/parity.sh                                           # 20 s, all stages
+bash ci/parity.sh                                           # 37 s, all stages
 bash ci/parity.sh api --lang go                             # 2 s, the public API only
 bash ci/tables.sh                                           # 2 s, needs rustc and a JDK, 17 or later
 npm --prefix source/ts run typecheck                        # covers src, tests, the parity harness and the table generator
