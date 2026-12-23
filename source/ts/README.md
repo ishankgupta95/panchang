@@ -11,8 +11,8 @@ Zero runtime dependencies. Works offline in React Native (Hermes), Node.js, and 
 > 📖 **Full documentation: [dharmagya.app/docs/panchang-ts](https://dharmagya.app/docs/panchang-ts)**
 > This README covers install, quick start, summaries of the 5.4 → 5.5, 5.3 → 5.4 and 5.1 → 5.2 changes, the
 > 5.0 → 5.1 and 4.x → 5 migrations in full, and a per-feature quick reference. The complete
-> reference (every option, result field, table format, accuracy bound and performance note) and
-> the full upgrade guides live on the docs site.
+> reference (every option, result field, table format, accuracy bound and performance note) lives on
+> the docs site, with a page that lists what each version changed.
 
 A Go port of the same engine ships from the same repository, held to this package's
 exact arithmetic by a parity harness. See
@@ -240,7 +240,7 @@ changes byte for byte. Everything below was measured against 5.4.0 in 17 cities.
 
 Nothing is removed or renamed and no signature changes, but many published values move, so if you
 cache or snapshot output, rebuild it and re-pin it. The Go module (`source/go/v5`) carries the same
-changes byte for byte. **The full guide, with before-and-after dates for each change, is at
+changes byte for byte. **The full list, with before-and-after values, is at
 [dharmagya.app/docs/panchang/migration-5-4](https://dharmagya.app/docs/panchang/migration-5-4).**
 
 - **Festival days follow the reference almanac.** A tithi current at two sunrises takes the first
@@ -274,7 +274,7 @@ changes byte for byte. **The full guide, with before-and-after dates for each ch
   eclipse of the day, polar-transition `null`s, `computeVarjyam` (`null` for an index not in
   force at sunrise), and in the Jyotish layer the birth mahadasha's Ashtottari and Yogini
   antardashas, Narayan variable years, Shadbala, Sade Sati `nextArcStart` and Kemadruma. The
-  guide lists all of them.
+  page above lists all of them.
 - **New export**: `computeVimshottariPratyantarIn(mahaDasha, antardasha)`, the pratyantars the
   birth antardasha needs. `computeVimshottariPratyantar` is unchanged.
 - **Stricter inputs**: an Invalid Date; an unknown house system, divisional, graha, yoga type or
@@ -299,8 +299,7 @@ Vat Savitri Amavasya, Rig Upakarma and Sama Upakarma move to the reference alman
 `computeEclipsesInRange` stops repeating one eclipse and dropping the rest, so an eclipses table
 built on 5.1.1 or earlier must be rebuilt. Shadbala Kala Bala, Narayan dasha durations and Gulika
 and Mandi move. Some display strings changed punctuation, so key cached festivals on
-`festivals[].key`, not the label. **The full guide is at
-[dharmagya.app/docs/panchang/migration-5-2](https://dharmagya.app/docs/panchang/migration-5-2).**
+`festivals[].key`, not the label.
 
 ---
 
