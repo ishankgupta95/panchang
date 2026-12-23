@@ -20,31 +20,30 @@ func Generate(sourceDir, outDir string) ([]string, error) {
 		return nil, err
 	}
 	ts := probes(probeSeed)
-	var report []string
-
-	elpReport, err := generateElp(sourceDir, outDir, ts)
-	if err != nil {
+	var report, files []string
+	for _, p := range parts {
+		lines, err := p.generate(sourceDir, outDir, ts)
+		if err != nil {
+			return nil, err
+		}
+		report = append(report, lines...)
+		files = append(files, p.file)
+	}
+	if err := writeRegistry(outDir, files); err != nil {
 		return nil, err
 	}
-	report = append(report, elpReport...)
-
-	vsopReport, err := generateVsop(sourceDir, outDir, ts)
-	if err != nil {
-		return nil, err
-	}
-	report = append(report, vsopReport...)
-
-	nutReport, err := generateNutation(sourceDir, outDir, ts)
-	if err != nil {
-		return nil, err
-	}
-	report = append(report, nutReport...)
-
-	if err := writeRegistry(outDir, []string{"elp2000-82b.go", "vsop87d.go", "nutation-iau2000.go"}); err != nil {
-		return nil, err
-	}
-
 	return report, nil
+}
+
+// parts are the series files. None needs what another one computes, so the test
+// runs them side by side.
+var parts = []struct {
+	file     string
+	generate func(sourceDir, outDir string, ts []float64) ([]string, error)
+}{
+	{"elp2000-82b.go", generateElp},
+	{"vsop87d.go", generateVsop},
+	{"nutation-iau2000.go", generateNutation},
 }
 
 // banner is the head of a generated series file: the standard generated-file

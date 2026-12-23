@@ -5,12 +5,15 @@ import io.github.ishankgupta95.panchang.internal.jsnum.JsNum;
 import io.github.ishankgupta95.panchang.types.PanchangException;
 import io.github.ishankgupta95.panchang.types.PanchangException.PanchangErrorCode;
 import io.github.ishankgupta95.panchang.types.Timezone;
+import java.nio.charset.StandardCharsets;
 import java.util.function.LongSupplier;
 import java.util.function.LongToIntFunction;
 
 /** Not called {@code Timezone}, which is the public type these functions take. */
 public final class Timezones {
     private static final long MINUTE_MS = 60_000L;
+    /** A year has up to 7 characters, and the hours of an offset, which is any int here, up to 8. */
+    private static final int MAX_TEXT = 40;
     private static final long DAY_MS = 86_400_000L;
 
     private Timezones() {
@@ -229,34 +232,51 @@ public final class Timezones {
         Validation.validateDate(ms, Validation.Years.ANY);
         JsDate.Fields t = JsDate.fields(ms + offsetMinutes * MINUTE_MS);
         long offset = Math.abs((long) offsetMinutes);
-        // A day has about 200 of these: Long.toString and repeat made them half the time of a day already calculated.
-        StringBuilder out = new StringBuilder(29);
+        // A day has about 200 of these. Long.toString and repeat made them half the time of a day already calculated,
+        // and a StringBuilder that gets one character at a time still 40%.
+        byte[] out = new byte[MAX_TEXT];
+        int at = 0;
         if (t.fullYear() >= 0) {
-            appendPadded(out, t.fullYear(), 1000);
+            at = putPadded(out, at, t.fullYear(), 1000);
         } else {
             String year = Long.toString(t.fullYear());
-            out.append("0".repeat(Math.max(0, 4 - year.length()))).append(year);
+            for (int i = year.length(); i < 4; i++) {
+                out[at++] = '0';
+            }
+            for (int i = 0; i < year.length(); i++) {
+                out[at++] = (byte) year.charAt(i);
+            }
         }
-        appendPadded(out.append('-'), t.month() + 1, 10);
-        appendPadded(out.append('-'), t.date(), 10);
-        appendPadded(out.append('T'), t.hours(), 10);
-        appendPadded(out.append(':'), t.minutes(), 10);
-        appendPadded(out.append(':'), t.seconds(), 10);
-        appendPadded(out.append('.'), t.milliseconds(), 100);
-        appendPadded(out.append(offsetMinutes < 0 ? '-' : '+'), offset / 60, 10);
-        appendPadded(out.append(':'), offset % 60, 10);
-        return out.toString();
+        out[at++] = '-';
+        at = putPadded(out, at, t.month() + 1, 10);
+        out[at++] = '-';
+        at = putPadded(out, at, t.date(), 10);
+        out[at++] = 'T';
+        at = putPadded(out, at, t.hours(), 10);
+        out[at++] = ':';
+        at = putPadded(out, at, t.minutes(), 10);
+        out[at++] = ':';
+        at = putPadded(out, at, t.seconds(), 10);
+        out[at++] = '.';
+        at = putPadded(out, at, t.milliseconds(), 100);
+        out[at++] = (byte) (offsetMinutes < 0 ? '-' : '+');
+        at = putPadded(out, at, offset / 60, 10);
+        out[at++] = ':';
+        at = putPadded(out, at, offset % 60, 10);
+        return new String(out, 0, at, StandardCharsets.ISO_8859_1);
     }
 
-    /** The digits of {@code value}, with zeros before it down from the place of {@code unit}. */
-    private static void appendPadded(StringBuilder out, long value, long unit) {
+    /** Puts the digits of {@code value}, with zeros before it down from the place of {@code unit}; returns the end. */
+    private static int putPadded(byte[] out, int from, long value, long unit) {
+        int at = from;
         long place = unit;
         while (value / place >= 10) {
             place *= 10;
         }
         for (; place > 0; place /= 10) {
-            out.append((char) ('0' + value / place % 10));
+            out[at++] = (byte) ('0' + value / place % 10);
         }
+        return at;
     }
 
     private static void validateOffset(int offset) {

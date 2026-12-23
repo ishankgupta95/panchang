@@ -1,6 +1,7 @@
 /// The time zone an option takes: minutes east of UTC, or an IANA name. In TypeScript this is
 /// `number | string`.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum Timezone {
     /// Such as 330 for India. Checked where it is used: it must lie from -720 to 840.
     Offset(i32),

@@ -1,6 +1,7 @@
 pub mod argala;
 pub mod arudha;
 pub mod ashtakavarga;
+#[allow(dead_code)] // the generated tables are whole
 pub mod ashtakavarga_tables;
 pub mod aspects;
 pub mod bhava;
@@ -14,13 +15,16 @@ pub mod karakas;
 pub mod kp_sub_lord;
 pub mod lagna;
 pub mod matching;
+#[allow(dead_code)] // the generated tables are whole
 pub mod matching_tables;
 pub mod natal_basis;
 pub mod pathu_porutham;
+#[allow(dead_code)] // the generated tables are whole
 pub mod pathu_porutham_tables;
 pub mod planets;
 pub mod prashna;
 pub mod sade_sati;
+#[allow(dead_code)] // the generated tables are whole
 pub mod sahams_tables;
 pub mod shadbala;
 pub mod tarabala;

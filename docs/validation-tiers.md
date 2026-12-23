@@ -119,6 +119,6 @@ their own, with the same bounds, and measure the same errors: `tier0_*_test.go`,
 | interpolated rise/set vs direct | `differential-riseset.test.ts` | Sun 1.7 / Moon 4.0 ms below 65°, 29.0 ms including the polar sites (worst at McMurdo, −77.9°) |
 | own `sin`/`cos` vs the platform's | `differential-trig.test.ts` | 6.0 × 10⁻¹² / 5.3 × 10⁻¹³ |
 | lunar eclipses vs NASA/Espenak | `tier0-own-eclipses.test.ts` | type 0 mismatches in 457; greatest eclipse ≤3.84 s; magnitude ≤0.00062 |
-| solar eclipses vs NASA/Espenak | `tier0-own-eclipses.test.ts` | γ ≤0.00012 Earth radii in 452; local contacts ≤43.0 s (1901-2002), bias −0.85 s |
+| solar eclipses vs NASA/Espenak | `tier0-own-eclipses.test.ts`, `tier0-own-eclipses-gamma-*.test.ts` | γ ≤0.00012 Earth radii in 452; local contacts ≤43.0 s (1901-2002), bias −0.85 s |
 | rise/set vs USNO | `tier0-usno-riseset.test.ts` | Sun ≤29.7 s, Moon ≤37.5 s, bias ≤3 s, 0 event-presence mismatches (USNO's own resolution is ±30 s) |
 | reference-almanac parity (Tier 1) | `element-endtime-audit.test.ts` | ≤58 s worst-case end-time drift |

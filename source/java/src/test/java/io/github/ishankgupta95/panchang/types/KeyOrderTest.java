@@ -66,9 +66,9 @@ class KeyOrderTest {
         out.put("SamvatInfo", keys(FULL.of(Elements.SamvatInfo.class)));
         out.put("UnlocalizedChoghadiyaSlot", keys(FULL.of(Unlocalized.UnlocalizedChoghadiyaSlot.class)));
         out.put("UnlocalizedHoraSlot", keys(FULL.of(Unlocalized.UnlocalizedHoraSlot.class)));
-        out.put("UnlocalizedGowriSlot", keys(FULL.of(Unlocalized.UnlocalizedGowriSlot.class)));
-        out.put("UnlocalizedDoGhatiSlot", keys(FULL.of(Unlocalized.UnlocalizedDoGhatiSlot.class)));
-        out.put("UtcWindow", keys(FULL.of(Unlocalized.UtcWindow.class)));
+        out.put("UnlocalizedGowriSlot", keys(FULL.of(Elements.UnlocalizedGowriSlot.class)));
+        out.put("UnlocalizedDoGhatiSlot", keys(FULL.of(Elements.UnlocalizedDoGhatiSlot.class)));
+        out.put("UtcWindow", keys(FULL.of(Elements.UtcWindow.class)));
         out.put("UnlocalizedDurMuhurtaPeriod", keys(FULL.of(Unlocalized.UnlocalizedDurMuhurtaPeriod.class)));
         out.put("AnandadiYogaInfo", keys(FULL.of(Elements.AnandadiYogaInfo.class)));
         out.put("GandaMulaInfoInactive", keys(FULL.of(Elements.GandaMulaInfo.Inactive.class)));
@@ -173,7 +173,7 @@ class KeyOrderTest {
         out.put("CharaMahaDasha", keys(FULL.of(Jyotish.CharaMahaDasha.class)));
         out.put("NarayanDashaResult", keys(FULL.of(Jyotish.NarayanDashaResult.class)));
         out.put("NarayanMahaDasha", keys(FULL.of(Jyotish.NarayanMahaDasha.class)));
-        out.put("UnlocalizedChoghadiyaInfo", keys(FULL.of(Unlocalized.UnlocalizedInfo.class)));
+        out.put("UnlocalizedChoghadiyaInfo", keys(FULL.of(Elements.UnlocalizedInfo.class)));
         out.put("PlanetsByGraha", byMember(GrahaName.class, 9));
         out.put("BhinnashtakaByGraha", byMember(GrahaName.class, 7));
         out.put("JaiminiKarakas", byMember(KarakaName.class, 7));

@@ -1,3 +1,5 @@
+use std::fmt::Display;
+
 use super::constants::{TOTAL_NAKSHATRAS, TOTAL_TITHIS};
 use super::timezone::{SUPPORTED_END_MS, SUPPORTED_START_MS};
 use crate::jsnum::{self, to_text};
@@ -84,7 +86,7 @@ pub fn validate_local_year_window(
 }
 
 /// `INVALID_INPUT` where the TypeScript throws a `RangeError`.
-fn assert_cyclic_index(value: i32, modulus: i32, name: &str) -> Result<(), PanchangError> {
+fn assert_cyclic_index(value: i32, modulus: i32, name: impl Display) -> Result<(), PanchangError> {
     if (0..modulus).contains(&value) {
         return Ok(());
     }
@@ -98,7 +100,7 @@ fn assert_cyclic_index(value: i32, modulus: i32, name: &str) -> Result<(), Panch
 }
 
 /// `name` is what the error calls the value; elsewhere it is "nakshatra index".
-pub fn assert_nakshatra_index(value: i32, name: &str) -> Result<(), PanchangError> {
+pub fn assert_nakshatra_index(value: i32, name: impl Display) -> Result<(), PanchangError> {
     assert_cyclic_index(value, TOTAL_NAKSHATRAS, name)
 }
 

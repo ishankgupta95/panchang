@@ -3,7 +3,7 @@
 use super::cache::{LongitudeCache, LongitudeCacheMode};
 use super::eclipse::{
     get_eclipse_during_day, get_upcoming_lunar_eclipse, get_upcoming_solar_eclipse,
-    is_body_above_horizon, is_eclipse_visible_any_phase, SyzygyLongitudes,
+    is_body_above_horizon, is_eclipse_visible_any_phase,
 };
 use super::eclipse_geometry::{
     disc_obscuration, find_local_solar_eclipse, find_lunar_eclipse, lunar_shadow_at, solar_view_at,
@@ -21,7 +21,8 @@ use super::topocentric::true_obliquity_radians;
 use crate::json::Json;
 use crate::testing::read_golden;
 use crate::types::{
-    AyanamsaType, EclipseInfo, GeoLocation, JsDate, Language, PanchangError, Timezone,
+    AyanamsaType, EclipseInfo, GeoLocation, JsDate, Language, PanchangError, SyzygyLongitudes,
+    Timezone,
 };
 use crate::utils::zones::Zones;
 
@@ -449,16 +450,16 @@ fn corners_of_the_eclipse_searches_match_typescript() {
     assert_eq!(days.len(), 198);
     let cache = LongitudeCache::new(&e, AyanamsaType::Lahiri, LongitudeCacheMode::Interpolated);
     let interpolated = SyzygyLongitudes {
-        tropical_moon: &|ms| cache.get_tropical_moon(ms),
-        tropical_sun: &|ms| cache.get_tropical_sun(ms),
+        tropical_moon: &|date| cache.get_tropical_moon(date.ms()),
+        tropical_sun: &|date| cache.get_tropical_sun(date.ms()),
     };
     let never = SyzygyLongitudes {
         tropical_moon: &|_| 10.0,
         tropical_sun: &|_| 0.0,
     };
     let opposite = SyzygyLongitudes {
-        tropical_moon: &|ms| get_tropical_moon_longitude(&e, ms) + 180.0,
-        tropical_sun: &|ms| get_tropical_sun_longitude(&e, ms),
+        tropical_moon: &|date| get_tropical_moon_longitude(&e, date.ms()) + 180.0,
+        tropical_sun: &|date| get_tropical_sun_longitude(&e, date.ms()),
     };
     for case in days {
         let longitudes = match case.get("longitudes").str() {

@@ -80,6 +80,8 @@ export interface ModuleSpec {
   /** Structs this file declares; those they contain come with them. */
   readonly structs?: Readonly<Record<string, Shape>>;
   readonly values: Readonly<Record<string, Shape>>;
+  /** What a public value is, where the TypeScript has no comment to take. */
+  readonly docs?: Readonly<Record<string, string>>;
   readonly functions?: Readonly<Record<string, FunctionSpec>>;
   /** Number tables each get a class of their own: Java caps a class initializer at 64 KB. */
   readonly split?: boolean;
@@ -295,6 +297,7 @@ export const MODULES: readonly ModuleSpec[] = [
       SAHAM_FORMULAS: array(SAHAM_FORMULA),
       ALL_SAHAM_NAMES: array(en('SahamName')),
     },
+    docs: { ALL_SAHAM_NAMES: 'Every Saham, in the order of a chart of the year.' },
   },
   {
     source: 'core/specialYogasData.ts',

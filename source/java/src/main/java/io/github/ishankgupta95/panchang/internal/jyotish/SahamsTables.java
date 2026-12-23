@@ -139,6 +139,7 @@ public final class SahamsTables {
         )
     );
 
+    /** Every Saham, in the order of a chart of the year. */
     public static final List<SahamName> ALL_SAHAM_NAMES = List.of(
         SahamName.PUNYA, SahamName.VIDYA, SahamName.YASAS, SahamName.MITRA, SahamName.KARMA,
         SahamName.VIVAHA, SahamName.PUTRA, SahamName.ROGA, SahamName.MARANA, SahamName.RAJYA,

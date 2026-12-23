@@ -8,4 +8,6 @@ pub mod timezone;
 #[cfg(feature = "tz")]
 mod tzif;
 pub mod validation;
+// Only zone files have rules.
+#[cfg_attr(not(feature = "tz"), allow(dead_code))]
 pub mod zones;

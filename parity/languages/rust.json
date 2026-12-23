@@ -1,7 +1,8 @@
 {
   "language": "Rust",
-  "stages": ["meta", "g2", "g3", "full"],
+  "stages": ["meta", "g2", "g3", "full", "api"],
   "dump": {"dir": "source/rust", "run": ["cargo", "run", "--quiet", "--release", "--locked", "--package", "panchang-parity", "--features", "internals", "--bin", "dump"]},
+  "api": {"dir": "source/rust", "run": ["cargo", "run", "--quiet", "--release", "--locked", "--package", "panchang-replay"]},
   "files": {
     "root": "source/rust/src/",
     "extension": ".rs",
@@ -24,11 +25,14 @@
       {"file": "types/muhurta.rs", "why": "the types of the muhurta engine, its yogas and its table builder: `muhurta` is not public"},
       {"file": "types/reference.rs", "why": "the types of `core/defaultLocation.ts`: `core` is not public"},
       {"file": "types/timezone.rs", "why": "`number | string`, which Rust spells as an enum"},
-      {"file": "types/unlocalized.rs", "why": "`Unlocalized<T>` and `UtcWindow` of `types/elements.ts`: Rust has no `Omit`, and they are not public"},
+      {"file": "types/unlocalized.rs", "why": "`Unlocalized<T>` and `UtcWindow` of `types/elements.ts`: Rust has no `Omit`"},
       {"file": "astronomy/ephemeris.rs", "why": "the caches TypeScript keeps in modules, for a session to own"},
       {"file": "utils/cancel.rs", "why": "how a caller stops a long calculation, which TypeScript cannot do"},
       {"file": "utils/zones.rs", "why": "what `Intl` knows of a named time zone, for a session to own; the standard library has no zones"},
       {"file": "utils/tzif.rs", "why": "the reader of the system's time zone files, for `utils/zones.rs`"},
+      {"file": "types/serialize.rs", "why": "`serde` for the types whose JSON is not one key for each field"},
+      {"file": "functions.rs", "why": "the public functions that need no session, which TypeScript exports from the files they are in"},
+      {"file": "tables.rs", "why": "the readers of the table files, which are entry points of their own in the npm package"},
       {"file": "session.rs", "why": "the public entry point, which owns what TypeScript keeps in modules"},
       {"file": "testing.rs", "why": "reads the shared `testdata/` tree, for the tests and the parity programs"}
     ],

@@ -259,6 +259,7 @@ pub static SAHAM_FORMULAS: [SahamFormula; 27] = [
     },
 ];
 
+/// Every Saham, in the order of a chart of the year.
 #[rustfmt::skip]
 pub static ALL_SAHAM_NAMES: [SahamName; 27] = [
     SahamName::Punya, SahamName::Vidya, SahamName::Yasas, SahamName::Mitra,

@@ -30,7 +30,7 @@ type Json = null | boolean | number | string | readonly Json[] | { readonly [key
 interface Call { id: string; fn?: string; value?: string; args?: readonly Json[] }
 
 const REPO = process.env['PARITY_REPO'] ?? process.cwd();
-const GOLDEN = join(REPO, 'testdata', 'goldens', 'api', 'api-golden.json');
+const GOLDEN = join(process.env['GOLDENS_OUT'] ?? join(REPO, 'testdata', 'goldens'), 'api', 'api-golden.json');
 
 const API: Record<string, unknown> = { ...root, ...eclipses, ...festivals, ...moonPhases, ...muhurta };
 
@@ -407,6 +407,7 @@ for (const region of REGIONS) {
   call(`new-year/${region}`, 'getHinduNewYear', 2026, region, PUNE, { timezone: IST });
 }
 vary('festivals-range/all', 'festivals-range/options', 'computeFestivalsInRange', ...APRIL, NEW_YORK, YEARLY);
+vary('new-year/tamil-nadu', 'new-year/ayanamsa', 'getHinduNewYear', 2026, 'tamil-nadu', PUNE, { timezone: IST, ayanamsa: 'raman' });
 vary('new-year/gujarat', 'new-year/options', 'getHinduNewYear', 2027, 'gujarat', NEW_YORK, { timezone: NYC, ayanamsa: 'raman', masaSystem: 'amanta', language: 'hi' });
 call('to-hindu/pune', 'convertGregorianToHindu', DAY, PUNE, { timezone: IST });
 vary('to-hindu/pune', 'to-hindu/options', 'convertGregorianToHindu', DAY, PUNE, { timezone: IST, ayanamsa: 'raman', masaSystem: 'amanta', language: 'hi' });
@@ -437,6 +438,9 @@ for (const occasion of Object.keys(root.STOCK_MUHURTA_RULES)) {
   call(`score/${occasion}`, 'scoreMuhurta', SCORE_DAY, PUNE, { $stockRule: occasion }, { timezone: IST });
 }
 vary('score/vivah', 'score/options', 'scoreMuhurta', SCORE_DAY, NEW_YORK, { $stockRule: 'vivah' }, { timezone: NYC, ayanamsa: 'raman', language: 'hi', masaSystem: 'amanta' });
+const NAKSHATRA_DAY = D('2026-02-10T17:00:00.000Z');
+call('score/nakshatra', 'scoreMuhurta', NAKSHATRA_DAY, PUNE, { $stockRule: 'vivah' }, { timezone: IST });
+vary('score/nakshatra', 'score/ayanamsa', 'scoreMuhurta', NAKSHATRA_DAY, PUNE, { $stockRule: 'vivah' }, { timezone: IST, ayanamsa: 'raman' });
 call('score/rare', 'scoreMuhurta', SCORE_DAY, PUNE, RARE_RULE, { timezone: IST });
 call('score/no-day', 'scoreMuhurta', D('2026-06-21T10:00:00.000Z'), TROMSO, { $stockRule: 'vivah' }, { timezone: 'Europe/Oslo' });
 const WEEK = [D('2026-02-05T00:00:00.000Z'), D('2026-02-08T00:00:00.000Z')] as const;
@@ -445,6 +449,7 @@ vary('muhurta-range/failures', 'muhurta-range/passes', 'computeAuspiciousDatesIn
 call('muhurta-range/old-name', 'findAuspiciousDates', { $stockRule: 'vivah' }, ...WEEK, PUNE, { timezone: IST });
 call('muhurta-year/rare', 'computeAuspiciousDatesForYear', 2026, RARE_RULE, PUNE, { timezone: IST });
 vary('muhurta-year/rare', 'muhurta-year/rare-2027', 'computeAuspiciousDatesForYear', 2027, RARE_RULE, PUNE, { timezone: IST });
+vary('muhurta-year/rare', 'muhurta-year/ayanamsa', 'computeAuspiciousDatesForYear', 2026, RARE_RULE, PUNE, { timezone: IST, ayanamsa: 'raman' });
 
 // Table files, and the readers on them
 const TABLE = { timezoneOffsetMinutes: IST, startYear: 2026, endYear: 2026, generatedAt: '2026-01-01T00:00:00.000Z' };

@@ -13,7 +13,8 @@ use super::sun::get_tropical_sun_longitude;
 use crate::i18n::resolver::get_translations;
 use crate::jsnum::{self, time_clip, to_text};
 use crate::types::{
-    EclipseInfo, EclipseKind, EclipseSubtype, GeoLocation, JsDate, Language, PanchangError, Text,
+    EclipseInfo, EclipseKind, EclipseSubtype, GeoLocation, JsDate, Language, PanchangError,
+    SyzygyLongitudes, Text,
 };
 use crate::utils::angle::normalize360;
 use crate::utils::validation::{validate_date, Years};
@@ -250,17 +251,13 @@ fn deepest_phase_seen(
     seen
 }
 
-/// Lets a daily panchang answer the guard from the interpolant it has already built.
-#[derive(Clone, Copy)]
-pub struct SyzygyLongitudes<'a> {
-    pub tropical_moon: &'a dyn Fn(i64) -> f64,
-    pub tropical_sun: &'a dyn Fn(i64) -> f64,
-}
-
 /// Ayanamsa cancels in the difference, so no ayanamsa system is threaded in. NaN for an invalid date.
 fn elongation_at(ms: i64, longitudes: SyzygyLongitudes<'_>) -> f64 {
     match time_clip(ms as f64) {
-        Some(ms) => normalize360((longitudes.tropical_moon)(ms) - (longitudes.tropical_sun)(ms)),
+        Some(ms) => {
+            let date = JsDate::from_ms(ms);
+            normalize360((longitudes.tropical_moon)(date) - (longitudes.tropical_sun)(date))
+        }
         None => f64::NAN,
     }
 }
@@ -316,8 +313,8 @@ pub fn get_eclipse_during_day(
 ) -> Result<Option<EclipseInfo>, PanchangError> {
     validate_date(sunrise_ms, Years::Any)?;
     validate_date(next_sunrise_ms, Years::Any)?;
-    let tropical_moon = |ms| get_tropical_moon_longitude(ephemeris, ms);
-    let tropical_sun = |ms| get_tropical_sun_longitude(ephemeris, ms);
+    let tropical_moon = |date: JsDate| get_tropical_moon_longitude(ephemeris, date.ms());
+    let tropical_sun = |date: JsDate| get_tropical_sun_longitude(ephemeris, date.ms());
     let longitudes = longitudes.unwrap_or(SyzygyLongitudes {
         tropical_moon: &tropical_moon,
         tropical_sun: &tropical_sun,

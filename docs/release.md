@@ -1,9 +1,13 @@
-# Release lockstep: npm and the Go module, cut from one commit
+# Release lockstep: npm, Go, Rust and Java, cut from one commit
 
-The third sync-discipline item, in full:
+> **Release lockstep:** four packages, one version, one commit, by Ishank.
 
-> **Release lockstep:** Go module versions with npm, cut from the same commit,
-> by Ishank.
+| package | where | what publishes it |
+|---|---|---|
+| `panchang-ts` | npm | `npm publish` |
+| `github.com/ishankgupta95/panchang/source/go/v5` | the repository itself | the tag `source/go/vX.Y.Z` |
+| `panchang` | crates.io | `cargo publish` |
+| `io.github.ishankgupta95:panchang` | Maven Central | a zip uploaded by hand, then a button |
 
 This document is the design. `ci/release-check.sh` is the enforceable part of
 it: a read-only dry run that checks the preconditions and prints the commands.
@@ -14,7 +18,7 @@ It never tags, never pushes and never publishes. Those are yours, every time.
 ## 1. What lockstep has to mean, and what it cannot
 
 The port's whole correctness argument is *differential*: every band in
-`parity/bands.json` compares a Go dump against a TypeScript dump **produced
+`parity/bands.json` compares the dump of a port against a TypeScript dump **produced
 from the same working tree**. That makes the version relationship load-bearing
 rather than cosmetic. If Go 5.1.1 were cut from a tree where `source/ts/src/` had moved on,
 its published numbers would be a comparison against nothing: the gate that
@@ -22,10 +26,11 @@ justifies them would have been run against a different program.
 
 So lockstep means exactly one thing that can be enforced:
 
-> **One commit produces both artefacts, and every gate was green on that commit.**
+> **One commit produces all four artefacts, and every gate was green on that commit.**
 
 It does **not** mean the two version *strings* must be equal. That is a separate
-choice, and §2 says why the obvious answer is the expensive one.
+choice, and §2 says why the obvious answer is the expensive one for Go. Rust and Java simply
+follow npm.
 
 ---
 
@@ -81,7 +86,7 @@ the record, because the trade-off has not changed, only the decision.
 
 ---
 
-## 3. The mechanics, if a Go tag is ever cut
+## 3. The mechanics of the Go tag
 
 Three rules, and the first two are the ones that surprise people:
 
@@ -129,17 +134,50 @@ Two things that came out of doing it, both now fixed in the tree:
 
 1. Land everything. **The tree must be clean**: `release-check.sh` blocks on
    this, and §3's rule 3 is why.
-2. Bump `package.json` **in the commit being released**, not after it.
+2. Set the version **in the commit being released**, not after it: `source/ts/package.json` and its lock file
+   (`npm version X.Y.Z --no-git-tag-version`), `source/rust/Cargo.toml` and `Cargo.lock`, `source/java/pom.xml` and
+   the README beside it.
 3. Run every gate on that commit: `bash ci/prerelease.sh`, on `darwin/arm64`.
    It is a superset of CI, and the difference is what matters here: the goldens
    and the two generator reproductions are pinned to that host and no runner can
-   check them.
+   check them. It ends with `ci/packages.sh`'s answer too: each package is packed, its files are
+   compared with what belongs in it, and a program outside the repository uses it.
 4. `bash ci/release-check.sh` must print `preconditions OK`.
-5. Run the commands it printed. It prints them rather than running them so that
+5. Run the commands it printed, in their order. It prints them rather than running them so that
    the commands you run are the ones that were checked.
-6. `npm run build && npm publish --access public`.
 
-Step 5's Go tag is omitted entirely under option C.
+**The order is from what can be undone to what cannot.** Maven Central checks a zip before it is published, and
+until then the upload can be dropped, so its check comes first. The Go proxy, npm, crates.io and Maven Central all
+keep a version forever: npm lets one be withdrawn for a short time, crates.io and Go only mark it as not to be used,
+and Maven Central not even that.
+
+**When one fails half way:**
+
+| what happened | what to do |
+|---|---|
+| a login, the network, a missing right | nothing is lost: repair it and run the same command again on the same commit |
+| Maven Central refuses the zip in step 1 | nothing is out yet: repair it in a new commit and start again |
+| a package is refused after another one is out, and only a change in the repository helps | the next patch version for all four. Never publish one version from two commits |
+| a published package is broken | the same, and `npm deprecate`, `cargo yank` or a `retract` line in `go.mod` for the bad one |
+
+### Once, before the first release
+
+- **crates.io**: sign in with GitHub, confirm the email address, then `cargo login` with a token that may publish new
+  crates.
+- **Maven Central**: sign in at central.sonatype.com with GitHub. That gives the namespace
+  `io.github.ishankgupta95`; check that it says "Verified".
+- **A GPG key**, which Maven Central wants: `gpg --full-generate-key`, then
+  `gpg --keyserver keys.openpgp.org --send-keys <id>`, and confirm the address by the mail that comes.
+  Keep a copy of the key.
+
+### Afterwards
+
+| package | see that it is there |
+|---|---|
+| npm | `npm view panchang-ts version` |
+| Go | `go list -m github.com/ishankgupta95/panchang/source/go/v5@vX.Y.Z` in any module, then pkg.go.dev |
+| Rust | `cargo search panchang`, then docs.rs, which takes some minutes |
+| Java | `https://repo1.maven.org/maven2/io/github/ishankgupta95/panchang/`, up to half an hour later |
 
 ---
 
@@ -150,7 +188,8 @@ Step 5's Go tag is omitted entirely under option C.
 | check | why it blocks |
 |---|---|
 | working tree clean | a release names a commit; §3 rule 3 makes it unamendable |
-| `package.json` == the version being released | the two artefacts take their version from one place |
+| `package.json` == the version being released | the artefacts take their version from one place |
+| the npm lock file, `Cargo.toml`, `Cargo.lock` and `pom.xml` say the same | nothing else compares them |
 | `vX.Y.Z` does not already exist elsewhere | a moved tag is a silently different release |
 | `source/go/vX.Y.Z` does not already exist elsewhere | same |
 | tag continuity since the last `v*` tag | warns; an untagged published version is a freeze point nobody can find again |
@@ -160,6 +199,8 @@ It **cannot** check that the gates were green, because it takes 200 ms and they
 take minutes. It prints them in order instead. If that ever needs to be
 mechanical, the honest way is a CI job on the tag ref rather than a marker file
 the script trusts.
+
+`ci/packages.sh` cannot see what only the registries do: the signature, the namespace, and how a README looks there.
 
 ---
 

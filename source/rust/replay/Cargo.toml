@@ -1,0 +1,15 @@
+# Replays the calls of testdata/goldens/api/api-golden.json through the public API, for parity/run.mjs. A
+# crate of its own, without the feature `internals`: it can use only what a user of the library can.
+[package]
+name = "panchang-replay"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.75"
+publish = false
+default-run = "panchang-replay"
+
+[dependencies]
+panchang = { path = ".." }
+
+[lints.rust]
+unsafe_code = "forbid"

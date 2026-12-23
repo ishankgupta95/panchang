@@ -197,6 +197,7 @@ impl<K: Eq + Hash, V: Clone> Store<K, V> {
         Ok(value)
     }
 
+    #[allow(dead_code)] // only the tests use it
     pub fn len(&self) -> usize {
         self.stripes.iter().map(|s| locked(&s.0).len()).sum()
     }

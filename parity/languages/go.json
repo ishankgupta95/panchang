@@ -154,6 +154,10 @@
         "why": "the binary over `internal/apireplay`, for the `api` stage of the parity harness"
       },
       {
+        "file": "internal/cmd/benchapi/main.go",
+        "why": "times the public API; its counterpart is `parity/bench-api.src.ts`"
+      },
+      {
         "file": "internal/cmd/gen/main.go",
         "why": "the series-generator binary"
       },

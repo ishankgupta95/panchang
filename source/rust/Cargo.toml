@@ -1,9 +1,9 @@
 [workspace]
-members = ["parity"]
+members = ["parity", "replay"]
 
 [package]
 name = "panchang"
-version = "5.5.0"
+version = "5.6.0"
 edition = "2021"
 # The compiler Ubuntu 24.04 LTS ships. Clippy flags a library call newer than this.
 rust-version = "1.75"
@@ -11,8 +11,13 @@ description = "Hindu calendar (panchang) and Jyotish engine with its own ephemer
 license = "MIT"
 repository = "https://github.com/ishankgupta95/panchang"
 readme = "README.md"
-# Off until the port is complete.
-publish = false
+keywords = ["panchang", "panchangam", "hindu-calendar", "jyotish", "ephemeris"]
+categories = ["date-and-time", "science"]
+# What needs the repository around it.
+exclude = ["/tests", "/clippy.toml"]
+
+[package.metadata.docs.rs]
+features = ["serde"]
 
 [features]
 default = ["tz"]
@@ -21,6 +26,15 @@ default = ["tz"]
 tz = []
 # Opens the private modules to the parity programs. Not part of the public API.
 internals = []
+# `serde::Serialize` for every result. `to_json` needs no feature, and is the one that gives the
+# TypeScript's text: another writer has its own numbers, such as `1.0` for `1`.
+serde = ["dep:serde"]
+
+[dependencies]
+serde = { version = "1", optional = true, default-features = false, features = ["std"] }
+
+[dev-dependencies]
+serde_json = "1"
 
 # The digest tests take millions of samples.
 [profile.test]
@@ -28,3 +42,10 @@ opt-level = 2
 
 [lints.rust]
 unsafe_code = "forbid"
+# The hidden modules are exempt.
+missing_docs = "warn"
+
+# A new value or field must not break a caller. What the caller builds, such as the options, is exempt.
+[lints.clippy]
+exhaustive_enums = "warn"
+exhaustive_structs = "warn"

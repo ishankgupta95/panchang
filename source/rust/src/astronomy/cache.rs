@@ -15,6 +15,7 @@ use crate::utils::angle::normalize360;
 /// second.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LongitudeCacheMode {
+    #[allow(dead_code)] // only the tests use it
     Exact,
     Interpolated,
 }
@@ -188,14 +189,17 @@ impl<'a> LongitudeCache<'a> {
         }
     }
 
+    #[allow(dead_code)] // only the tests use it
     pub fn hits(&self) -> usize {
         self.hits.get()
     }
 
+    #[allow(dead_code)] // only the tests use it
     pub fn misses(&self) -> usize {
         self.misses.get()
     }
 
+    #[allow(dead_code)] // only the tests use it
     pub fn size(&self) -> usize {
         [
             &self.moon,

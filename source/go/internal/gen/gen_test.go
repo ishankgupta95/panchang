@@ -273,23 +273,36 @@ func TestGeneratorReproducesCommittedSeries(t *testing.T) {
 		t.Skipf("ephemeris sources absent (%v)", err)
 	}
 	tmp := t.TempDir()
-	if _, err := Generate(dir, tmp); err != nil {
-		t.Fatalf("Generate: %v", err)
-	}
-	committed := repopath.Go("internal", "astronomy", "series")
-	for _, name := range []string{"elp2000-82b.go", "vsop87d.go", "nutation-iau2000.go", "registry.go"} {
+	same := func(t *testing.T, name string) {
 		got, err := os.ReadFile(filepath.Join(tmp, name))
 		if err != nil {
-			t.Errorf("%s: %v", name, err)
-			continue
+			t.Fatal(err)
 		}
-		want, err := os.ReadFile(filepath.Join(committed, name))
+		want, err := os.ReadFile(repopath.Go("internal", "astronomy", "series", name))
 		if err != nil {
-			t.Errorf("%s: %v", name, err)
-			continue
+			t.Fatal(err)
 		}
 		if string(got) != string(want) {
 			t.Errorf("%s: regenerated output differs from the committed file", name)
 		}
 	}
+	ts := probes(probeSeed)
+	var files []string
+	// A group, because the registry is made from the files: t.Run returns when all in it are done.
+	t.Run("series", func(t *testing.T) {
+		for _, p := range parts {
+			files = append(files, p.file)
+			t.Run(p.file, func(t *testing.T) {
+				t.Parallel()
+				if _, err := p.generate(dir, tmp, ts); err != nil {
+					t.Fatal(err)
+				}
+				same(t, p.file)
+			})
+		}
+	})
+	if err := writeRegistry(tmp, files); err != nil {
+		t.Fatal(err)
+	}
+	same(t, "registry.go")
 }

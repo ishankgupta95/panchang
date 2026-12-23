@@ -1,5 +1,5 @@
 /**
- * Writes each golden under the mirrored Go package's `testdata/`:
+ * Writes the goldens, into `testdata/goldens/`:
  *
  *   bash parity/goldens.sh
  *
@@ -8,7 +8,7 @@
 
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 
 import { sin, cos } from '../source/ts/src/astronomy/trig';
 import {
@@ -242,6 +242,8 @@ import { getTranslations } from '../source/ts/src/i18n/resolver';
 import type { MasaSystem } from '../source/ts/src/types/options';
 
 const REPO = process.env['PARITY_REPO'] ?? process.cwd();
+/** Where they are written. `ci/goldens.sh` gives a folder of its own and compares. */
+const GOLDENS = process.env['GOLDENS_OUT'] ?? join(REPO, 'testdata', 'goldens');
 
 /** Numerical Recipes' `ranqd1`, the generator the TS trig sweep uses. */
 function* uniform(seed: number, count: number, range: number): Generator<number> {
@@ -519,7 +521,7 @@ function writeDeltaTGolden(): void {
       deltaTSecondsForYear(2000 + ((Date.UTC(2027, 0, 1) + 1000 - Date.UTC(2000, 0, 1, 12)) / 86_400_000 - 14) / 365.24217),
   };
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'astronomy', 'deltat-golden.json'),
+    join(GOLDENS, 'astronomy', 'deltat-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -642,7 +644,7 @@ function writePositionGolden(): void {
     refractionValues: refractionCases().map(refractionDegrees),
   };
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'astronomy', 'positions-golden.json'),
+    join(GOLDENS, 'astronomy', 'positions-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -729,7 +731,7 @@ function writeCacheGolden(): void {
     cases: Object.fromEntries(names.map((n) => [n, cases.map(accessors[n]!)])),
   };
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'astronomy', 'cache-golden.json'),
+    join(GOLDENS, 'astronomy', 'cache-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -912,7 +914,7 @@ function writeRiseSetGolden(): void {
     wrapperCases: risesetWrapperCases(),
   };
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'astronomy', 'riseset-golden.json'),
+    join(GOLDENS, 'astronomy', 'riseset-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -1069,7 +1071,7 @@ function writeLunationGolden(): void {
     midnights,
   };
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'astronomy', 'lunation-golden.json'),
+    join(GOLDENS, 'astronomy', 'lunation-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -1253,7 +1255,7 @@ function writeEclipseGolden(): void {
     anyPhase,
   };
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'astronomy', 'eclipse-golden.json'),
+    join(GOLDENS, 'astronomy', 'eclipse-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -1458,7 +1460,7 @@ function writeUtilsGolden(): void {
     gulikaSlots: [...GULIKA_SLOTS],
   };
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'utils', 'utils-golden.json'),
+    join(GOLDENS, 'utils', 'utils-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -1649,9 +1651,8 @@ function writeElementsGolden(): void {
       TITHI_SPAN, NAKSHATRA_SPAN, NAKSHATRA_PADA_SPAN, YOGA_SPAN, KARANA_SPAN, RASHI_SPAN,
     },
   };
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'core'), { recursive: true });
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'core', 'elements-golden.json'),
+    join(GOLDENS, 'core', 'elements-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -1725,9 +1726,8 @@ function writeJsDateGolden(): void {
       year: y, month: m, day: d, ms: Date.UTC(y, m, d),
     })),
   };
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'types'), { recursive: true });
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'types', 'jsdate-golden.json'),
+    join(GOLDENS, 'types', 'jsdate-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -1739,7 +1739,7 @@ function writeJsDateGolden(): void {
 function writeTimezoneAndEdgesGoldens(): void {
   const write = (name: string, source: string, claim: string, content: object, directory = 'utils'): void => {
     const _meta = { generator: 'parity/goldens.src.ts (bash parity/goldens.sh)', source, claim };
-    writeFileSync(join(REPO, 'testdata', 'goldens', directory, name), `${JSON.stringify({ _meta, ...content }, null, 1)}\n`);
+    writeFileSync(join(GOLDENS, directory, name), `${JSON.stringify({ _meta, ...content }, null, 1)}\n`);
     process.stderr.write(`wrote ${name}\n`);
   };
   write('timezone-golden.json', `src/utils/timezone.ts, on the ${process.versions['tz']} zone data in Node`,
@@ -1763,7 +1763,7 @@ function writeTimezoneAndEdgesGoldens(): void {
 
 function writeJavascriptGolden(): void {
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'utils', 'javascript-golden.json'),
+    join(GOLDENS, 'utils', 'javascript-golden.json'),
     JSON.stringify(javascriptGolden(), null, 2) + '\n',
     'utf8',
   );
@@ -1878,9 +1878,8 @@ function writeCalendarGolden(): void {
     chandraMasa,
     samvat,
   };
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'core'), { recursive: true });
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'core', 'calendar-golden.json'),
+    join(GOLDENS, 'core', 'calendar-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -1951,7 +1950,7 @@ function writeSlotsGolden(): void {
     cases,
   };
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'core', 'slots-golden.json'),
+    join(GOLDENS, 'core', 'slots-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -2352,7 +2351,7 @@ function writeFestivalDispatchGolden(): void {
   }
 
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'core', 'festivals-golden.json'),
+    join(GOLDENS, 'core', 'festivals-golden.json'),
     `${JSON.stringify({
       _meta: {
         generator: 'parity/goldens.src.ts (bash parity/goldens.sh)',
@@ -2660,7 +2659,7 @@ function writeKeyOrderGolden(): void {
     published,
   };
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'core', 'keyorder-golden.json'),
+    join(GOLDENS, 'core', 'keyorder-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -2737,7 +2736,7 @@ function writeWindowsGolden(): void {
     inauspicious, gandaMula, anandadi, panchakaTypes, panchakaFlags, rahita, onsets,
   };
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'core', 'windows-golden.json'),
+    join(GOLDENS, 'core', 'windows-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -2860,7 +2859,7 @@ function writeBigWindowsGolden(): void {
     vasaByRashi: range(12).map((i) => bhadraVasaForRashi(i)),
   };
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'core', 'bigwindows-golden.json'),
+    join(GOLDENS, 'core', 'bigwindows-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -2900,9 +2899,8 @@ function writeJyotishGolden(): void {
     },
     chandraBalam, tarabala,
   };
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'jyotish'), { recursive: true });
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'jyotish', 'jyotish-golden.json'),
+    join(GOLDENS, 'jyotish', 'jyotish-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -3011,9 +3009,8 @@ function writeJyotishFoundationsGolden(): void {
     },
     dignity, aspects, aspectsDefault, tables,
   };
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'jyotish'), { recursive: true });
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'jyotish', 'foundations-golden.json'),
+    join(GOLDENS, 'jyotish', 'foundations-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -3225,9 +3222,8 @@ function writeChartsFoundationGolden(): void {
     basis,
     basisWithOptions,
   };
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'jyotish'), { recursive: true });
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'jyotish', 'charts-golden.json'),
+    join(GOLDENS, 'jyotish', 'charts-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -3412,9 +3408,8 @@ function writeVargasGolden(): void {
     indexedSample: indexed,
     placidusLatitudeSweep: placidusLatitudeSweep(Date.UTC(2025, 0, 14, 6)),
   };
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'jyotish'), { recursive: true });
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'jyotish', 'vargas-golden.json'),
+    join(GOLDENS, 'jyotish', 'vargas-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -3592,9 +3587,8 @@ function writeChartRulesGolden(): void {
     trikonaResults: trikona,
     ekadhipatyaResults: ekadhipatya,
   };
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'jyotish'), { recursive: true });
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'jyotish', 'chartrules-golden.json'),
+    join(GOLDENS, 'jyotish', 'chartrules-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -3747,9 +3741,8 @@ function writeMatchingGolden(): void {
     results,
     domainDigests,
   };
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'jyotish'), { recursive: true });
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'jyotish', 'matching-golden.json'),
+    join(GOLDENS, 'jyotish', 'matching-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -3836,9 +3829,8 @@ function writeShadbalaGolden(): void {
     sweep,
     ojha,
   };
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'jyotish'), { recursive: true });
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'jyotish', 'shadbala-golden.json'),
+    join(GOLDENS, 'jyotish', 'shadbala-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -3924,9 +3916,8 @@ function writeYogasGolden(): void {
     emptyFilter,
     nodeAspects59,
   };
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'jyotish'), { recursive: true });
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'jyotish', 'yogas-golden.json'),
+    join(GOLDENS, 'jyotish', 'yogas-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -4249,9 +4240,8 @@ function writeDashaGolden(): void {
     rule4dTie,
     halfOpenPins,
   };
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'jyotish'), { recursive: true });
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'jyotish', 'dasha-golden.json'),
+    join(GOLDENS, 'jyotish', 'dasha-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -4340,9 +4330,8 @@ function writeSadeSatiGolden(): void {
     byAyanamsa,
     defaultAyanamsa,
   };
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'jyotish'), { recursive: true });
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'jyotish', 'sadesati-golden.json'),
+    join(GOLDENS, 'jyotish', 'sadesati-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -4456,9 +4445,8 @@ function writeUpagrahaGolden(): void {
     defaults,
     withPlacidus,
   };
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'jyotish'), { recursive: true });
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'jyotish', 'upagrahas-golden.json'),
+    join(GOLDENS, 'jyotish', 'upagrahas-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -4589,9 +4577,8 @@ function writeVarshaphalaGolden(): void {
     perFormula,
     badAges,
   };
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'jyotish'), { recursive: true });
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'jyotish', 'varshaphala-golden.json'),
+    join(GOLDENS, 'jyotish', 'varshaphala-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -4776,9 +4763,8 @@ function writeKpAndPraveshaGolden(): void {
     badTpAges,
     prashna,
   };
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'jyotish'), { recursive: true });
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'jyotish', 'kp-golden.json'),
+    join(GOLDENS, 'jyotish', 'kp-golden.json'),
     JSON.stringify(file, null, 2) + '\n',
     'utf8',
   );
@@ -4977,8 +4963,7 @@ function writeDayFestivalsGolden(): void {
     cases,
   };
 
-  const out = join(REPO, 'testdata', 'goldens', 'core', 'dayfestivals-golden.json');
-  mkdirSync(dirname(out), { recursive: true });
+  const out = join(GOLDENS, 'core', 'dayfestivals-golden.json');
   writeFileSync(out, JSON.stringify(golden, null, 2) + '\n', 'utf8');
   process.stderr.write(
     `wrote dayfestivals-golden.json (${totalDays} days, ${emittingDays} emitting, ` +
@@ -5271,8 +5256,7 @@ function writeYearlyGolden(): void {
     upcoming,
   };
 
-  const out = join(REPO, 'testdata', 'goldens', 'calendar', 'yearly-golden.json');
-  mkdirSync(dirname(out), { recursive: true });
+  const out = join(GOLDENS, 'calendar', 'yearly-golden.json');
   writeFileSync(out, JSON.stringify(golden, null, 2) + '\n', 'utf8');
   process.stderr.write(
     `wrote yearly-golden.json (${cases.length} location-years, ` +
@@ -5609,8 +5593,7 @@ function writeMuhurtaGolden(): void {
     tables,
   };
 
-  const out = join(REPO, 'testdata', 'goldens', 'muhurta', 'muhurta-golden.json');
-  mkdirSync(dirname(out), { recursive: true });
+  const out = join(GOLDENS, 'muhurta', 'muhurta-golden.json');
   writeFileSync(out, JSON.stringify(golden, null, 2) + '\n', 'utf8');
   const unreached = Object.entries(armHits).filter(([, v]) => v === 0).map(([k]) => k);
   process.stderr.write(
@@ -5855,8 +5838,7 @@ function writeTablesGolden(): void {
     v1,
   };
 
-  const out = join(REPO, 'testdata', 'goldens', 'calendar', 'tables-golden.json');
-  mkdirSync(dirname(out), { recursive: true });
+  const out = join(GOLDENS, 'calendar', 'tables-golden.json');
   writeFileSync(out, JSON.stringify(golden, null, 2) + '\n', 'utf8');
   const unreached = Object.entries(tblHits).filter(([, v]) => v === 0).map(([k]) => k);
   process.stderr.write(
@@ -5889,42 +5871,7 @@ function firstEclipseEntryKeys(
   return null;
 }
 
-function main(): void {
-  writeDeltaTGolden();
-  writePositionGolden();
-  writeCacheGolden();
-  writeRiseSetGolden();
-  writeLunationGolden();
-  writeEclipseGolden();
-  mkdirSync(join(REPO, 'testdata', 'goldens', 'utils'), { recursive: true });
-  writeUtilsGolden();
-  writeElementsGolden();
-  writeJsDateGolden();
-  writeJavascriptGolden();
-  writeTimezoneAndEdgesGoldens();
-  writeCalendarGolden();
-  writeSlotsGolden();
-  writeWindowsGolden();
-  writeBigWindowsGolden();
-  writeJyotishGolden();
-  writeJyotishFoundationsGolden();
-  writeFestivalDispatchGolden();
-  writeDayFestivalsGolden();
-  writeYearlyGolden();
-  writeMuhurtaGolden();
-  writeTablesGolden();
-  writeKeyOrderGolden();
-  writeChartsFoundationGolden();
-  writeVargasGolden();
-  writeChartRulesGolden();
-  writeMatchingGolden();
-  writeShadbalaGolden();
-  writeYogasGolden();
-  writeDashaGolden();
-  writeSadeSatiGolden();
-  writeUpagrahaGolden();
-  writeVarshaphalaGolden();
-  writeKpAndPraveshaGolden();
+function writeEphemerisGolden(): void {
   const accessors = ephemerisAccessors();
   const ephemeris = {
     _meta: {
@@ -5950,14 +5897,16 @@ function main(): void {
     cases: ephemerisCases(accessors),
   };
   writeFileSync(
-    join(REPO, 'testdata', 'goldens', 'astronomy', 'ephemeris-golden.json'),
+    join(GOLDENS, 'astronomy', 'ephemeris-golden.json'),
     JSON.stringify(ephemeris, null, 2) + '\n',
     'utf8',
   );
   process.stderr.write(
     `wrote ephemeris-golden.json (${Object.keys(ephemeris.digests).length} accessors)\n`,
   );
+}
 
+function writeTrigGolden(): void {
   const trig = {
     _meta: {
       generator: 'parity/goldens.src.ts (bash parity/goldens.sh)',
@@ -5978,10 +5927,35 @@ function main(): void {
     cases: cases(),
   };
 
-  const out = join(REPO, 'testdata', 'goldens', 'astronomy', 'trig-golden.json');
-  mkdirSync(dirname(out), { recursive: true });
+  const out = join(GOLDENS, 'astronomy', 'trig-golden.json');
   writeFileSync(out, JSON.stringify(trig, null, 2) + '\n', 'utf8');
   process.stderr.write(`wrote ${out} (${trig.cases.length} cases, ${trig.ranges.length} sweeps)\n`);
 }
 
-main();
+/** In three parts that take about as long, for `parity/goldens.sh` to run side by side. */
+const PARTS: Record<string, readonly (() => void)[]> = {
+  ephemeris: [writeEphemerisGolden],
+  edges: [writeTimezoneAndEdgesGoldens, writeChartsFoundationGolden],
+  rest: [
+    writeDeltaTGolden, writePositionGolden, writeCacheGolden,
+    writeRiseSetGolden, writeLunationGolden, writeEclipseGolden,
+    writeUtilsGolden, writeElementsGolden, writeJsDateGolden,
+    writeJavascriptGolden, writeCalendarGolden, writeSlotsGolden,
+    writeWindowsGolden, writeBigWindowsGolden, writeJyotishGolden,
+    writeJyotishFoundationsGolden, writeFestivalDispatchGolden, writeDayFestivalsGolden,
+    writeYearlyGolden, writeMuhurtaGolden, writeTablesGolden,
+    writeKeyOrderGolden, writeVargasGolden, writeChartRulesGolden,
+    writeMatchingGolden, writeShadbalaGolden, writeYogasGolden,
+    writeDashaGolden, writeSadeSatiGolden, writeUpagrahaGolden,
+    writeVarshaphalaGolden, writeKpAndPraveshaGolden, writeTrigGolden,
+  ],
+};
+
+for (const folder of ['astronomy', 'calendar', 'core', 'jyotish', 'muhurta', 'types', 'utils']) {
+  mkdirSync(join(GOLDENS, folder), { recursive: true });
+}
+for (const name of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(PARTS)) {
+  const part = PARTS[name];
+  if (part === undefined) throw new Error(`no part is called ${name}`);
+  for (const write of part) write();
+}

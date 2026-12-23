@@ -35,7 +35,7 @@ use super::varjyam::compute_varjyam_windows;
 use super::yoga::{compute_yoga_from_longitudes, get_yoga_index, get_yoga_index_at_time};
 use crate::astronomy::ayanamsa::compute_ayanamsa;
 use crate::astronomy::cache::{LongitudeCache, LongitudeCacheMode};
-use crate::astronomy::eclipse::{get_eclipse_during_day, SyzygyLongitudes};
+use crate::astronomy::eclipse::get_eclipse_during_day;
 use crate::astronomy::ephemeris::Ephemeris;
 use crate::astronomy::moonrise::{get_moonrise, get_moonset};
 use crate::astronomy::new_moon::{bounding_new_moons, NewMoonCache};
@@ -647,8 +647,8 @@ fn start_day(
 
     let eclipse = if wants(options, PanchangSection::Eclipse) {
         let longitudes = SyzygyLongitudes {
-            tropical_moon: &|ms| cache.get_tropical_moon(ms),
-            tropical_sun: &|ms| cache.get_tropical_sun(ms),
+            tropical_moon: &|date| cache.get_tropical_moon(date.ms()),
+            tropical_sun: &|date| cache.get_tropical_sun(date.ms()),
         };
         let longitudes = Some(longitudes);
         get_eclipse_during_day(ephemeris, sunrise, next_sunrise, location, lang, longitudes)?

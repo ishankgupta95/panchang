@@ -10,6 +10,7 @@ use crate::types::{FestivalType, JsDate, Language, PanchangError, Text};
 pub struct LocalizedString(Vec<(Language, Text)>);
 
 impl LocalizedString {
+    /// Without a text.
     pub fn new() -> LocalizedString {
         LocalizedString::default()
     }
@@ -23,6 +24,7 @@ impl LocalizedString {
         }
     }
 
+    /// The text in this language, if there is one.
     pub fn get(&self, language: Language) -> Option<&str> {
         let found = self.0.iter().find(|(known, _)| *known == language);
         found.map(|(_, text)| text.as_ref())
@@ -35,6 +37,7 @@ impl LocalizedString {
             .map(|(language, text)| (*language, text.as_ref()))
     }
 
+    /// Whether it has no text at all.
     pub fn is_empty(&self) -> bool {
         self.0.is_empty()
     }
@@ -70,8 +73,11 @@ impl WriteJson for LocalizedString {
 /// The date a table is asked for: as its files spell it, `YYYY-MM-DD`, or as an instant, whose date is
 /// that of the table's own offset.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum TableDate<'a> {
+    /// `YYYY-MM-DD`.
     Text(&'a str),
+    /// An instant.
     Instant(JsDate),
 }
 
@@ -89,8 +95,11 @@ impl From<JsDate> for TableDate<'_> {
 
 /// The first and the last year of a table.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct TableYearRange {
+    /// The first year the table covers, inclusive.
     pub start: i32,
+    /// The last year the table covers, inclusive.
     pub end: i32,
 }
 
@@ -101,10 +110,15 @@ json_object!(TableYearRange {
 
 /// Deduplicated across the whole table.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub struct FestivalDictEntry {
+    /// The festival's stable identifier, copied from `FestivalInfo::key`.
     pub key: Text,
+    /// The kind of the festival.
     pub r#type: FestivalType,
+    /// The festival's name in each language the table was built for.
     pub name: LocalizedString,
+    /// `None`, and no key in the file, when the festival has none.
     pub description: Option<LocalizedString>,
 }
 
@@ -132,12 +146,19 @@ pub(super) fn read_description(at: &At<'_>) -> Read<Option<LocalizedString>> {
     description.map(|at| LocalizedString::read(&at)).transpose()
 }
 
+/// One festival as the festival table readers of the panchang package return it, from either table
+/// layout, with its name and description resolved to a single language.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct FestivalTableEntry {
     /// Empty in a table of the first format, which has none.
     pub key: Text,
+    /// The festival's name in the requested language, or in the first language present when the
+    /// table lacks it.
     pub name: Text,
+    /// The kind of the festival.
     pub r#type: FestivalType,
+    /// The entry's description in the requested language, or in the first language present.
     pub description: Option<Text>,
 }
 
@@ -148,10 +169,14 @@ json_object!(FestivalTableEntry {
     "description"? description,
 });
 
+/// One dated row of a festivals table as the festival table readers of the panchang package return
+/// it.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct FestivalTableDay {
     /// ISO `YYYY-MM-DD` in the table's reference time zone.
     pub date: String,
+    /// The day's entries in table order. A dictionary index outside the table's dict is skipped.
     pub festivals: Vec<FestivalTableEntry>,
 }
 
@@ -162,8 +187,13 @@ json_object!(FestivalTableDay {
 
 /// A day as it sits in the emitted JSON: indices into the dictionary.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct PackedFestivalTableDay {
+    /// The civil date as YYYY-MM-DD at the table's fixed offset
+    /// (`FestivalTableMeta::timezone_offset_minutes`).
     pub date: String,
+    /// Holds 0-based indices into `FestivalsFile::dict`, in the order the day's festivals were
+    /// emitted.
     pub festivals: Vec<i32>,
 }
 
@@ -181,21 +211,40 @@ impl PackedFestivalTableDay {
     }
 }
 
+/// The _meta block of a festivals table: the inputs `Session::build_festivals_table` was given,
+/// recorded so a reader can tell which place, offset, region and years the table applies to.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct FestivalTableMeta {
     /// 2 is the dictionary-encoded layout; `None` the first one, still read.
     pub format: Option<i32>,
+    /// The free-text place name given in the build options, copied verbatim; empty when none was
+    /// given.
     pub reference_location: String,
+    /// The build location's latitude in degrees, north positive, within -90 to 90.
     pub latitude: f64,
+    /// The build location's longitude in degrees, east positive, within -180 to 180.
     pub longitude: f64,
+    /// The fixed UTC offset in minutes (330 for IST) that every date key in the table was computed
+    /// in.
     pub timezone_offset_minutes: i32,
+    /// The text of the ayanamsa the festivals were computed with.
     pub ayanamsa: Text,
+    /// The text of the month system the festivals were computed with.
     pub masa_system: Text,
+    /// The text of the region the table was built for.
     pub region: Text,
+    /// The languages every name and description carries, in the order the build options gave them;
+    /// en then hi when they gave none.
     pub languages: Vec<Language>,
+    /// The first Gregorian year present in years, inclusive.
     pub start_year: i32,
+    /// The last Gregorian year present in years, inclusive.
     pub end_year: i32,
+    /// The text given in the build options; empty when none was.
     pub generated_at: String,
+    /// The free-text note given in the build options, or, when `note` was `None`, the builder's
+    /// default text saying eclipses are excluded.
     pub note: Text,
 }
 
@@ -246,10 +295,16 @@ pub(crate) fn read_format(at: &At<'_>) -> Read<Option<i32>> {
     }
 }
 
+/// A festivals table of the second format: every festival once in a dictionary, and days that index
+/// it. It is what `Session::build_festivals_table` returns.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct FestivalsFile {
+    /// What the table was built for; `_meta` in the file.
     pub meta: FestivalTableMeta,
+    /// The festivals that the days index; `_dict` in the file.
     pub dict: Vec<FestivalDictEntry>,
+    /// The days with a festival, by year, in date order. A year without one is there and empty.
     pub years: BTreeMap<i32, Vec<PackedFestivalTableDay>>,
 }
 
@@ -268,9 +323,13 @@ impl FestivalsFile {
 
 /// An entry of a table of the first format.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct FestivalTableEntryRaw {
+    /// The festival's name in each language.
     pub name: LocalizedString,
+    /// The kind of the festival.
     pub r#type: FestivalType,
+    /// `None`, and no key in the file, when the festival has none.
     pub description: Option<LocalizedString>,
 }
 
@@ -290,9 +349,14 @@ impl FestivalTableEntryRaw {
     }
 }
 
+/// One dated row of a v1 (4.x) festivals table, with its entries stored inline rather than as
+/// dictionary indices.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct RawFestivalTableDay {
+    /// The civil date as YYYY-MM-DD at the table's fixed offset.
     pub date: String,
+    /// The day's entries in file order.
     pub festivals: Vec<FestivalTableEntryRaw>,
 }
 
@@ -312,8 +376,11 @@ impl RawFestivalTableDay {
 
 /// A table of the first format, every text in its place. No builder makes one any longer.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct FestivalsFileV1 {
+    /// What the table was built for; `_meta` in the file.
     pub meta: FestivalTableMeta,
+    /// The days with a festival, by year.
     pub years: BTreeMap<i32, Vec<RawFestivalTableDay>>,
 }
 
@@ -324,8 +391,11 @@ json_object!(FestivalsFileV1 {
 
 /// A table of either format. One with a dictionary is of the second.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub enum AnyFestivalsFile {
+    /// The second format, with a dictionary.
     V2(FestivalsFile),
+    /// The first format.
     V1(FestivalsFileV1),
 }
 
@@ -355,6 +425,7 @@ impl AnyFestivalsFile {
         }
     }
 
+    /// What the table was built for.
     pub fn meta(&self) -> &FestivalTableMeta {
         match self {
             AnyFestivalsFile::V2(file) => &file.meta,
