@@ -35,6 +35,8 @@
     <!-- From 17 on, double arithmetic is always strict. -->
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- JDK 17 wants a record's compact constructor to repeat every @param of the record. The profile below has the rest. -->
+    <doclint>all/protected,-missing</doclint>
     <!-- `ci/java-bundle.sh` makes what Maven Central takes. -->
     <maven.deploy.skip>true</maven.deploy.skip>
   </properties>
@@ -66,7 +68,7 @@
           <showWarnings>true</showWarnings>
           <compilerArgs>
             <arg>-Xlint:all</arg>
-            <arg>-Xdoclint:all/protected</arg>
+            <arg>-Xdoclint:${doclint}</arg>
             <arg>-Xdoclint/package:io.github.ishankgupta95.panchang,io.github.ishankgupta95.panchang.types</arg>
             <arg>-Xmaxerrs</arg>
             <arg>1000</arg>
@@ -103,4 +105,16 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <profile>
+      <id>doclint-missing</id>
+      <activation>
+        <jdk>[18,)</jdk>
+      </activation>
+      <properties>
+        <doclint>all/protected</doclint>
+      </properties>
+    </profile>
+  </profiles>
 </project>

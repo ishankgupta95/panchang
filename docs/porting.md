@@ -1049,7 +1049,7 @@ might be accumulated rounding".
   All of the api golden is right on Android with a minimum of API 26, also in an app that R8 shrank and renamed.
   CI has no Android, so look there again after a change to `JsonValues`.
 - Android's regular expressions copy the whole text at every `Matcher.region`. Never step through a long text that way.
-- `-Xdoclint` with `-Werror` refuses a public name without docs. Maven in quiet mode hides which one, so
+- `-Xdoclint` with `-Werror` refuses a public name without docs, on JDK 18 and later. Maven in quiet mode hides which one, so
   `ci/java.sh` prints the warnings when the build fails.
 - The names of parameters are not in the class file. `OnlyHereTest` reads them from the source to check that a null
   argument is named.
