@@ -246,14 +246,14 @@ and read these as a floor.
 | `go build ./...` (warm) | 0.36 s | n/a |
 | `go test ./...` | 18.2 s | n/a |
 | `go test ./... -race` | 170 s | n/a |
-| `goldens.sh` | 149.2 s | n/a |
+| `goldens.sh` | 57 s | n/a |
 | TS dump (g2 / g3 / full) | 5.3 / 5.5 / 15.2 s | 340 / 340 / 378 MB |
 | Go dump (g2 / g3 / full) | 2.4 / 2.5 / 8.1 s | 32 / 31 / 38 MB |
 | `gate.mjs` (g2 / g3 / full) | 2.2 / 2.2 / 2.3 s | 2.47 / 2.48 / **2.51 GB** |
 | `tables-gate.mjs` | < 1 s | small |
 | `gate.test.mjs` (26 tests) | 0.6 s | small |
 | **`parity.sh` (all three + tables)** | **44.1 s** | 2.5 GB |
-| `npm run test:run` | 57.5 s | n/a |
+| `npm run test:run` | 26 s | n/a |
 
 Disk: **1.41 GB** for the six dumps, in `parity/out/`, which is gitignored and
 must stay that way.
@@ -401,10 +401,17 @@ Everything, in the order it should run:
 bash ci/prerelease.sh
 ```
 
-That is also the release gate. The npm suite and its coverage run come first and alone, on purpose.
-The rest measures no time, so it runs side by side in three chains: goldens, Rust, Java, time zones, Go, parity and tables;
-the Go series generator; the TypeScript series generator. One after the other they took about 15
-minutes on 2026-12-22.
+That is also the release gate. It takes about 4 minutes on an M-series Mac with 14 cores. The npm suite comes
+first and alone, on purpose. The rest measures no time, so it runs side by side in six chains: coverage;
+goldens; Rust, Java, time zones, parity and tables; Go; the Go series generator; the TypeScript one.
+
+What decides the time is the longest piece, not the sum. When it grows, look for one test file or one
+generator that runs alone at the end, and split it. That is why the slowest sweeps have a file for each
+century or epoch, and the goldens three parts. `ci/goldens.sh` writes into a folder of its own, so that nothing
+has to wait for it. Coverage leaves out the long sweeps (`source/ts/vitest.config.ts`): the suite has just run
+them, and leaving them out can only lower the number. Do not lower the priority of the chains: macOS then moves
+them to its slow cores, and that run took 40% more processor time.
+
 `source/ts/tests/perf/perf.test.ts` makes ratio assertions and its own docblock
 puts the contention failure rate at "half of all full-suite runs". Running the npm
 suite alongside the Go race suite cost the G4.6 session a false red and cost the
@@ -413,7 +420,7 @@ expressed as scheduling, by keeping `typescript` and `go` in separate jobs.
 
 Three of the steps in that script are there because CI cannot run them: `goldens.sh`
 and the two generator reproductions are pinned to `darwin/arm64` (§2.2), and
-coverage re-runs the whole suite a third time on the same commit for a threshold
+coverage runs most of the suite a second time on the same commit for a threshold
 that has never once caught a regression. Run `ci/prerelease.sh` on the pinning host
 or its answer means nothing; it prints a warning if you do not.
 
@@ -425,14 +432,14 @@ bash ci/tree.sh                                             # under 1 s
 bash ci/rust.sh                                             # 9 s, 25 s after a change
 bash ci/java.sh                                             # 24 s, needs Maven and a JDK, 17 or later
 bash ci/timezones.sh                                        # 16 s, after ci/java.sh
-bash ci/goldens.sh                                          # 149 s, pinning host only
+bash ci/goldens.sh                                          # 57 s, pinning host only
 node --test parity/gate.test.mjs                            # 0.6 s
 bash ci/parity.sh                                           # 45 s, all stages
 bash ci/parity.sh api --lang go                             # 2 s, the public API only
 java generate/java/RecordWriters.java                       # after a change to a Java record; ci/java.sh checks it
 bash ci/tables.sh                                           # 2 s, needs rustc and a JDK, 17 or later
 npm --prefix source/ts run typecheck                        # covers src, tests, the parity harness and the table generator
-npm --prefix source/ts run test:run                         # 57 s, NOT while the Go race suite runs
+npm --prefix source/ts run test:run                         # 26 s, NOT while the Go race suite runs
 cd source/go && gofmt -l . && go vet ./... && go test ./... -race -count=1
 ```
 

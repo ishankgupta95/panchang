@@ -30,7 +30,7 @@ type Json = null | boolean | number | string | readonly Json[] | { readonly [key
 interface Call { id: string; fn?: string; value?: string; args?: readonly Json[] }
 
 const REPO = process.env['PARITY_REPO'] ?? process.cwd();
-const GOLDEN = join(REPO, 'testdata', 'goldens', 'api', 'api-golden.json');
+const GOLDEN = join(process.env['GOLDENS_OUT'] ?? join(REPO, 'testdata', 'goldens'), 'api', 'api-golden.json');
 
 const API: Record<string, unknown> = { ...root, ...eclipses, ...festivals, ...moonPhases, ...muhurta };
 

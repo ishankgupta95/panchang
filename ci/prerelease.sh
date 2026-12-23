@@ -21,40 +21,49 @@ bash ci/hygiene.sh
 step "tree correspondence"
 bash ci/tree.sh
 
-step "typescript: typecheck, lint, suite, coverage"
+step "typescript: typecheck, lint, suite"
 npm --prefix source/ts run typecheck
 npm --prefix source/ts run lint
 npm --prefix source/ts run test:run
-npm --prefix source/ts run test:coverage
 
-# Nothing below measures time, so it runs side by side. The goldens come first in their chain because
-# they rewrite files that every port's tests and the parity stages read. Java comes before parity
-# because both build into source/java/target.
+# Nothing below measures time, so it runs side by side: the tests with a time limit skip themselves
+# under coverage. No chain writes a file that another one reads. Java comes before parity because
+# both build into source/java/target.
 LOGS="$(mktemp -d)"
 trap 'rm -rf "$LOGS"' EXIT
 
-against_goldens() {
+coverage() {
+  step "typescript: coverage"
+  # A few files take most of the time, so more workers would only slow the other chains.
+  npm --prefix source/ts run test:coverage -- --maxWorkers=5
+}
+goldens() {
   step "goldens: the TypeScript still produces the pinned answers"
   bash ci/goldens.sh
+}
+ports() {
   step "rust: fmt, clippy, tests"
   bash ci/rust.sh
   step "java: compile, lint, tests"
   bash ci/java.sh
   step "time zones: every zone as Rust and Java read it here, against Node"
   bash ci/timezones.sh
-  step "go: fmt, vet, full suite, full race"
-  local unformatted; unformatted="$(gofmt -l source/go)"
-  if [ -n "$unformatted" ]; then printf 'gofmt -l:\n%s\n' "$unformatted"; return 1; fi
-  # -count=1: Go's test cache does not see testdata/, which is outside the module, so without it a
-  # changed golden still reports ok.
-  (cd source/go && go vet ./... && go test ./... -count=1 && go test ./... -race -count=1)
-  step "festivals: each once-a-year festival falls once, 1900 to 2100"
-  (cd source/go && FESTIVALS_FULL=1 go test ./internal/calendar/ -run TestOnceAYearFestivalsFallOnce -count=1)
   step "parity: all stages"
   node --test parity/gate.test.mjs
   bash ci/parity.sh
   step "tables: the Rust and Java data still says what the TypeScript says"
   bash ci/tables.sh
+}
+go_suite() {
+  step "go: fmt, vet, full suite, full race"
+  local unformatted; unformatted="$(gofmt -l source/go)"
+  if [ -n "$unformatted" ]; then printf 'gofmt -l:\n%s\n' "$unformatted"; return 1; fi
+  # -count=1: Go's test cache does not see testdata/, which is outside the module, so without it a
+  # changed golden still reports ok.
+  # Fewer packages at once than there are cores, which the other chains need too.
+  (cd source/go && go vet ./... && go test ./... -count=1 && go test ./... -race -count=1 -p 6)
+  step "festivals: each once-a-year festival falls once, 1900 to 2100"
+  (cd source/go && FESTIVALS_FULL=1 go test ./internal/calendar/ -run TestOnceAYearFestivalsFallOnce -count=1)
 }
 go_series() {
   step "the generator still reproduces the Go series"
@@ -66,12 +75,13 @@ ts_series() {
   diff -r source/ts/src/astronomy/series "$LOGS/series"
 }
 
-step "goldens, rust, java, go, parity, tables and generators, side by side; each prints when it is done"
-chains=(against_goldens go_series ts_series)
+chains=(coverage goldens ports go_suite go_series ts_series)
+step "side by side, each printed when it is done: ${chains[*]}"
+began=$SECONDS
 pids=()
 for chain in "${chains[@]}"; do
   # A plain subshell keeps `set -e`; one tested by `if` or `||` would not.
-  ( "$chain" ) > "$LOGS/$chain.log" 2>&1 &
+  ( "$chain"; printf '\n%s: %d s\n' "$chain" "$((SECONDS - began))" ) > "$LOGS/$chain.log" 2>&1 &
   pids+=($!)
 done
 failed=()

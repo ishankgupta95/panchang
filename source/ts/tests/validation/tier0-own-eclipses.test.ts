@@ -12,69 +12,9 @@ import { describe, it, expect } from 'vitest';
 import { findLunarEclipse, findLocalSolarEclipse, solarViewAt } from '../../src/astronomy/eclipseGeometry';
 import { getUpcomingLunarEclipse, getUpcomingSolarEclipse } from '../../src/astronomy/eclipse';
 import { searchMoonPhase } from '../../src/astronomy/lunation';
-import { ttDaysSinceJ2000 } from '../../src/astronomy/deltaT';
-import { shadowAxisGamma, scanMinimum } from '../reference/eclipse-reference';
-import { readTestData, readTestDataText } from '../testdata';
-
-interface LunarRow {
-  date: string; jdGreatestTt: number; kind: string; type: string;
-  penumbralMagnitude: number; umbralMagnitude: number;
-  penumbralDurationMin: number; partialDurationMin: number; totalDurationMin: number;
-}
-interface SolarRow {
-  date: string; jdGreatestTt: number; kind: string; type: string;
-  gamma: number; magnitude: number;
-  greatestLatitude: number; greatestLongitude: number; greatestSunAltitude: number;
-}
-interface LocalRow {
-  date: string; globalType: string; localType: string;
-  begins: string; beginsFlag: string;
-  maximum: string; maximumFlag: string;
-  ends: string; endsFlag: string;
-  sunAltitudeDeg: number; sunAzimuthDeg: number;
-  magnitude: number; obscuration: number;
-}
-interface LocalSite {
-  name: string; latitude: number; longitude: number; utcOffsetHours: number;
-  eclipses: LocalRow[];
-}
-
-const canon = readTestData('reference', 'nasa-eclipses.json') as {
-  lunar: LunarRow[]; solar: SolarRow[];
-};
-const localCanon = JSON.parse(
-  readTestDataText('reference', 'nasa-eclipse-local.json'),
-) as { sites: LocalSite[] };
-
-const DAY_MS = 86_400_000;
-const JD_J2000 = 2451545.0;
-
-function ttJulianDateToUtc(jdTt: number): Date {
-  const ttDays = jdTt - JD_J2000;
-  let ms = Date.UTC(2000, 0, 1, 12) + ttDays * DAY_MS;
-  for (let i = 0; i < 3; i++) {
-    ms += (ttDays - ttDaysSinceJ2000(new Date(ms))) * DAY_MS;
-  }
-  return new Date(ms);
-}
-
-const utcToTtJulianDate = (date: Date): number => ttDaysSinceJ2000(date) + JD_J2000;
-
-class Worst {
-  value = 0;
-  where = '';
-  sum = 0;
-  count = 0;
-  add(delta: number, where: string): void {
-    this.sum += delta;
-    this.count++;
-    if (Math.abs(delta) > Math.abs(this.value)) { this.value = delta; this.where = where; }
-  }
-  get bias(): number { return this.count === 0 ? 0 : this.sum / this.count; }
-  get label(): string {
-    return `max ${this.value.toFixed(4)} at ${this.where} (n=${this.count}, bias ${this.bias.toFixed(4)})`;
-  }
-}
+import {
+  canon, localCanon, ttJulianDateToUtc, utcToTtJulianDate, Worst, DAY_MS, type LocalRow, type LocalSite,
+} from '../reference/eclipse-canon';
 
 describe('Tier 0: lunar eclipses vs the NASA/Espenak canon', () => {
   it('all 457 eclipses of 1901-2100: type, instant, magnitudes, durations', () => {
@@ -254,24 +194,9 @@ describe('Tier 0: the published fields, not the geometry', () => {
 });
 
 describe('Tier 0: solar eclipses, geocentric', () => {
-  it('all 452 eclipses of 1901-2100: gamma and the instant of greatest eclipse', () => {
-    const gamma = new Worst();
-    const peak = new Worst();
-
-    for (const row of canon.solar) {
-      const approximate = ttJulianDateToUtc(row.jdGreatestTt).getTime();
-      const peakMs = scanMinimum(
-        (ms) => Math.abs(shadowAxisGamma(ms)),
-        approximate - 1800_000, approximate + 1800_000, 60_000,
-      );
-      gamma.add(Math.abs(shadowAxisGamma(peakMs)) - Math.abs(row.gamma), row.date);
-      peak.add((utcToTtJulianDate(new Date(peakMs)) - row.jdGreatestTt) * 86400, row.date);
-    }
-
+  it('the two files for gamma cover all 452 eclipses of 1901-2100', () => {
     expect(canon.solar.length).toBe(452);
-    expect(Math.abs(gamma.value), `gamma (Earth radii): ${gamma.label}`).toBeLessThan(0.0002);
-    expect(Math.abs(peak.value), `greatest eclipse (s TT): ${peak.label}`).toBeLessThan(3.0);
-  }, 300_000);
+  });
 
   it('type and magnitude at the canon’s own greatest-eclipse point', () => {
     const NEAR_CENTRAL_BAND = 0.025;

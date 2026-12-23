@@ -45,6 +45,8 @@ describe('test tier policy', () => {
       'tier0-deltat.test.ts',
       'tier0-horizons.test.ts',
       'tier0-own-deltat.test.ts',
+      'tier0-own-eclipses-gamma-1901-2000.test.ts',
+      'tier0-own-eclipses-gamma-2001-2100.test.ts',
       'tier0-own-eclipses.test.ts',
       'tier0-own-planets.test.ts',
       'tier0-own-sun-moon.test.ts',

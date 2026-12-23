@@ -6,10 +6,11 @@ set -euo pipefail
 TARGET="${1:?usage: api.sh <out> | --generate}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/.." && pwd)"
-OUT="$HERE/out"
-mkdir -p "$OUT"
+# A folder of its own: the goldens and a parity stage may both be here at once.
+OUT="$(mktemp -d)"
+trap 'rm -rf "$OUT"' EXIT
 
 "$REPO/source/ts/node_modules/.bin/esbuild" "$HERE/api.src.ts" --bundle --platform=node --format=esm \
-  --outfile="$OUT/.api.mjs" --log-level=error
+  --outfile="$OUT/api.mjs" --log-level=error
 
-PARITY_REPO="$REPO" node "$OUT/.api.mjs" "$TARGET"
+PARITY_REPO="$REPO" node "$OUT/api.mjs" "$TARGET"
