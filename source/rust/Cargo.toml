@@ -44,3 +44,8 @@ opt-level = 2
 unsafe_code = "forbid"
 # The hidden modules are exempt.
 missing_docs = "warn"
+
+# A new value or field must not break a caller. What the caller builds, such as the options, is exempt.
+[lints.clippy]
+exhaustive_enums = "warn"
+exhaustive_structs = "warn"

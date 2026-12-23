@@ -5,6 +5,7 @@ use crate::json_writer::{json_object, JsonWriter, WriteJson};
 
 /// `TimePeriod` before it has local times.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct UtcWindow {
     /// The start instant.
     pub start: JsDate,
@@ -18,6 +19,7 @@ json_object!(UtcWindow {
 });
 
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct UnlocalizedDurMuhurtaPeriod {
     pub start: JsDate,
     pub end: JsDate,
@@ -31,6 +33,7 @@ json_object!(UnlocalizedDurMuhurtaPeriod {
 });
 
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct UnlocalizedChoghadiyaSlot {
     pub start: JsDate,
     pub end: JsDate,
@@ -52,6 +55,7 @@ json_object!(UnlocalizedChoghadiyaSlot {
 /// One Do Ghati Muhurta slot before the local time strings are added: the form `do_ghati` returns
 /// inside `UnlocalizedDoGhatiInfo`.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct UnlocalizedDoGhatiSlot {
     /// The slot start.
     pub start: JsDate,
@@ -82,6 +86,7 @@ json_object!(UnlocalizedDoGhatiSlot {
 /// One Gowri Panchangam slot before the local time strings are added: the form `gowri_panchangam`
 /// returns inside `UnlocalizedGowriInfo`.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct UnlocalizedGowriSlot {
     /// The slot start.
     pub start: JsDate,
@@ -110,6 +115,7 @@ json_object!(UnlocalizedGowriSlot {
 });
 
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct UnlocalizedHoraSlot {
     pub start: JsDate,
     pub end: JsDate,
@@ -126,6 +132,7 @@ json_object!(UnlocalizedHoraSlot {
 
 /// The slots of a day and its night.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct UnlocalizedInfo<T> {
     /// From sunrise to sunset.
     pub day: Vec<T>,
@@ -145,6 +152,7 @@ impl<T: WriteJson> WriteJson for UnlocalizedInfo<T> {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct UnlocalizedBhadraVasaSegment {
     pub start: JsDate,
     pub end: JsDate,
@@ -160,6 +168,7 @@ json_object!(UnlocalizedBhadraVasaSegment {
 });
 
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct UnlocalizedBhadraInfo {
     pub start: JsDate,
     pub end: JsDate,

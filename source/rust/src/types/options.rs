@@ -68,6 +68,7 @@ string_enum! {
 
 /// What the chart functions can be told besides the birth and the place.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct BirthChartOptions {
     /// `None` is Lahiri; Krishnamurti for a prashna chart and for the KP cusps.
     pub ayanamsa: Option<AyanamsaType>,
@@ -143,6 +144,7 @@ string_enum! {
 
 /// The options of `Session::instant_panchang`. All have defaults.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct InstantPanchangOptions {
     /// Defaults to `Lahiri`.
     pub ayanamsa: AyanamsaType,
@@ -197,6 +199,7 @@ string_enum! {
 /// [`InstantPanchangOptions`] and what a whole day needs besides. Start from [`PanchangOptions::new`]:
 /// a day has no default time zone.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct PanchangOptions {
     /// Defaults to `AyanamsaType::Lahiri`.
     pub ayanamsa: AyanamsaType,

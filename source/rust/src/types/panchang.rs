@@ -10,6 +10,7 @@ use crate::json_writer::json_object;
 /// The solar month (saura masa) of a daily panchang result: the sidereal rashi the Sun occupies at
 /// sunrise.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct MasaInfo {
     /// The rashi the Sun is in at sunrise, 0 = Mesha through 11 = Meena.
     pub index: i32,
@@ -24,6 +25,7 @@ json_object!(MasaInfo {
 
 /// Resolved once per call from a reference date, so times after a same-day DST jump are shifted.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct ResolvedTimezone {
     /// Minutes east of UTC (e.g. `330` for IST).
     pub offset_minutes: i32,
@@ -38,6 +40,7 @@ json_object!(ResolvedTimezone {
 
 /// The Sun section of an instant panchang result, taken at the requested instant.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct SunPosition {
     /// The Sun's geocentric apparent ecliptic longitude minus the ayanamsa, in degrees in [0, 360).
     pub sidereal_longitude: f64,
@@ -52,6 +55,7 @@ json_object!(SunPosition {
 
 /// The Moon section of an instant panchang result, taken at the requested instant.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct MoonPosition {
     /// The Moon's geocentric apparent ecliptic longitude minus the ayanamsa, in degrees in [0,
     /// 360).
@@ -68,6 +72,7 @@ json_object!(MoonPosition {
 /// The Hindu day runs `rise` → `next_rise`, with `set` inside it; the `*_local` strings are
 /// offset-carrying ISO 8601.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct DailySun {
     /// The first sunrise at or after local midnight of the date, in the result's time zone.
     pub rise: JsDate,
@@ -116,6 +121,7 @@ json_object!(DailySun {
 /// Moon does not rise (or, with no rise, does not set) that day. `set` also needs the `MoonTimes`
 /// section; `rise` is filled when `MoonTimes` or `Festivals` is requested.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct DailyMoon {
     /// The first moonrise at or after local midnight of the requested date.
     pub rise: Option<JsDate>,
@@ -144,6 +150,7 @@ json_object!(DailyMoon {
 /// Index `0` is the anga active at sunrise, the one almanacs print; later entries are transitions
 /// before the next sunrise.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct DailyAngas {
     /// The tithi sequence of the day, at most three entries.
     pub tithis: Vec<DailyTithiInfo>,
@@ -168,6 +175,7 @@ json_object!(DailyAngas {
 
 /// The five angas at the instant of an instant panchang result.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct InstantAngas {
     /// The tithi at the instant.
     pub tithi: TithiInfo,
@@ -192,6 +200,7 @@ json_object!(InstantAngas {
 
 /// The lunar calendar position of an instant panchang result, taken at the requested instant.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct CalendarLabels {
     /// Lunar month.
     pub chandramasa: ChandraMasaInfo,
@@ -207,6 +216,7 @@ json_object!(CalendarLabels {
 /// The calendar position of a daily panchang result, taken at sunrise: `CalendarLabels` plus the
 /// solar month.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct DailyCalendarLabels {
     /// Solar month: the rashi the Sun occupies at sunrise.
     pub masa: MasaInfo,
@@ -224,6 +234,7 @@ json_object!(DailyCalendarLabels {
 
 /// The auspicious-window section of a daily panchang result.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct MuhurtaWindows {
     /// The 8th of 15 day-muhurtas, on solar noon. `None` on Wednesday, held inauspicious.
     pub abhijit: Option<TimePeriod>,
@@ -265,6 +276,7 @@ json_object!(MuhurtaWindows {
 /// The inauspicious-period section of a daily panchang result. Instants are UTC; the *Local strings
 /// inside each `TimePeriod` carry the result timezone's offset.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct InauspiciousWindows {
     /// One of the eight equal daylight slots, which one depending on the weekday.
     pub rahu_kalam: TimePeriod,
@@ -306,6 +318,7 @@ json_object!(InauspiciousWindows {
 /// The inauspicious section of an instant panchang result: the flags that hold at a moment rather
 /// than over a day, taken at the requested instant.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct InstantInauspicious {
     /// True when the Moon's sidereal longitude at the instant is 300 degrees or more.
     pub panchaka: bool,
@@ -325,6 +338,7 @@ json_object!(InstantInauspicious {
 /// The day-division section of a daily panchang result: three schemes that split the daylight and
 /// the night into equal slots keyed by the weekday.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct DayPeriods {
     /// The eight equal daylight and eight equal night choghadiyas.
     pub choghadiya: ChoghadiyaInfo,
@@ -342,6 +356,7 @@ json_object!(DayPeriods {
 
 /// The full Panchang for one sunrise-to-sunrise Hindu day.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct DailyPanchangResult {
     /// The requested instant, echoed back unchanged. The Hindu day computed is the one whose
     /// sunrise follows local midnight of this instant's civil date in `timezone`.
@@ -407,6 +422,7 @@ json_object!(DailyPanchangResult {
 /// [`DailyPanchangResult`] minus what belongs to a day rather than a moment: no rise/set,
 /// `muhurtas` or `periods`.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct InstantPanchangResult {
     /// The requested instant, echoed back unchanged.
     pub timestamp: JsDate,

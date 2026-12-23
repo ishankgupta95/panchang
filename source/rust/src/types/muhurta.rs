@@ -25,6 +25,7 @@ string_enum! {
 /// 0..6 (Sunday = 0), yoga 0..26 (Vishkambha = 0). An index outside these never matches. An empty list is
 /// the same as none.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct MuhurtaRule {
     /// The name of the rule, such as "vivah". `Session::build_muhurta_table` refuses an empty one
     /// and writes it into the file.
@@ -107,6 +108,7 @@ impl MuhurtaRule {
 /// One day's verdict against a `MuhurtaRule`, returned by `Session::score_muhurta` and embedded in
 /// every `MuhurtaDay`.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct MuhurtaScore {
     /// The day, as the instant it was asked for.
     pub date: JsDate,
@@ -130,6 +132,7 @@ json_object!(MuhurtaScore {
 
 /// A [`MuhurtaScore`] and the day it was found from.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct MuhurtaDay {
     /// The day, as the instant it was asked for.
     pub date: JsDate,
@@ -156,6 +159,7 @@ json_object!(MuhurtaDay {
 
 /// Start from [`MuhurtaScoreOptions::new`]: a day has no default time zone.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct MuhurtaScoreOptions {
     /// Fixes the local calendar day and the year boundaries. It has no default.
     pub timezone: Timezone,
@@ -215,6 +219,7 @@ string_enum! {
 /// One combination yoga firing for a vara (0 = Sunday) and tithi pair, from `vara_tithi_yogas`. The
 /// tithi is taken by number, index mod 15 plus 1, so both pakshas match alike.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct VaraTithiYoga {
     /// The yoga.
     pub r#type: VaraTithiYogaType,
@@ -229,6 +234,7 @@ json_object!(VaraTithiYoga {
 
 /// Start from [`BuildMuhurtaTableOptions::new`].
 #[derive(Clone, Debug, PartialEq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct BuildMuhurtaTableOptions {
     /// The rule to score. Its occasion must not be empty.
     pub rule: MuhurtaRule,

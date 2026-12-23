@@ -31,6 +31,7 @@ string_enum! {
 
 /// The localizable form of `MuhurtaScore`'s reasons.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub struct MuhurtaFactor {
     /// The factor: auspicious_ or inauspicious_ plus tithi, nakshatra, vara or yoga; vara_tithi_
     /// plus the yoga type; bhadra; a special yoga type; or an exclusion code.
@@ -65,6 +66,7 @@ impl MuhurtaFactor {
 /// One scored day of a `MuhurtaFile` as the muhurta table readers of the panchang package return
 /// it: a `PackedMuhurtaTableDay` with its factor indices resolved against the file's dict.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct MuhurtaTableDay {
     /// ISO `YYYY-MM-DD` in the table's reference time zone.
     pub date: String,
@@ -85,6 +87,7 @@ json_object!(MuhurtaTableDay {
 
 /// A scored day as it sits in the emitted JSON: factors interned, keys terse.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct PackedMuhurtaTableDay {
     /// The local calendar date, YYYY-MM-DD, at the table's `timezone_offset_minutes`.
     pub date: String,
@@ -120,6 +123,7 @@ impl PackedMuhurtaTableDay {
 
 /// Describes how a `MuhurtaFile` was built.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct MuhurtaTableMeta {
     /// Always 2.
     pub format: i32,
@@ -195,6 +199,7 @@ impl MuhurtaTableMeta {
 /// A muhurta table for one rule at one place: what `Session::build_muhurta_table` returns, and the
 /// shape of its file.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct MuhurtaFile {
     /// What the table was built for; `_meta` in the file.
     pub meta: MuhurtaTableMeta,

@@ -80,7 +80,7 @@ of the options: midnight UTC on 4 July is still 3 July in New York. In the year,
 the instant. [`JsDate::now`](https://docs.rs/panchang/latest/panchang/types/struct.JsDate.html#method.now) is the one function that reads the clock.
 
 **`None` is not an error.** A polar day has no sunrise, a day may have no moonrise, a table may not have a
-date. What cannot be answered at all is an `Err` with a [`code`](https://docs.rs/panchang/latest/panchang/types/struct.PanchangError.html#structfield.code). Go by the
+date. What cannot be answered at all is an `Err` with a [`code`](https://docs.rs/panchang/latest/panchang/types/struct.PanchangError.html#method.code). Go by the
 code, never by the text.
 
 **A long call can be stopped.** [`Session::stopping_when`] takes a function that says when. It is asked
@@ -89,6 +89,9 @@ between days, and the call then ends with `CANCELLED`.
 **A result as JSON** comes from [`to_json`], with the keys and the numbers that the TypeScript gives. The
 feature `serde` makes every result `Serialize` too, for other formats. Another writer has its own way with
 numbers, such as `1.0` for `1`.
+
+**A `match` on an enum needs a `_` arm**, because a later version may add a value, as it may add a field to a
+result. `ALL` on the enum lists the values there are.
 
 ## Features
 

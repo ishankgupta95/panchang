@@ -13,6 +13,7 @@ macro_rules! string_enum {
     ($(#[$meta:meta])* pub enum $name:ident { $($(#[$note:meta])* $member:ident = $text:literal),* $(,)? }) => {
         $(#[$meta])*
         #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+        #[non_exhaustive]
         pub enum $name { $(
             $(#[$note])*
             #[doc = concat!("\n\n`\"", $text, "\"` in results.")]

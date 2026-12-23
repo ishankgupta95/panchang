@@ -21,6 +21,7 @@ string_enum! {
 /// The sidereal position of one graha at one instant, one of the nine entries of
 /// `PlanetaryPositions` that `Session::planetary_positions` returns.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct GrahaPosition {
     /// The graha.
     pub planet: GrahaName,
@@ -51,6 +52,7 @@ json_object!(GrahaPosition {
 /// The `GrahaPosition` of all nine grahas at one instant, as returned by
 /// `Session::planetary_positions` and used as the natal basis of every birth chart.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct PlanetaryPositions {
     /// The position of the Sun; `is_retrograde` is always false.
     pub sun: GrahaPosition,
@@ -104,6 +106,7 @@ string_enum! {
 
 /// One sub-period (antardasha, bhukti) of a `MahaDasha`.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct AntarDasha {
     /// The lord of the antardasha.
     pub lord: DashaLord,
@@ -122,6 +125,7 @@ json_object!(AntarDasha {
 /// One of the sub-periods of an `AntarDasha` that `vimshottari_pratyantar` and
 /// `vimshottari_pratyantar_in` return.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct PratyantarDasha {
     /// The lord of the pratyantardasha.
     pub lord: DashaLord,
@@ -140,6 +144,7 @@ json_object!(PratyantarDasha {
 /// One major period of a `VimshottariDashaResult`, with its antardashas. The first mahadasha of a
 /// result is the one running at birth, so its dates cover only the balance remaining at birth.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct MahaDasha {
     /// The lord of the mahadasha.
     pub lord: DashaLord,
@@ -167,6 +172,7 @@ json_object!(MahaDasha {
 /// `Session::vimshottari_dasha_from_birth` and `ashtottari_dasha` return: nine Vimshottari
 /// mahadashas covering 120 years, or eight Ashtottari ones covering 108.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct VimshottariDashaResult {
     /// The lord of the current mahadasha.
     pub current_maha_dasha_lord: DashaLord,
@@ -195,6 +201,7 @@ string_enum! {
 
 /// BPHS Ch. 3: Shubha in houses 1, 3, 6, 7, 10, 11 from the janma rashi.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct ChandraBalamInfo {
     /// The transit Moon rashi counted from the janma rashi, 1 when they coincide through 12.
     pub house: i32,
@@ -218,6 +225,7 @@ json_object!(ChandraBalamInfo {
 /// special lagnas `Session::hora_lagna`, `Session::ghati_lagna`, `Session::bhava_lagna` and
 /// `Session::sripati_lagna` return.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct LagnaInfo {
     /// The lagna's sidereal ecliptic longitude in degrees, 0 (inclusive) to 360.
     pub sidereal_longitude: f64,
@@ -241,6 +249,7 @@ json_object!(LagnaInfo {
 
 /// [`LagnaInfo`] and the twelve cusps.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct SripatiLagnaInfo {
     /// The lagna's sidereal longitude in degrees, 0 to 360.
     pub sidereal_longitude: f64,
@@ -267,6 +276,7 @@ json_object!(SripatiLagnaInfo {
 
 /// One house of a `BhavaChart`: its cusp longitude and the rashi that longitude falls in.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct HouseInfo {
     /// The house number, 1 to 12.
     pub house: i32,
@@ -289,6 +299,7 @@ json_object!(HouseInfo {
 /// The twelve house cusps `Session::bhava` returns, and the bhava of a `BirthChart`. Angles are
 /// sidereal degrees under the chart ayanamsa.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct BhavaChart {
     /// The house system the cusps were drawn with.
     pub system: HouseSystem,
@@ -309,6 +320,7 @@ json_object!(BhavaChart {
 
 /// In a divisional chart the longitude/degree fields are the transformed ones.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct PlanetPlacement {
     /// The graha placed.
     pub planet: GrahaName,
@@ -338,6 +350,7 @@ json_object!(PlanetPlacement {
 /// The natal D1 (rashi) chart: the sidereal lagna, the bhava cusps under a house system and all
 /// nine grahas placed in houses. It is what the dosha, aspect and yoga functions take.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct BirthChart {
     /// Always `D1`.
     pub divisional: Text,
@@ -381,6 +394,7 @@ string_enum! {
 
 /// Always whole-sign anchored to the divisional lagna: vargas are not cuspal.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct DivisionalChart {
     /// The varga this chart was computed for.
     pub divisional: Divisional,
@@ -412,6 +426,7 @@ string_enum! {
 
 /// Mars counted from one of the three references.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct MangalReference {
     /// True when `house` is 1, 2, 4, 7, 8 or 12.
     pub afflicted: bool,
@@ -427,6 +442,7 @@ json_object!(MangalReference {
 
 /// Mars in houses 1, 2, 4, 7, 8 or 12 from lagna, Moon or Venus, unless a cancellation applies.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct MangalDoshaInfo {
     /// True when at least one reference flags Mars and no cancellation applies.
     pub afflicted: bool,
@@ -456,6 +472,7 @@ json_object!(MangalDoshaInfo {
 /// The pairwise Manglik verdict `mangal_compatibility` returns: each native's own `MangalDoshaInfo`
 /// plus the mutual cancellation rule, under which two Manglik natives cancel each other.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct MangalCompatibility {
     /// The first chart's own verdict.
     pub boy: MangalDoshaInfo,
@@ -481,6 +498,7 @@ json_object!(MangalCompatibility {
 
 /// Transit Saturn through the 12th (phase 1), 1st (2) and 2nd (3) rashis from the natal Moon.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct SadeSatiInfo {
     /// True while Saturn's rashi at the instant is one of the three arc rashis.
     pub active: bool,
@@ -522,6 +540,7 @@ string_enum! {
 /// The tara `tarabala` returns for a transit nakshatra counted from the janma nakshatra, both given
 /// 0-based (0 is Ashwini).
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct TarabalaInfo {
     /// 0..8 from the janma nakshatra, the 9-tara cycle repeating over the 27.
     pub tara_index: i32,
@@ -574,6 +593,7 @@ string_enum! {
 
 /// The options of `aspects`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct AspectsOptions {
     /// Default `SevenOnly`.
     pub node_aspects: NodeAspects,
@@ -592,6 +612,7 @@ pub type AspectMap = BTreeMap<GrahaName, Vec<i32>>;
 
 /// BPHS Ch. 27, in Virupas (1 Rupa = 60 Virupas).
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct PlanetShadbala {
     /// Positional strength: uchcha (exaltation arc) plus saptavargaja (dignity in D1, D2, D3, D7,
     /// D9, D12 and D30) plus ojha-yugma (odd or even rashi and navamsa) plus drekkana.
@@ -662,6 +683,7 @@ string_enum! {
 /// What `kaal_sarp` reports for a D1 birth chart: whether every visible graha lies inside one 180
 /// degree arc bounded by Rahu and Ketu, in either direction, and which variant that makes it.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct KaalSarpDoshaInfo {
     /// True only when all 7 visible planets are between Rahu and Ketu.
     pub afflicted: bool,
@@ -685,6 +707,7 @@ json_object!(KaalSarpDoshaInfo {
 
 /// Triggers: Sun conjunct Rahu or Saturn, Rahu in the 9th, or the 9th lord conjunct Rahu.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct PitruDoshaInfo {
     /// True when at least one trigger matched.
     pub afflicted: bool,
@@ -703,6 +726,7 @@ pub type BhinnashtakaGrid = [i32; 12];
 
 /// The grids after Trikona and Ekadhipatya Sodhana.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct AshtakavargaReduced {
     /// The cell-wise sum of the seven reduced `bhinnashtaka` grids; index 0 is Mesha.
     pub sarvashtaka: BhinnashtakaGrid,
@@ -718,6 +742,7 @@ json_object!(AshtakavargaReduced {
 /// What `ashtakavarga` returns for a D1 birth chart (BPHS Ch. 66): the seven `bhinnashtaka` grids,
 /// their `sarvashtaka` sum, and the reduced grids when they were requested.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct AshtakavargaResult {
     /// Cell-wise sum of the 7 Bhinnashtakas, 0..56.
     pub sarvashtaka: BhinnashtakaGrid,
@@ -820,6 +845,7 @@ string_enum! {
 
 /// What cancels a yoga.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct YogaBhanga {
     /// True when at least one cancelling condition holds.
     pub applies: bool,
@@ -836,6 +862,7 @@ json_object!(YogaBhanga {
 
 /// One matched entry of the yoga catalog, as `yogas` returns them for a D1 birth chart.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct Yoga {
     /// The catalog yoga that matched.
     pub name: YogaName,
@@ -898,6 +925,7 @@ pub type Jaimini8Karakas = BTreeMap<Karaka8Name, GrahaName>;
 
 /// BPHS Ch. 27 house strength in Virupas; `drik` is clamped to ≥ 0.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct BhavaBalaPerHouse {
     /// The Shadbala total of the lord of the rashi on the house cusp.
     pub bhavadhipati: f64,
@@ -924,6 +952,7 @@ json_object!(BhavaBalaPerHouse {
 
 /// What `Session::bhava_bala` returns.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct BhavaBalaResult {
     /// Twelve entries, house 1 first (index 0 is house 1).
     pub houses: Vec<BhavaBalaPerHouse>,
@@ -935,6 +964,7 @@ json_object!(BhavaBalaResult {
 
 /// Upadesa Sutras Ch. 1: count from the bhava as many houses as the bhava is from its lord.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct Arudha {
     /// The house number, 1 to 12.
     pub bhava: i32,
@@ -965,6 +995,7 @@ string_enum! {
 
 /// Places one of the seven Upagrahas.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct UpagrahaPosition {
     /// The sidereal longitude in degrees, 0 inclusive to 360 exclusive.
     pub longitude: f64,
@@ -985,6 +1016,7 @@ json_object!(UpagrahaPosition {
 
 /// The seven shadowy sub-planets of a birth, which `Session::upagrahas` returns.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct Upagrahas {
     /// Start of Saturn's eighth of the day or of the night (BPHS Ch. 5).
     pub gulika: UpagrahaPosition,
@@ -1014,6 +1046,7 @@ json_object!(Upagrahas {
 
 /// Argala from the trines.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct ArgalaTrikona {
     /// The placements in the 5th from the bhava, except Ketu, which counts here from the 9th
     /// instead.
@@ -1030,6 +1063,7 @@ json_object!(ArgalaTrikona {
 /// The primary Argala of one bhava (Upadesa Sutras Ch. 1, BPHS Ch. 51). All nine grahas take part,
 /// with no benefic or malefic filter, listed in the order of the chart's planets.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct ArgalaPerBhava {
     /// The house number, 1 to 12.
     pub bhava: i32,
@@ -1073,6 +1107,7 @@ string_enum! {
 
 /// One sub-period inside a `YoginiMahaDasha`.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct YoginiAntarDasha {
     /// The sub-period's Yogini.
     pub yogini: YoginiName,
@@ -1094,6 +1129,7 @@ json_object!(YoginiAntarDasha {
 
 /// One of the eight mahadashas of a Yogini dasha.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct YoginiMahaDasha {
     /// The ruling Yogini.
     pub yogini: YoginiName,
@@ -1123,6 +1159,7 @@ json_object!(YoginiMahaDasha {
 
 /// What `yogini_dasha` returns.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct YoginiDashaResult {
     /// The yogini of the current period.
     pub current_yogini: YoginiName,
@@ -1142,6 +1179,7 @@ json_object!(YoginiDashaResult {
 
 /// One rashi period of the Jaimini Chara dasha.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct CharaMahaDasha {
     /// 0 = Mesha … 11 = Meena
     pub rashi: i32,
@@ -1169,6 +1207,7 @@ json_object!(CharaMahaDasha {
 
 /// What `Session::chara_dasha` returns.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct CharaDashaResult {
     /// The index in `maha_dashas` of the period holding the as-of instant (`start_date` at or
     /// before it, `end_date` after it), or 0 when none does.
@@ -1198,6 +1237,7 @@ string_enum! {
 
 /// One rashi period of a Narayan dasha.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct NarayanMahaDasha {
     /// 0 = Mesha … 11 = Meena
     pub rashi: i32,
@@ -1223,6 +1263,7 @@ json_object!(NarayanMahaDasha {
 
 /// What `Session::narayan_dasha` and `Session::narayan_dasha_variable` return.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct NarayanDashaResult {
     /// The walk chosen from the lagna rashi's pada, see `NarayanDirection::Forward` and
     /// `NarayanDirection::Backward`.
@@ -1248,6 +1289,7 @@ json_object!(NarayanDashaResult {
 
 /// A native's Moon at birth, for matching.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct NatalMoon {
     /// Moon's rashi at birth (0 = Mesha … 11 = Meena).
     pub rashi: i32,
@@ -1278,6 +1320,7 @@ impl NatalMoon {
 
 /// Every flag defaults off.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct AshtakootOptions {
     /// Restore a doshic Gana score (≤ 1) to 6 when the rashi-lords are the same graha or mutual friends;
     /// the reference almanac applies no Gana cancellation.
@@ -1309,6 +1352,7 @@ string_enum! {
 
 /// One koota's line in an `AshtakootResult`.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct KootScore {
     /// The koota this score belongs to.
     pub name: KootName,
@@ -1332,6 +1376,7 @@ json_object!(KootScore {
 
 /// The 36-point Ashtakoot Guna Milan that `ashtakoot` returns.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct AshtakootResult {
     /// Sum of the 8 koot scores, 0..36.
     pub total_score: f64,
@@ -1376,6 +1421,7 @@ string_enum! {
 
 /// One porutham's line in a `PathuPoruthamResult`.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct PoruthamScore {
     /// The porutham this line scores.
     pub name: PoruthamName,
@@ -1396,6 +1442,7 @@ json_object!(PoruthamScore {
 
 /// The ten-fold pass/fail match that `pathu_porutham` returns.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct PathuPoruthamResult {
     /// Counts the poruthams that passed, 0 to 10.
     pub total_passes: i32,
@@ -1413,6 +1460,7 @@ json_object!(PathuPoruthamResult {
 
 /// The options of `ashtakavarga`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct AshtakavargaOptions {
     /// Add the Trikona- and Ekadhipatya-Sodhana grids. Default false.
     pub reductions: bool,
@@ -1420,6 +1468,7 @@ pub struct AshtakavargaOptions {
 
 /// The options of `argala`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct ArgalaOptions {
     /// Add the 5/9 trine variant. Default false.
     pub include_trikonargala: bool,
@@ -1427,6 +1476,7 @@ pub struct ArgalaOptions {
 
 /// The default evaluates the whole catalog, without Vargottama.
 #[derive(Clone, Copy, Debug)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct ComputeYogasOptions<'a> {
     /// Leave empty to evaluate the whole catalog.
     pub types: &'a [YogaType],
@@ -1481,6 +1531,7 @@ string_enum! {
 
 /// Places one saham in a `VarshaphalaChart`.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct SahamPosition {
     /// The saham's sidereal longitude in degrees, 0 to 360.
     pub longitude: f64,
@@ -1501,6 +1552,7 @@ json_object!(SahamPosition {
 
 /// Muntha: anchored at the natal lagna's rashi, advanced one rashi per year of age.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct MunthaInfo {
     /// 0..11.
     pub rashi: i32,
@@ -1518,6 +1570,7 @@ json_object!(MunthaInfo {
 
 /// Varshaphala (Tajik annual) chart, cast at the solar-return instant.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct VarshaphalaChart {
     /// When the sidereal Sun returns to its natal longitude.
     pub solar_return_instant: JsDate,
@@ -1555,6 +1608,7 @@ json_object!(VarshaphalaChart {
 /// when neither does (the Sun can stay in a sign for less than the ~29.5 days between matches, e.g.
 /// Vrischika, Dhanu, Makara), the nearer one is taken and the Sun is in an adjacent sign.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct TithiPraveshaChart {
     /// The instant of the return.
     pub pravesh_instant: JsDate,
@@ -1582,6 +1636,7 @@ json_object!(TithiPraveshaChart {
 
 /// Sign lord, star (nakshatra) lord and KP sub-lord of one longitude.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct KpSubLordInfo {
     /// Sidereal longitude in degrees, [0, 360).
     pub longitude: f64,
@@ -1609,6 +1664,7 @@ json_object!(KpSubLordInfo {
 
 /// What `Session::kp_cuspal_sub_lords` returns.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct KpCuspalSubLords {
     /// 12 cusps in order: index 0 = cusp 1 = ascendant.
     pub cusps: Vec<KpSubLordInfo>,
@@ -1621,6 +1677,7 @@ json_object!(KpCuspalSubLords {
 /// Houses each planet signifies: the union of the houses occupied and owned by the planet and by its
 /// star-lord.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct KpSignificators {
     /// Each graha's signified houses.
     pub by_planet: BTreeMap<GrahaName, Vec<i32>>,

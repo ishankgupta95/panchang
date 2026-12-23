@@ -2,6 +2,7 @@ use crate::json_writer::json_object;
 
 /// Latitude and longitude in decimal degrees; elevation in metres above sea level (default 0).
 #[derive(Clone, Copy, Debug, PartialEq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct GeoLocation {
     /// Geographic latitude in decimal degrees, north positive, -90 to 90.
     pub latitude: f64,

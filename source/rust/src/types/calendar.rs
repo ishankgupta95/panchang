@@ -7,6 +7,7 @@ use crate::json_writer::json_object;
 /// What the listings of a year take. Start from [`YearlyListingOptions::new`]: a day has no default
 /// time zone.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct YearlyListingOptions {
     /// The time zone whose local days are listed. It has no default.
     pub timezone: Timezone,
@@ -36,6 +37,7 @@ impl YearlyListingOptions {
 /// One festival emission from `Session::festivals_in_range` and `Session::festivals_for_year`. A
 /// day with several festivals yields one `FestivalDay` per festival, all sharing the same `date`.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct FestivalDay {
     /// The instant the day was queried at: its local midnight in the listing of a year (never before
     /// 1900-01-01T00:00Z), the range start's local time of day in that of a range. Read its date in the
@@ -53,6 +55,7 @@ json_object!(FestivalDay {
 /// One solar ingress from `Session::sankrantis_for_year`: the Sun's sidereal longitude crossing a
 /// 30 degree sign boundary.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct SankrantiEvent {
     /// Civil day the transit is observed on, per the almanac's sunset rule, as the UTC midnight that
     /// falls within that local day: the date's own UTC midnight at or east of UTC, the next one west of
@@ -85,6 +88,7 @@ string_enum! {
 
 /// Hindu calendar coordinates of one civil day, read at its sunrise.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct HinduCalendarCoords {
     /// The localized name of the tithi current at sunrise.
     pub tithi_name: Text,
@@ -130,6 +134,7 @@ json_object!(HinduCalendarCoords {
 
 /// A Hindu date to look for. A [`HinduCalendarCoords`] turns into one, which finds its day again.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct HinduDateCoords {
     /// The Vikram year the date falls in; the scan is centred on Gregorian year `vikram_samvat`
     /// minus 57 and matches only days in that samvat.
@@ -158,6 +163,7 @@ impl From<&HinduCalendarCoords> for HinduDateCoords {
 
 /// Start from [`ConvertOptions::new`]: a day has no default time zone.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct ConvertOptions {
     /// Required: it fixes the local calendar day whose sunrise is read. Unset is an
     /// `INVALID_TIMEZONE` error and a zone name that cannot be loaded is
@@ -185,6 +191,7 @@ impl ConvertOptions {
 
 /// Start from [`BuildFestivalsTableOptions::new`].
 #[derive(Clone, Debug, PartialEq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct BuildFestivalsTableOptions {
     /// The place whose sunrise the days go by.
     pub location: GeoLocation,
@@ -237,6 +244,7 @@ impl BuildFestivalsTableOptions {
 
 /// Start from [`BuildEclipsesTableOptions::new`].
 #[derive(Clone, Debug, PartialEq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct BuildEclipsesTableOptions {
     /// The reference observer, degrees north and east, used for the local solar circumstances and
     /// for visibility. Latitude and Longitude are copied into the meta; elevation is not.
@@ -285,6 +293,7 @@ impl BuildEclipsesTableOptions {
 
 /// Start from [`BuildMoonPhasesTableOptions::new`].
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct BuildMoonPhasesTableOptions {
     /// Minutes east of UTC (330 for IST), from -720 to 840, else `INVALID_TIMEZONE`.
     pub timezone_offset_minutes: i32,

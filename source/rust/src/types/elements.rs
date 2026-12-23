@@ -3,6 +3,7 @@ use crate::json_writer::{json_object, JsonWriter, WriteJson};
 
 /// `start_local` / `end_local` are offset-carrying ISO 8601 in the result's timezone.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct TimePeriod {
     /// The UTC start instant.
     pub start: JsDate,
@@ -36,6 +37,7 @@ string_enum! {
 /// `segment` names the half the ordinal counts in (15 each). Only Tuesday's second window is a
 /// night one.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct DurMuhurtaPeriod {
     /// The window start instant.
     pub start: JsDate,
@@ -60,6 +62,7 @@ json_object!(DurMuhurtaPeriod {
 /// The tithi at one instant, computed from the sidereal Moon minus Sun elongation in 12 degree
 /// steps.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct TithiInfo {
     /// 0 to 29 over the lunar month: 0 = Shukla Pratipada, 14 = Purnima, 15 = Krishna Pratipada, 29
     /// = Amavasya.
@@ -90,6 +93,7 @@ json_object!(TithiInfo {
 /// The nakshatra of a sidereal longitude, the ecliptic split into 27 equal arcs of 13 degrees 20
 /// minutes.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct NakshatraInfo {
     /// 0 = Ashwini to 26 = Revati.
     pub index: i32,
@@ -118,6 +122,7 @@ json_object!(NakshatraInfo {
 /// 27 equal steps. `Session::instant_panchang` returns it in its angas; the daily result uses
 /// `DailyYogaInfo`.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct YogaInfo {
     /// 0 = Vishkambha to 26 = Vaidhriti.
     pub index: i32,
@@ -150,6 +155,7 @@ string_enum! {
 /// 6 degree steps. `Session::instant_panchang` returns it in its angas; the daily result uses
 /// `DailyKaranaInfo`.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct KaranaInfo {
     /// 0 to 59 over the lunar month. 0 and 57 to 59 are the fixed karanas; 1 to 56 cycle Bava,
     /// Balava, Kaulava, Taitila, Gara, Vanija, Vishti.
@@ -176,6 +182,7 @@ json_object!(KaranaInfo {
 /// that sunrise, not of the civil date. Both `Session::daily_panchang` and
 /// `Session::instant_panchang` return it in their angas.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct VaraInfo {
     /// 0 = Sunday to 6 = Saturday.
     pub index: i32,
@@ -197,6 +204,7 @@ json_object!(VaraInfo {
 /// The first `start_time` is the true boundary instant however far before sunrise; a trailing
 /// `end_time` is clamped to next sunrise so the segments tile [sunrise, nextSunrise].
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct DailyTithiInfo {
     /// The tithi within the lunar month, 0 = Shukla Pratipada through 14 = Purnima and 15 = Krishna
     /// Pratipada through 29 = Amavasya, from the Moon minus Sun elongation in 12 degree steps.
@@ -243,6 +251,7 @@ json_object!(DailyTithiInfo {
 
 /// Its times are bounded as in [`DailyTithiInfo`].
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct DailyNakshatraInfo {
     /// The nakshatra the Moon is in, 0 = Ashwini through 26 = Revati, each spanning 360/27 degrees
     /// of sidereal longitude.
@@ -289,6 +298,7 @@ json_object!(DailyNakshatraInfo {
 
 /// Its times are bounded as in [`DailyTithiInfo`].
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct DailyYogaInfo {
     /// The yoga, 0 = Vishkambha through 26 = Vaidhriti, from the sum of the Sun's and Moon's
     /// sidereal longitudes in 360/27 degree steps.
@@ -328,6 +338,7 @@ json_object!(DailyYogaInfo {
 
 /// Its times are bounded as in [`DailyTithiInfo`].
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct DailyKaranaInfo {
     /// The karana within the lunar month, 0 to 59, from the Moon minus Sun elongation in 6 degree
     /// steps (two per tithi).
@@ -372,6 +383,7 @@ json_object!(DailyKaranaInfo {
 /// A sidereal zodiac sign with its localized name: the Moon's rashi in the panchang results, and
 /// the sign of each graha, lagna, bhava and divisional position in birth charts.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct RashiInfo {
     /// 0 = Mesha … 11 = Meena
     pub index: i32,
@@ -387,6 +399,7 @@ json_object!(RashiInfo {
 /// A nakshatra identified by index and localized name only, without pada or progress. The panchang
 /// results use it for the Sun's nakshatra.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct NakshatraIndexInfo {
     /// 0 = Ashwini … 26 = Revati
     pub index: i32,
@@ -402,6 +415,7 @@ json_object!(NakshatraIndexInfo {
 /// The lunar month at one instant. Index and `name` follow the `MasaSystem` in `system`; the
 /// `MasaSystem::Amanta` and `MasaSystem::Purnimanta` readings are both always filled.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct ChandraMasaInfo {
     /// 0 = Chaitra … 11 = Phalguna, in the active system
     pub index: i32,
@@ -451,6 +465,7 @@ string_enum! {
 /// One choghadiya period of a day or night, with UTC instants and local strings. The daily panchang
 /// result holds them in `periods.choghadiya`.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct ChoghadiyaSlot {
     /// The UTC start instant.
     pub start: JsDate,
@@ -485,6 +500,7 @@ json_object!(ChoghadiyaSlot {
 /// The day's choghadiya table: eight equal slots from sunrise to sunset and eight from sunset to
 /// the next sunrise. The daily panchang result carries it in periods.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct ChoghadiyaInfo {
     /// 8 equal slots from sunrise to sunset
     pub day: Vec<ChoghadiyaSlot>,
@@ -501,6 +517,7 @@ json_object!(ChoghadiyaInfo {
 /// `DoGhatiInfo` under `muhurtas.do_ghati` of the daily panchang result `Session::daily_panchang`
 /// returns.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct DoGhatiSlot {
     /// The slot start instant.
     pub start: JsDate,
@@ -536,6 +553,7 @@ json_object!(DoGhatiSlot {
 /// The Do Ghati Muhurta table of one day, thirty slots split into the day and night halves, under
 /// `muhurtas.do_ghati` of the daily panchang result `Session::daily_panchang` returns.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct DoGhatiInfo {
     /// The fifteen equal slots from sunrise to sunset, in time order, with index 0 to 14.
     pub day: Vec<DoGhatiSlot>,
@@ -552,6 +570,7 @@ json_object!(DoGhatiInfo {
 /// in `GowriInfo` under `periods.gowri` of the daily panchang result `Session::daily_panchang`
 /// returns.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct GowriSlot {
     /// The slot start instant.
     pub start: JsDate,
@@ -587,6 +606,7 @@ json_object!(GowriSlot {
 /// The Gowri Panchangam of one day, sixteen slots split into the day and night halves, under
 /// `periods.gowri` of the daily panchang result `Session::daily_panchang` returns.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct GowriInfo {
     /// 8 equal slots from sunrise to sunset
     pub day: Vec<GowriSlot>,
@@ -602,6 +622,7 @@ json_object!(GowriInfo {
 /// One planetary hour of a day or night, with UTC instants and local strings. The daily panchang
 /// result holds them in `periods.hora`.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct HoraSlot {
     /// The UTC start instant.
     pub start: JsDate,
@@ -629,6 +650,7 @@ json_object!(HoraSlot {
 /// The day's planetary hours: twelve equal horas from sunrise to sunset and twelve from sunset to
 /// the next sunrise, each ruled by a graha in Chaldean order.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct HoraInfo {
     /// 12 equal horas from sunrise to sunset
     pub day: Vec<HoraSlot>,
@@ -645,6 +667,7 @@ json_object!(HoraInfo {
 /// The Vikram and Shaka year numbers and their samvatsara names at one instant. Both eras turn over
 /// at the year's Chaitra new moon, the new moon at which the sidereal Sun is in Meena.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct SamvatInfo {
     /// Increments at Chaitra Shukla Pratipada
     pub vikram_samvat: i32,
@@ -701,6 +724,7 @@ string_enum! {
 
 /// One special yoga in force.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct SpecialYogaInfo {
     /// The name of the yoga in the requested language.
     pub name: Text,
@@ -740,6 +764,7 @@ string_enum! {
 
 /// One entry of a panchang result's festivals list.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct FestivalInfo {
     /// Stable language-independent id; match on this, not the localized `name`.
     pub key: Text,
@@ -775,6 +800,7 @@ string_enum! {
 /// One principal phase, as `Session::moon_phases_in_range` and `Session::moon_phases_for_year`
 /// return them, in time order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct MoonPhaseEvent {
     /// Which of the four principal phases this instant is.
     pub phase: MoonPhaseName,
@@ -818,6 +844,7 @@ string_enum! {
 
 /// An eclipse by itself. [`DailyEclipseInfo`] is one in a day's result, with local times.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct EclipseInfo {
     /// `EclipseKind::Solar` or `EclipseKind::Lunar`.
     pub kind: EclipseKind,
@@ -866,6 +893,7 @@ json_object!(EclipseInfo {
 /// The longitudes an eclipse of a day is looked for with, when the caller already has them. A search
 /// starts only where they pass a new or a full moon.
 #[derive(Clone, Copy)]
+#[allow(clippy::exhaustive_structs)] // the caller builds it
 pub struct SyzygyLongitudes<'a> {
     /// The Moon's tropical longitude at an instant, in degrees.
     pub tropical_moon: &'a dyn Fn(JsDate) -> f64,
@@ -875,6 +903,7 @@ pub struct SyzygyLongitudes<'a> {
 
 /// [`EclipseInfo`] with the times in the result's timezone.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct DailyEclipseInfo {
     /// Solar or lunar.
     pub kind: EclipseKind,
@@ -954,6 +983,7 @@ string_enum! {
 
 /// The vasa follows the Moon's rashi, so a rashi transition splits the Bhadra window.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct BhadraVasaSegment {
     /// The segment start instant.
     pub start: JsDate,
@@ -982,6 +1012,7 @@ json_object!(BhadraVasaSegment {
 /// The Bhadra window of a day: the span of the Vishti karana that is running at sunrise or begins
 /// before the next sunrise, with the vasa the Moon's rashi gives it.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct BhadraInfo {
     /// The Vishti karana start instant; it is not clamped to the day and can fall before sunrise.
     pub start: JsDate,
@@ -1027,10 +1058,12 @@ string_enum! {
 /// Ashwini (0), Ashlesha (8), Magha (9), Jyeshtha (17), Mula (18), Revati (26), per
 /// Muhurta-chintamani / BPHS. Mula and Jyeshtha, spanning the Vrischika/Dhanus boundary, are severe.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub enum GandaMulaInfo {
     /// In JSON only `"active": false`.
     Inactive,
     /// The nakshatra is one of the six.
+    #[non_exhaustive]
     Active {
         /// Its name in the requested language.
         nakshatra_name: Text,
@@ -1081,10 +1114,12 @@ string_enum! {
 /// Moon from Dhanishtha 3rd pada through Revati; the type is fixed by the weekday the spell *began* on
 /// and holds for the whole spell.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub enum PanchakaInfo {
     /// In JSON only `"active": false`.
     Inactive,
     /// The Moon is in the spell.
+    #[non_exhaustive]
     Active {
         /// The type of the spell.
         r#type: PanchakaType,
@@ -1126,6 +1161,7 @@ impl WriteJson for PanchakaInfo {
 
 /// The 28-name vara × nakshatra cycle, per Muhurta-chintamani Ch. 4.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct AnandadiYogaInfo {
     /// 0 = Ananda … 27 = Vardhamana.
     pub index: i32,

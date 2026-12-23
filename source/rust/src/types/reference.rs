@@ -25,6 +25,7 @@ string_enum! {
 
 /// A location, and which of the three frames it came from.
 #[derive(Clone, Copy, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct ResolvedLocation {
     /// The coordinates to go by.
     pub location: GeoLocation,

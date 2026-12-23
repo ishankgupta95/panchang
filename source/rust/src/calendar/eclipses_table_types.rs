@@ -8,6 +8,7 @@ use crate::types::{EclipseKind, EclipseSubtype, Language, PanchangError, Text};
 
 /// Sutak kāla: emitted only for eclipses visible from the location.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct EclipseSutak {
     /// ISO UTC: 12h before first contact for solar, 9h for lunar.
     pub start: String,
@@ -22,6 +23,7 @@ json_object!(EclipseSutak {
 
 /// One eclipse as it sits in the JSON, every locale present.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct EclipseTableEntryRaw {
     /// Such as "Partial Solar Eclipse", in each language of the table.
     pub name: LocalizedString,
@@ -95,6 +97,7 @@ impl EclipseTableEntryRaw {
 
 /// An [`EclipseTableEntryRaw`] in one language.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct EclipseTableEntry {
     /// `EclipseTableEntryRaw::name` in the requested language, or in the first language present
     /// when the table lacks it.
@@ -141,6 +144,7 @@ json_object!(EclipseTableEntry {
 
 /// One local date of an eclipses table with its entries.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct RawEclipseTableDay {
     /// The local calendar date, YYYY-MM-DD, at the table's `timezone_offset_minutes`.
     pub date: String,
@@ -165,6 +169,7 @@ impl RawEclipseTableDay {
 /// One local date of an eclipses table as the eclipse table readers of the panchang package return
 /// it.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct EclipseTableDay {
     /// ISO `YYYY-MM-DD`, in the table's reference time zone.
     pub date: String,
@@ -180,6 +185,7 @@ json_object!(EclipseTableDay {
 /// The _meta block of an `EclipsesFile`: the options the table was built with, after defaults were
 /// applied.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct EclipseTableMeta {
     /// The label given in the build options, verbatim.
     pub reference_location: String,
@@ -236,6 +242,7 @@ impl EclipseTableMeta {
 
 /// An eclipses table: what `Session::build_eclipses_table` returns, and the shape of its file.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct EclipsesFile {
     /// What the table was built for; `_meta` in the file.
     pub meta: EclipseTableMeta,

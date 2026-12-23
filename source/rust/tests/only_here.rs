@@ -75,10 +75,9 @@ fn now_is_the_time_of_the_system() {
 
 #[test]
 fn json_is_on_one_line_or_indented() {
-    let range = TableYearRange {
-        start: 2026,
-        end: 2027,
-    };
+    let options = BuildMoonPhasesTableOptions::new(330, 2026, 2027);
+    let table = Session::new().build_moon_phases_table(&options).unwrap();
+    let range = panchang::tables::read_moon_phases_year_range(&table.into());
     assert_eq!(panchang::to_json(&range), r#"{"start":2026,"end":2027}"#);
     let indented = "{\n  \"start\": 2026,\n  \"end\": 2027\n}";
     assert_eq!(panchang::to_json_pretty(&range), indented);

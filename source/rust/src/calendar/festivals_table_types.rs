@@ -73,6 +73,7 @@ impl WriteJson for LocalizedString {
 /// The date a table is asked for: as its files spell it, `YYYY-MM-DD`, or as an instant, whose date is
 /// that of the table's own offset.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum TableDate<'a> {
     /// `YYYY-MM-DD`.
     Text(&'a str),
@@ -94,6 +95,7 @@ impl From<JsDate> for TableDate<'_> {
 
 /// The first and the last year of a table.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct TableYearRange {
     /// The first year the table covers, inclusive.
     pub start: i32,
@@ -108,6 +110,7 @@ json_object!(TableYearRange {
 
 /// Deduplicated across the whole table.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub struct FestivalDictEntry {
     /// The festival's stable identifier, copied from `FestivalInfo::key`.
     pub key: Text,
@@ -146,6 +149,7 @@ pub(super) fn read_description(at: &At<'_>) -> Read<Option<LocalizedString>> {
 /// One festival as the festival table readers of the panchang package return it, from either table
 /// layout, with its name and description resolved to a single language.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct FestivalTableEntry {
     /// Empty in a table of the first format, which has none.
     pub key: Text,
@@ -168,6 +172,7 @@ json_object!(FestivalTableEntry {
 /// One dated row of a festivals table as the festival table readers of the panchang package return
 /// it.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct FestivalTableDay {
     /// ISO `YYYY-MM-DD` in the table's reference time zone.
     pub date: String,
@@ -182,6 +187,7 @@ json_object!(FestivalTableDay {
 
 /// A day as it sits in the emitted JSON: indices into the dictionary.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct PackedFestivalTableDay {
     /// The civil date as YYYY-MM-DD at the table's fixed offset
     /// (`FestivalTableMeta::timezone_offset_minutes`).
@@ -208,6 +214,7 @@ impl PackedFestivalTableDay {
 /// The _meta block of a festivals table: the inputs `Session::build_festivals_table` was given,
 /// recorded so a reader can tell which place, offset, region and years the table applies to.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct FestivalTableMeta {
     /// 2 is the dictionary-encoded layout; `None` the first one, still read.
     pub format: Option<i32>,
@@ -291,6 +298,7 @@ pub(crate) fn read_format(at: &At<'_>) -> Read<Option<i32>> {
 /// A festivals table of the second format: every festival once in a dictionary, and days that index
 /// it. It is what `Session::build_festivals_table` returns.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct FestivalsFile {
     /// What the table was built for; `_meta` in the file.
     pub meta: FestivalTableMeta,
@@ -315,6 +323,7 @@ impl FestivalsFile {
 
 /// An entry of a table of the first format.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct FestivalTableEntryRaw {
     /// The festival's name in each language.
     pub name: LocalizedString,
@@ -343,6 +352,7 @@ impl FestivalTableEntryRaw {
 /// One dated row of a v1 (4.x) festivals table, with its entries stored inline rather than as
 /// dictionary indices.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct RawFestivalTableDay {
     /// The civil date as YYYY-MM-DD at the table's fixed offset.
     pub date: String,
@@ -366,6 +376,7 @@ impl RawFestivalTableDay {
 
 /// A table of the first format, every text in its place. No builder makes one any longer.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct FestivalsFileV1 {
     /// What the table was built for; `_meta` in the file.
     pub meta: FestivalTableMeta,
@@ -380,6 +391,7 @@ json_object!(FestivalsFileV1 {
 
 /// A table of either format. One with a dictionary is of the second.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub enum AnyFestivalsFile {
     /// The second format, with a dictionary.
     V2(FestivalsFile),

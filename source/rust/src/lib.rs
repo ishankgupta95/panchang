@@ -18,6 +18,10 @@
 //!
 //! What cannot be answered is an error with a [`code`](types::PanchangError::code); `None` is an answer, such
 //! as a day without a sunrise near a pole. The library never reads the clock on its own.
+#![cfg_attr(
+    feature = "internals",
+    allow(clippy::exhaustive_enums, clippy::exhaustive_structs)
+)]
 
 #[cfg(not(feature = "internals"))]
 mod astronomy;
