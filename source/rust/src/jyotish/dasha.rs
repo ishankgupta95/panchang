@@ -458,7 +458,7 @@ pub fn compute_yogini_dasha(
 
 /// Per-rashi Chara years, fixed by modality whatever the chart: movable 9, fixed 8, dual 7 (96 in all).
 /// Not the Jaimini count (J.S. 1.1.28: signs from the rashi to its lord, less one) of K.N. Rao's Chara or
-/// Sanjay Rath's Narayana dasha; [`compute_narayan_dasha_variable`] implements that.
+/// Sanjay Rath's Narayana dasha; `narayan_dasha_variable` implements that.
 pub const CHARA_RASHI_YEARS: [f64; 12] =
     [9.0, 8.0, 7.0, 9.0, 8.0, 7.0, 9.0, 8.0, 7.0, 9.0, 8.0, 7.0];
 

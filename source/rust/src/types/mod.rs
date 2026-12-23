@@ -13,10 +13,15 @@ macro_rules! string_enum {
     ($(#[$meta:meta])* pub enum $name:ident { $($(#[$note:meta])* $member:ident = $text:literal),* $(,)? }) => {
         $(#[$meta])*
         #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-        pub enum $name { $($(#[$note])* $member),* }
+        pub enum $name { $(
+            $(#[$note])*
+            #[doc = concat!("\n\n`\"", $text, "\"` in results.")]
+            $member
+        ),* }
 
         impl $name {
             /// Every member, in the order of the TypeScript's union.
+            #[allow(dead_code)] // of the private enums, only the tests need them all
             pub const ALL: &'static [$name] = &[$($name::$member),*];
 
             /// The text used in results.
@@ -46,6 +51,13 @@ macro_rules! string_enum {
         impl $crate::json_writer::WriteJson for $name {
             fn write_json(&self, out: &mut $crate::json_writer::JsonWriter) {
                 out.string(self.as_str());
+            }
+        }
+
+        #[cfg(feature = "serde")]
+        impl serde::Serialize for $name {
+            fn serialize<S: serde::Serializer>(&self, to: S) -> Result<S::Ok, S::Error> {
+                to.serialize_str(self.as_str())
             }
         }
     };
@@ -81,12 +93,16 @@ pub use options::*;
 pub use panchang::*;
 pub use reference::*;
 pub use timezone::*;
+pub use unlocalized::{UnlocalizedDoGhatiSlot, UnlocalizedGowriSlot, UnlocalizedInfo, UtcWindow};
 
 // The table types stand beside their readers, as in the TypeScript.
 pub use crate::calendar::eclipses_table_types::*;
 pub use crate::calendar::festivals_table_types::*;
 pub use crate::calendar::moon_phases_table_types::*;
 pub use crate::muhurta::muhurta_table_types::*;
+
+#[cfg(feature = "serde")]
+mod serialize;
 
 #[cfg(test)]
 mod keyorder_test;

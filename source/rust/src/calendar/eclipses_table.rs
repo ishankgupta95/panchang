@@ -4,6 +4,7 @@ use crate::types::{
     TableYearRange,
 };
 
+/// The first and the last Gregorian year a table covers.
 pub fn read_eclipses_year_range(source: &EclipsesFile) -> TableYearRange {
     TableYearRange {
         start: source.meta.start_year,

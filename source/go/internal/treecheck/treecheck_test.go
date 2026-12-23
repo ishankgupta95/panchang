@@ -31,8 +31,8 @@ func TestTreeCorrespondence(t *testing.T) {
 // A port that is under way moves files from the second number to the first.
 func TestPortsUnderWayArePinned(t *testing.T) {
 	for file, want := range map[string]struct{ pairs, toPort, exempt int }{
-		MappingDir + "/java.json": {117, 0, 22},
-		MappingDir + "/rust.json": {117, 0, 27},
+		MappingDir + "/java.json": {117, 0, 28},
+		MappingDir + "/rust.json": {117, 0, 30},
 	} {
 		r, err := CheckRepo(repopath.Root(), file)
 		if err != nil {
@@ -49,11 +49,11 @@ func TestTreeCensusIsPinned(t *testing.T) {
 	const (
 		wantTS        = 120
 		wantDTS       = 1
-		wantGo        = 156
+		wantGo        = 157
 		wantGoTests   = 88
 		wantPairs     = 118
 		wantAllowedTS = 2
-		wantAllowedGo = 38
+		wantAllowedGo = 39
 	)
 
 	r, err := CheckRepo(repopath.Root(), MappingFile)
@@ -438,8 +438,8 @@ func TestMappingFileParses(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(m.PortOnly) != 32 {
-		t.Errorf("noTypeScript entries = %d, want 32", len(m.PortOnly))
+	if len(m.PortOnly) != 33 {
+		t.Errorf("noTypeScript entries = %d, want 33", len(m.PortOnly))
 	}
 	if len(m.TSOnly) != 2 {
 		t.Errorf("noCounterpart entries = %d, want 2", len(m.TSOnly))

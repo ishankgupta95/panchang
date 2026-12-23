@@ -1,8 +1,8 @@
 package io.github.ishankgupta95.panchang.internal.core;
 
 import io.github.ishankgupta95.panchang.internal.types.Unlocalized.UnlocalizedHoraSlot;
-import io.github.ishankgupta95.panchang.internal.types.Unlocalized.UnlocalizedInfo;
 import io.github.ishankgupta95.panchang.internal.utils.Slots;
+import io.github.ishankgupta95.panchang.types.Elements.UnlocalizedInfo;
 import java.time.Instant;
 import java.util.List;
 import java.util.function.IntFunction;

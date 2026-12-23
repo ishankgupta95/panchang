@@ -8,6 +8,7 @@ use crate::types::{PanchangError, PanchangErrorCode};
 pub type ShouldStop<'a> = &'a (dyn Fn() -> bool + 'a);
 
 /// For a caller that always wants the whole answer.
+#[allow(dead_code)] // only the tests use it
 pub const NEVER: ShouldStop<'static> = &|| false;
 
 /// `CANCELLED` once the caller says to stop.

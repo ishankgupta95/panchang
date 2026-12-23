@@ -174,6 +174,26 @@ A function of `core/` takes `Ephemeris` and `Zones` only when it, or something i
 - An error carries a code from `PanchangErrorCode`. The code is part of the contract and its
   message is not.
 
+## The public API
+
+- **Leave the clock out.** Where the TypeScript takes "now" when a date is missing, a port asks for the date.
+  At most one function may read the clock, by name.
+- **A result that is missing is not an error**: no sunrise, no moonrise, no such year in a table. Rust has `None`,
+  Java `null`, Go a second result.
+- **An option can choose another function.** `scheme`, `durationSystem`, `returnCusps` and `includeTrikonargala`
+  change the type or the rule in the TypeScript. A port has a function or an option for each, and the coverage test
+  asks for it by looking for overloads.
+- **A default is part of the public layer**, and so is the order in which arguments are checked. No golden of the
+  internal functions sees either: only the `api` stage does. Its first runs found an optional pair of functions in Java
+  that could not be left out, and a result type in Rust that had no JSON.
+- **Every option has to change an answer somewhere.** Four calls were added to the golden because an ayanamsa that got
+  lost in the Hindu new year, in a muhurta score and in the good days of a year showed nowhere, in Go's replay either.
+- **What only the ports have needs tests of its own**: stopping, the clock, indented JSON, a null argument. No golden
+  shows them, and breaking them on purpose at first broke no test.
+- **The order of calls must not show in a result**, nor a second thread. Both ports replay the golden backwards, shuffled
+  and from several threads on one session.
+- Write the examples as a user would, early. They showed that Rust had no way to make an instant with a time of day.
+
 ## Files and names
 
 One file for each TypeScript file, with the same functions in the same order. How a TypeScript path
@@ -688,6 +708,12 @@ Two ways the same benchmark lied, both worth knowing before writing one:
   the rule, not the specific store: assert the reset emptied what you think it
   emptied, as `TestClearRiseSetTracksClearsTheEventCache` does.)
 
+- **A session that holds many years makes the next lookup slower.** A day already calculated took 44 µs in Rust with
+  a new session and 53 µs after thirty years of festivals, in every language alike, because the data no longer
+  fits the processor's cache. Compare two versions with the same calls in the same order, and in turns.
+
+`bash parity/bench-api.sh` times the public API of all four languages with the same cases.
+
 Do not run Go benchmarks while the TypeScript suite is running: `source/ts/tests/perf/perf.test.ts`
 makes ratio assertions and is load-sensitive.
 
@@ -974,8 +1000,17 @@ might be accumulated rounding".
   `Ephemeris` is.
 - A module of `types/` is not public, only what is in it: with a public module `types::panchang`, a user
   who writes `use panchang::types::*` can no longer name the crate.
-- Everything but `Session` and `types` is private. The feature `internals` opens the modules to the programs in
-  `source/rust/parity`, which is a crate of its own and never published.
+- Public are `Session`, `tables`, `types` and the functions of the crate; the rest is private. The feature
+  `internals` opens the modules to the programs in `source/rust/parity`, which is a crate of its own and never
+  published.
+- **`format!` is slow** for a few short words: `concat` took `ashtakoot` from 0.9 to 0.6 µs. Do not build the name for an
+  error before there is one.
+- `missing_docs` sees only what a user can reach, and clippy in `ci/rust.sh` makes it an error. The README is a
+  doctest, so its code has to compile and run.
+- Lint without the default feature too: with it, code that only it uses looks alive.
+- **`wasm32-unknown-unknown` works**: no import, and all of the api golden but the calls that name a time zone. It has
+  no zone files, and no clock, so `JsDate::now` panics there.
+- `serde` is optional and writes only. Its output has the keys of `to_json`, but another writer has its own numbers.
 
 # Part 4: Java
 
@@ -1006,4 +1041,16 @@ might be accumulated rounding".
 - `utils/math.ts` is `OwnMath`, because a class named `Math` would hide `java.lang.Math`.
 - Code that is not public sits under `internal`, and `module-info.java` exports the public packages.
   The parity programs are among the tests, so they are not in the jar.
+- **A `StringBuilder` that gets one character at a time is slow.** Local times were 40% of a day already calculated;
+  a `byte[]` made that day 18% faster.
+- **Android has records without their components.** `getRecordComponents` returns null there, on Android 16 too, and
+  R8 renames whatever is looked up by name. So `RecordWriters` writes each record with plain calls. It is generated:
+  `java generate/java/RecordWriters.java` after a change to a record, and `ci/java.sh` fails when that was forgotten.
+  All of the api golden is right on Android with a minimum of API 26, also in an app that R8 shrank and renamed.
+  CI has no Android, so look there again after a change to `JsonValues`.
+- Android's regular expressions copy the whole text at every `Matcher.region`. Never step through a long text that way.
+- `-Xdoclint` with `-Werror` refuses a public name without docs. Maven in quiet mode hides which one, so
+  `ci/java.sh` prints the warnings when the build fails.
+- The names of parameters are not in the class file. `OnlyHereTest` reads them from the source to check that a null
+  argument is named.
 - There is no formatter without a download, so `SourceFormatTest` holds the few rules that matter.

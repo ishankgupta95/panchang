@@ -76,6 +76,10 @@ const COMMENT = String.raw`\/\*\*((?:(?!\*\/)[\s\S])*)\*\/`;
 
 const docOf = (source: string, name: string): string[] =>
   commentLines(new RegExp(`${COMMENT}\\s*export (?:const|type|interface|function) ${name}\\b`).exec(source)?.[1] ?? '');
+const valueDocOf = (spec: ModuleSpec, source: string, name: string): string[] => {
+  const doc = docOf(source, name);
+  return doc.length > 0 ? doc : commentLines(spec.docs?.[name] ?? '');
+};
 const fieldDocOf = (source: string, name: string): string[] =>
   commentLines(new RegExp(`${COMMENT}\\s*(?:readonly )?${name}\\??:`).exec(source)?.[1] ?? '');
 
@@ -310,7 +314,7 @@ function rustFile(spec: ModuleSpec): string {
     const item = `${start}${rustValue(spec, shape, value, name, start.length + 1)};\n`;
     // rustfmt would put most of these one number to a line.
     const skip = item.trimEnd().includes('\n') ? '#[rustfmt::skip]\n' : '';
-    parts.push(`${rustDoc(docOf(source, name))}${skip}${item}`);
+    parts.push(`${rustDoc(valueDocOf(spec, source, name))}${skip}${item}`);
   }
 
   for (const [name, f] of Object.entries(spec.functions ?? {})) parts.push(`${rustDoc(docOf(source, name))}${f.rust}\n`);
@@ -460,10 +464,10 @@ function javaFile(spec: ModuleSpec): string {
     const written = (used: number): string => javaValue(spec, shape, spec.exports[key], key, used);
     if (spec.split && shape.k === 'array') {
       const holder = pascal(key);
-      parts.push(`${javaDoc(docOf(source, key))}${start}${holder}.VALUES;\n`);
+      parts.push(`${javaDoc(valueDocOf(spec, source, key))}${start}${holder}.VALUES;\n`);
       tables.push(`private static final class ${holder} {\n${indent(`static final ${javaType(spec, shape)} VALUES = ${written(WIDTH)};`)}\n}\n`);
     } else {
-      parts.push(`${javaDoc(docOf(source, key))}${start}${written(start.length + 5)};\n`);
+      parts.push(`${javaDoc(valueDocOf(spec, source, key))}${start}${written(start.length + 5)};\n`);
     }
   }
 

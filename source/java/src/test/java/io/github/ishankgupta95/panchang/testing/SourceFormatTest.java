@@ -48,12 +48,14 @@ class SourceFormatTest {
 
     @Test
     void everySourceFileKeepsToThem() throws IOException {
-        Path root = TestData.repoRoot().resolve("source/java/src");
-        List<Path> files;
-        try (Stream<Path> walk = Files.walk(root)) {
-            files = walk.filter(p -> p.toString().endsWith(".java")).sorted().toList();
+        Path root = TestData.repoRoot().resolve("source/java");
+        List<Path> files = new ArrayList<>();
+        for (String folder : List.of("src", "examples")) {
+            try (Stream<Path> walk = Files.walk(root.resolve(folder))) {
+                files.addAll(walk.filter(p -> p.toString().endsWith(".java")).sorted().toList());
+            }
         }
-        assertTrue(files.size() > 3, "the walk found nothing");
+        assertTrue(files.size() > 7, "the walk found nothing");
         List<String> problems = new ArrayList<>();
         for (Path file : files) {
             problems.addAll(problems(root.relativize(file).toString(), Files.readString(file)));

@@ -16,6 +16,10 @@ public final class Muhurta {
 
     /** What the karana Vishti does to a day. */
     public enum BhadraMode implements StringEnum {
+        /**
+         * Leaves the score untouched; the default when {@code MuhurtaRule.bhadra} is null and {@code excludeBhadra}
+         * is false.
+         */
         IGNORE("ignore"),
         /** 15 points off. */
         PENALIZE("penalize"),
@@ -41,10 +45,33 @@ public final class Muhurta {
      * (Sunday = 0), yoga 0..26 (Vishkambha = 0). An index outside these never matches. An empty list is the same as
      * none.
      *
+     * @param occasion the name of the rule, such as "vivah". {@code Session.buildMuhurtaTable} refuses an empty one
+     *     and writes it into the file
+     * @param name A name to show, such as "Vivah (wedding)"; it goes into the file of a table
+     * @param auspiciousTithis lists tithi indices (0 to 29) that add 10 when the tithi at sunrise is one of them
+     * @param inauspiciousTithis lists tithi indices (0 to 29) that subtract 15 when the tithi at sunrise is one of
+     *     them and {@code auspiciousTithis} did not match
+     * @param auspiciousNakshatras lists nakshatra indices (0 = Ashwini to 26 = Revati) that add 10 when the nakshatra
+     *     at sunrise is one of them
+     * @param inauspiciousNakshatras lists nakshatra indices (0 to 26) that subtract 15 when the nakshatra at sunrise
+     *     is one of them and the auspicious list did not match
+     * @param auspiciousVaras lists vara indices (0 = Sunday to 6 = Saturday) that add 10 when the day's vara is one
+     *     of them
+     * @param inauspiciousVaras lists vara indices (0 to 6) that subtract 15 when the day's vara is one of them and
+     *     {@code auspiciousVaras} did not match
+     * @param auspiciousYogas lists yoga indices (0 = Vishkambha to 26) that add 10 when the yoga at sunrise is one of
+     *     them
+     * @param inauspiciousYogas lists yoga indices (0 to 26) that subtract 15 when the yoga at sunrise is one of them
+     *     and {@code auspiciousYogas} did not match
      * @param bhadra Null is {@code IGNORE}, unless {@code excludeBhadra} is set
      * @param excludeBhadra The older way to say {@code BhadraMode.EXCLUDE}; when both are set, {@code bhadra} wins
      * @param excludeEkadashi Tithi 10 / 25 at sunrise
      * @param requirePaksha Null for either
+     * @param excludeAdhikaMasa zeroes a day in an intercalary lunar month, read from the daily panchang's
+     *     {@code calendar.chandramasa.isAdhika}; factor code adhika_masa
+     * @param excludeEclipse zeroes a day whose daily panchang eclipse is there; factor code eclipse
+     * @param excludeGandaMula zeroes a day whose nakshatra at sunrise is a Ganda Mula one
+     *     ({@code inauspicious.gandaMula.active}); factor code ganda_mula
      * @param excludePanchaka Only a Panchaka carrying a dosha vetoes; a Wednesday or Thursday spell ("Samanya") has
      *     none
      * @param varaTithiYogas Score the classical Vara x Tithi yogas at +10 / −15. Defaults to {@code true}
@@ -69,6 +96,7 @@ public final class Muhurta {
         boolean excludeGandaMula,
         boolean excludePanchaka,
         boolean varaTithiYogas) {
+        /** Checks what is given. */
         public MuhurtaRule {
             if (occasion == null) {
                 throw new PanchangException(
@@ -84,12 +112,24 @@ public final class Muhurta {
             inauspiciousYogas = inauspiciousYogas == null ? List.of() : List.copyOf(inauspiciousYogas);
         }
 
+        /**
+         * With the defaults for everything else.
+         *
+         * @param occasion the name of the rule, such as "vivah". {@code Session.buildMuhurtaTable} refuses an empty
+         *     one and writes it into the file
+         * @return the rule
+         */
         public static MuhurtaRule of(String occasion) {
             return new MuhurtaRule(
                 occasion, null, List.of(), List.of(), List.of(), List.of(), List.of(), List.of(), List.of(), List.of(),
                 null, false, false, null, false, false, false, false, true);
         }
 
+        /**
+         * {@return a copy with another value of {@link #occasion}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withOccasion(String value) {
             return new MuhurtaRule(
                 value, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
@@ -98,6 +138,11 @@ public final class Muhurta {
                 varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #name}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withName(String value) {
             return new MuhurtaRule(
                 occasion, value, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
@@ -106,6 +151,11 @@ public final class Muhurta {
                 varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #auspiciousTithis}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withAuspiciousTithis(List<Integer> value) {
             return new MuhurtaRule(
                 occasion, name, value, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
@@ -114,6 +164,11 @@ public final class Muhurta {
                 varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #inauspiciousTithis}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withInauspiciousTithis(List<Integer> value) {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, value, auspiciousNakshatras, inauspiciousNakshatras, auspiciousVaras,
@@ -121,6 +176,11 @@ public final class Muhurta {
                 requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #auspiciousNakshatras}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withAuspiciousNakshatras(List<Integer> value) {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, value, inauspiciousNakshatras, auspiciousVaras,
@@ -128,6 +188,11 @@ public final class Muhurta {
                 requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #inauspiciousNakshatras}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withInauspiciousNakshatras(List<Integer> value) {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, value, auspiciousVaras,
@@ -135,6 +200,11 @@ public final class Muhurta {
                 requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #auspiciousVaras}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withAuspiciousVaras(List<Integer> value) {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
@@ -142,6 +212,11 @@ public final class Muhurta {
                 requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #inauspiciousVaras}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withInauspiciousVaras(List<Integer> value) {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
@@ -149,6 +224,11 @@ public final class Muhurta {
                 requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #auspiciousYogas}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withAuspiciousYogas(List<Integer> value) {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
@@ -156,6 +236,11 @@ public final class Muhurta {
                 requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #inauspiciousYogas}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withInauspiciousYogas(List<Integer> value) {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
@@ -163,6 +248,11 @@ public final class Muhurta {
                 requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #bhadra}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withBhadra(BhadraMode value) {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
@@ -171,6 +261,11 @@ public final class Muhurta {
                 varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #excludeBhadra}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withExcludeBhadra(boolean value) {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
@@ -178,6 +273,11 @@ public final class Muhurta {
                 requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #excludeEkadashi}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withExcludeEkadashi(boolean value) {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
@@ -185,6 +285,11 @@ public final class Muhurta {
                 requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #requirePaksha}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withRequirePaksha(Paksha value) {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
@@ -193,6 +298,11 @@ public final class Muhurta {
                 varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #excludeAdhikaMasa}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withExcludeAdhikaMasa(boolean value) {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
@@ -201,6 +311,11 @@ public final class Muhurta {
                 varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #excludeEclipse}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withExcludeEclipse(boolean value) {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
@@ -209,6 +324,11 @@ public final class Muhurta {
                 varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #excludeGandaMula}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withExcludeGandaMula(boolean value) {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
@@ -217,6 +337,11 @@ public final class Muhurta {
                 varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #excludePanchaka}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withExcludePanchaka(boolean value) {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
@@ -225,6 +350,11 @@ public final class Muhurta {
                 varaTithiYogas);
         }
 
+        /**
+         * {@return a copy with another value of {@link #varaTithiYogas}}
+         *
+         * @param value the new value
+         */
         public MuhurtaRule withVaraTithiYogas(boolean value) {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
@@ -235,15 +365,30 @@ public final class Muhurta {
     }
 
     /**
+     * One day's verdict against a {@code MuhurtaRule}, returned by {@code Session.scoreMuhurta} and embedded in every
+     * {@code MuhurtaDay}.
+     *
+     * @param date the day, as the instant it was asked for
      * @param score 0..100
      * @param passes Clears every hard exclusion and scores ≥ 50
      * @param reasons English diagnostics: unlocalized, not a stable format, branch on {@code factors}
+     * @param factors every input to the score, in the order applied; a zeroed day has exactly one
      */
     public record MuhurtaScore(
         Instant date, int score, boolean passes, List<String> reasons, List<MuhurtaFactor> factors) {
     }
 
-    /** A {@link MuhurtaScore} and the day it was found from. */
+    /**
+     * A {@link MuhurtaScore} and the day it was found from.
+     *
+     * @param date the day, as the instant it was asked for
+     * @param score 0 to 100
+     * @param passes whether the day clears every hard exclusion and scores 50 or more
+     * @param reasons the factors in English, for a person to read. The texts can change: a program should go by the
+     *     factors.
+     * @param factors every input to the score, in the order applied; a zeroed day has exactly one
+     * @param panchang the whole panchang of the day
+     */
     public record MuhurtaDay(
         Instant date,
         int score,
@@ -256,6 +401,10 @@ public final class Muhurta {
     /**
      * Start from {@link #of}: lahiri, English and purnimanta. A day has no default time zone.
      *
+     * @param timezone fixes the local calendar day and the year boundaries. It has no default.
+     * @param ayanamsa selects the sidereal zero point; empty means {@code AyanamsaType.LAHIRI}
+     * @param language the language of the panchang of each day. The reasons are English either way.
+     * @param masaSystem selects the lunar month reckoning; empty means {@code MasaSystem.PURNIMANTA}
      * @param includeFailures Also list the days that do not pass. The score of one day does not look at it
      */
     public record MuhurtaScoreOptions(
@@ -264,6 +413,7 @@ public final class Muhurta {
         Language language,
         MasaSystem masaSystem,
         boolean includeFailures) {
+        /** Checks what is given. */
         public MuhurtaScoreOptions {
             if (timezone == null) {
                 throw new PanchangException("a time zone is required: minutes east of UTC or an IANA name",
@@ -271,38 +421,77 @@ public final class Muhurta {
             }
         }
 
+        /**
+         * With the defaults for everything else.
+         *
+         * @param timezone fixes the local calendar day and the year boundaries. It has no default.
+         * @return the options
+         */
         public static MuhurtaScoreOptions of(Timezone timezone) {
             return new MuhurtaScoreOptions(timezone, AyanamsaType.LAHIRI, Language.EN, MasaSystem.PURNIMANTA, false);
         }
 
+        /**
+         * {@return a copy with another value of {@link #timezone}}
+         *
+         * @param value the new value
+         */
         public MuhurtaScoreOptions withTimezone(Timezone value) {
             return new MuhurtaScoreOptions(value, ayanamsa, language, masaSystem, includeFailures);
         }
 
+        /**
+         * {@return a copy with another value of {@link #ayanamsa}}
+         *
+         * @param value the new value
+         */
         public MuhurtaScoreOptions withAyanamsa(AyanamsaType value) {
             return new MuhurtaScoreOptions(timezone, value, language, masaSystem, includeFailures);
         }
 
+        /**
+         * {@return a copy with another value of {@link #language}}
+         *
+         * @param value the new value
+         */
         public MuhurtaScoreOptions withLanguage(Language value) {
             return new MuhurtaScoreOptions(timezone, ayanamsa, value, masaSystem, includeFailures);
         }
 
+        /**
+         * {@return a copy with another value of {@link #masaSystem}}
+         *
+         * @param value the new value
+         */
         public MuhurtaScoreOptions withMasaSystem(MasaSystem value) {
             return new MuhurtaScoreOptions(timezone, ayanamsa, language, value, includeFailures);
         }
 
+        /**
+         * {@return a copy with another value of {@link #includeFailures}}
+         *
+         * @param value the new value
+         */
         public MuhurtaScoreOptions withIncludeFailures(boolean value) {
             return new MuhurtaScoreOptions(timezone, ayanamsa, language, masaSystem, value);
         }
     }
 
+    /** One of the seven classical yogas of a weekday and a tithi. */
     public enum VaraTithiYogaType implements StringEnum {
+        /** Auspicious. */
         SIDDHA("siddha"),
+        /** Auspicious. */
         AMRITA("amrita"),
+        /** Inauspicious. */
         DAGDHA("dagdha"),
+        /** Inauspicious. */
         VISHA("visha"),
+        /** Inauspicious. */
         HUTASANA("hutasana"),
+        /** Inauspicious. */
         KRAKACHA("krakacha"),
+        /** Inauspicious. */
         SAMVARTAKA("samvartaka");
 
         private final String value;
@@ -317,8 +506,11 @@ public final class Muhurta {
         }
     }
 
+    /** Whether a yoga of a weekday and a tithi helps or hurts. */
     public enum VaraTithiYogaPolarity implements StringEnum {
+        /** The day gains by it. */
         AUSPICIOUS("auspicious"),
+        /** The day suffers by it. */
         INAUSPICIOUS("inauspicious");
 
         private final String value;
@@ -333,16 +525,29 @@ public final class Muhurta {
         }
     }
 
+    /**
+     * One combination yoga firing for a vara (0 = Sunday) and tithi pair, from {@code Panchang.varaTithiYogas}. The
+     * tithi is taken by number, index mod 15 plus 1, so both pakshas match alike.
+     *
+     * @param type the yoga
+     * @param polarity auspicious for Siddha and Amrita, inauspicious otherwise
+     */
     public record VaraTithiYoga(VaraTithiYogaType type, VaraTithiYogaPolarity polarity) {
     }
 
     /**
      * Start from {@link #of}: only the days that pass, lahiri, purnimanta and English.
      *
+     * @param rule the rule to score. Its occasion must not be empty.
+     * @param location the place every day is scored for, validated the same way the daily panchang validates its
+     *     location
      * @param timezoneOffsetMinutes Minutes east of UTC, e.g. 330 for IST; also groups days into local dates
      * @param startYear Inclusive
      * @param endYear Inclusive
      * @param includeFailures Also store the days that do not pass
+     * @param ayanamsa selects the sidereal zero point; empty means {@code AyanamsaType.LAHIRI}
+     * @param masaSystem selects the lunar month reckoning; empty means {@code MasaSystem.PURNIMANTA}
+     * @param language the language to score in. A table has no such texts, so this does not change it.
      * @param referenceLocation A name for the place, copied into the file
      * @param generatedAt Copied into the file. The library does not read the clock, so it stays empty unless it is set
      * @param note Null is the text that explains the table
@@ -360,6 +565,7 @@ public final class Muhurta {
         String referenceLocation,
         String generatedAt,
         String note) {
+        /** Checks what is given. */
         public BuildMuhurtaTableOptions {
             if (rule == null) {
                 throw new PanchangException(
@@ -367,6 +573,17 @@ public final class Muhurta {
             }
         }
 
+        /**
+         * With the defaults for everything else.
+         *
+         * @param rule the rule to score. Its occasion must not be empty.
+         * @param location the place every day is scored for, validated the same way the daily panchang validates its
+         *     location
+         * @param timezoneOffsetMinutes Minutes east of UTC, e.g. 330 for IST; also groups days into local dates
+         * @param startYear Inclusive
+         * @param endYear Inclusive
+         * @return the options
+         */
         public static BuildMuhurtaTableOptions of(
             MuhurtaRule rule, GeoLocation location, int timezoneOffsetMinutes, int startYear, int endYear) {
             return new BuildMuhurtaTableOptions(
@@ -374,72 +591,132 @@ public final class Muhurta {
                 MasaSystem.PURNIMANTA, Language.EN, "", "", null);
         }
 
+        /**
+         * {@return a copy with another value of {@link #rule}}
+         *
+         * @param value the new value
+         */
         public BuildMuhurtaTableOptions withRule(MuhurtaRule value) {
             return new BuildMuhurtaTableOptions(
                 value, location, timezoneOffsetMinutes, startYear, endYear, includeFailures, ayanamsa, masaSystem,
                 language, referenceLocation, generatedAt, note);
         }
 
+        /**
+         * {@return a copy with another value of {@link #location}}
+         *
+         * @param value the new value
+         */
         public BuildMuhurtaTableOptions withLocation(GeoLocation value) {
             return new BuildMuhurtaTableOptions(
                 rule, value, timezoneOffsetMinutes, startYear, endYear, includeFailures, ayanamsa, masaSystem, language,
                 referenceLocation, generatedAt, note);
         }
 
+        /**
+         * {@return a copy with another value of {@link #timezoneOffsetMinutes}}
+         *
+         * @param value the new value
+         */
         public BuildMuhurtaTableOptions withTimezoneOffsetMinutes(int value) {
             return new BuildMuhurtaTableOptions(
                 rule, location, value, startYear, endYear, includeFailures, ayanamsa, masaSystem, language,
                 referenceLocation, generatedAt, note);
         }
 
+        /**
+         * {@return a copy with another value of {@link #startYear}}
+         *
+         * @param value the new value
+         */
         public BuildMuhurtaTableOptions withStartYear(int value) {
             return new BuildMuhurtaTableOptions(
                 rule, location, timezoneOffsetMinutes, value, endYear, includeFailures, ayanamsa, masaSystem, language,
                 referenceLocation, generatedAt, note);
         }
 
+        /**
+         * {@return a copy with another value of {@link #endYear}}
+         *
+         * @param value the new value
+         */
         public BuildMuhurtaTableOptions withEndYear(int value) {
             return new BuildMuhurtaTableOptions(
                 rule, location, timezoneOffsetMinutes, startYear, value, includeFailures, ayanamsa, masaSystem,
                 language, referenceLocation, generatedAt, note);
         }
 
+        /**
+         * {@return a copy with another value of {@link #includeFailures}}
+         *
+         * @param value the new value
+         */
         public BuildMuhurtaTableOptions withIncludeFailures(boolean value) {
             return new BuildMuhurtaTableOptions(
                 rule, location, timezoneOffsetMinutes, startYear, endYear, value, ayanamsa, masaSystem, language,
                 referenceLocation, generatedAt, note);
         }
 
+        /**
+         * {@return a copy with another value of {@link #ayanamsa}}
+         *
+         * @param value the new value
+         */
         public BuildMuhurtaTableOptions withAyanamsa(AyanamsaType value) {
             return new BuildMuhurtaTableOptions(
                 rule, location, timezoneOffsetMinutes, startYear, endYear, includeFailures, value, masaSystem, language,
                 referenceLocation, generatedAt, note);
         }
 
+        /**
+         * {@return a copy with another value of {@link #masaSystem}}
+         *
+         * @param value the new value
+         */
         public BuildMuhurtaTableOptions withMasaSystem(MasaSystem value) {
             return new BuildMuhurtaTableOptions(
                 rule, location, timezoneOffsetMinutes, startYear, endYear, includeFailures, ayanamsa, value, language,
                 referenceLocation, generatedAt, note);
         }
 
+        /**
+         * {@return a copy with another value of {@link #language}}
+         *
+         * @param value the new value
+         */
         public BuildMuhurtaTableOptions withLanguage(Language value) {
             return new BuildMuhurtaTableOptions(
                 rule, location, timezoneOffsetMinutes, startYear, endYear, includeFailures, ayanamsa, masaSystem, value,
                 referenceLocation, generatedAt, note);
         }
 
+        /**
+         * {@return a copy with another value of {@link #referenceLocation}}
+         *
+         * @param value the new value
+         */
         public BuildMuhurtaTableOptions withReferenceLocation(String value) {
             return new BuildMuhurtaTableOptions(
                 rule, location, timezoneOffsetMinutes, startYear, endYear, includeFailures, ayanamsa, masaSystem,
                 language, value, generatedAt, note);
         }
 
+        /**
+         * {@return a copy with another value of {@link #generatedAt}}
+         *
+         * @param value the new value
+         */
         public BuildMuhurtaTableOptions withGeneratedAt(String value) {
             return new BuildMuhurtaTableOptions(
                 rule, location, timezoneOffsetMinutes, startYear, endYear, includeFailures, ayanamsa, masaSystem,
                 language, referenceLocation, value, note);
         }
 
+        /**
+         * {@return a copy with another value of {@link #note}}
+         *
+         * @param value the new value
+         */
         public BuildMuhurtaTableOptions withNote(String value) {
             return new BuildMuhurtaTableOptions(
                 rule, location, timezoneOffsetMinutes, startYear, endYear, includeFailures, ayanamsa, masaSystem,

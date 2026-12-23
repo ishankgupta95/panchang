@@ -9,13 +9,42 @@ use std::collections::BTreeMap;
 
 use crate::jsnum;
 
-/// A value that knows its JSON.
+/// A value that knows its JSON: every result, a list or a map of them, and what they are made of.
 pub trait WriteJson {
+    /// For [`to_json`].
+    #[doc(hidden)]
     fn write_json(&self, out: &mut JsonWriter);
+}
+
+/// The JSON of a result on one line, the same text the TypeScript package gives.
+///
+/// An instant is ISO 8601 in UTC, a `None` is null except in the fields that say they have no key then, and a
+/// number that is not finite is null.
+///
+/// ```
+/// use panchang::types::*;
+///
+/// let window = panchang::godhuli_muhurta(JsDate::from_ms(0))?;
+/// let json = r#"{"start":"1969-12-31T23:36:00.000Z","end":"1970-01-01T00:24:00.000Z"}"#;
+/// assert_eq!(panchang::to_json(&window), json);
+/// # Ok::<(), PanchangError>(())
+/// ```
+pub fn to_json<T: WriteJson + ?Sized>(value: &T) -> String {
+    let mut out = JsonWriter::compact();
+    value.write_json(&mut out);
+    out.finish()
+}
+
+/// [`to_json`] with an indent of two spaces, as the table files are written.
+pub fn to_json_pretty<T: WriteJson + ?Sized>(value: &T) -> String {
+    let mut out = JsonWriter::indented();
+    value.write_json(&mut out);
+    out.finish()
 }
 
 /// A struct's keys in order, and whether each is left out when its value is `None`. For the tests: what
 /// is written comes from the same list.
+#[allow(dead_code)] // only the tests use it
 pub trait JsonObject: WriteJson {
     const KEYS: &'static [(&'static str, bool)];
 }
@@ -37,6 +66,28 @@ macro_rules! json_object {
         impl $crate::json_writer::JsonObject for $type {
             const KEYS: &'static [(&'static str, bool)] =
                 &[$(($key, $crate::json_writer::json_object!(@optional $mode))),*];
+        }
+        #[cfg(feature = "serde")]
+        impl serde::Serialize for $type {
+            fn serialize<S: serde::Serializer>(&self, to: S) -> Result<S::Ok, S::Error> {
+                use serde::ser::SerializeStruct;
+                let $type { $($field),* } = self;
+                let count = 0 $(+ $crate::json_writer::json_object!(@count $mode $field))*;
+                let mut out = to.serialize_struct(stringify!($type), count)?;
+                $($crate::json_writer::json_object!(@serialize $mode out, $key, $field);)*
+                out.end()
+            }
+        }
+    };
+    (@count : $field:ident) => { 1 };
+    (@count ? $field:ident) => { usize::from($field.is_some()) };
+    (@serialize : $out:ident, $key:literal, $field:ident) => {
+        $out.serialize_field($key, $field)?;
+    };
+    (@serialize ? $out:ident, $key:literal, $field:ident) => {
+        match $field {
+            Some(value) => $out.serialize_field($key, value)?,
+            None => $out.skip_field($key)?,
         }
     };
     (@write : $out:ident, $key:literal, $field:ident) => {

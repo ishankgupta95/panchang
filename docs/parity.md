@@ -12,6 +12,7 @@ against the TypeScript package as an oracle, through the dump in `parity/`;
 | `dump.src.ts`, `dump.sh` | the oracle: the TypeScript's document |
 | `gate.mjs`, `tables-gate.mjs`, `difflib.mjs` | the comparison with a port's document and tables |
 | `api.src.ts`, `api.sh`, `api-gate.mjs` | the public API stage |
+| `bench-api.src.ts`, `bench-api.sh` | the speed of the public API in each language; no gate |
 | `goldens.src.ts`, `javascript.src.ts`, `edges.src.ts`, `astronomyEdges.src.ts`, `coreEdges.src.ts`, `jyotishEdges.src.ts`, `calendarEdges.src.ts`, `timezones.src.ts`, `goldens.sh` | the generator of `testdata/goldens/` |
 | `timezones-gate.src.ts`, `zones.txt`, `zone-differences.json` | the comparison of each platform's zone data, for `ci/timezones.sh` |
 | `diff.mjs` | a readable diff of any two documents |
@@ -29,7 +30,7 @@ bash ci/parity.sh full --lang go      # one stage, one language
 | `g2` | `_meta`, `daily`, `instant`, `polar`, without festivals | Go, Java, Rust |
 | `g3` | the same and the charts and matching | Go, Java, Rust |
 | `full` | everything, and the twelve tables | Go, Java, Rust |
-| `api` | no document: the public API replayed | Go |
+| `api` | no document: the public API replayed | Go, Java, Rust |
 
 A port lists the stages it has reached in its language file. A run skips the others and says so at
 the end; asking one language for a stage it has not reached is an error. Leaving a stage out of the

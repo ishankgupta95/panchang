@@ -93,7 +93,7 @@ jobs:
       - name: builds and passes on the oldest supported version
         run: |
           cargo "+$RUST_MIN_VERSION" build --locked --workspace --all-features
-          cargo "+$RUST_MIN_VERSION" test --locked
+          cargo "+$RUST_MIN_VERSION" test --locked --package panchang --package panchang-replay
         working-directory: source/rust
 
   java:
@@ -134,5 +134,5 @@ jobs:
           cache: maven
           cache-dependency-path: source/java/pom.xml
       - run: bash ci/tables.sh
-      # `full` contains g2 and g3, in every language. `api` is Go's alone so far.
+      # `full` contains g2 and g3.
       - run: bash ci/parity.sh meta full api

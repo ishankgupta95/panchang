@@ -7,8 +7,11 @@ public final class References {
 
     /** Which of the three reference frames a result was computed in. */
     public enum PanchangReference implements StringEnum {
+        /** Ujjain, 23.1765 N 75.7885 E. */
         TRADITIONAL("traditional"),
+        /** The Central Station, 23.1833 N 82.5 E, on the meridian that defines IST. */
         MODERN("modern"),
+        /** A location the caller supplied; only in a result. */
         PRACTICAL("practical");
 
         private final String value;
@@ -25,7 +28,9 @@ public final class References {
 
     /** The reference points a caller can ask for when it has no location of its own. */
     public enum ReferenceMode implements StringEnum {
+        /** Ujjain, 23.1765 N 75.7885 E. */
         TRADITIONAL("traditional"),
+        /** The Central Station, 23.1833 N 82.5 E, on the meridian that defines IST. */
         MODERN("modern");
 
         private final String value;
@@ -40,7 +45,12 @@ public final class References {
         }
     }
 
-    /** A location, and which of the three frames it came from. */
+    /**
+     * A location, and which of the three frames it came from.
+     *
+     * @param location the coordinates to go by
+     * @param reference which reference point they are
+     */
     public record ResolvedLocation(GeoLocation location, PanchangReference reference) {
     }
 }

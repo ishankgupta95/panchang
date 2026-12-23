@@ -5,7 +5,7 @@ use crate::types::{
     MuhurtaFile, MuhurtaTableDay, PackedMuhurtaTableDay, TableDate, TableYearRange,
 };
 
-/// Inclusive Gregorian year range a table covers.
+/// The first and the last Gregorian year a table covers.
 pub fn read_muhurta_year_range(source: &MuhurtaFile) -> TableYearRange {
     TableYearRange {
         start: source.meta.start_year,
@@ -13,6 +13,7 @@ pub fn read_muhurta_year_range(source: &MuhurtaFile) -> TableYearRange {
     }
 }
 
+/// The occasion of the rule the table was made with.
 pub fn read_muhurta_occasion(source: &MuhurtaFile) -> &str {
     &source.meta.occasion
 }

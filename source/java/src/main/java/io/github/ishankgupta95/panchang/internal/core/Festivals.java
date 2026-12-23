@@ -23,9 +23,9 @@ import static io.github.ishankgupta95.panchang.types.Options.FestivalRegion.UTTA
 import static io.github.ishankgupta95.panchang.types.Options.FestivalRegion.UTTAR_PRADESH;
 import static io.github.ishankgupta95.panchang.types.Options.FestivalRegion.WEST_BENGAL;
 
-import io.github.ishankgupta95.panchang.internal.types.Unlocalized.UtcWindow;
 import io.github.ishankgupta95.panchang.types.Elements.FestivalInfo;
 import io.github.ishankgupta95.panchang.types.Elements.FestivalType;
+import io.github.ishankgupta95.panchang.types.Elements.UtcWindow;
 import io.github.ishankgupta95.panchang.types.Options.FestivalRegion;
 import io.github.ishankgupta95.panchang.types.StringEnum;
 import java.time.Instant;

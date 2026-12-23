@@ -9,8 +9,12 @@ use crate::types::{Language, MoonPhaseName, PanchangError, Text};
 /// Exactly four per table, referenced by index.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct MoonPhaseDictEntry {
+    /// The phase this row names.
     pub phase: MoonPhaseName,
+    /// The phase's display name in each table language, a fixed string per phase such as "New Moon"
+    /// or "अमावस्या".
     pub name: LocalizedString,
+    /// A line about the phase in each language; `None`, and no key in the file, when it has none.
     pub description: Option<LocalizedString>,
 }
 
@@ -30,12 +34,18 @@ impl MoonPhaseDictEntry {
     }
 }
 
+/// One phase instant as the Moon phase table readers of the panchang package return it, from either
+/// table layout, with its name and description resolved to a single language.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct MoonPhaseTableEntry {
+    /// The phase's display name in the requested language, or in the first language present when
+    /// the table lacks it.
     pub name: Text,
+    /// The phase the entry records.
     pub phase: MoonPhaseName,
     /// ISO UTC instant; the phase is global, only its local date depends on the time zone.
     pub time: String,
+    /// The phase's gloss in the requested language, or in the first language present.
     pub description: Option<Text>,
 }
 
@@ -46,6 +56,7 @@ json_object!(MoonPhaseTableEntry {
     "description"? description,
 });
 
+/// One phase as the second format stores it: a dictionary index and an instant.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct PackedMoonPhaseEvent {
     /// Index into the dictionary.
@@ -68,9 +79,14 @@ impl PackedMoonPhaseEvent {
     }
 }
 
+/// One dated row of a format 2 Moon phases table. `Session::build_moon_phases_table` emits rows
+/// sorted by date and only for dates on which a phase falls.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PackedMoonPhaseTableDay {
+    /// The civil date as YYYY-MM-DD that the instant falls on at the table's fixed offset
+    /// (`MoonPhaseTableMeta::timezone_offset_minutes`).
     pub date: String,
+    /// The phase instants that fall on that date.
     pub phases: Vec<PackedMoonPhaseEvent>,
 }
 
@@ -88,9 +104,14 @@ impl PackedMoonPhaseTableDay {
     }
 }
 
+/// One dated row of a Moon phases table as the Moon phase table readers of the panchang package
+/// return it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct MoonPhaseTableDay {
+    /// The civil date as YYYY-MM-DD at the table's fixed offset.
     pub date: String,
+    /// The phase instants on that date in table order. A dictionary index outside the table's dict
+    /// is skipped.
     pub phases: Vec<MoonPhaseTableEntry>,
 }
 
@@ -104,12 +125,22 @@ json_object!(MoonPhaseTableDay {
 pub struct MoonPhaseTableMeta {
     /// 2 is the dictionary-encoded layout; `None` the first one, still read.
     pub format: Option<i32>,
+    /// The free-text label given in the build options, copied verbatim; empty when none was given.
     pub reference_location: String,
+    /// The fixed UTC offset in minutes (330 for IST) each phase instant was shifted by to pick its
+    /// date key.
     pub timezone_offset_minutes: i32,
+    /// The languages every name and description carries, in the order the build options gave them;
+    /// en then hi when they gave none.
     pub languages: Vec<Language>,
+    /// The first year the table covers, inclusive.
     pub start_year: i32,
+    /// The last year the table covers, inclusive.
     pub end_year: i32,
+    /// The text given in the build options; empty when none was.
     pub generated_at: String,
+    /// The free-text note given in the build options, or, when `note` was `None`, the builder's
+    /// default text explaining that phases are worldwide instants dated in the table's offset.
     pub note: Text,
 }
 
@@ -139,10 +170,15 @@ impl MoonPhaseTableMeta {
     }
 }
 
+/// A moon phases table of the second format: the four phases in a dictionary, and days that index
+/// it. It is what `Session::build_moon_phases_table` returns.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct MoonPhasesFile {
+    /// What the table was built for; `_meta` in the file.
     pub meta: MoonPhaseTableMeta,
+    /// The phase dictionary that `PackedMoonPhaseEvent::i` indexes
     pub dict: Vec<MoonPhaseDictEntry>,
+    /// The days with a phase, by year, in date order.
     pub years: BTreeMap<i32, Vec<PackedMoonPhaseTableDay>>,
 }
 
@@ -162,9 +198,13 @@ impl MoonPhasesFile {
 /// An entry of a table of the first format.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct MoonPhaseTableEntryRaw {
+    /// The phase's name in each language.
     pub name: LocalizedString,
+    /// The phase the entry records.
     pub phase: MoonPhaseName,
+    /// The phase instant as an ISO 8601 UTC string, passed through unchanged by the reader.
     pub time: String,
+    /// `None`, and no key in the file, when the phase has none.
     pub description: Option<LocalizedString>,
 }
 
@@ -186,9 +226,13 @@ impl MoonPhaseTableEntryRaw {
     }
 }
 
+/// One dated row of a v1 (4.x) Moon phases table, with its entries stored inline rather than as
+/// packed events.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct RawMoonPhaseTableDay {
+    /// The civil date as YYYY-MM-DD at the table's fixed offset.
     pub date: String,
+    /// The day's entries in file order.
     pub phases: Vec<MoonPhaseTableEntryRaw>,
 }
 
@@ -209,7 +253,9 @@ impl RawMoonPhaseTableDay {
 /// A table of the first format, every text in its place. No builder makes one any longer.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct MoonPhasesFileV1 {
+    /// What the table was built for; `_meta` in the file.
     pub meta: MoonPhaseTableMeta,
+    /// The days with a phase, by year.
     pub years: BTreeMap<i32, Vec<RawMoonPhaseTableDay>>,
 }
 
@@ -221,7 +267,9 @@ json_object!(MoonPhasesFileV1 {
 /// A table of either format. One with a dictionary is of the second.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum AnyMoonPhasesFile {
+    /// The second format, with a dictionary.
     V2(MoonPhasesFile),
+    /// The first format.
     V1(MoonPhasesFileV1),
 }
 
@@ -251,6 +299,7 @@ impl AnyMoonPhasesFile {
         }
     }
 
+    /// What the table was built for.
     pub fn meta(&self) -> &MoonPhaseTableMeta {
         match self {
             AnyMoonPhasesFile::V2(file) => &file.meta,

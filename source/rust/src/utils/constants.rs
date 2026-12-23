@@ -33,7 +33,9 @@ pub const ENGLISH_DAY_NAMES: [&str; 7] = [
 
 pub const TOTAL_TITHIS: i32 = 30;
 pub const TOTAL_NAKSHATRAS: i32 = 27;
+#[allow(dead_code)] // only the tests use it
 pub const TOTAL_YOGAS: i32 = 27;
+#[allow(dead_code)] // only the tests use it
 pub const TOTAL_KARANAS: i32 = 60;
 
 pub const MAX_DAILY_TITHIS: usize = 3;
@@ -133,6 +135,7 @@ pub const ANANDADI_QUALITY: [ChoghadiyaQuality; 28] = [
     Auspicious,   // 27 Vardhamana
 ];
 
+#[allow(dead_code)] // only the tests use it
 pub const TOTAL_ANANDADI_YOGAS: i32 = 28;
 
 #[cfg(test)]

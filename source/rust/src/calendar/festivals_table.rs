@@ -5,6 +5,7 @@ use crate::types::{
     TableDate, TableYearRange,
 };
 
+/// The first and the last Gregorian year a table covers.
 pub fn read_festivals_year_range(source: &AnyFestivalsFile) -> TableYearRange {
     let meta = source.meta();
     TableYearRange {

@@ -81,7 +81,20 @@ public final class JsonValues {
             out.key("active");
             out.bool(gandaMula.active());
         }
-        for (RecordComponent component : result.getClass().getRecordComponents()) {
+        if (!RecordWriters.write(out, result)) {
+            foreign(out, result);
+        }
+        out.endObject();
+    }
+
+    /** A record that is not the library's. */
+    private static void foreign(JsonWriter out, Record result) {
+        RecordComponent[] components = result.getClass().getRecordComponents();
+        if (components == null) {
+            // Android's build keeps a record but not what its components are.
+            throw new UnsupportedOperationException("no JSON on Android for " + result.getClass());
+        }
+        for (RecordComponent component : components) {
             Object value = read(component, result);
             if (value != null || !component.isAnnotationPresent(OmittedWhenNull.class)) {
                 JsonName name = component.getAnnotation(JsonName.class);
@@ -89,7 +102,6 @@ public final class JsonValues {
                 write(out, value);
             }
         }
-        out.endObject();
     }
 
     private static Object read(RecordComponent component, Record result) {

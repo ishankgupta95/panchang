@@ -6,6 +6,7 @@ use crate::types::{
     PanchangError, PanchangErrorCode, RawMoonPhaseTableDay, TableDate, TableYearRange,
 };
 
+/// The first and the last Gregorian year a table covers.
 pub fn read_moon_phases_year_range(source: &AnyMoonPhasesFile) -> TableYearRange {
     let meta = source.meta();
     TableYearRange {

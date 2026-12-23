@@ -23,12 +23,18 @@ json_object!(EclipseSutak {
 /// One eclipse as it sits in the JSON, every locale present.
 #[derive(Clone, Debug, PartialEq)]
 pub struct EclipseTableEntryRaw {
+    /// Such as "Partial Solar Eclipse", in each language of the table.
     pub name: LocalizedString,
+    /// Solar or lunar.
     pub kind: EclipseKind,
+    /// The depth: as seen locally for solar, worldwide for lunar.
     pub subtype: EclipseSubtype,
     /// ISO UTC: first contact (penumbral for lunar, partial begin for solar).
     pub start: String,
+    /// The instant of greatest eclipse; its local date at the table offset is the day the entry is
+    /// filed under.
     pub peak: String,
+    /// Last contact: partial end at the location for solar, penumbral end for lunar.
     pub end: String,
     /// Fraction of the disc's **area** covered at peak, [0, 1]; umbral for lunar.
     pub obscuration: f64,
@@ -36,8 +42,12 @@ pub struct EclipseTableEntryRaw {
     pub magnitude: f64,
     /// Above the horizon during at least one phase.
     pub visible_from_location: bool,
+    /// True when the eclipsed body is above the horizon at `peak`.
     pub visible_at_peak: bool,
+    /// A line per language with the obscuration in percent, or that there is no sutak; `None` when
+    /// a file has none.
     pub description: Option<LocalizedString>,
+    /// The sutak window. Only an eclipse that is visible from the place and not penumbral has one.
     pub sutak: Option<EclipseSutak>,
 }
 
@@ -86,17 +96,31 @@ impl EclipseTableEntryRaw {
 /// An [`EclipseTableEntryRaw`] in one language.
 #[derive(Clone, Debug, PartialEq)]
 pub struct EclipseTableEntry {
+    /// `EclipseTableEntryRaw::name` in the requested language, or in the first language present
+    /// when the table lacks it.
     pub name: Text,
+    /// Solar or lunar.
     pub kind: EclipseKind,
+    /// The depth: as seen locally for solar, worldwide for lunar.
     pub subtype: EclipseSubtype,
+    /// First contact, copied from `EclipseTableEntryRaw::start`.
     pub start: String,
+    /// The instant of greatest eclipse.
     pub peak: String,
+    /// Last contact, copied from `EclipseTableEntryRaw::end`.
     pub end: String,
+    /// The fraction of the disc area covered at `peak`, 0 to 1.
     pub obscuration: f64,
+    /// The catalogue diameter fraction at the peak.
     pub magnitude: f64,
+    /// True when the eclipsed body is above the horizon at the reference location during some
+    /// phase.
     pub visible_from_location: bool,
+    /// True when the eclipsed body is above the horizon at `peak`.
     pub visible_at_peak: bool,
+    /// The sutak window, `None` when the entry has none.
     pub sutak: Option<EclipseSutak>,
+    /// The entry's description in the requested language, or in the first language present.
     pub description: Option<Text>,
 }
 
@@ -115,9 +139,12 @@ json_object!(EclipseTableEntry {
     "description"? description,
 });
 
+/// One local date of an eclipses table with its entries.
 #[derive(Clone, Debug, PartialEq)]
 pub struct RawEclipseTableDay {
+    /// The local calendar date, YYYY-MM-DD, at the table's `timezone_offset_minutes`.
     pub date: String,
+    /// Holds at least one entry, ascending by peak.
     pub eclipses: Vec<EclipseTableEntryRaw>,
 }
 
@@ -135,10 +162,13 @@ impl RawEclipseTableDay {
     }
 }
 
+/// One local date of an eclipses table as the eclipse table readers of the panchang package return
+/// it.
 #[derive(Clone, Debug, PartialEq)]
 pub struct EclipseTableDay {
     /// ISO `YYYY-MM-DD`, in the table's reference time zone.
     pub date: String,
+    /// The date's entries in table order.
     pub eclipses: Vec<EclipseTableEntry>,
 }
 
@@ -147,17 +177,30 @@ json_object!(EclipseTableDay {
     "eclipses": eclipses,
 });
 
+/// The _meta block of an `EclipsesFile`: the options the table was built with, after defaults were
+/// applied.
 #[derive(Clone, Debug, PartialEq)]
 pub struct EclipseTableMeta {
+    /// The label given in the build options, verbatim.
     pub reference_location: String,
+    /// The reference location's latitude, degrees north.
     pub latitude: f64,
+    /// The reference location's longitude, degrees east.
     pub longitude: f64,
+    /// The fixed offset, minutes east of UTC, that the date keys are written in.
     pub timezone_offset_minutes: i32,
+    /// The resolved option: true when `None` was given.
     pub visible_only: bool,
+    /// The resolved list in emission order; `Language::En` then `Language::Hi` when none was given.
     pub languages: Vec<Language>,
+    /// The first year the table covers, inclusive.
     pub start_year: i32,
+    /// The last year the table covers, inclusive.
     pub end_year: i32,
+    /// The text given in the build options; empty when none was.
     pub generated_at: String,
+    /// The explanatory note: the caller's, or the default text describing the visibility and sutak
+    /// rules.
     pub note: Text,
 }
 
@@ -191,9 +234,12 @@ impl EclipseTableMeta {
     }
 }
 
+/// An eclipses table: what `Session::build_eclipses_table` returns, and the shape of its file.
 #[derive(Clone, Debug, PartialEq)]
 pub struct EclipsesFile {
+    /// What the table was built for; `_meta` in the file.
     pub meta: EclipseTableMeta,
+    /// The days with an eclipse, by year, ascending by date. A year without one is there and empty.
     pub years: BTreeMap<i32, Vec<RawEclipseTableDay>>,
 }
 

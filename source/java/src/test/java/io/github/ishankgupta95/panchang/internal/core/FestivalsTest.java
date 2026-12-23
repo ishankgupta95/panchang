@@ -7,9 +7,9 @@ import io.github.ishankgupta95.panchang.internal.core.Festivals.FestivalDateRule
 import io.github.ishankgupta95.panchang.internal.core.Festivals.JanmashtamiNishita;
 import io.github.ishankgupta95.panchang.internal.core.Festivals.KalaSamples;
 import io.github.ishankgupta95.panchang.internal.jsnum.JsDate;
-import io.github.ishankgupta95.panchang.internal.types.Unlocalized.UtcWindow;
 import io.github.ishankgupta95.panchang.testing.Golden;
 import io.github.ishankgupta95.panchang.types.Elements.FestivalInfo;
+import io.github.ishankgupta95.panchang.types.Elements.UtcWindow;
 import io.github.ishankgupta95.panchang.types.Options.FestivalRegion;
 import io.github.ishankgupta95.panchang.types.StringEnum;
 import java.time.Instant;

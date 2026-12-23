@@ -12,8 +12,19 @@ use crate::json_writer::{JsonWriter, WriteJson};
 pub struct JsDate(i64);
 
 impl JsDate {
+    /// From milliseconds since 1970 in UTC, `new Date(ms)`.
     pub const fn from_ms(ms: i64) -> JsDate {
         JsDate(ms)
+    }
+
+    /// The present instant, `new Date()`. Nothing else in the library reads the clock.
+    ///
+    /// # Panics
+    ///
+    /// Where the standard library has no clock, as on `wasm32-unknown-unknown`. Get the time from the host there
+    /// and use [`JsDate::from_ms`].
+    pub fn now() -> JsDate {
+        SystemTime::now().into()
     }
 
     /// `Date.UTC(year, month, day)`: `month` is 0-based, a year from 0 to 99 means 1900 to 1999, and a
@@ -27,11 +38,26 @@ impl JsDate {
         JsDate(jsnum::utc_ms(year, month, day))
     }
 
+    /// The same date with a time of day in UTC. Numbers out of range run over here too, so a local time is
+    /// its minutes less the offset: 10:00 in India is `utc_time(1990, 4, 15, 10, -330, 0)`.
+    pub fn utc_time(
+        year: i32,
+        month: i32,
+        day: i32,
+        hours: i32,
+        minutes: i32,
+        seconds: i32,
+    ) -> JsDate {
+        let seconds = (i64::from(hours) * 60 + i64::from(minutes)) * 60 + i64::from(seconds);
+        JsDate(JsDate::utc(year, month, day).0 + seconds * 1000)
+    }
+
     /// Milliseconds since 1970, `getTime()`.
     pub const fn ms(self) -> i64 {
         self.0
     }
 
+    /// The year in UTC.
     pub fn utc_full_year(self) -> i32 {
         jsnum::utc_fields(self.0).full_year as i32
     }
@@ -46,10 +72,12 @@ impl JsDate {
         jsnum::utc_fields(self.0).date as i32
     }
 
+    /// The hour in UTC, 0 to 23.
     pub fn utc_hours(self) -> i32 {
         jsnum::utc_fields(self.0).hours as i32
     }
 
+    /// The minute, 0 to 59.
     pub fn utc_minutes(self) -> i32 {
         jsnum::utc_fields(self.0).minutes as i32
     }
@@ -100,6 +128,18 @@ mod tests {
     use crate::testing::read_golden;
 
     #[test]
+    fn a_time_of_day_runs_over_as_in_javascript() {
+        let date = JsDate::utc_time(1990, 4, 15, 4, 30, 5);
+        assert_eq!(date.to_string(), "1990-05-15T04:30:05.000Z");
+        assert_eq!(JsDate::utc_time(1990, 4, 15, 10, -330, 5), date);
+        assert_eq!(JsDate::utc_time(1990, 4, 14, 28, 29, 65), date);
+        assert_eq!(
+            JsDate::utc_time(90, 4, 15, 0, 0, 0),
+            JsDate::utc(1990, 4, 15)
+        );
+    }
+
+    #[test]
     fn every_instant_is_as_in_javascript() {
         let golden = read_golden("types/jsdate-golden.json");
         let instants = golden.get("instants").items();
@@ -128,6 +168,13 @@ mod tests {
             let day = jsnum::utc_ms(date.utc_full_year(), date.utc_month(), date.utc_date());
             assert_eq!(day, ms - ms.rem_euclid(86_400_000), "{ms}");
         }
+    }
+
+    #[test]
+    fn now_is_the_clock() {
+        let before = JsDate::from(SystemTime::now());
+        let now = JsDate::now();
+        assert!(before <= now && now <= JsDate::from(SystemTime::now()));
     }
 
     #[test]

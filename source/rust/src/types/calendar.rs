@@ -8,6 +8,7 @@ use crate::json_writer::json_object;
 /// time zone.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct YearlyListingOptions {
+    /// The time zone whose local days are listed. It has no default.
     pub timezone: Timezone,
     /// Defaults to `Lahiri`.
     pub ayanamsa: AyanamsaType,
@@ -20,6 +21,7 @@ pub struct YearlyListingOptions {
 }
 
 impl YearlyListingOptions {
+    /// With the defaults for everything else.
     pub fn new(timezone: impl Into<Timezone>) -> YearlyListingOptions {
         YearlyListingOptions {
             timezone: timezone.into(),
@@ -31,12 +33,15 @@ impl YearlyListingOptions {
     }
 }
 
+/// One festival emission from `Session::festivals_in_range` and `Session::festivals_for_year`. A
+/// day with several festivals yields one `FestivalDay` per festival, all sharing the same `date`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct FestivalDay {
     /// The instant the day was queried at: its local midnight in the listing of a year (never before
     /// 1900-01-01T00:00Z), the range start's local time of day in that of a range. Read its date in the
     /// listing's time zone, not from its text, which is UTC.
     pub date: JsDate,
+    /// The daily panchang's `FestivalInfo` for this emission.
     pub festival: FestivalInfo,
 }
 
@@ -45,15 +50,19 @@ json_object!(FestivalDay {
     "festival": festival,
 });
 
+/// One solar ingress from `Session::sankrantis_for_year`: the Sun's sidereal longitude crossing a
+/// 30 degree sign boundary.
 #[derive(Clone, Debug, PartialEq)]
 pub struct SankrantiEvent {
     /// Civil day the transit is observed on, per the almanac's sunset rule, as the UTC midnight that
     /// falls within that local day: the date's own UTC midnight at or east of UTC, the next one west of
     /// it, so read it in the listing's time zone.
     pub date: JsDate,
+    /// The transit instant in UTC, found by bisection to within one second.
     pub moment: JsDate,
     /// Rashi the Sun transitioned INTO (0..11).
     pub rashi: i32,
+    /// Rashi's name in language: Mesha, Vrishabha, ... Meena in English.
     pub rashi_name: Text,
 }
 
@@ -65,8 +74,11 @@ json_object!(SankrantiEvent {
 });
 
 string_enum! {
+    /// The lunar fortnight.
     pub enum Paksha {
+        /// The waxing fortnight: tithi 1 to 15, ending at Purnima.
         Shukla = "shukla",
+        /// The waning fortnight: tithi 16 to 30, ending at Amavasya.
         Krishna = "krishna",
     }
 }
@@ -74,18 +86,29 @@ string_enum! {
 /// Hindu calendar coordinates of one civil day, read at its sunrise.
 #[derive(Clone, Debug, PartialEq)]
 pub struct HinduCalendarCoords {
+    /// The localized name of the tithi current at sunrise.
     pub tithi_name: Text,
     /// 1 = Shukla Pratipada … 30 = Amavasya, not the 0..29 used elsewhere.
     pub tithi: i32,
+    /// The tithi's 1 to 15 number within its paksha; 15 is Purnima in Shukla and Amavasya in
+    /// Krishna.
     pub paksha_tithi: i32,
+    /// The lunar fortnight.
     pub paksha: Paksha,
     /// Carries the 'Adhika' prefix when the month is intercalary.
     pub masa_name: Text,
     /// 0..11, in the configured `masa_system`.
     pub masa_index: i32,
+    /// True in an intercalary (adhika) month: the Sun is in the same sidereal sign at both new
+    /// moons bounding the lunation.
     pub is_adhika: bool,
+    /// The Vikram year, which advances at the new moon that begins Chaitra: Gregorian year plus 57
+    /// from then on, plus 56 before.
     pub vikram_samvat: i32,
+    /// The Shaka year, advancing at the same new moon: Gregorian year minus 78 from then on, minus
+    /// 79 before.
     pub shaka_samvat: i32,
+    /// The localized weekday name.
     pub vara_name: Text,
     /// 0 = Sunday … 6 = Saturday.
     pub vara_index: i32,
@@ -108,9 +131,12 @@ json_object!(HinduCalendarCoords {
 /// A Hindu date to look for. A [`HinduCalendarCoords`] turns into one, which finds its day again.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct HinduDateCoords {
+    /// The Vikram year the date falls in; the scan is centred on Gregorian year `vikram_samvat`
+    /// minus 57 and matches only days in that samvat.
     pub vikram_samvat: i32,
     /// 0 = Chaitra … 11 = Phalguna, in the configured `masa_system`.
     pub masa_index: i32,
+    /// Must be `Paksha::Shukla` or `Paksha::Krishna`.
     pub paksha: Paksha,
     /// 1 to 15.
     pub paksha_tithi: i32,
@@ -133,6 +159,9 @@ impl From<&HinduCalendarCoords> for HinduDateCoords {
 /// Start from [`ConvertOptions::new`]: a day has no default time zone.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ConvertOptions {
+    /// Required: it fixes the local calendar day whose sunrise is read. Unset is an
+    /// `INVALID_TIMEZONE` error and a zone name that cannot be loaded is
+    /// `PanchangErrorCode::TimezoneResolutionFailed`.
     pub timezone: Timezone,
     /// Defaults to `Lahiri`.
     pub ayanamsa: AyanamsaType,
@@ -143,6 +172,7 @@ pub struct ConvertOptions {
 }
 
 impl ConvertOptions {
+    /// With the defaults for everything else.
     pub fn new(timezone: impl Into<Timezone>) -> ConvertOptions {
         ConvertOptions {
             timezone: timezone.into(),
@@ -156,10 +186,14 @@ impl ConvertOptions {
 /// Start from [`BuildFestivalsTableOptions::new`].
 #[derive(Clone, Debug, PartialEq)]
 pub struct BuildFestivalsTableOptions {
+    /// The place whose sunrise the days go by.
     pub location: GeoLocation,
     /// Minutes east of UTC (330 for IST).
     pub timezone_offset_minutes: i32,
+    /// The first Gregorian year included; years outside the engine's 1900 to 2100 span are
+    /// rejected.
     pub start_year: i32,
+    /// The last Gregorian year included, at or after `start_year`.
     pub end_year: i32,
     /// Defaults to `En` and `Hi`. The order is that of the texts in the file.
     pub languages: Vec<Language>,
@@ -178,6 +212,7 @@ pub struct BuildFestivalsTableOptions {
 }
 
 impl BuildFestivalsTableOptions {
+    /// With the defaults for everything else.
     pub fn new(
         location: GeoLocation,
         timezone_offset_minutes: i32,
@@ -203,11 +238,16 @@ impl BuildFestivalsTableOptions {
 /// Start from [`BuildEclipsesTableOptions::new`].
 #[derive(Clone, Debug, PartialEq)]
 pub struct BuildEclipsesTableOptions {
+    /// The reference observer, degrees north and east, used for the local solar circumstances and
+    /// for visibility. Latitude and Longitude are copied into the meta; elevation is not.
     pub location: GeoLocation,
     /// Minutes east of UTC (330 for IST), from -720 to 840, else `INVALID_TIMEZONE`; buckets eclipses by
     /// local peak date.
     pub timezone_offset_minutes: i32,
+    /// The first Gregorian year included; years outside the engine's 1900 to 2100 span are
+    /// rejected.
     pub start_year: i32,
+    /// The last Gregorian year included, at or after `start_year`.
     pub end_year: i32,
     /// Defaults to `En` and `Hi`. The order is that of the texts in the file.
     pub languages: Vec<Language>,
@@ -222,6 +262,7 @@ pub struct BuildEclipsesTableOptions {
 }
 
 impl BuildEclipsesTableOptions {
+    /// With the defaults for everything else.
     pub fn new(
         location: GeoLocation,
         timezone_offset_minutes: i32,
@@ -247,7 +288,10 @@ impl BuildEclipsesTableOptions {
 pub struct BuildMoonPhasesTableOptions {
     /// Minutes east of UTC (330 for IST), from -720 to 840, else `INVALID_TIMEZONE`.
     pub timezone_offset_minutes: i32,
+    /// The first Gregorian year included; years outside the engine's 1900 to 2100 span are
+    /// rejected.
     pub start_year: i32,
+    /// The last Gregorian year included, at or after `start_year`.
     pub end_year: i32,
     /// Defaults to `En` and `Hi`. The order is that of the texts in the file.
     pub languages: Vec<Language>,
@@ -260,6 +304,7 @@ pub struct BuildMoonPhasesTableOptions {
 }
 
 impl BuildMoonPhasesTableOptions {
+    /// With the defaults for everything else.
     pub fn new(
         timezone_offset_minutes: i32,
         start_year: i32,

@@ -4,6 +4,7 @@
 
 const DAYS_PER_TROPICAL_YEAR: f64 = 365.24217;
 
+#[allow(dead_code)] // only the tests use it
 const J2000_JD: f64 = 2451545.0;
 
 /// 2000-01-01 12:00 UTC.
@@ -176,10 +177,12 @@ pub fn tt_days_since_j2000(ms: i64) -> f64 {
 }
 
 /// Carries ~10 µs of representation loss; use only at a boundary demanding a JD.
+#[allow(dead_code)] // only the tests use it
 pub fn terrestrial_time_jd(ms: i64) -> f64 {
     J2000_JD + tt_days_since_j2000(ms)
 }
 
+#[allow(dead_code)] // only the tests use it
 pub fn julian_centuries_tt(ms: i64) -> f64 {
     tt_days_since_j2000(ms) / 36525.0
 }

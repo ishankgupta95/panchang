@@ -5,9 +5,9 @@ import static io.github.ishankgupta95.panchang.types.Elements.ChoghadiyaQuality.
 import static io.github.ishankgupta95.panchang.types.Elements.ChoghadiyaQuality.NEUTRAL;
 
 import io.github.ishankgupta95.panchang.internal.types.Unlocalized.UnlocalizedChoghadiyaSlot;
-import io.github.ishankgupta95.panchang.internal.types.Unlocalized.UnlocalizedInfo;
 import io.github.ishankgupta95.panchang.internal.utils.Slots;
 import io.github.ishankgupta95.panchang.types.Elements.ChoghadiyaQuality;
+import io.github.ishankgupta95.panchang.types.Elements.UnlocalizedInfo;
 import java.time.Instant;
 import java.util.List;
 import java.util.function.Function;

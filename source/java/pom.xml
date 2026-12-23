@@ -45,6 +45,12 @@
           <showWarnings>true</showWarnings>
           <compilerArgs>
             <arg>-Xlint:all</arg>
+            <arg>-Xdoclint:all/protected</arg>
+            <arg>-Xdoclint/package:io.github.ishankgupta95.panchang,io.github.ishankgupta95.panchang.types</arg>
+            <arg>-Xmaxerrs</arg>
+            <arg>1000</arg>
+            <arg>-Xmaxwarns</arg>
+            <arg>1000</arg>
             <arg>-Werror</arg>
           </compilerArgs>
         </configuration>
