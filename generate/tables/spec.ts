@@ -57,6 +57,8 @@ export interface BorrowedEnum {
   readonly name: string;
   /** The TypeScript file with the union, under `source/ts/src/`. */
   readonly source: string;
+  /** The field that has the union, where it has no name of its own in the source. */
+  readonly field?: string;
   /** The ones used, which must be the first ones of the union. */
   readonly members: readonly string[];
   /** The Rust module and the Java class that hold it. */
@@ -159,7 +161,7 @@ const STOCK_RULE: Shape = struct('StockMuhurtaRule', {
   inauspiciousNakshatras: indices,
   auspiciousVaras: indices,
   inauspiciousVaras: indices,
-  bhadra: str,
+  bhadra: en('BhadraMode'),
   excludeEkadashi: optional(bool),
   excludeAdhikaMasa: optional(bool),
   excludeEclipse: optional(bool),
@@ -324,6 +326,16 @@ export const MODULES: readonly ModuleSpec[] = [
     rust: 'muhurta/rules',
     java: 'muhurta/Rules',
     exports: rules,
+    borrowed: {
+      BhadraMode: {
+        name: 'BhadraMode',
+        source: 'muhurta/engine.ts',
+        field: 'bhadra',
+        members: ['ignore', 'penalize'],
+        rust: 'types',
+        java: 'types/Muhurta',
+      },
+    },
     structs: { StockMuhurtaRule: STOCK_RULE },
     values: {
       ...Object.fromEntries(Object.keys(rules).filter((name) => name.endsWith('Rule')).map((name) => [name, STOCK_RULE])),

@@ -97,8 +97,9 @@ function membersOf(spec: ModuleSpec, name: string): readonly string[] {
   return unionIn(typeScript(spec), name);
 }
 
-function unionIn(source: string, name: string): string[] {
-  const union = new RegExp(`export type ${name} =([^;]*);`).exec(source)?.[1] ?? fail(`no type ${name}`);
+function unionIn(source: string, name: string, field?: string): string[] {
+  const start = field === undefined ? `export type ${name} =` : `^  ${field}\\?:`;
+  const union = new RegExp(`${start}([^;]*);`, 'm').exec(source)?.[1] ?? fail(`no type ${name}`);
   return [...union.matchAll(/'([^']*)'/g)].map((m) => m[1]!);
 }
 
@@ -106,7 +107,7 @@ function unionIn(source: string, name: string): string[] {
 function borrowedEnums(): (BorrowedEnum & { readonly all: readonly string[] })[] {
   const found = new Map(MODULES.flatMap((spec) => Object.values(spec.borrowed ?? {})).map((b) => [b.name, b]));
   return [...found.values()].map((b) => {
-    const all = unionIn(readFileSync(join(REPO, 'source/ts/src', b.source), 'utf8'), b.name);
+    const all = unionIn(readFileSync(join(REPO, 'source/ts/src', b.source), 'utf8'), b.name, b.field);
     if (b.members.some((m, i) => all[i] !== m)) fail(`${b.name}: the members used are not its first ones`);
     return { ...b, all };
   });
@@ -136,9 +137,9 @@ function checkComplete(spec: ModuleSpec): void {
   };
   same('exports', Object.keys(spec.exports), [...Object.keys(spec.values), ...Object.keys(spec.functions ?? {})]);
   const types = [...typeScript(spec).matchAll(/^export (?:type|interface) (\w+)/gm)].map((m) => m[1]!);
-  // The stock rules' struct is the one declared here and not there: see its comment in the spec.
+  // The stock rules' struct and their Bhadra mode are declared here and not there: see the spec.
   const declared = [...Object.keys(spec.enums ?? {}), ...Object.keys(spec.borrowed ?? {}), ...Object.keys(spec.structs ?? {})];
-  same('types', types, declared.filter((name) => name !== 'StockMuhurtaRule'));
+  same('types', types, declared.filter((name) => name !== 'StockMuhurtaRule' && name !== 'BhadraMode'));
 }
 
 /** The listed values in the order the TypeScript declares them. */

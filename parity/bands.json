@@ -195,6 +195,34 @@
             "worstNumericPath": null,
             "bytes": 251406333
           }
+        },
+        "full": {
+          "darwin/arm64": {
+            "invariants": 0,
+            "timeLeaves": 0,
+            "numericLeaves": 0,
+            "changedNumericValues": 0,
+            "worstNumericLeaf": null,
+            "worstNumericAbs": 0,
+            "worstNumericPath": null,
+            "bytes": 255593704
+          }
+        }
+      },
+      "tables": {
+        "byteIdentical": [
+          "festivals-*.json",
+          "moonPhases-*.json",
+          "muhurta-*.json",
+          "eclipses-*.json"
+        ],
+        "maskedIdentical": [],
+        "pins": {
+          "byteIdenticalFiles": 12,
+          "maskedFiles": 0,
+          "differingLines": 0,
+          "worstAbs": 0,
+          "worstAt": null
         }
       }
     },
@@ -224,6 +252,34 @@
             "worstNumericPath": null,
             "bytes": 251406333
           }
+        },
+        "full": {
+          "darwin/arm64": {
+            "invariants": 0,
+            "timeLeaves": 0,
+            "numericLeaves": 0,
+            "changedNumericValues": 0,
+            "worstNumericLeaf": null,
+            "worstNumericAbs": 0,
+            "worstNumericPath": null,
+            "bytes": 255593704
+          }
+        }
+      },
+      "tables": {
+        "byteIdentical": [
+          "festivals-*.json",
+          "moonPhases-*.json",
+          "muhurta-*.json",
+          "eclipses-*.json"
+        ],
+        "maskedIdentical": [],
+        "pins": {
+          "byteIdenticalFiles": 12,
+          "maskedFiles": 0,
+          "differingLines": 0,
+          "worstAbs": 0,
+          "worstAt": null
         }
       }
     }

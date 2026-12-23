@@ -1,6 +1,6 @@
 {
   "language": "Java",
-  "stages": ["meta", "g2", "g3"],
+  "stages": ["meta", "g2", "g3", "full"],
   "build": {"dir": "source/java", "run": ["mvn", "--batch-mode", "--quiet", "test-compile"]},
   "dump": {"dir": "source/java", "run": ["java", "-cp", "target/classes:target/test-classes", "io.github.ishankgupta95.panchang.parity.Dump"]},
   "files": {
@@ -17,16 +17,25 @@
       {"ts": "utils/math.ts", "to": "io/github/ishankgupta95/panchang/internal/utils/OwnMath.java", "why": "a class named `Math` would hide `java.lang.Math`"},
       {"ts": "i18n/types.ts", "to": "io/github/ishankgupta95/panchang/internal/i18n/PanchangTranslations.java", "why": "a public class has its own file, so the file has the name of the type it holds"},
       {"ts": "astronomy/series/elp2000-82b.ts", "to": "io/github/ishankgupta95/panchang/internal/astronomy/series/Elp2000.java", "why": "`Elp200082b` cannot be read"},
-      {"ts": "muhurta/rules/index.ts", "to": "io/github/ishankgupta95/panchang/internal/muhurta/Rules.java", "why": "a folder with one file in it is one class in Java"}
+      {"ts": "muhurta/rules/index.ts", "to": "io/github/ishankgupta95/panchang/internal/muhurta/Rules.java", "why": "a folder with one file in it is one class in Java"},
+      {"ts": "calendar/festivalsTableTypes.ts", "to": "io/github/ishankgupta95/panchang/types/FestivalTables.java", "why": "the types of a table are public, and `internal` is not"},
+      {"ts": "calendar/eclipsesTableTypes.ts", "to": "io/github/ishankgupta95/panchang/types/EclipseTables.java", "why": "the same"},
+      {"ts": "calendar/moonPhasesTableTypes.ts", "to": "io/github/ishankgupta95/panchang/types/MoonPhaseTables.java", "why": "the same"},
+      {"ts": "muhurta/muhurtaTableTypes.ts", "to": "io/github/ishankgupta95/panchang/types/MuhurtaTables.java", "why": "the same"}
     ],
     "noTypeScript": [
       {"file": "module-info.java", "why": "names the public packages"},
       {"file": "io/github/ishankgupta95/panchang/internal/jsnum/*.java", "why": "JavaScript number semantics that Java spells differently, and the shortest decimal of a double"},
-      {"file": "io/github/ishankgupta95/panchang/internal/json/*.java", "why": "`JSON.parse` and `JSON.stringify`; the JDK has neither"},
+      {"file": "io/github/ishankgupta95/panchang/internal/json/*.java", "why": "`JSON.parse` and `JSON.stringify`, which the JDK does not have, and the reader of table files, which TypeScript casts unread"},
       {"file": "io/github/ishankgupta95/panchang/internal/astronomy/Ephemeris.java", "why": "the caches TypeScript keeps in modules, for a session to own"},
+      {"file": "io/github/ishankgupta95/panchang/internal/calendar/TableFile.java", "why": "what the table files, their builders and their readers share, of which each TypeScript file has its own copy"},
+      {"file": "io/github/ishankgupta95/panchang/internal/utils/Cancel.java", "why": "how a caller stops a long calculation, which TypeScript cannot do"},
       {"file": "io/github/ishankgupta95/panchang/internal/utils/Zones.java", "why": "what `Intl` knows of a named time zone, for a session to own"},
       {"file": "io/github/ishankgupta95/panchang/internal/types/Unlocalized.java", "why": "`Unlocalized<T>` and `UtcWindow` of `types/elements.ts`: Java has no `Omit`, and they are not public"},
       {"file": "io/github/ishankgupta95/panchang/Session.java", "why": "the public entry point, which owns what TypeScript keeps in modules"},
+      {"file": "io/github/ishankgupta95/panchang/types/Calendar.java", "why": "the types of the listings, the converters and the table builders: `internal` is not public"},
+      {"file": "io/github/ishankgupta95/panchang/types/JsonName.java", "why": "the name in the JSON of a component that Java cannot name so, such as `_meta`"},
+      {"file": "io/github/ishankgupta95/panchang/types/Muhurta.java", "why": "the types of the muhurta engine, its yogas and its table builder: `internal` is not public"},
       {"file": "io/github/ishankgupta95/panchang/types/OmittedWhenNull.java", "why": "marks a component that is `undefined` rather than `null` in TypeScript"},
       {"file": "io/github/ishankgupta95/panchang/types/References.java", "why": "the types of `core/defaultLocation.ts`: `core` is not public"},
       {"file": "io/github/ishankgupta95/panchang/types/StringEnum.java", "why": "what the enums for unions of strings have in common"},
@@ -36,14 +45,6 @@
       {"file": "index.ts", "why": "a re-export barrel. Java has no re-exports: `module-info.java` names the public packages"},
       {"file": "types/index.ts", "why": "the same, for the types tree"},
       {"file": "core/regionAlias.ts", "why": "resolves the deprecated region names, which the port does not have"}
-    ],
-    "toPort": [
-      "calendar/*.ts",
-      "muhurta/buildMuhurtaTable.ts",
-      "muhurta/engine.ts",
-      "muhurta/muhurtaTable.ts",
-      "muhurta/muhurtaTableTypes.ts",
-      "muhurta/varaTithiYogas.ts"
     ]
   },
   "symbols": {
@@ -52,6 +53,21 @@
       {"symbol": "astronomy/riseSet.ts:clearRiseSetTracks", "why": "the caches belong to a session, so a new `Ephemeris` is a cleared one"},
       {"symbol": "astronomy/riseSetCache.ts:clearRiseSetEventCache", "why": "the same"},
       {"symbol": "astronomy/moonPhase.ts:getMoonPhasesInRange", "why": "the deprecated name of `computeMoonPhasesInRange`"},
+      {"symbol": "calendar/yearly.ts:getEkadashiDatesForYear", "why": "the deprecated name of `computeEkadashiDatesForYear`"},
+      {"symbol": "calendar/yearly.ts:getSankrantisForYear", "why": "the deprecated name of `computeSankrantisForYear`"},
+      {"symbol": "calendar/yearly.ts:getFestivalsInRange", "why": "the deprecated name of `computeFestivalsInRange`"},
+      {"symbol": "calendar/yearly.ts:getEclipsesInRange", "why": "the deprecated name of `computeEclipsesInRange`"},
+      {"symbol": "calendar/convert.ts:computeSamvat", "why": "a re-export of the function of `core/samvat.ts`"},
+      {"symbol": "calendar/festivalsTable.ts:getFestivalsYearRange", "why": "the deprecated name of `readFestivalsYearRange`"},
+      {"symbol": "calendar/festivalsTable.ts:getFestivalsForYear", "why": "the deprecated name of `readFestivalsForYear`"},
+      {"symbol": "calendar/festivalsTable.ts:getFestivalsForDate", "why": "the deprecated name of `readFestivalsForDate`"},
+      {"symbol": "calendar/eclipsesTable.ts:getEclipsesYearRange", "why": "the deprecated name of `readEclipsesYearRange`"},
+      {"symbol": "calendar/eclipsesTable.ts:getEclipsesForYear", "why": "the deprecated name of `readEclipsesForYear`"},
+      {"symbol": "calendar/eclipsesTable.ts:getEclipsesForDate", "why": "the deprecated name of `readEclipsesForDate`"},
+      {"symbol": "calendar/moonPhasesTable.ts:getMoonPhasesYearRange", "why": "the deprecated name of `readMoonPhasesYearRange`"},
+      {"symbol": "calendar/moonPhasesTable.ts:getMoonPhasesForYear", "why": "the deprecated name of `readMoonPhasesForYear`"},
+      {"symbol": "calendar/moonPhasesTable.ts:getMoonPhasesForDate", "why": "the deprecated name of `readMoonPhasesForDate`"},
+      {"symbol": "muhurta/engine.ts:findAuspiciousDates", "why": "the deprecated name of `computeAuspiciousDatesInRange`"},
       {"symbol": "**:_*ForTest", "why": "opens a private function to the tests; here the tests are in the same package"},
       {"symbol": "jyotish/planets.ts:getTropicalPlanetLongitude", "why": "a re-export of the function of `astronomy/planet.ts`"},
       {"symbol": "jyotish/shadbala.ts:_BHAVA_DIK_VALUES_FOR_TEST", "why": "opens a private table to the tests, which here see it in the same package"},

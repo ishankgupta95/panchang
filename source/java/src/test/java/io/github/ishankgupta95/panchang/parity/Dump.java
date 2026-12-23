@@ -1,14 +1,24 @@
 package io.github.ishankgupta95.panchang.parity;
 
 import static io.github.ishankgupta95.panchang.internal.astronomy.Sunrise.DEFAULT_LIMIT_DAYS;
+import static io.github.ishankgupta95.panchang.internal.utils.Cancel.NEVER;
 
 import io.github.ishankgupta95.panchang.Session;
 import io.github.ishankgupta95.panchang.internal.astronomy.Ayanamsa;
 import io.github.ishankgupta95.panchang.internal.astronomy.Ephemeris;
 import io.github.ishankgupta95.panchang.internal.astronomy.Moon;
+import io.github.ishankgupta95.panchang.internal.astronomy.MoonPhase;
 import io.github.ishankgupta95.panchang.internal.astronomy.Moonrise;
 import io.github.ishankgupta95.panchang.internal.astronomy.Sun;
 import io.github.ishankgupta95.panchang.internal.astronomy.Sunrise;
+import io.github.ishankgupta95.panchang.internal.calendar.BuildEclipsesTable;
+import io.github.ishankgupta95.panchang.internal.calendar.BuildFestivalsTable;
+import io.github.ishankgupta95.panchang.internal.calendar.BuildMoonPhasesTable;
+import io.github.ishankgupta95.panchang.internal.calendar.Convert;
+import io.github.ishankgupta95.panchang.internal.calendar.Yearly;
+import io.github.ishankgupta95.panchang.internal.core.Panchaka;
+import io.github.ishankgupta95.panchang.internal.core.Samvat;
+import io.github.ishankgupta95.panchang.internal.jsnum.JsDate;
 import io.github.ishankgupta95.panchang.internal.jsnum.JsNum;
 import io.github.ishankgupta95.panchang.internal.json.JsonValues;
 import io.github.ishankgupta95.panchang.internal.json.JsonWriter;
@@ -17,8 +27,10 @@ import io.github.ishankgupta95.panchang.internal.jyotish.Arudha;
 import io.github.ishankgupta95.panchang.internal.jyotish.Ashtakavarga;
 import io.github.ishankgupta95.panchang.internal.jyotish.Aspects;
 import io.github.ishankgupta95.panchang.internal.jyotish.Bhava;
+import io.github.ishankgupta95.panchang.internal.jyotish.ChandraBalam;
 import io.github.ishankgupta95.panchang.internal.jyotish.Charts;
 import io.github.ishankgupta95.panchang.internal.jyotish.Dasha;
+import io.github.ishankgupta95.panchang.internal.jyotish.Dignity;
 import io.github.ishankgupta95.panchang.internal.jyotish.Divisionals;
 import io.github.ishankgupta95.panchang.internal.jyotish.Doshas;
 import io.github.ishankgupta95.panchang.internal.jyotish.Karakas;
@@ -29,12 +41,29 @@ import io.github.ishankgupta95.panchang.internal.jyotish.PathuPorutham;
 import io.github.ishankgupta95.panchang.internal.jyotish.Planets;
 import io.github.ishankgupta95.panchang.internal.jyotish.Prashna;
 import io.github.ishankgupta95.panchang.internal.jyotish.SadeSati;
+import io.github.ishankgupta95.panchang.internal.jyotish.SahamsTables;
 import io.github.ishankgupta95.panchang.internal.jyotish.Shadbala;
+import io.github.ishankgupta95.panchang.internal.jyotish.Tarabala;
 import io.github.ishankgupta95.panchang.internal.jyotish.TithiPravesha;
 import io.github.ishankgupta95.panchang.internal.jyotish.Upagrahas;
 import io.github.ishankgupta95.panchang.internal.jyotish.Varshaphala;
 import io.github.ishankgupta95.panchang.internal.jyotish.Yogas;
+import io.github.ishankgupta95.panchang.internal.muhurta.BuildMuhurtaTable;
+import io.github.ishankgupta95.panchang.internal.muhurta.Engine;
+import io.github.ishankgupta95.panchang.internal.muhurta.Rules;
+import io.github.ishankgupta95.panchang.internal.muhurta.VaraTithiYogas;
+import io.github.ishankgupta95.panchang.internal.utils.Timezones;
+import io.github.ishankgupta95.panchang.internal.utils.Zones;
+import io.github.ishankgupta95.panchang.testing.Digest;
 import io.github.ishankgupta95.panchang.testing.Golden;
+import io.github.ishankgupta95.panchang.types.Calendar.BuildEclipsesTableOptions;
+import io.github.ishankgupta95.panchang.types.Calendar.BuildFestivalsTableOptions;
+import io.github.ishankgupta95.panchang.types.Calendar.BuildMoonPhasesTableOptions;
+import io.github.ishankgupta95.panchang.types.Calendar.ConvertOptions;
+import io.github.ishankgupta95.panchang.types.Calendar.HinduCalendarCoords;
+import io.github.ishankgupta95.panchang.types.Calendar.HinduDateCoords;
+import io.github.ishankgupta95.panchang.types.Calendar.YearlyListingOptions;
+import io.github.ishankgupta95.panchang.types.Elements.PanchakaType;
 import io.github.ishankgupta95.panchang.types.GeoLocation;
 import io.github.ishankgupta95.panchang.types.Jyotish.AntarDasha;
 import io.github.ishankgupta95.panchang.types.Jyotish.ArgalaOptions;
@@ -51,6 +80,9 @@ import io.github.ishankgupta95.panchang.types.Jyotish.NatalMoon;
 import io.github.ishankgupta95.panchang.types.Jyotish.NodeAspects;
 import io.github.ishankgupta95.panchang.types.Jyotish.VimshottariDashaResult;
 import io.github.ishankgupta95.panchang.types.Jyotish.YogaType;
+import io.github.ishankgupta95.panchang.types.Muhurta.BuildMuhurtaTableOptions;
+import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaRule;
+import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaScoreOptions;
 import io.github.ishankgupta95.panchang.types.Options.AyanamsaType;
 import io.github.ishankgupta95.panchang.types.Options.BirthChartOptions;
 import io.github.ishankgupta95.panchang.types.Options.FestivalRegion;
@@ -63,12 +95,19 @@ import io.github.ishankgupta95.panchang.types.Options.PanchangOptions;
 import io.github.ishankgupta95.panchang.types.Options.PanchangSection;
 import io.github.ishankgupta95.panchang.types.PanchangException;
 import io.github.ishankgupta95.panchang.types.Results.InstantPanchangResult;
+import io.github.ishankgupta95.panchang.types.StringEnum;
 import io.github.ishankgupta95.panchang.types.Timezone;
+import java.io.IOException;
 import java.io.PrintStream;
+import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.OptionalLong;
 import java.util.Set;
 import java.util.function.BiConsumer;
@@ -232,38 +271,13 @@ public final class Dump {
         texts("shapes", SHAPES);
         texts("instantShapes", INSTANT_SHAPES);
 
-        object("g2");
-        if (stage.equals("meta")) {
-            text("mode", "PARITY_STAGE=meta: this header alone");
-            text("note", "Nothing else is in the document. It is the first stage of a new port: "
-                + "it needs the numbers, the text and the JSON writer, and no astronomy.");
-        } else if (stage.equals("g3")) {
-            text("mode", "PARITY_STAGE=g3: G2 plus the jyotish chart sections");
-            texts("dailySections", SECTIONS.stream().map(PanchangSection::value).toList());
-            out.key("instantFestivalsBlanked");
-            out.bool(true);
-            texts("omittedSections", List.of("yearly", "muhurta", "convert", "constants", "helpers", "tables"));
-            text("note", "Adds charts, chartPairs and matching to the G2 document. The festival "
-                + "exclusion is unchanged: festivals.ts / dayFestivals.ts are Stage G4 "
-                + "in g3 too. `constants` and `helpers` are omitted deliberately rather "
-                + "than by oversight: they are pure tables and enum totality, already "
-                + "covered leaf-for-leaf by go/internal/**/testdata goldens, so emitting "
-                + "them here would add 2 MB of document and no new information.");
+        if (stage.equals("full")) {
+            value("g2", null);
         } else {
-            text("mode", "PARITY_G2=1: the reduced document Stage G2 can answer");
-            texts("dailySections", SECTIONS.stream().map(PanchangSection::value).toList());
-            out.key("instantFestivalsBlanked");
-            out.bool(true);
-            texts("omittedSections", List.of("yearly", "charts", "chartPairs", "matching", "muhurta", "convert",
-                "constants", "helpers", "tables"));
-            text("note", "festivals.ts / dayFestivals.ts are deferred to Stage G4, so the daily "
-                + "shapes are narrowed away from the festivals block and the instant "
-                + "results have their festivals array blanked. Everything else in both "
-                + "sections, including the eclipse block, is compared in full.");
+            writeReduced(stage);
         }
-        out.endObject();
 
-        if (stage.equals("g3")) {
+        if (stage.equals("g3") || stage.equals("full")) {
             out.key("chartEvents");
             out.beginArray();
             for (ChartEvent event : CHART_EVENTS) {
@@ -294,6 +308,40 @@ public final class Dump {
         out.endObject();
     }
 
+    /** What a stage below full leaves out. */
+    private void writeReduced(String stage) {
+        object("g2");
+        if (stage.equals("meta")) {
+            text("mode", "PARITY_STAGE=meta: this header alone");
+            text("note", "Nothing else is in the document. It is the first stage of a new port: "
+                + "it needs the numbers, the text and the JSON writer, and no astronomy.");
+        } else if (stage.equals("g3")) {
+            text("mode", "PARITY_STAGE=g3: G2 plus the jyotish chart sections");
+            texts("dailySections", SECTIONS.stream().map(PanchangSection::value).toList());
+            out.key("instantFestivalsBlanked");
+            out.bool(true);
+            texts("omittedSections", List.of("yearly", "muhurta", "convert", "constants", "helpers", "tables"));
+            text("note", "Adds charts, chartPairs and matching to the G2 document. The festival "
+                + "exclusion is unchanged: festivals.ts / dayFestivals.ts are Stage G4 "
+                + "in g3 too. `constants` and `helpers` are omitted deliberately rather "
+                + "than by oversight: they are pure tables and enum totality, already "
+                + "covered leaf-for-leaf by go/internal/**/testdata goldens, so emitting "
+                + "them here would add 2 MB of document and no new information.");
+        } else {
+            text("mode", "PARITY_G2=1: the reduced document Stage G2 can answer");
+            texts("dailySections", SECTIONS.stream().map(PanchangSection::value).toList());
+            out.key("instantFestivalsBlanked");
+            out.bool(true);
+            texts("omittedSections", List.of("yearly", "charts", "chartPairs", "matching", "muhurta", "convert",
+                "constants", "helpers", "tables"));
+            text("note", "festivals.ts / dayFestivals.ts are deferred to Stage G4, so the daily "
+                + "shapes are narrowed away from the festivals block and the instant "
+                + "results have their festivals array blanked. Everything else in both "
+                + "sections, including the eclipse block, is compared in full.");
+        }
+        out.endObject();
+    }
+
     /** A result, or the error in its place. The text of an error is prose and is not compared. */
     private void put(String key, Supplier<Object> call) {
         Object value;
@@ -320,9 +368,9 @@ public final class Dump {
         return JsNum.isoString(ms).substring(0, 10);
     }
 
-    /** The options of each shape, in the order of {@link #SHAPES}. */
-    private static List<PanchangOptions> shapes(Timezone timezone) {
-        PanchangOptions plain = PanchangOptions.of(timezone).withSections(SECTIONS);
+    /** The options of each shape, in the order of {@link #SHAPES}. Only the stage full has every section. */
+    private static List<PanchangOptions> shapes(Timezone timezone, boolean full) {
+        PanchangOptions plain = PanchangOptions.of(timezone).withSections(full ? null : SECTIONS);
         return List.of(
             plain,
             plain.withSections(List.of()).withComputeEndTimes(false),
@@ -345,28 +393,35 @@ public final class Dump {
         }
     }
 
-    private void writeDaily(Session session, Run run) {
-        List<PanchangOptions> shapes = shapes(run.location.zone());
+    /** The time zone data and the caches of all threads, and whether the stage is full. */
+    private record Shared(Session session, Ephemeris ephemeris, Zones zones, boolean full) {
+    }
+
+    private void writeDaily(Shared shared, Run run) {
+        List<PanchangOptions> shapes = shapes(run.location.zone(), shared.full);
         for (int day = 0; day < run.epoch.days; day++) {
             long ms = run.epoch.startMs + day * DAY_MS;
             for (int i = 0; i < shapes.size(); i++) {
                 PanchangOptions options = shapes.get(i);
                 put(run.key(isoDay(ms), SHAPES.get(i)),
-                    () -> session.dailyPanchang(Instant.ofEpochMilli(ms), run.location.geo(), options));
+                    () -> shared.session.dailyPanchang(Instant.ofEpochMilli(ms), run.location.geo(), options));
             }
         }
     }
 
-    /** {@code getInstantPanchang} has no {@code sections} option, so its festivals are blanked afterwards. */
+    /**
+     * {@code getInstantPanchang} has no {@code sections} option, so its festivals are blanked afterwards, but not in
+     * the stage full.
+     */
     private static InstantPanchangResult instant(
-        Session session, long ms, Location location, InstantPanchangOptions options) {
-        InstantPanchangResult r = session.instantPanchang(Instant.ofEpochMilli(ms), location.geo(), options);
-        return r == null ? null : new InstantPanchangResult(r.timestamp(), r.location(), r.ayanamsa(), r.sun(),
-            r.moon(), r.angas(), r.calendar(), r.inauspicious(), r.specialYogas(), r.anandadiYoga(), List.of(),
-            r.chandraBalam(), r.tarabala());
+        Shared shared, long ms, Location location, InstantPanchangOptions options) {
+        InstantPanchangResult r = shared.session.instantPanchang(Instant.ofEpochMilli(ms), location.geo(), options);
+        return r == null || shared.full ? r : new InstantPanchangResult(
+            r.timestamp(), r.location(), r.ayanamsa(), r.sun(), r.moon(), r.angas(), r.calendar(),
+            r.inauspicious(), r.specialYogas(), r.anandadiYoga(), List.of(), r.chandraBalam(), r.tarabala());
     }
 
-    private void writeInstant(Session session, Run run) {
+    private void writeInstant(Shared shared, Run run) {
         long start = run.epoch.startMs;
         List<InstantPanchangOptions> shapes = instantShapes();
         LongStream.of(
@@ -377,7 +432,7 @@ public final class Dump {
                 for (int i = 0; i < shapes.size(); i++) {
                     InstantPanchangOptions options = shapes.get(i);
                     put(run.key(JsNum.isoString(ms), INSTANT_SHAPES.get(i)),
-                        () -> instant(session, ms, run.location, options));
+                        () -> instant(shared, ms, run.location, options));
                 }
             });
     }
@@ -386,16 +441,20 @@ public final class Dump {
         return ms.isPresent() ? Instant.ofEpochMilli(ms.getAsLong()) : null;
     }
 
-    private void writePolar(Session session, Window window) {
+    private void writePolar(Shared shared, Window window) {
         Ephemeris ephemeris = new Ephemeris();
         GeoLocation geo = POLAR.geo();
-        PanchangOptions options = shapes(POLAR.zone()).get(0);
+        PanchangOptions options = shapes(POLAR.zone(), shared.full).get(0);
         for (int day = 0; day < POLAR_DAYS; day++) {
             long ms = window.startMs + day * DAY_MS;
             object(window.name + "|" + isoDay(ms));
-            put("daily", () -> session.dailyPanchang(Instant.ofEpochMilli(ms), geo, options));
-            put("instant", () -> instant(session, ms, POLAR, InstantPanchangOptions.defaults()));
+            put("daily", () -> shared.session.dailyPanchang(Instant.ofEpochMilli(ms), geo, options));
+            put("instant", () -> instant(shared, ms, POLAR, InstantPanchangOptions.defaults()));
             putRiseAndSet(ephemeris, ms, geo);
+            if (shared.full) {
+                put("convert", () -> Convert.convertGregorianToHindu(
+                    ephemeris, shared.zones, ms, geo, ConvertOptions.of(POLAR.zone())));
+            }
             out.endObject();
         }
     }
@@ -550,11 +609,265 @@ public final class Dump {
         }
     }
 
-    /**
-     * Prints an object whose members the jobs write, a run of them each. All threads use one session, as a program
-     * would.
-     */
-    private static <J> void printObject(PrintStream to, List<J> jobs, BiConsumer<Dump, J> write) {
+    private void writeYearly(Shared shared, Run run) {
+        Ephemeris e = shared.ephemeris;
+        Zones zones = shared.zones;
+        int year = run.epoch.year;
+        GeoLocation at = run.location.geo();
+        YearlyListingOptions options = YearlyListingOptions.of(run.location.zone());
+        object(run.location.name + "|" + year);
+        put("festivals", () -> Yearly.computeFestivalsForYear(e, zones, year, at, options, NEVER));
+        put("ekadashi", () -> Yearly.computeEkadashiDatesForYear(e, zones, year, at, options, NEVER));
+        put("sankrantis", () -> Yearly.computeSankrantisForYear(e, zones, year, at, options, NEVER));
+        put("eclipses", () -> Yearly.computeEclipsesForYear(e, zones, year, at, options.timezone(), NEVER));
+        put("moonPhases", () -> MoonPhase.computeMoonPhasesForYear(e, year, options.timezone(), zones));
+        out.endObject();
+    }
+
+    /** From 1 January 2025. */
+    private static final int MUHURTA_DAYS = 60;
+
+    private void writeScores(Shared shared, String id) {
+        MuhurtaRule rule = Engine.ruleOf(Rules.STOCK_MUHURTA_RULES.get(id));
+        MuhurtaScoreOptions options = MuhurtaScoreOptions.of(Timezone.offset(330));
+        for (int day = 0; day < MUHURTA_DAYS; day++) {
+            long ms = EPOCHS.get(1).startMs + day * DAY_MS;
+            put(id + "|" + isoDay(ms), () -> Engine.scoreMuhurta(
+                shared.ephemeris, shared.zones, ms, LOCATIONS.get(0).geo(), rule, options));
+        }
+    }
+
+    private void writeVivahDays(Shared shared, boolean includeFailures) {
+        long start = EPOCHS.get(1).startMs;
+        put(includeFailures ? "vivahAll" : "vivahPasses", () -> Engine.computeAuspiciousDatesInRange(
+            shared.ephemeris, shared.zones, Engine.ruleOf(Rules.VIVAH_RULE), start,
+            start + (MUHURTA_DAYS - 1) * DAY_MS, LOCATIONS.get(0).geo(),
+            MuhurtaScoreOptions.of(Timezone.offset(330)).withIncludeFailures(includeFailures), NEVER));
+    }
+
+    /** Every 15th day in the Hindu calendar, and {@code back} from there: null where there was no way there. */
+    private void writeConversions(Shared shared, Run run, boolean back) {
+        GeoLocation at = run.location.geo();
+        ConvertOptions options = ConvertOptions.of(run.location.zone());
+        for (int day = 0; day < run.epoch.days; day += 15) {
+            long ms = run.epoch.startMs + day * DAY_MS;
+            String key = run.location.name + "|" + isoDay(ms);
+            Supplier<HinduCalendarCoords> hindu =
+                () -> Convert.convertGregorianToHindu(shared.ephemeris, shared.zones, ms, at, options);
+            if (!back) {
+                put(key, hindu::get);
+                continue;
+            }
+            HinduCalendarCoords coords;
+            try {
+                coords = hindu.get();
+            } catch (PanchangException e) {
+                value(key, null);
+                continue;
+            }
+            put(key, () -> Convert.convertHinduToGregorian(
+                shared.ephemeris, shared.zones, HinduDateCoords.from(coords), at, options));
+        }
+    }
+
+    private void writeNewYears(Shared shared, Run run) {
+        Map<String, FestivalRegion> regions = new LinkedHashMap<>();
+        for (FestivalRegion region : FestivalRegion.values()) {
+            regions.put(region.value(), region);
+        }
+        // The names the TypeScript still knows for three regions. The ports do not have them.
+        regions.put("tamil", FestivalRegion.TAMIL_NADU);
+        regions.put("bengal", FestivalRegion.WEST_BENGAL);
+        regions.put("north-india", FestivalRegion.ALL);
+        regions.forEach((name, region) -> put(run.location.name + "|" + run.epoch.year + "|" + name,
+            () -> Convert.getHinduNewYear(shared.ephemeris, shared.zones, run.epoch.year, region,
+                run.location.geo(), ConvertOptions.of(run.location.zone()))));
+    }
+
+    private void writeSamvat(Ephemeris e, Epoch epoch) {
+        for (int[] day : new int[][] {{0, 1}, {2, 15}, {2, 25}, {3, 5}, {11, 31}}) {
+            long ms = JsDate.utcMs(epoch.year, day[0], day[1]);
+            object(epoch.year + "|" + isoDay(ms));
+            put("samvat", () -> Samvat.computeSamvat(e, ms));
+            put("kaliYuga", () -> Convert.getKaliYugaYear(e, ms));
+            out.endObject();
+        }
+    }
+
+    /** An object with the names of {@code keys}. */
+    private void byName(String key, List<? extends StringEnum> keys, List<?> values) {
+        object(key);
+        for (int i = 0; i < keys.size(); i++) {
+            value(keys.get(i).value(), values.get(i));
+        }
+        out.endObject();
+    }
+
+    private void writeConstants() {
+        byName("GRAHA_ABBR", List.of(GrahaName.values()), Planets.GRAHA_ABBR);
+        value("ASHTOTTARI_ORDER", Dasha.ASHTOTTARI_ORDER);
+        byName("ASHTOTTARI_YEARS", Dasha.ASHTOTTARI_ORDER, Dasha.ASHTOTTARI_YEARS);
+        value("YOGINI_ORDER", Dasha.YOGINI_ORDER);
+        byName("YOGINI_YEARS", Dasha.YOGINI_ORDER, Dasha.YOGINI_YEARS);
+        byName("YOGINI_PLANET", Dasha.YOGINI_ORDER, Dasha.YOGINI_PLANET);
+        value("CHARA_RASHI_YEARS", Dasha.CHARA_RASHI_YEARS);
+        // Sets in the TypeScript, which JSON shows as objects with nothing in them.
+        value("VISHAMA_PADA_RASHIS", Map.of());
+        value("SAMA_PADA_RASHIS", Map.of());
+        value("ALL_SAHAM_NAMES", SahamsTables.ALL_SAHAM_NAMES);
+
+        object("STOCK_MUHURTA_RULES");
+        Rules.STOCK_MUHURTA_RULES.forEach((id, rule) -> {
+            object(id);
+            valueIfAny("occasion", rule.occasion());
+            valueIfAny("name", rule.name());
+            valueIfAny("auspiciousTithis", rule.auspiciousTithis());
+            valueIfAny("inauspiciousTithis", rule.inauspiciousTithis());
+            valueIfAny("auspiciousNakshatras", rule.auspiciousNakshatras());
+            valueIfAny("inauspiciousNakshatras", rule.inauspiciousNakshatras());
+            valueIfAny("auspiciousVaras", rule.auspiciousVaras());
+            valueIfAny("inauspiciousVaras", rule.inauspiciousVaras());
+            valueIfAny("bhadra", rule.bhadra());
+            valueIfAny("excludeEkadashi", rule.excludeEkadashi());
+            valueIfAny("excludeAdhikaMasa", rule.excludeAdhikaMasa());
+            valueIfAny("excludeEclipse", rule.excludeEclipse());
+            valueIfAny("excludeGandaMula", rule.excludeGandaMula());
+            out.endObject();
+        });
+        out.endObject();
+    }
+
+    private void valueIfAny(String key, Object value) {
+        if (value != null) {
+            value(key, value);
+        }
+    }
+
+    private record FormatCase(String iso, int offset) {
+    }
+
+    private static final List<FormatCase> FORMAT_CASES = List.of(
+        new FormatCase("2025-01-14T01:39:44.172Z", 330),
+        new FormatCase("2025-01-14T01:39:44.172Z", 0),
+        new FormatCase("2025-01-14T01:39:44.172Z", -300),
+        new FormatCase("2025-01-14T01:39:44.172Z", -270),
+        new FormatCase("2025-06-30T23:59:59.999Z", 840),
+        new FormatCase("2025-06-30T23:59:59.999Z", -720),
+        new FormatCase("1912-06-01T00:00:00.000Z", 330),
+        new FormatCase("0999-03-04T12:34:56.789Z", 60),
+        new FormatCase("0099-12-31T23:00:00.000Z", -60),
+        new FormatCase("2088-06-01T00:00:00.000Z", 345));
+
+    private interface OfPair {
+        Object of(int janma, int transit, Language language);
+    }
+
+    /** For all pairs of numbers below the limit, the second moving first. */
+    private void inBothLanguages(String key, int limit, OfPair balam) {
+        object(key);
+        for (int i = 0; i < limit; i++) {
+            for (int j = 0; j < limit; j++) {
+                for (Language language : Language.values()) {
+                    int janma = i;
+                    int transit = j;
+                    put(i + "|" + j + "|" + language.value(), () -> balam.of(janma, transit, language));
+                }
+            }
+        }
+        out.endObject();
+    }
+
+    private void writeHelpers() {
+        object("formatInZone");
+        for (FormatCase c : FORMAT_CASES) {
+            put(c.iso + "|" + c.offset,
+                () -> Timezones.formatInZone(Instant.parse(c.iso).toEpochMilli(), c.offset));
+        }
+        out.endObject();
+
+        object("varaTithiYogas");
+        for (int i = 0; i < 7 * 30; i++) {
+            int vara = i / 30;
+            int tithi = i % 30;
+            put(vara + "|" + tithi, () -> VaraTithiYogas.computeVaraTithiYogas(vara, tithi));
+        }
+        out.endObject();
+
+        // The degrees are added up as the TypeScript does.
+        List<Object> subLords = new ArrayList<>();
+        for (double x = 0; x < 360; x += 0.37) {
+            subLords.add(KpSubLord.computeKpSubLord(x));
+        }
+        value("kpSubLord", subLords);
+
+        object("panchaka");
+        int hundredths = 0;
+        for (double x = 0; x < 360; x += 1.13) {
+            // `toFixed(2)`: the sums are nowhere near a half of a hundredth.
+            int rest = hundredths % 100;
+            value(hundredths / 100 + (rest < 10 ? ".0" : ".") + rest, Panchaka.computePanchaka(x));
+            hundredths += 113;
+        }
+        for (int vara = 0; vara < 7; vara++) {
+            PanchakaType type = Panchaka.classifyPanchaka(vara);
+            object("classify|" + vara);
+            value("type", type);
+            value("isDosha", Panchaka.isPanchakaDosha(type));
+            out.endObject();
+        }
+        out.endObject();
+
+        object("dignity");
+        for (GrahaName graha : GrahaName.values()) {
+            for (int i = 0; i < 12; i++) {
+                int rashi = i;
+                put(graha.value() + "|" + rashi, () -> Dignity.computeDignity(graha, rashi));
+            }
+        }
+        out.endObject();
+
+        inBothLanguages("chandraBalam", 12, ChandraBalam::computeChandraBalam);
+        inBothLanguages("tarabala", 27, Tarabala::computeTarabala);
+    }
+
+    /** Writes the four files of a year, and their digests into the document. */
+    private void writeTables(Shared shared, Path dir, int year) {
+        Ephemeris e = shared.ephemeris;
+        Zones zones = shared.zones;
+        GeoLocation at = LOCATIONS.get(0).geo();
+        table(dir, "festivals-" + year + ".json", BuildFestivalsTable.buildFestivalsTable(e, zones,
+            BuildFestivalsTableOptions.of(at, 330, year, year)
+                .withReferenceLocation("Pune").withGeneratedAt(PINNED_GENERATED_AT), NEVER).toJson());
+        table(dir, "eclipses-" + year + ".json", BuildEclipsesTable.buildEclipsesTable(e, zones,
+            BuildEclipsesTableOptions.of(at, 330, year, year)
+                .withReferenceLocation("Pune").withGeneratedAt(PINNED_GENERATED_AT), NEVER).toJson());
+        table(dir, "moonPhases-" + year + ".json", BuildMoonPhasesTable.buildMoonPhasesTable(e, zones,
+            BuildMoonPhasesTableOptions.of(330, year, year)
+                .withReferenceLocation("Pune").withGeneratedAt(PINNED_GENERATED_AT)).toJson());
+        table(dir, "muhurta-" + year + ".json", BuildMuhurtaTable.buildMuhurtaTable(e, zones,
+            BuildMuhurtaTableOptions.of(Engine.ruleOf(Rules.VIVAH_RULE), at, 330, year, year)
+                .withReferenceLocation("Pune").withGeneratedAt(PINNED_GENERATED_AT), NEVER).toJson());
+    }
+
+    private void table(Path dir, String name, String json) {
+        try {
+            Files.writeString(dir.resolve(name), json);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        Digest digest = new Digest();
+        if (name.startsWith("eclipses")) {
+            // A table of eclipses without the digits of its two kinds of fraction.
+            digest.pushText(json.replaceAll("(\"(?:obscuration|magnitude)\": )[-0-9.eE+]+", "$1<float>"));
+            text(name + "|floats-masked", digest.hex());
+        } else {
+            digest.pushText(json);
+            text(name, digest.hex());
+        }
+    }
+
+    /** Prints the members of an object, a run of them each job. All threads use one session, as a program would. */
+    private static <J> void printMembers(PrintStream to, List<J> jobs, BiConsumer<Dump, J> write) {
         List<byte[]> parts = jobs.parallelStream().map(job -> {
             Dump dump = new Dump();
             dump.out.beginObject();
@@ -563,11 +876,15 @@ public final class Dump {
             String text = dump.out.finish();
             return text.substring(1, text.length() - 1).getBytes(StandardCharsets.UTF_8);
         }).toList();
-        print(to, "{");
         for (int i = 0; i < parts.size(); i++) {
             print(to, i == 0 ? "" : ",");
             to.write(parts.get(i), 0, parts.get(i).length);
         }
+    }
+
+    private static <J> void printObject(PrintStream to, List<J> jobs, BiConsumer<Dump, J> write) {
+        print(to, "{");
+        printMembers(to, jobs, write);
         print(to, "}");
     }
 
@@ -577,10 +894,48 @@ public final class Dump {
         to.write(bytes, 0, bytes.length);
     }
 
-    public static void main(String[] args) {
+    /** What only the stage full has after the charts. */
+    private static void printFullSections(Shared shared, List<Run> runs) throws IOException {
+        print(System.out, ",\"muhurta\":{\"scores\":");
+        printObject(System.out, List.copyOf(Rules.STOCK_MUHURTA_RULES.keySet()),
+            (part, id) -> part.writeScores(shared, id));
+        print(System.out, ",");
+        printMembers(System.out, List.of(false, true), (part, failures) -> part.writeVivahDays(shared, failures));
+
+        print(System.out, "},\"convert\":{\"gregorianToHindu\":");
+        printObject(System.out, runs, (part, run) -> part.writeConversions(shared, run, false));
+        print(System.out, ",\"roundTrip\":");
+        printObject(System.out, runs, (part, run) -> part.writeConversions(shared, run, true));
+        print(System.out, ",\"hinduNewYear\":");
+        List<Location> two = List.of(LOCATIONS.get(0), LOCATIONS.get(2));
+        printObject(System.out, runs.stream().filter(run -> two.contains(run.location)).toList(),
+            (part, run) -> part.writeNewYears(shared, run));
+        print(System.out, ",\"samvat\":");
+        printObject(System.out, EPOCHS, (part, epoch) -> part.writeSamvat(shared.ephemeris, epoch));
+
+        print(System.out, "},\"constants\":");
+        printObject(System.out, List.of(shared), (part, all) -> part.writeConstants());
+        print(System.out, ",\"helpers\":");
+        printObject(System.out, List.of(shared), (part, all) -> part.writeHelpers());
+        print(System.out, ",\"tables\":");
+        Path dir = Path.of(System.getenv("PARITY_OUT"), "tables-" + System.getenv("PARITY_LABEL"));
+        Files.createDirectories(dir);
+        printObject(System.out, EPOCHS, (part, epoch) -> part.writeTables(shared, dir, epoch.year));
+    }
+
+    private static void printCharts(Ephemeris ephemeris) {
+        print(System.out, ",\"charts\":");
+        printObject(System.out, CHART_EVENTS, (part, event) -> part.writeChart(ephemeris, event));
+        print(System.out, ",\"chartPairs\":");
+        printObject(System.out, List.of(ephemeris), Dump::writeChartPairs);
+        print(System.out, ",\"matching\":");
+        printObject(System.out, List.of(ephemeris), (part, all) -> part.writeMatching());
+    }
+
+    public static void main(String[] args) throws IOException {
         String stage = System.getenv("PARITY_STAGE");
-        if (stage == null || !List.of("meta", "g2", "g3").contains(stage)) {
-            System.err.println("dump: PARITY_STAGE must be meta, g2 or g3, got \"" + stage + "\"");
+        if (stage == null || !List.of("meta", "g2", "g3", "full").contains(stage)) {
+            System.err.println("dump: PARITY_STAGE must be meta, g2, g3 or full, got \"" + stage + "\"");
             System.exit(1);
         }
         Dump dump = new Dump();
@@ -590,24 +945,25 @@ public final class Dump {
         String header = dump.out.finish();
         print(System.out, header.substring(0, header.length() - 1));
         if (!stage.equals("meta")) {
-            Session session = new Session();
+            Shared shared = new Shared(new Session(), new Ephemeris(), Zones.system(), stage.equals("full"));
             List<Run> runs = LOCATIONS.stream()
                 .flatMap(location -> EPOCHS.stream().map(epoch -> new Run(location, epoch))).toList();
             print(System.out, ",\"daily\":");
-            printObject(System.out, runs, (part, run) -> part.writeDaily(session, run));
+            printObject(System.out, runs, (part, run) -> part.writeDaily(shared, run));
             print(System.out, ",\"instant\":");
-            printObject(System.out, runs, (part, run) -> part.writeInstant(session, run));
+            printObject(System.out, runs, (part, run) -> part.writeInstant(shared, run));
+            if (shared.full) {
+                print(System.out, ",\"yearly\":");
+                printObject(System.out, runs, (part, run) -> part.writeYearly(shared, run));
+            }
             print(System.out, ",\"polar\":");
-            printObject(System.out, POLAR_WINDOWS, (part, window) -> part.writePolar(session, window));
-        }
-        if (stage.equals("g3")) {
-            Ephemeris ephemeris = new Ephemeris();
-            print(System.out, ",\"charts\":");
-            printObject(System.out, CHART_EVENTS, (part, event) -> part.writeChart(ephemeris, event));
-            print(System.out, ",\"chartPairs\":");
-            printObject(System.out, List.of(ephemeris), Dump::writeChartPairs);
-            print(System.out, ",\"matching\":");
-            printObject(System.out, List.of(stage), (part, all) -> part.writeMatching());
+            printObject(System.out, POLAR_WINDOWS, (part, window) -> part.writePolar(shared, window));
+            if (!stage.equals("g2")) {
+                printCharts(shared.ephemeris);
+            }
+            if (shared.full) {
+                printFullSections(shared, runs);
+            }
         }
         print(System.out, "}\n");
         System.out.flush();

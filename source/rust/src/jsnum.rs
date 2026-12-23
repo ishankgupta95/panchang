@@ -124,6 +124,11 @@ pub fn time_clip(t: f64) -> Option<i64> {
     }
 }
 
+/// Whether a `Date` holds the instant. In the TypeScript arithmetic on one it does not hold is NaN.
+pub fn is_date(ms: i64) -> bool {
+    time_clip(ms as f64).is_some()
+}
+
 /// What the UTC accessors of a `Date` give, index bases included.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct UtcFields {

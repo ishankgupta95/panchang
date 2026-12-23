@@ -1,5 +1,6 @@
 package io.github.ishankgupta95.panchang.internal.muhurta;
 
+import io.github.ishankgupta95.panchang.types.Muhurta.BhadraMode;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -25,7 +26,7 @@ public final class Rules {
             List<Integer> inauspiciousNakshatras,
             List<Integer> auspiciousVaras,
             List<Integer> inauspiciousVaras,
-            String bhadra,
+            BhadraMode bhadra,
             Boolean excludeEkadashi,
             Boolean excludeAdhikaMasa,
             Boolean excludeEclipse,
@@ -40,14 +41,14 @@ public final class Rules {
         "vivah", "Vivah (wedding)", List.of(1, 2, 4, 6, 10, 12, 16, 17, 19, 21, 25, 27),
         List.of(3, 8, 13, 18, 23, 28, 7, 22, 14, 29),
         List.of(3, 4, 9, 11, 12, 14, 16, 18, 20, 25, 26), List.of(1, 2, 8, 15, 17),
-        List.of(1, 3, 4, 5), List.of(0, 2, 6), "penalize", null, true, true, null
+        List.of(1, 3, 4, 5), List.of(0, 2, 6), BhadraMode.PENALIZE, null, true, true, null
     );
 
     public static final StockMuhurtaRule GRIHA_PRAVESH_RULE = new StockMuhurtaRule(
         "grihaPravesh", "Griha Pravesh (housewarming)",
         List.of(1, 2, 4, 6, 9, 10, 12, 16, 17, 19, 21, 24, 25, 27),
         List.of(3, 8, 13, 18, 23, 28, 14, 29), List.of(3, 4, 11, 13, 16, 20, 25, 26), null,
-        List.of(1, 3, 4, 5, 6), List.of(0, 2), "penalize", null, true, true, null
+        List.of(1, 3, 4, 5, 6), List.of(0, 2), BhadraMode.PENALIZE, null, true, true, null
     );
 
     public static final StockMuhurtaRule NAMAKARANA_RULE = new StockMuhurtaRule(
@@ -55,7 +56,7 @@ public final class Rules {
         List.of(0, 1, 4, 5, 6, 9, 10, 12, 15, 16, 19, 20, 21, 24, 25, 27),
         List.of(3, 8, 13, 18, 23, 28, 7, 22, 14, 29),
         List.of(0, 3, 4, 6, 7, 11, 12, 13, 16, 20, 21, 25, 26), null, List.of(1, 3, 4, 5), null,
-        "penalize", null, null, null, null
+        BhadraMode.PENALIZE, null, null, null, null
     );
 
     public static final StockMuhurtaRule VIDYARAMBH_RULE = new StockMuhurtaRule(
@@ -63,7 +64,7 @@ public final class Rules {
         List.of(0, 1, 2, 4, 5, 6, 9, 10, 11, 12, 15, 16, 17, 19, 20, 21, 24, 25, 26, 27),
         List.of(3, 8, 13, 18, 23, 28, 7, 22, 14, 29),
         List.of(3, 6, 7, 11, 12, 14, 16, 20, 21, 25, 26), null, List.of(1, 3, 4, 5),
-        List.of(0, 2, 6), "penalize", null, null, null, null
+        List.of(0, 2, 6), BhadraMode.PENALIZE, null, null, null, null
     );
 
     /** The classical "shopping" muhurta, also used for gold and property. */
@@ -71,7 +72,8 @@ public final class Rules {
         "vahanKharidi", "Vahan Kharidi (vehicle purchase)",
         List.of(0, 2, 4, 5, 7, 9, 10, 12, 15, 17, 19, 20, 22, 24, 25, 27, 14),
         List.of(3, 8, 13, 18, 23, 28, 29), List.of(3, 4, 6, 7, 16, 12, 13, 14, 21, 22, 23, 26),
-        null, List.of(0, 1, 3, 4, 5), List.of(2, 6), "penalize", null, null, null, null
+        null, List.of(0, 1, 3, 4, 5), List.of(2, 6), BhadraMode.PENALIZE, null, null, null,
+        null
     );
 
     public static final StockMuhurtaRule ANNAPRASHAN_RULE = new StockMuhurtaRule(
@@ -79,7 +81,7 @@ public final class Rules {
         List.of(1, 2, 4, 5, 6, 9, 10, 11, 12, 16, 17, 19, 20, 21, 24, 25, 26, 27),
         List.of(3, 8, 13, 18, 23, 28, 7, 22, 14, 29),
         List.of(3, 6, 7, 11, 12, 14, 16, 20, 21, 25, 26), null, List.of(1, 3, 4, 5), null,
-        "penalize", null, null, null, null
+        BhadraMode.PENALIZE, null, null, null, null
     );
 
     /**
@@ -90,7 +92,7 @@ public final class Rules {
         List.of(1, 2, 4, 5, 6, 9, 10, 11, 12, 16, 17, 19, 20, 21, 24, 25, 26, 27),
         List.of(3, 8, 13, 18, 23, 28, 7, 22, 14, 29),
         List.of(0, 4, 6, 7, 12, 13, 14, 17, 21, 22, 23, 26), null, List.of(1, 3, 4, 5),
-        List.of(2, 6), "penalize", null, null, null, null
+        List.of(2, 6), BhadraMode.PENALIZE, null, null, null, null
     );
 
     public static final StockMuhurtaRule UPANAYANAM_RULE = new StockMuhurtaRule(
@@ -98,21 +100,21 @@ public final class Rules {
         List.of(1, 2, 4, 5, 6, 9, 11, 12, 16, 17, 19, 20, 21, 24, 26, 27),
         List.of(3, 8, 13, 18, 23, 28, 7, 22, 14, 29),
         List.of(3, 4, 7, 11, 12, 16, 20, 21, 25, 26), null, List.of(1, 3, 4, 5), null,
-        "penalize", true, null, null, null
+        BhadraMode.PENALIZE, true, null, null, null
     );
 
     public static final StockMuhurtaRule KARNAVEDHA_RULE = new StockMuhurtaRule(
         "karnavedha", "Karnavedha (ear piercing)",
         List.of(1, 5, 6, 9, 10, 11, 12, 16, 20, 21, 24, 25, 26, 27),
         List.of(3, 8, 13, 18, 23, 28, 29), List.of(4, 7, 11, 12, 16, 20, 21, 26), null,
-        List.of(1, 3, 4, 5), null, "penalize", null, null, null, null
+        List.of(1, 3, 4, 5), null, BhadraMode.PENALIZE, null, null, null, null
     );
 
     public static final StockMuhurtaRule AKSHARABHYASAM_RULE = new StockMuhurtaRule(
         "aksharabhyasam", "Aksharabhyasam (introduction to letters)",
         List.of(4, 5, 9, 10, 11, 12, 19, 20, 24, 25, 26, 27), List.of(3, 8, 13, 18, 23, 28, 29),
         List.of(3, 6, 7, 11, 12, 14, 16, 20, 21, 25, 26), null, List.of(1, 3, 4, 5), null,
-        "penalize", null, null, null, null
+        BhadraMode.PENALIZE, null, null, null, null
     );
 
     /**
@@ -123,22 +125,22 @@ public final class Rules {
         List.of(1, 2, 4, 5, 6, 9, 11, 12, 16, 17, 19, 20, 21, 24, 26, 27),
         List.of(3, 8, 13, 18, 23, 28, 7, 22, 14, 29),
         List.of(3, 4, 6, 11, 12, 14, 16, 20, 21, 25), null, List.of(1, 3, 4, 5), null,
-        "penalize", true, null, null, true
+        BhadraMode.PENALIZE, true, null, null, true
     );
 
     public static final StockMuhurtaRule SHOP_OPENING_RULE = new StockMuhurtaRule(
         "shopOpening", "Shop / business opening",
         List.of(0, 1, 4, 5, 9, 10, 12, 15, 16, 19, 20, 24, 25, 27),
         List.of(3, 8, 13, 18, 23, 28, 29), List.of(3, 6, 7, 11, 12, 16, 20, 21, 25, 26), null,
-        List.of(1, 3, 4, 5), List.of(0, 2, 6), "penalize", null, true, null, null
+        List.of(1, 3, 4, 5), List.of(0, 2, 6), BhadraMode.PENALIZE, null, true, null, null
     );
 
     public static final StockMuhurtaRule TRAVEL_START_RULE = new StockMuhurtaRule(
         "travelStart", "Travel start (Yatra)",
         List.of(1, 2, 4, 5, 6, 9, 11, 12, 16, 17, 19, 20, 21, 24, 26, 27),
         List.of(3, 8, 13, 18, 23, 28, 7, 22, 14, 29),
-        List.of(3, 6, 7, 11, 12, 16, 20, 21, 25, 26), null, null, List.of(2, 6), "penalize",
-        true, null, null, null
+        List.of(3, 6, 7, 11, 12, 16, 20, 21, 25, 26), null, null, List.of(2, 6),
+        BhadraMode.PENALIZE, true, null, null, null
     );
 
     public static final Map<String, StockMuhurtaRule> STOCK_MUHURTA_RULES = stockMuhurtaRules();

@@ -216,6 +216,68 @@ pub fn for_each_in_parallel<T: Sync>(items: &[T], f: impl Fn(&T) + Sync) {
     });
 }
 
+/// The text a digest takes for each item, in order, though the items are done in parallel.
+pub fn in_order<T: Sync>(items: &[T], f: impl Fn(&T) -> String + Sync) -> String {
+    let lines: Vec<_> = { items.iter() }
+        .map(|item| (item, Mutex::new(String::new())))
+        .collect();
+    for_each_in_parallel(&lines, |(item, line)| *line.lock().unwrap() = f(item));
+    { lines.into_iter() }
+        .map(|(_, line)| line.into_inner().unwrap())
+        .collect()
+}
+
+pub fn sha(text: &str) -> String {
+    let mut sum = Sha256::default();
+    sum.update(text.as_bytes());
+    sum.hex()
+}
+
+/// One call of a case: the digest of its JSON, or a refusal with the same code and text. Where the
+/// TypeScript crashes, or answers with a hole in the value, the code is `INVALID_INPUT`.
+pub fn check<T: WriteJson>(case: &Json, call: &str, got: Result<T, crate::types::PanchangError>) {
+    match (got, case.get(call).field("refused")) {
+        (Ok(got), None) => {
+            let mut json = JsonWriter::compact();
+            got.write_json(&mut json);
+            let mut digest = Sha256::default();
+            digest.update(json.finish().as_bytes());
+            assert_eq!(digest.hex(), case.get(call).str(), "{call}: {case:?}");
+        }
+        (Err(error), Some(want)) => {
+            let (code, text) = (want.items()[0].str(), want.items()[1].str());
+            // Nor do the ports send a reader to React Native for a time zone.
+            let own_text = matches!(code, "TypeError" | "hole" | "TIMEZONE_RESOLUTION_FAILED");
+            let code = match code {
+                "TypeError" | "hole" | "RangeError" => "INVALID_INPUT",
+                code => code,
+            };
+            assert_eq!(error.code().as_str(), code, "{call}: {case:?}");
+            if !own_text {
+                assert_eq!(error.to_string(), text, "{call}: {case:?}");
+            }
+        }
+        (Ok(_), Some(want)) => panic!("{call} not refused: {want:?}, {case:?}"),
+        (Err(error), None) => panic!("{call}: {error}: {case:?}"),
+    }
+}
+
+/// The cases of that name. Every key of one that is no input is a call, so none can be missed.
+pub fn cases<'a>(
+    golden: &'a Json,
+    name: &str,
+    count: usize,
+    inputs: usize,
+    calls: usize,
+) -> &'a [Json] {
+    let cases = golden.get(name).items();
+    assert_eq!(cases.len(), count, "{name}");
+    for case in cases {
+        assert_eq!(case.entries().len(), inputs + calls, "{name}");
+    }
+    cases
+}
+
 /// How far results are from a published source, by what is compared.
 #[derive(Default)]
 pub struct Errors(BTreeMap<&'static str, Vec<f64>>);
