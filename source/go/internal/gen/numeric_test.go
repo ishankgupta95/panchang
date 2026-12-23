@@ -2,6 +2,7 @@ package gen
 
 import (
 	"math"
+	"runtime"
 	"testing"
 )
 
@@ -99,6 +100,27 @@ func TestProbesAreTheTypeScriptSample(t *testing.T) {
 	for i, v := range ts {
 		if v < -tMax || v > tMax {
 			t.Fatalf("probe %d = %v is outside [-%v, %v]", i, v, tMax, tMax)
+		}
+	}
+}
+
+// The sums cancel and round, so an order that changed with the number of cores would show.
+func TestTruncateIsTheSameOnEveryNumberOfCores(t *testing.T) {
+	terms := make([]float64, 200)
+	for i := range terms {
+		terms[i] = 1 / float64(i+1)
+	}
+	value := func(a, t float64) float64 { return a * math.Sin(t/a) }
+	ts := probesN(probeSeed, 5000)
+	defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(1))
+	count, err := truncate(terms, value, 0.5, ts)
+	if count < 2 || count >= len(terms) {
+		t.Fatalf("count %d tests nothing", count)
+	}
+	for _, cores := range []int{2, 7, 16} {
+		runtime.GOMAXPROCS(cores)
+		if c, e := truncate(terms, value, 0.5, ts); c != count || e != err {
+			t.Errorf("%d cores: got (%d, %v), want (%d, %v)", cores, c, e, count, err)
 		}
 	}
 }

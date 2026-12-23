@@ -1,5 +1,8 @@
 /** Truncates the published coefficient tables into the series that ships; run via `bash generate/notes/ephemeris-generate.sh`. */
 import { writeFileSync, mkdirSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { Worker, isMainThread, workerData } from 'node:worker_threads';
 import {
   readVsop87d, readElp2000, readNutation,
   type VsopBody,
@@ -71,6 +74,57 @@ function shortest(value: number, tol: number): string {
   return String(value);
 }
 
+/**
+ * Every worker runs the whole part. In each sweep they share the probes, and then they take the maximum over
+ * all of them. Each tail is still one sum in one order, so the result is the same bits for every number of
+ * workers. The first one writes the file.
+ */
+interface Team {
+  index: number;
+  size: number;
+  /** One row a worker: its own maxima. */
+  rows: Float64Array;
+  /** How many wait in `meet`, how often all of them have met, and the first probe nobody has taken. */
+  shared: Int32Array;
+}
+const team = workerData as Team | null;
+
+/** More than the longest series has. */
+const MAX_TERMS = 40_000;
+
+function meet({ size, shared }: Team): void {
+  const round = Atomics.load(shared, 1);
+  if (Atomics.add(shared, 0, 1) === size - 1) {
+    Atomics.store(shared, 0, 0);
+    Atomics.store(shared, 2, 0);
+    Atomics.add(shared, 1, 1);
+    Atomics.notify(shared, 1);
+  } else {
+    while (Atomics.load(shared, 1) === round) Atomics.wait(shared, 1, round);
+  }
+}
+
+/** The probes this worker is to do, a block at a time, because the cores are not all as fast as each other. */
+function* myShare(ts: number[], { shared }: Team): Generator<number[]> {
+  const block = 250;
+  for (;;) {
+    const from = Atomics.add(shared, 2, block);
+    if (from >= ts.length) return;
+    yield ts.slice(from, from + block);
+  }
+}
+
+function maxOverTeam(own: Float64Array, team: Team): void {
+  if (own.length > MAX_TERMS) throw new Error(`${own.length} terms, and MAX_TERMS is ${MAX_TERMS}`);
+  team.rows.set(own, team.index * MAX_TERMS);
+  meet(team);
+  for (let w = 0; w < team.size; w++) {
+    for (let i = 0; i < own.length; i++) own[i] = Math.max(own[i]!, team.rows[w * MAX_TERMS + i]!);
+  }
+  // Nobody writes the next sweep into the rows while another one still reads this one.
+  meet(team);
+}
+
 /** Do not make the scan a binary search: prefix error is monotone in k only in practice. */
 function truncate<T>(
   terms: T[], termValue: (term: T, t: number) => number, budget: number, ts: number[],
@@ -78,14 +132,17 @@ function truncate<T>(
   const n = terms.length;
   const maxTail = new Float64Array(n + 1);
   const tail = new Float64Array(n + 1);
-  for (const t of ts) {
-    tail[n] = 0;
-    for (let i = n - 1; i >= 0; i--) tail[i] = (tail[i + 1] as number) + termValue(terms[i]!, t);
-    for (let i = 0; i <= n; i++) {
-      const v = Math.abs(tail[i] as number);
-      if (v > (maxTail[i] as number)) maxTail[i] = v;
+  for (const block of myShare(ts, team!)) {
+    for (const t of block) {
+      tail[n] = 0;
+      for (let i = n - 1; i >= 0; i--) tail[i] = (tail[i + 1] as number) + termValue(terms[i]!, t);
+      for (let i = 0; i <= n; i++) {
+        const v = Math.abs(tail[i] as number);
+        if (v > (maxTail[i] as number)) maxTail[i] = v;
+      }
     }
   }
+  maxOverTeam(maxTail, team!);
   for (let k = 1; k <= n; k++) {
     if ((maxTail[k] as number) <= budget) return { count: k, error: maxTail[k] as number };
   }
@@ -196,10 +253,13 @@ function canonicalElp(): Record<1 | 2 | 3, ElpCanonical[]> {
   return out;
 }
 
+/** `**` with its two exact cases, which most terms are, done without it. */
+const powerOf = (x: number, power: number): number => (power === 0 ? 1 : power === 1 ? x : x ** power);
+
 const evalElpTerm = (q: ElpCanonical, t: number): number => {
   const ph = q.phase;
   const y = ph[0]! + t * (ph[1]! + t * (ph[2]! + t * (ph[3]! + t * ph[4]!)));
-  return q.a * t ** q.power * Math.sin(y);
+  return q.a * powerOf(t, q.power) * Math.sin(y);
 };
 
 function floatArray(values: number[], tolerances: number[]): string {
@@ -277,7 +337,7 @@ function writeElp(ts: number[], report: string[]): void {
     report.push(`Moon ${name.toLowerCase().padEnd(9)} ${String(count).padStart(5)} / ${canonical[iv].length}  err ${error.toPrecision(3)}${unit}`);
   }
 
-  writeFileSync(`${OUT_DIR}/elp2000-82b.ts`, BANNER(
+  if (team!.index === 0) writeFileSync(`${OUT_DIR}/elp2000-82b.ts`, BANNER(
     ` * ELP2000-82B (Chapront-Touzé & Chapront; VizieR VI/79), truncated. The Moon's\n`
     + ` * geocentric spherical coordinates in ELP's own frame: the mean dynamical\n`
     + ` * ecliptic of date, with longitude measured from the inertial J2000 origin.\n`
@@ -319,7 +379,7 @@ function writeVsop(ts: number[], report: string[]): void {
       // VSOP's argument is Julian millennia; the probes are centuries.
       const evaluate = (q: (typeof flat)[number], t: number): number => {
         const tau = t / 10;
-        return q.A * Math.cos(q.B + q.C * tau) * tau ** q.power;
+        return q.A * Math.cos(q.B + q.C * tau) * powerOf(tau, q.power);
       };
       const { count, error } = truncate(flat, evaluate, budget, ts);
       const kept = flat.slice(0, count);
@@ -372,7 +432,7 @@ function writeVsop(ts: number[], report: string[]): void {
       }
     }
   }
-  writeFileSync(`${OUT_DIR}/vsop87d.ts`, BANNER(
+  if (team!.index === 0) writeFileSync(`${OUT_DIR}/vsop87d.ts`, BANNER(
     ` * VSOP87D (Bretagnon & Francou 1988; VizieR VI/81), truncated. Heliocentric\n`
     + ` * spherical coordinates (longitude and latitude in radians, radius in AU)\n`
     + ` * referred to the mean dynamical ecliptic and equinox of date, which is why\n`
@@ -403,9 +463,12 @@ function writeNutation(ts: number[], report: string[]): void {
       }
       return sum / 1e6;
     };
-    const fullValue = ts.map((t) => evaluate(terms as typeof kept, t));
-    let error = 0;
-    for (let i = 0; i < ts.length; i++) error = Math.max(error, Math.abs(evaluate(kept, ts[i]!) - fullValue[i]!));
+    const worst = new Float64Array(1);
+    for (const block of myShare(ts, team!)) {
+      for (const t of block) worst[0] = Math.max(worst[0]!, Math.abs(evaluate(kept, t) - evaluate(terms as typeof kept, t)));
+    }
+    maxOverTeam(worst, team!);
+    const error = worst[0]!;
 
     const coefficients: number[] = [];
     const multipliers: number[] = [];
@@ -424,7 +487,7 @@ function writeNutation(ts: number[], report: string[]): void {
     );
     report.push(`Nutation ${label.padEnd(6)} ${String(kept.length).padStart(5)} / ${terms.length}  err ${error.toPrecision(3)}"`);
   }
-  writeFileSync(`${OUT_DIR}/nutation-iau2000.ts`, BANNER(
+  if (team!.index === 0) writeFileSync(`${OUT_DIR}/nutation-iau2000.ts`, BANNER(
     ` * These are the IAU 2000_R06 tables: 2000A with the IAU 2006 adjustments.\n`
     + ` * Their leading Δψ term is −17.20642418″, not the −17.2064161″ of the plain\n`
     + ` * IAU 2000A table, so checking this file against the wrong one of the two\n`
@@ -444,10 +507,21 @@ function main(): void {
   const parts = { elp: writeElp, vsop: writeVsop, nutation: writeNutation };
   const write = parts[process.argv[2] as keyof typeof parts];
   if (write === undefined) throw new Error(`usage: ephemeris-generate ${Object.keys(parts).join('|')}`);
-  mkdirSync(OUT_DIR, { recursive: true });
+  if (isMainThread) {
+    mkdirSync(OUT_DIR, { recursive: true });
+    const size = availableParallelism();
+    const rows = new Float64Array(new SharedArrayBuffer(size * MAX_TERMS * 8));
+    const shared = new Int32Array(new SharedArrayBuffer(3 * 4));
+    for (let index = 0; index < size; index++) {
+      new Worker(fileURLToPath(import.meta.url), { argv: process.argv.slice(2), workerData: { index, size, rows, shared } })
+        // The others would wait for it for ever.
+        .on('error', (e) => { console.error(e); process.exit(1); });
+    }
+    return;
+  }
   const report: string[] = [];
   write(probes(20260806), report);
-  console.error(report.join('\n'));
+  if (team!.index === 0) console.error(report.join('\n'));
 }
 
 /** Duplicated from the library so the generator stands alone. */

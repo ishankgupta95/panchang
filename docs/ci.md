@@ -55,7 +55,7 @@ One file, `.github/workflows/ci.yml`, with five gate jobs and nothing else:
 | job | what it gates | roughly |
 |---|---|---|
 | `typescript` | hygiene, then the npm package: typecheck, lint, the suite, the Hermes syntax check, and that `dist/` packs | 7 min |
-| `go` | the Go module: gofmt, vet, the full suite, and `-race` on the three packages that start goroutines | 6 min |
+| `go` | the Go module: gofmt, vet, the full suite, and `-race` where goroutines are (`ci/go-race.sh`) | 6 min |
 | `parity` | the implementations agreeing, leaf for leaf, inside the bands, and the Rust and Java data tables | 5 min |
 | `rust` | the Rust crate: `ci/rust.sh`, then a build and the tests on the oldest Rust it supports | 1 min, not measured yet |
 | `java` | the Java library: `ci/java.sh` on JDK 17 | 1 min, not measured yet |
@@ -270,12 +270,12 @@ need for a reduced PR sample or a nightly-only job.
 `internal/calendar` 166.5 s, `internal/jyotish` 107.9 s, `internal/astronomy`
 54.3 s, `internal/core` 42.2 s, `internal/muhurta` 27.5 s.
 
-**So the race run is narrowed, and the narrowing is enforced.** Only
+**So the race run is narrowed, and the narrowing is enforced.** `ci/go-race.sh` is what CI and the release run. Only
 `internal/store`, `internal/core` and `internal/astronomy` start a goroutine or
 touch `sync`; `internal/calendar` and `internal/jyotish`, the top two rows above,
 start none at all, so racing them instruments code that cannot have a data race.
-CI races the three that can and runs the rest plain. That would be a silent trap
-the first time a goroutine appeared in a fourth package, so `ci/hygiene.sh` has a
+It races the three that can, the generator's parallel sweep and the parallel festival test, and nothing else.
+That would be a silent trap the first time a goroutine or a parallel test appeared elsewhere, so `ci/hygiene.sh` has a
 rule that fails if one does.
 
 **The 10 minute default is the right guard, and it is measured rather than assumed.** `go test`
@@ -401,11 +401,13 @@ Everything, in the order it should run:
 bash ci/prerelease.sh
 ```
 
-That is also the release gate. It takes about 4 minutes on an M-series Mac with 14 cores. The npm suite comes
-first and alone, on purpose. The rest measures no time, so it runs side by side in six chains: coverage;
-goldens; Rust, Java, time zones, packages, parity and tables; Go; the Go series generator; the TypeScript one.
+That is also the release gate. It takes under three minutes on an M-series Mac with 14 cores. The tests with a
+time limit come first and alone, on purpose. The rest measures no time, so it runs side by side: the TypeScript suite
+and coverage; the goldens; Go; Rust and Java, then what uses their builds (time zones, packages, parity). The two
+series generators split their work over every core, so each comes last in its chain and fills the cores that are free.
 
-What decides the time is the longest piece, not the sum. When it grows, look for one test file or one
+It keeps about 12 of the 14 cores busy from start to end, so more overlap wins little: only less work does.
+When it grows, look for one test file or one
 generator that runs alone at the end, and split it. That is why the slowest sweeps have a file for each
 century or epoch, and the goldens three parts. `ci/goldens.sh` writes into a folder of its own, so that nothing
 has to wait for it. Coverage leaves out the long sweeps (`source/ts/vitest.config.ts`): the suite has just run
@@ -441,7 +443,8 @@ java generate/java/RecordWriters.java                       # after a change to 
 bash ci/tables.sh                                           # 2 s, needs rustc and a JDK, 17 or later
 npm --prefix source/ts run typecheck                        # covers src, tests, the parity harness and the table generator
 npm --prefix source/ts run test:run                         # 26 s, NOT while the Go race suite runs
-cd source/go && gofmt -l . && go vet ./... && go test ./... -race -count=1
+cd source/go && gofmt -l . && go vet ./... && go test ./... -count=1
+bash ci/go-race.sh                                          # 60 s
 ```
 
 `-count=1` matters when a file in `testdata/` has changed. Go's test cache only watches files inside
