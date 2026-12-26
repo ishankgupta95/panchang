@@ -123,6 +123,7 @@ call site: sunrise/sunset ±2 min, element end-times ±3 min, planetary longitud
 | `almanac-diaspora.json` | vara, tithi and nakshatra at sunrise, sunrise/sunset for five non-Indian cities spanning DST and the solstices |
 | `almanac-phase28.json` | a fifty-entry cross-check of the daily panchang |
 | `almanac-muhurat-days-2025-2027.json` | the published muhurat day lists per occasion |
+| `almanac-muhurta-windows-delhi.json` | the printed times of 208 wedding, housewarming and vehicle days at New Delhi, 2022 to 2027, and the first and last sight of Venus and Jupiter around 14 asta |
 | `almanac-sarvartha-siddhi-*.txt` | the published Sarvartha Siddhi yoga day lists, four city-years |
 | `almanac-parity/charts.json` | per-chart Mangal, Kaal Sarp and Sade Sati expectations for twelve natives |
 | `almanac-parity/pairs.json` | three structurally determinate (perfect-36) compatibility pairs |

@@ -104,13 +104,15 @@ describe('scoreMuhurta: hard exclusions', () => {
       const days = findAuspiciousDates(
         vivahRule,
         new Date(Date.UTC(2025, 11, 31, 18, 30)),
-        new Date(Date.UTC(2026, 11, 31, 18, 29)),
+        new Date(Date.UTC(2027, 11, 31, 18, 29)),
         DELHI,
         { timezone: TZ, includeFailures: true },
       );
       const scored = new Set<number>();
       for (const d of days) {
-        for (const f of d.factors) if (f.code === 'auspicious_tithi') scored.add(f.index!);
+        for (const w of d.windows!) {
+          for (const t of d.panchang.angas.tithis) if (t.startTime! < w.end && w.start < t.endTime!) scored.add(t.index);
+        }
       }
       const unreachable = (vivahRule.auspiciousTithis ?? []).filter((t) => !scored.has(t));
       expect(unreachable).toEqual([]);
@@ -282,7 +284,10 @@ describe('Vivah rule: scoring sanity', () => {
 
 describe('scoreMuhurta ≡ computeAuspiciousDatesInRange: single-day agreement (MU-1)', () => {
   // Without the months a wedding leaves out, whose days would all score zero.
-  const scoredRule = { ...vivahRule, excludeKharmas: false, excludeChaturmas: false, excludeSolarMonths: [] };
+  const scoredRule = { ...vivahRule, excludeKharmas: false, excludeChaturmas: false, excludeSolarMonths: [], excludeCombustion: false };
+  /** As the rule was when these days were recorded. */
+  const atSunrise: MuhurtaRule = { ...scoredRule, bhadra: 'penalize' };
+  delete atSunrise.window;
 
   it('66 spread days: identical score, passes and factor multiset', () => {
     const start = Date.UTC(2026, 3, 15, 12);
@@ -307,12 +312,12 @@ describe('scoreMuhurta ≡ computeAuspiciousDatesInRange: single-day agreement (
   });
 
   it('the MU-1 repro days converge at 60 (vivah in any month, Delhi)', () => {
-    const may4 = scoreMuhurta(new Date(Date.UTC(2027, 4, 4, 12)), DELHI, scoredRule, { timezone: TZ });
+    const may4 = scoreMuhurta(new Date(Date.UTC(2027, 4, 4, 12)), DELHI, atSunrise, { timezone: TZ });
     expect(may4.score).toBe(60);
     expect(may4.factors).toContainEqual(expect.objectContaining({ code: 'amrit_siddhi' }));
     expect(may4.factors).toContainEqual(expect.objectContaining({ code: 'sarvartha_siddhi' }));
 
-    const sep29 = scoreMuhurta(new Date(Date.UTC(2027, 8, 29, 12)), DELHI, scoredRule, { timezone: TZ });
+    const sep29 = scoreMuhurta(new Date(Date.UTC(2027, 8, 29, 12)), DELHI, atSunrise, { timezone: TZ });
     expect(sep29.score).toBe(60);
     expect(sep29.factors).toContainEqual(expect.objectContaining({ code: 'sarvartha_siddhi' }));
   });

@@ -54,21 +54,56 @@ const (
 	// BhadraIgnore leaves the score untouched; the default when
 	// MuhurtaRule.Bhadra is nil and ExcludeBhadra is false.
 	BhadraIgnore BhadraMode = "ignore"
-	// BhadraPenalize subtracts 15 with a bhadra factor on AxisKarana; the
-	// thirteen stock rules use it.
+	// BhadraPenalize subtracts 15 with a bhadra factor on AxisKarana, unless
+	// the rule's Window cuts Vishti out already.
 	BhadraPenalize BhadraMode = "penalize"
 	// BhadraExclude zeroes the day with a bhadra factor on AxisExclusion.
 	BhadraExclude BhadraMode = "exclude"
 )
 
+// MuhurtaWindowRule says when within the Hindu day, sunrise to next sunrise, an
+// occasion may be held: while a good nakshatra and a good tithi run together,
+// less the times left out. Windows under five minutes are dropped, and so is the
+// time of an eclipse while it is above the horizon, unless it is penumbral. For
+// Nakshatras, Tithis and Varas a nil list allows anything and an empty one
+// nothing, so the zero value allows the whole day but such an eclipse. It carries no JSON tags; the index bases are those of
+// [MuhurtaRule].
+type MuhurtaWindowRule struct {
+	// Nakshatras lists the nakshatras (0 to 26) that suit; nil means any.
+	Nakshatras []int
+	// Tithis lists the tithis (0 to 29) that suit; nil means any.
+	Tithis []int
+	// Varas lists the weekdays (0 = Sunday to 6 = Saturday) of the Hindu day
+	// that suit; nil means any. Any other day scores 0 with factor code weekday.
+	Varas []int
+	// ExcludeYogas lists yogas (0 to 26) whose time is left out.
+	ExcludeYogas []int
+	// ExcludeVishti leaves out the Vishti karana, which is Bhadra.
+	ExcludeVishti bool
+	// ExcludeFixedKaranas leaves out Shakuni, Chatushpada, Naga and Kimstughna,
+	// from the second half of Krishna Chaturdashi to the first of Shukla
+	// Pratipada.
+	ExcludeFixedKaranas bool
+	// ExcludeGandanta leaves out the first quarter of Magha and of Mula, and
+	// the last of Revati.
+	ExcludeGandanta bool
+	// DaylightShare allows only this share of the daylight, from sunrise: 1 is
+	// until sunset. Nil means the whole Hindu day.
+	DaylightShare *float64
+	// LatestStartHours is how many hours after sunrise a window may open at the
+	// latest; nil means no limit.
+	LatestStartHours *float64
+}
+
 // MuhurtaRule is the plain data a muhurta score is computed against: which
-// angas at sunrise help or hurt, and which conditions veto the day. It
-// carries no JSON tags. A day starts at 50; a listed auspicious index adds
-// 10, an inauspicious one subtracts 15, and any exclusion sets the score to
-// 0. Index bases: tithi 0 to 29 (0 = Shukla Pratipada, 14 = Purnima, 15 =
-// Krishna Pratipada, 29 = Amavasya), nakshatra 0 to 26 (0 = Ashwini), vara 0
-// to 6 (0 = Sunday), yoga 0 to 26 (0 = Vishkambha). Thirteen stock rules
-// ship with the engine, VivahRule among them.
+// angas help or hurt, which conditions veto the day, and when within it the
+// occasion may be held. It carries no JSON tags. A day starts at 50; a listed
+// auspicious index adds 10, an inauspicious one subtracts 15, and any exclusion
+// sets the score to 0. The angas are those at sunrise, or with a Window those
+// that open the longest one. Index bases: tithi 0 to 29 (0 = Shukla Pratipada,
+// 14 = Purnima, 15 = Krishna Pratipada, 29 = Amavasya), nakshatra 0 to 26 (0 =
+// Ashwini), vara 0 to 6 (0 = Sunday), yoga 0 to 26 (0 = Vishkambha). Thirteen
+// stock rules ship with the engine, VivahRule among them.
 type MuhurtaRule struct {
 	// Occasion identifies the rule, such as vivah. BuildMuhurtaTable
 	// requires it non-empty and stamps it into MuhurtaTableMeta.Occasion.
@@ -105,8 +140,8 @@ type MuhurtaRule struct {
 	InauspiciousYogas []int
 
 	// Bhadra selects the BhadraMode. Nil falls back to ExcludeBhadra, so
-	// nil with ExcludeBhadra false means BhadraIgnore; the stock rules set
-	// BhadraPenalize.
+	// nil with ExcludeBhadra false means BhadraIgnore. The stock rules leave
+	// it nil; most cut Bhadra out through Window instead.
 	Bhadra *BhadraMode
 	// ExcludeBhadra is the older spelling of Bhadra set to BhadraExclude;
 	// it is read only when Bhadra is nil.
@@ -122,8 +157,8 @@ type MuhurtaRule struct {
 	// from the daily panchang's Calendar.Chandramasa.IsAdhika; factor code
 	// adhika_masa.
 	ExcludeAdhikaMasa bool
-	// ExcludeEclipse zeroes a day whose daily panchang Eclipse is non-nil;
-	// factor code eclipse.
+	// ExcludeEclipse zeroes a day whose daily panchang Eclipse is non-nil,
+	// seen from the location or not; factor code eclipse.
 	ExcludeEclipse bool
 	// ExcludeGandaMula zeroes a day whose nakshatra at sunrise is a Ganda
 	// Mula one (Inauspicious.GandaMula.Active); factor code ganda_mula.
@@ -133,8 +168,8 @@ type MuhurtaRule struct {
 	// is samanya and has none. Factor code panchaka.
 	ExcludePanchaka bool
 	// ExcludeKharmas zeroes a day with the Sun in sidereal Dhanu or Meena at
-	// sunrise or at sunset, so the day of a Sankranti in daylight counts; factor
-	// code kharmas.
+	// sunrise or at the next one, so the Hindu day of the Sankranti counts;
+	// factor code kharmas.
 	ExcludeKharmas bool
 	// ExcludeChaturmas zeroes a day of Chaturmas by the tithi at sunrise: from
 	// the first sunrise in Ashadha Shukla Ekadashi or later, up to but not
@@ -145,13 +180,25 @@ type MuhurtaRule struct {
 	// code amavasya.
 	ExcludeAmavasya bool
 	// ExcludeSolarMonths lists the Sun's sidereal signs (0 = Mesha to 11 =
-	// Meena) that zero a day having one at sunrise or at sunset; factor code
-	// solar_month.
+	// Meena) that zero a day having one at sunrise or at the next one; factor
+	// code solar_month.
 	ExcludeSolarMonths []int
 	// ExcludeLunarMonths lists the amanta lunar months at sunrise (0 = Chaitra
 	// to 11 = Phalguna, whatever MasaSystem says) that zero a day; factor code
 	// lunar_month.
 	ExcludeLunarMonths []int
+	// ExcludePitruPaksha zeroes a day of Pitru Paksha, the dark half of amanta
+	// Bhadrapada by the tithi at sunrise; factor code pitru_paksha.
+	ExcludePitruPaksha bool
+	// ExcludeCombustion zeroes a day in the asta (combustion) of Venus or
+	// Jupiter as the location sees it, from last sight to first, with three days
+	// before and three after; factor codes venus_combust and jupiter_combust.
+	ExcludeCombustion bool
+	// Window, when set, passes a day that has a window and fails one that has
+	// none, with factor code no_window. The score then ranks the days, from 50
+	// up, by the tithi, nakshatra and yoga that open the longest window instead
+	// of those at sunrise.
+	Window *MuhurtaWindowRule
 	// VaraTithiYogas scores the vara and tithi combination yogas from
 	// ComputeVaraTithiYogas at +10 or -15 each; nil means true.
 	VaraTithiYogas *bool
@@ -164,7 +211,8 @@ type MuhurtaScore struct {
 	// (epoch milliseconds, marshalled as an ISO 8601 UTC string).
 	Date JSDate `json:"date"`
 	// Score is 0 to 100: it starts at 50, moves by the Factors deltas and is
-	// clamped; it is 0 whenever an exclusion fired.
+	// clamped, to 50 at least on a day with a window; it is 0 whenever an
+	// exclusion fired.
 	Score int `json:"score"`
 	// Passes is true when Score is 50 or more, which no excluded day
 	// reaches.
@@ -176,6 +224,10 @@ type MuhurtaScore struct {
 	// order applied; a zeroed day has exactly one factor, on
 	// AxisExclusion.
 	Factors []MuhurtaFactor `json:"factors"`
+	// Windows are the times that suit, in order, for a rule with a Window: an
+	// empty list when the day does not pass. Nil for a rule without one, and the
+	// JSON key is then left out.
+	Windows *[]TimePeriod `json:"windows,omitempty"`
 }
 
 // MuhurtaDay is a scored day as ComputeAuspiciousDatesInRange and
@@ -233,8 +285,9 @@ const (
 	AxisVaraTithiYoga MuhurtaFactorAxis = "varaTithiYoga"
 	// AxisExclusion means the day was zeroed; Delta is 0 and Code says why:
 	// no_sunrise, bhadra, ekadashi, eclipse, adhika_masa, ganda_mula,
-	// panchaka, paksha, kharmas, chaturmas, solar_month, lunar_month or
-	// amavasya.
+	// panchaka, paksha, kharmas, chaturmas, solar_month, lunar_month,
+	// amavasya, pitru_paksha, venus_combust, jupiter_combust, weekday or
+	// no_window.
 	AxisExclusion MuhurtaFactorAxis = "exclusion"
 )
 

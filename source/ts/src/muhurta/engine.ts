@@ -1,18 +1,46 @@
 import { getDailyPanchang } from '../core/panchang';
 import { getSiderealSunLongitude } from '../astronomy/sun';
+import { isAstaDay } from '../astronomy/asta';
 import { computeVaraTithiYogas } from './varaTithiYogas';
+import { muhurtaWindows } from './windows';
 import { validateLocation, validateDate, validateLocalYearWindow } from '../utils/validation';
 import { localYearWindow, civilDayStepper, clampToSupported } from '../utils/timezone';
 import type { MuhurtaFactor } from './muhurtaTableTypes';
 import type { GeoLocation } from '../types/location';
 import type { Language, AyanamsaType, MasaSystem, PanchangSection } from '../types/options';
 import type { DailyPanchangResult } from '../types/panchang';
+import type { TimePeriod } from '../types/elements';
 
 /**
  * Rule indices: tithi 0..29 (0 = Shukla Pratipada, 29 = Amavasya), nakshatra 0..26
  * (Ashwini = 0), vara 0..6 (Sunday = 0), yoga 0..26 (Vishkambha = 0).
  */
 export type { MuhurtaFactor } from './muhurtaTableTypes';
+
+/**
+ * When within the Hindu day, sunrise to next sunrise, an occasion may be held: while a good nakshatra and a good tithi
+ * run together, less the times left out. Windows under five minutes are dropped, and so is the time of an eclipse while
+ * it is above the horizon, unless it is penumbral.
+ */
+export interface MuhurtaWindowRule {
+  /** Any nakshatra when unset. */
+  readonly nakshatras?: readonly number[];
+  /** Any tithi when unset. */
+  readonly tithis?: readonly number[];
+  /** Weekdays of the Hindu day; any when unset. */
+  readonly varas?: readonly number[];
+  readonly excludeYogas?: readonly number[];
+  /** Vishti karana, which is Bhadra. */
+  readonly excludeVishti?: boolean;
+  /** Shakuni, Chatushpada, Naga and Kimstughna, from the second half of Krishna Chaturdashi to the first of Shukla Pratipada. */
+  readonly excludeFixedKaranas?: boolean;
+  /** The first quarter of Magha and of Mula, and the last of Revati. */
+  readonly excludeGandanta?: boolean;
+  /** Only this share of the daylight, from sunrise: 1 is until sunset. The whole Hindu day when unset. */
+  readonly daylightShare?: number;
+  /** A window must open within this many hours of sunrise. */
+  readonly latestStartHours?: number;
+}
 
 export interface MuhurtaRule {
   occasion: string;
@@ -32,12 +60,14 @@ export interface MuhurtaRule {
   /** Tithi 10 / 25 at sunrise. */
   excludeEkadashi?: boolean;
   requirePaksha?: 'shukla' | 'krishna';
+  /** An adhika month at sunrise. */
   excludeAdhikaMasa?: boolean;
+  /** The whole of a day with an eclipse, seen from the location or not. */
   excludeEclipse?: boolean;
   excludeGandaMula?: boolean;
   /** Only a Panchaka carrying a dosha vetoes; a Wednesday or Thursday spell ("Samanya") has none. */
   excludePanchaka?: boolean;
-  /** Kharmas: the Sun in sidereal Dhanu or Meena at sunrise or at sunset, so the day of a Sankranti in daylight counts. */
+  /** Kharmas: the Sun in sidereal Dhanu or Meena at sunrise or at the next one, so the Hindu day of the Sankranti counts. */
   excludeKharmas?: boolean;
   /**
    * Chaturmas by the tithi at sunrise: from the first sunrise in Ashadha Shukla Ekadashi or later, up to but not
@@ -46,10 +76,23 @@ export interface MuhurtaRule {
   excludeChaturmas?: boolean;
   /** Amavasya at sunrise. */
   excludeAmavasya?: boolean;
-  /** The Sun's sidereal sign at sunrise or at sunset, 0 = Mesha … 11 = Meena. */
+  /** The Sun's sidereal sign at sunrise or at the next one, 0 = Mesha … 11 = Meena. */
   excludeSolarMonths?: readonly number[];
   /** Amanta lunar month at sunrise whatever `masaSystem` says, 0 = Chaitra … 11 = Phalguna. */
   excludeLunarMonths?: readonly number[];
+  /** Pitru Paksha: the dark half of amanta Bhadrapada, by the tithi at sunrise. */
+  excludePitruPaksha?: boolean;
+  /**
+   * The asta (combustion) of Venus or Jupiter as the location sees it, from last sight to first, with three days before
+   * and three after.
+   */
+  excludeCombustion?: boolean;
+  /**
+   * With this set a day that has a window passes, and one that has none does not. The score then ranks the days, from
+   * 50 up, by the tithi, nakshatra and yoga that open the longest window instead of those at sunrise. The special yogas
+   * and `bhadra` still speak of the whole day.
+   */
+  window?: MuhurtaWindowRule;
   /** Score the classical Vara x Tithi yogas at +10 / −15. Defaults to `true`. */
   varaTithiYogas?: boolean;
 }
@@ -63,6 +106,8 @@ export interface MuhurtaScore {
   /** English diagnostics: unlocalized, not a stable format, branch on `factors`. */
   reasons: string[];
   factors: MuhurtaFactor[];
+  /** Only when the rule has a `window`: the times that suit, in order. Empty when the day does not pass. */
+  windows?: TimePeriod[];
 }
 
 export interface MuhurtaDay extends MuhurtaScore {
@@ -99,6 +144,8 @@ export function scoreMuhurta(
   const panchang = getDailyPanchang(date, location, {
     ...options,
     sections: SCORED_SECTIONS,
+    // A window needs the end times, also when a caller's own options object turns them off.
+    ...(rule.window && { computeEndTimes: true }),
   });
   if (panchang === null) {
     return {
@@ -107,6 +154,7 @@ export function scoreMuhurta(
       passes: false,
       reasons: ['polar location with no sunrise, Hindu day undefined'],
       factors: [{ code: 'no_sunrise', axis: 'exclusion', delta: 0 }],
+      ...(rule.window && { windows: [] }),
     };
   }
   return scoreFromPanchang(panchang, rule, options.ayanamsa);
@@ -140,9 +188,10 @@ export function scoreCivilDays(
   options: MuhurtaScoreOptions & { includeFailures?: boolean },
 ): MuhurtaDay[] {
   const out: MuhurtaDay[] = [];
+  const dayOptions = rule.window ? { ...options, computeEndTimes: true } : options;
   const next = civilDayStepper(startMs, options.timezone);
   for (let t = next(); t <= endMs; t = next()) {
-    const panchang = getDailyPanchang(new Date(clampToSupported(t)), location, options);
+    const panchang = getDailyPanchang(new Date(clampToSupported(t)), location, dayOptions);
     if (panchang === null) continue;
     const result = scoreFromPanchang(panchang, rule, options.ayanamsa);
     if (result.passes || options.includeFailures) {
@@ -156,9 +205,9 @@ export function scoreCivilDays(
 
 /**
  * @internal {@link scoreCivilDays} for a caller that keeps only the scores, as `buildMuhurtaTable`
- * does: each day is built with {@link SCORED_SECTIONS} and no anga end times (the special yogas are
- * found from the tithi and nakshatra spans either way), which scores it exactly as the full day
- * does, and no panchang is kept. The same days in the same order.
+ * does: each day is built with {@link SCORED_SECTIONS}, and with anga end times only for a rule with a
+ * `window` (the special yogas are found from the tithi and nakshatra spans either way), which scores it
+ * exactly as the full day does, and no panchang is kept. The same days in the same order.
  */
 export function scoreOnlyCivilDays(
   rule: MuhurtaRule,
@@ -168,7 +217,7 @@ export function scoreOnlyCivilDays(
   options: MuhurtaScoreOptions & { includeFailures?: boolean },
 ): MuhurtaScore[] {
   const out: MuhurtaScore[] = [];
-  const dayOptions = { ...options, sections: SCORED_SECTIONS, computeEndTimes: false };
+  const dayOptions = { ...options, sections: SCORED_SECTIONS, computeEndTimes: rule.window !== undefined };
   const next = civilDayStepper(startMs, options.timezone);
   for (let t = next(); t <= endMs; t = next()) {
     const panchang = getDailyPanchang(new Date(clampToSupported(t)), location, dayOptions);
@@ -192,12 +241,34 @@ function isChaturmas(amantaMasa: number, isAdhika: boolean, tithi: number): bool
   return amantaMasa > ASHADHA && amantaMasa < KARTIKA;
 }
 
-/** The Sun's signs at sunrise and at sunset: two on the day of a daylight Sankranti. */
-function daylightSolarMonths(p: DailyPanchangResult, ayanamsa: AyanamsaType): readonly number[] {
-  return [p.calendar.masa.index, Math.floor(getSiderealSunLongitude(p.sun.set, ayanamsa) / 30) % 12];
+/** The Sun's signs at sunrise and at the next one: two on the Hindu day of a Sankranti. */
+function solarMonthsOf(p: DailyPanchangResult, ayanamsa: AyanamsaType): readonly number[] {
+  return [p.calendar.masa.index, Math.floor(getSiderealSunLongitude(p.sun.nextRise, ayanamsa) / 30) % 12];
+}
+
+const BHADRAPADA = 5;
+/** Further into a window than the search for the end of a tithi can be out, and well inside the shortest one. */
+const INSIDE_MS = 60_000;
+
+/** The last of these to have begun by `ms`. */
+function runningAt<T extends { startTime: Date | null }>(list: readonly T[], ms: number): T {
+  let found = list[0]!;
+  for (const element of list) if (element.startTime !== null && element.startTime.getTime() <= ms) found = element;
+  return found;
+}
+
+function longest(windows: readonly TimePeriod[]): TimePeriod {
+  const length = (w: TimePeriod): number => w.end.getTime() - w.start.getTime();
+  let best = windows[0]!;
+  for (const w of windows) if (length(w) > length(best)) best = w;
+  return best;
 }
 
 function scoreFromPanchang(p: DailyPanchangResult, rule: MuhurtaRule, ayanamsa: AyanamsaType = 'lahiri'): MuhurtaScore {
+  const zero = (date: Date, reason: string, code: string): MuhurtaScore => {
+    const score = excluded(date, reason, code);
+    return rule.window ? { ...score, windows: [] } : score;
+  };
   const reasons: string[] = [];
   const factors: MuhurtaFactor[] = [];
   let score = 50;
@@ -240,7 +311,7 @@ function scoreFromPanchang(p: DailyPanchangResult, rule: MuhurtaRule, ayanamsa: 
   }
 
   const solarMonths = rule.excludeKharmas || rule.excludeSolarMonths?.length
-    ? daylightSolarMonths(p, ayanamsa) : [];
+    ? solarMonthsOf(p, ayanamsa) : [];
   const { chandramasa } = p.calendar;
   const kharmas = solarMonths.find((m) => m === DHANU || m === MEENA);
   if (rule.excludeKharmas && kharmas !== undefined) {
@@ -259,25 +330,55 @@ function scoreFromPanchang(p: DailyPanchangResult, rule: MuhurtaRule, ayanamsa: 
   if (rule.excludeAmavasya && tithiAtSunrise === 29) {
     return zero(p.date, 'Amavasya tithi at sunrise', 'amavasya');
   }
-
-  if (rule.auspiciousTithis?.includes(tithiAtSunrise)) {
-    score += 10;
-    reasons.push(`auspicious tithi (${tithiAtSunrise})`);
-    factors.push({ code: 'auspicious_tithi', axis: 'tithi', index: tithiAtSunrise, delta: 10 });
-  } else if (rule.inauspiciousTithis?.includes(tithiAtSunrise)) {
-    score -= 15;
-    reasons.push(`inauspicious tithi (${tithiAtSunrise})`);
-    factors.push({ code: 'inauspicious_tithi', axis: 'tithi', index: tithiAtSunrise, delta: -15 });
+  if (rule.excludePitruPaksha && chandramasa.amantaIndex === BHADRAPADA && !chandramasa.isAdhika && tithiAtSunrise >= 15) {
+    return zero(p.date, 'Pitru Paksha', 'pitru_paksha');
   }
 
-  if (rule.auspiciousNakshatras?.includes(nakAtSunrise)) {
+  if (rule.excludeCombustion) {
+    if (isAstaDay('venus', p.sun.set, p.sun.nextRise, p.location)) {
+      return zero(p.date, 'Venus is combust, or was or will be within three days', 'venus_combust');
+    }
+    if (isAstaDay('jupiter', p.sun.set, p.sun.nextRise, p.location)) {
+      return zero(p.date, 'Jupiter is combust, or was or will be within three days', 'jupiter_combust');
+    }
+  }
+
+  let windows: TimePeriod[] | undefined;
+  let tithi = tithiAtSunrise;
+  let nakshatra = nakAtSunrise;
+  let yoga = yogaAtSunrise;
+  if (rule.window) {
+    if (rule.window.varas && !rule.window.varas.includes(varaIdx)) {
+      return zero(p.date, `weekday not allowed (${varaIdx})`, 'weekday');
+    }
+    windows = muhurtaWindows(p, rule.window, ayanamsa);
+    if (windows.length === 0) {
+      return zero(p.date, 'no time of the day suits', 'no_window');
+    }
+    const inside = longest(windows).start.getTime() + INSIDE_MS;
+    tithi = runningAt(p.angas.tithis, inside).index;
+    nakshatra = runningAt(p.angas.nakshatras, inside).index;
+    yoga = runningAt(p.angas.yogas, inside).index;
+  }
+
+  if (rule.auspiciousTithis?.includes(tithi)) {
     score += 10;
-    reasons.push(`auspicious nakshatra (${nakAtSunrise})`);
-    factors.push({ code: 'auspicious_nakshatra', axis: 'nakshatra', index: nakAtSunrise, delta: 10 });
-  } else if (rule.inauspiciousNakshatras?.includes(nakAtSunrise)) {
+    reasons.push(`auspicious tithi (${tithi})`);
+    factors.push({ code: 'auspicious_tithi', axis: 'tithi', index: tithi, delta: 10 });
+  } else if (rule.inauspiciousTithis?.includes(tithi)) {
     score -= 15;
-    reasons.push(`inauspicious nakshatra (${nakAtSunrise})`);
-    factors.push({ code: 'inauspicious_nakshatra', axis: 'nakshatra', index: nakAtSunrise, delta: -15 });
+    reasons.push(`inauspicious tithi (${tithi})`);
+    factors.push({ code: 'inauspicious_tithi', axis: 'tithi', index: tithi, delta: -15 });
+  }
+
+  if (rule.auspiciousNakshatras?.includes(nakshatra)) {
+    score += 10;
+    reasons.push(`auspicious nakshatra (${nakshatra})`);
+    factors.push({ code: 'auspicious_nakshatra', axis: 'nakshatra', index: nakshatra, delta: 10 });
+  } else if (rule.inauspiciousNakshatras?.includes(nakshatra)) {
+    score -= 15;
+    reasons.push(`inauspicious nakshatra (${nakshatra})`);
+    factors.push({ code: 'inauspicious_nakshatra', axis: 'nakshatra', index: nakshatra, delta: -15 });
   }
 
   if (rule.auspiciousVaras?.includes(varaIdx)) {
@@ -290,18 +391,18 @@ function scoreFromPanchang(p: DailyPanchangResult, rule: MuhurtaRule, ayanamsa: 
     factors.push({ code: 'inauspicious_vara', axis: 'vara', index: varaIdx, delta: -15 });
   }
 
-  if (rule.auspiciousYogas?.includes(yogaAtSunrise)) {
+  if (rule.auspiciousYogas?.includes(yoga)) {
     score += 10;
-    reasons.push(`auspicious yoga (${yogaAtSunrise})`);
-    factors.push({ code: 'auspicious_yoga', axis: 'yoga', index: yogaAtSunrise, delta: 10 });
-  } else if (rule.inauspiciousYogas?.includes(yogaAtSunrise)) {
+    reasons.push(`auspicious yoga (${yoga})`);
+    factors.push({ code: 'auspicious_yoga', axis: 'yoga', index: yoga, delta: 10 });
+  } else if (rule.inauspiciousYogas?.includes(yoga)) {
     score -= 15;
-    reasons.push(`inauspicious yoga (${yogaAtSunrise})`);
-    factors.push({ code: 'inauspicious_yoga', axis: 'yoga', index: yogaAtSunrise, delta: -15 });
+    reasons.push(`inauspicious yoga (${yoga})`);
+    factors.push({ code: 'inauspicious_yoga', axis: 'yoga', index: yoga, delta: -15 });
   }
 
   if (rule.varaTithiYogas !== false) {
-    for (const vty of computeVaraTithiYogas(varaIdx, tithiAtSunrise)) {
+    for (const vty of computeVaraTithiYogas(varaIdx, tithi)) {
       const delta = vty.polarity === 'auspicious' ? 10 : -15;
       score += delta;
       reasons.push(`${vty.type} yoga (vara x tithi, ${vty.polarity})`);
@@ -309,7 +410,7 @@ function scoreFromPanchang(p: DailyPanchangResult, rule: MuhurtaRule, ayanamsa: 
     }
   }
 
-  if (bhadraMode === 'penalize' && p.inauspicious.bhadra !== null) {
+  if (bhadraMode === 'penalize' && p.inauspicious.bhadra !== null && !rule.window?.excludeVishti) {
     score -= 15;
     reasons.push('Bhadra Kala active during part of the day');
     factors.push({ code: 'bhadra', axis: 'karana', delta: -15 });
@@ -329,7 +430,7 @@ function scoreFromPanchang(p: DailyPanchangResult, rule: MuhurtaRule, ayanamsa: 
     }
   }
 
-  score = Math.max(0, Math.min(100, score));
+  score = Math.max(windows === undefined ? 0 : 50, Math.min(100, score));
   passes = score >= 50;
 
   return {
@@ -338,10 +439,11 @@ function scoreFromPanchang(p: DailyPanchangResult, rule: MuhurtaRule, ayanamsa: 
     passes,
     reasons,
     factors,
+    ...(windows && { windows }),
   };
 }
 
-function zero(date: Date, reason: string, code: string): MuhurtaScore {
+function excluded(date: Date, reason: string, code: string): MuhurtaScore {
   return {
     date,
     score: 0,

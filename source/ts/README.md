@@ -181,10 +181,30 @@ For Ujjain it is the civil clock rather than its local mean time, which is 303.2
 A half-filled location throws rather than being completed from a reference point, and
 `{ latitude: 0, longitude: 0 }` is treated as the real place it is, not as missing.
 
-Note that the shipped static tables (`panchang-ts/festivals`, `/eclipses`, `/muhurta`) are
-pre-computed for Varanasi, which is a fourth point again.
+No table ships with the package. The table readers (`panchang-ts/festivals`, `/eclipses`, `/muhurta`) read the
+one you build, and its dates are for the location you built it for.
 
 ---
+
+## Upgrading from 5.6.0
+
+The thirteen stock muhurta rules now give times of the day, not only days, and leave out the periods custom avoids.
+Expect fewer days: in Delhi in 2027 vivah goes from 166 to 96, griha pravesh from 212 to 45 and mundan from 205 to 27.
+
+**A stock rule you changed through its lists needs another change.** The day now passes by the rule's `window`;
+`auspiciousNakshatras`, `inauspiciousVaras` and the other lists only rank the days that pass. To narrow a rule, change
+the window. Without one a day is again scored on its sunrise, as in 5.6.0:
+
+```diff
+- const rule = { ...vivahRule, auspiciousNakshatras: [3], inauspiciousNakshatras: rest };
++ const rule = { ...vivahRule, window: { ...vivahRule.window, nakshatras: [3] } };   // Rohini only
+
++ const { window, ...bySunrise } = vivahRule;   // no windows
+```
+
+The other languages have the same change. There, code that spells out every field of a rule or a score must also name
+the new ones: end a Rust literal with `..MuhurtaRule::new(occasion)`, key the fields of a Go literal, and add the new
+parts to a Java record pattern. The Java constructors of 5.6.0 still work.
 
 ## Upgrading to 5.5
 
@@ -868,8 +888,10 @@ computeMoonPhasesInRange(start, end);      // precise new/quarter/full instants
 ```typescript
 import { scoreMuhurta, computeAuspiciousDatesInRange, vivahRule } from 'panchang-ts';
 
-const s = scoreMuhurta(new Date('2026-05-12'), DELHI, vivahRule, { timezone: 330 });
-s.score;            // 0..100; passes when ≥ 50
+const s = scoreMuhurta(new Date('2027-02-22T06:30:00Z'), DELHI, vivahRule, { timezone: 330 });
+s.passes;           // true
+s.windows;          // [{ start, end, startLocal, endLocal }]: 11:55 to 05:00 the next morning
+s.score;            // 50..100 on a day that passes, 0 on one left out: for ranking
 s.factors;          // structured, stable codes: localize/filter on these
 s.reasons;          // diagnostic English
 
@@ -879,23 +901,53 @@ computeAuspiciousDatesInRange(vivahRule, start, end, DELHI, { timezone: 330 });
 13 stock rules (vivah, griha pravesh, namakarana, …) or your own pure-data
 `MuhurtaRule`. Vara × Tithi yogas (Siddha, Amrita, Dagdha, …) are scored
 jointly. Pre-compute a table with `buildMuhurtaTable` and read it back through
-`panchang-ts/muhurta` (~1.7 KB, no astronomy code).
+`panchang-ts/muhurta` (~1.7 KB, no astronomy code); a table keeps the days and scores, not the windows.
 
-A rule can leave whole periods out. Each field is off unless set and gives the day score 0 with one
-factor of its own. The tithi and the lunar month are read at sunrise, the Sun's sign at sunrise and at sunset, so a
-Sankranti in daylight takes its day out:
+**Windows.** Every stock rule has a `window`: the nakshatras, tithis and weekdays it needs, and the times it leaves
+out. The day passes when some stretch of the Hindu day, sunrise to next sunrise, has them all, so a day whose good
+nakshatra comes in the evening counts, and `windows` says when. What is cut out of the window, not held against the
+whole day: for vivah Bhadra (Vishti), nine yogas, the four fixed karanas and gandanta; for the other rules Bhadra,
+Vyatipata and Vaidhriti, but nothing of the kind for griha pravesh and vahan kharidi, whose printed times run through
+Bhadra. Every window leaves out an eclipse while it is above the horizon, unless it is penumbral. Child ceremonies and
+shop openings end at sunset, upanayanam after two thirds of the daylight. A rule without a `window` is scored on the
+tithi, nakshatra and yoga at sunrise and passes from 50.
 
-| Field | Leaves out | Factor code | `vivahRule` | `grihaPraveshRule` |
-|---|---|---|---|---|
-| `excludeKharmas` | the Sun in Dhanu or Meena | `kharmas` | yes | |
-| `excludeChaturmas` | Devshayani Ekadashi up to Devuthani Ekadashi | `chaturmas` | yes | |
-| `excludeAmavasya` | Amavasya | `amavasya` | yes | yes |
-| `excludeSolarMonths` | the Sun signs listed, 0 = Mesha | `solar_month` | Karka | |
-| `excludeLunarMonths` | the amanta months listed, 0 = Chaitra | `lunar_month` | | Chaitra, Ashadha to Ashwin, Pausha |
+**Periods left out.** Each field is off unless set and gives the day score 0 with one factor of its own. The tithi and
+the lunar month are read at sunrise, the Sun's sign at sunrise and at the next one, so the day of a Sankranti is out:
 
-The two rules follow the reference almanac's published lists, which are North Indian. Its housewarming days go by
-the lunar month, so some fall in Kharmas or in Kartika before Devuthani; for the stricter custom, or for Tamil
-weddings, change the rule:
+| Field | Leaves out | Factor code | Stock rules that set it |
+|---|---|---|---|
+| `excludeKharmas` | the Sun in Dhanu or Meena | `kharmas` | vivah, karnavedha |
+| `excludeChaturmas` | Devshayani Ekadashi up to Devuthani Ekadashi | `chaturmas` | vivah, mundan, upanayanam, karnavedha |
+| `excludeSolarMonths` | the Sun signs listed, 0 = Mesha | `solar_month` | vivah (Karka), mundan (Dakshinayana, Meena), upanayanam and aksharabhyasam (Dakshinayana) |
+| `excludeLunarMonths` | the amanta months listed, 0 = Chaitra | `lunar_month` | griha pravesh (Chaitra, Ashadha to Ashwin, Pausha) |
+| `excludeAdhikaMasa` | an adhika month | `adhika_masa` | all but naming, first rice, seemantham and travel |
+| `excludeAmavasya` | Amavasya at sunrise | `amavasya` | griha pravesh |
+| `excludePitruPaksha` | Pitru Paksha | `pitru_paksha` | vahan kharidi |
+| `excludeCombustion` | the asta of Venus or Jupiter, and three days on each side | `venus_combust`, `jupiter_combust` | vivah, griha pravesh, mundan, upanayanam |
+| `excludeEclipse` | the whole of a day with an eclipse, seen from there or not | `eclipse` | namakarana, mundan, upanayanam |
+| `window` | days without a window, or on another weekday | `no_window`, `weekday` | all |
+
+No season bars naming, first rice, seemantham or travel; published lists have days for them all year. Vidyarambh
+(Vijayadashami is in Chaturmas) and shop openings leave out only an adhika month.
+
+Asta is worked out for the place: the planet is combust while it cannot be seen in the twilight of dusk or dawn, so
+its first and last day can differ by a few days between cities.
+
+How the rules compare with the reference almanac:
+
+| | Published days found, Mumbai 2025 to 2027 | Days it does not list | Printed windows matched within 2.5 minutes, Delhi |
+|---|---|---|---|
+| vivah | 231 of 233 | 2 | 101 of 104, 2022 to 2027 |
+| griha pravesh | 121 of 121 | 1 | 50 of 51, 2024 to 2027 |
+| vahan kharidi | 311 of 311 | 0 | 53 of 53, 2026 to 2027 |
+
+The Mumbai lists are also what these three rules were tuned on, so other years may match a little less well.
+The other ten rules follow the texts and what several published lists share. Those lists differ among themselves, so
+treat these ten as one careful reading, not as the almanac's.
+
+The seasons are North Indian. The almanac's housewarming days go by the lunar month, so some fall in Kharmas or in
+Kartika before Devuthani; for the stricter custom, or for Tamil weddings, change the rule:
 
 ```typescript
 const strictHousewarming = { ...grihaPraveshRule, excludeKharmas: true, excludeChaturmas: true };
@@ -903,10 +955,10 @@ const tamilWedding = {
   ...vivahRule, excludeKharmas: false, excludeChaturmas: false,
   excludeSolarMonths: [3, 5, 8],   // Aadi, Purattasi, Margazhi; Panguni and Aavani stay
 };
+const daylightWedding = { ...vivahRule, window: { ...vivahRule.window, daylightShare: 1 } };   // ends at sunset
 ```
 
-The combustion of Venus and Jupiter (Shukra and Guru Asta), which almanacs also avoid, is **not** checked, and
-neither is a time of day: the score is for the whole day.
+Not checked: the lagna (rising sign) of the moment, and the birth stars of the people concerned.
 
 ## Planetary Positions & Birth Charts
 

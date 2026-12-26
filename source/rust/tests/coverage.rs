@@ -220,6 +220,7 @@ const TYPES: &[(&str, &str)] = ported_types! {
     "MoonPhaseName" => MoonPhaseName,
     "MoonPhaseEvent" => MoonPhaseEvent,
     "MuhurtaRule" => MuhurtaRule,
+    "MuhurtaWindowRule" => MuhurtaWindowRule,
     "MuhurtaScore" => MuhurtaScore,
     "MuhurtaDay" => MuhurtaDay,
     "MuhurtaScoreOptions" => MuhurtaScoreOptions,

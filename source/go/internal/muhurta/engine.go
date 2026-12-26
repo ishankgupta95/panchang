@@ -38,13 +38,7 @@ func ScoreMuhurta(
 		return MuhurtaScore{}, err
 	}
 	if !ok {
-		return MuhurtaScore{
-			Date:    types.Date(dateMs),
-			Score:   0,
-			Passes:  false,
-			Reasons: []string{"polar location with no sunrise, Hindu day undefined"},
-			Factors: []MuhurtaFactor{{Code: "no_sunrise", Axis: AxisExclusion, Delta: 0}},
-		}, nil
+		return excluded(types.Date(dateMs), "polar location with no sunrise, Hindu day undefined", "no_sunrise", rule), nil
 	}
 	return scoreFromPanchang(eph, p, rule, options.Ayanamsa)
 }
@@ -99,9 +93,9 @@ func ScoreCivilDays(ctx context.Context,
 
 // scoreOnlyCivilDays is ScoreCivilDays for a caller that keeps only the
 // scores, as BuildMuhurtaTable does: each day is built with the scorer's
-// sections and no anga end times (the special yogas are found from the tithi
-// and nakshatra spans either way), which scores it exactly as the full day
-// does, and no MuhurtaDay keeps its Panchang.
+// sections, and with anga end times only for a rule with a Window (the special
+// yogas are found from the tithi and nakshatra spans either way), which scores
+// it exactly as the full day does, and no MuhurtaDay keeps its Panchang.
 func scoreOnlyCivilDays(ctx context.Context,
 	eph *astronomy.EphemerisCtx,
 	rule MuhurtaRule,
@@ -112,7 +106,7 @@ func scoreOnlyCivilDays(ctx context.Context,
 	opts := scoreOptionsPanchangOptions(options)
 	opts.Sections = scorerSections()
 	opts.SectionsGiven = true
-	computeEndTimes := false
+	computeEndTimes := rule.Window != nil
 	opts.ComputeEndTimes = &computeEndTimes
 	return scoreCivilDays(ctx, eph, rule, startMs, endMs, location, options, opts, false)
 }
@@ -177,22 +171,50 @@ func isChaturmas(amantaMasa int, isAdhika bool, tithi int) bool {
 	return amantaMasa > ashadha && amantaMasa < kartika
 }
 
-// daylightSolarMonths are the Sun's signs at sunrise and at sunset: two on the
-// day of a daylight Sankranti.
-func daylightSolarMonths(eph *astronomy.EphemerisCtx, p types.DailyPanchangResult, ayanamsa types.AyanamsaType) ([]int, error) {
-	if ayanamsa == "" {
-		ayanamsa = types.Lahiri
-	}
-	sun, err := astronomy.GetSiderealSunLongitude(eph, int64(p.Sun.Set), ayanamsa)
+// solarMonthsOf are the Sun's signs at sunrise and at the next one: two on the
+// Hindu day of a Sankranti.
+func solarMonthsOf(eph *astronomy.EphemerisCtx, p *types.DailyPanchangResult, ayanamsa types.AyanamsaType) ([]int, error) {
+	sun, err := astronomy.GetSiderealSunLongitude(eph, p.Sun.NextRise.Ms(), ayanamsa)
 	if err != nil {
 		return nil, err
 	}
 	return []int{p.Calendar.Masa.Index, int(math.Floor(sun/30)) % 12}, nil
 }
 
+// insideMs is further into a window than the search for the end of a tithi can
+// be out, and well inside the shortest one.
+const insideMs int64 = 60_000
+
+// runningAt is the index of the last segment to have begun by ms.
+func runningAt(list []segment, ms int64) int {
+	found := list[0].index
+	for _, s := range list {
+		if s.start <= ms {
+			found = s.index
+		}
+	}
+	return found
+}
+
+func longest(windows []types.TimePeriod) types.TimePeriod {
+	best := windows[0]
+	for _, w := range windows {
+		if w.End-w.Start > best.End-best.Start {
+			best = w
+		}
+	}
+	return best
+}
+
 func scoreFromPanchang(eph *astronomy.EphemerisCtx, p types.DailyPanchangResult, rule MuhurtaRule,
 	ayanamsa types.AyanamsaType,
 ) (MuhurtaScore, error) {
+	if ayanamsa == "" {
+		ayanamsa = types.Lahiri
+	}
+	zero := func(date types.JSDate, reason, code string) MuhurtaScore {
+		return excluded(date, reason, code, rule)
+	}
 	reasons := []string{}
 	factors := []MuhurtaFactor{}
 	score := 50
@@ -245,12 +267,12 @@ func scoreFromPanchang(eph *astronomy.EphemerisCtx, p types.DailyPanchangResult,
 		}
 	}
 
-	const dhanu, meena = 8, 11
+	const bhadrapada, dhanu, meena = 5, 8, 11
 	chandramasa := p.Calendar.Chandramasa
 	var solarMonths []int
 	if rule.ExcludeKharmas || len(rule.ExcludeSolarMonths) > 0 {
 		var err error
-		if solarMonths, err = daylightSolarMonths(eph, p, ayanamsa); err != nil {
+		if solarMonths, err = solarMonthsOf(eph, &p, ayanamsa); err != nil {
 			return MuhurtaScore{}, err
 		}
 	}
@@ -277,6 +299,39 @@ func scoreFromPanchang(eph *astronomy.EphemerisCtx, p types.DailyPanchangResult,
 	if rule.ExcludeAmavasya && tithiAtSunrise == 29 {
 		return zero(p.Date, "Amavasya tithi at sunrise", "amavasya"), nil
 	}
+	if rule.ExcludePitruPaksha && chandramasa.AmantaIndex == bhadrapada && !chandramasa.IsAdhika && tithiAtSunrise >= 15 {
+		return zero(p.Date, "Pitru Paksha", "pitru_paksha"), nil
+	}
+
+	if rule.ExcludeCombustion {
+		if astronomy.IsAstaDay(eph, astronomy.PlanetVenus, p.Sun.Set.Ms(), p.Sun.NextRise.Ms(), p.Location) {
+			return zero(p.Date, "Venus is combust, or was or will be within three days", "venus_combust"), nil
+		}
+		if astronomy.IsAstaDay(eph, astronomy.PlanetJupiter, p.Sun.Set.Ms(), p.Sun.NextRise.Ms(), p.Location) {
+			return zero(p.Date, "Jupiter is combust, or was or will be within three days", "jupiter_combust"), nil
+		}
+	}
+
+	var windows *[]types.TimePeriod
+	lowest := 0
+	tithi, nakshatra, yoga := tithiAtSunrise, nakAtSunrise, yogaAtSunrise
+	if rule.Window != nil {
+		if rule.Window.Varas != nil && !containsInt(rule.Window.Varas, varaIdx) {
+			return zero(p.Date, fmt.Sprintf("weekday not allowed (%d)", varaIdx), "weekday"), nil
+		}
+		found, err := muhurtaWindows(eph, &p, rule.Window, ayanamsa)
+		if err != nil {
+			return MuhurtaScore{}, err
+		}
+		if len(found) == 0 {
+			return zero(p.Date, "no time of the day suits", "no_window"), nil
+		}
+		windows, lowest = &found, 50
+		inside := longest(found).Start.Ms() + insideMs
+		tithi = runningAt(tithiSegments(&p), inside)
+		nakshatra = runningAt(nakshatraSegments(&p), inside)
+		yoga = runningAt(yogaSegments(&p), inside)
+	}
 
 	type axis struct {
 		auspicious, inauspicious []int
@@ -285,10 +340,10 @@ func scoreFromPanchang(eph *astronomy.EphemerisCtx, p types.DailyPanchangResult,
 		factorAxis               MuhurtaFactorAxis
 	}
 	for _, a := range []axis{
-		{rule.AuspiciousTithis, rule.InauspiciousTithis, tithiAtSunrise, "tithi", AxisTithi},
-		{rule.AuspiciousNakshatras, rule.InauspiciousNakshatras, nakAtSunrise, "nakshatra", AxisNakshatra},
+		{rule.AuspiciousTithis, rule.InauspiciousTithis, tithi, "tithi", AxisTithi},
+		{rule.AuspiciousNakshatras, rule.InauspiciousNakshatras, nakshatra, "nakshatra", AxisNakshatra},
 		{rule.AuspiciousVaras, rule.InauspiciousVaras, varaIdx, "vara", AxisVara},
-		{rule.AuspiciousYogas, rule.InauspiciousYogas, yogaAtSunrise, "yoga", AxisYoga},
+		{rule.AuspiciousYogas, rule.InauspiciousYogas, yoga, "yoga", AxisYoga},
 	} {
 		switch {
 		case containsInt(a.auspicious, a.index):
@@ -309,7 +364,7 @@ func scoreFromPanchang(eph *astronomy.EphemerisCtx, p types.DailyPanchangResult,
 	}
 
 	if ruleScoresVaraTithiYogas(rule) {
-		yogas, err := ComputeVaraTithiYogas(varaIdx, tithiAtSunrise)
+		yogas, err := ComputeVaraTithiYogas(varaIdx, tithi)
 		if err != nil {
 			return MuhurtaScore{}, err
 		}
@@ -327,7 +382,7 @@ func scoreFromPanchang(eph *astronomy.EphemerisCtx, p types.DailyPanchangResult,
 		}
 	}
 
-	if bhadraMode == BhadraPenalize && p.Inauspicious.Bhadra != nil {
+	if bhadraMode == BhadraPenalize && p.Inauspicious.Bhadra != nil && (rule.Window == nil || !rule.Window.ExcludeVishti) {
 		score -= 15
 		reasons = append(reasons, "Bhadra Kala active during part of the day")
 		factors = append(factors, MuhurtaFactor{Code: "bhadra", Axis: AxisKarana, Delta: -15})
@@ -351,12 +406,7 @@ func scoreFromPanchang(eph *astronomy.EphemerisCtx, p types.DailyPanchangResult,
 		}
 	}
 
-	if score < 0 {
-		score = 0
-	}
-	if score > 100 {
-		score = 100
-	}
+	score = max(lowest, min(100, score))
 
 	return MuhurtaScore{
 		Date:    p.Date,
@@ -364,17 +414,24 @@ func scoreFromPanchang(eph *astronomy.EphemerisCtx, p types.DailyPanchangResult,
 		Passes:  score >= 50,
 		Reasons: reasons,
 		Factors: factors,
+		Windows: windows,
 	}, nil
 }
 
-func zero(date types.JSDate, reason, code string) MuhurtaScore {
-	return MuhurtaScore{
+// excluded is the score of a day the rule leaves out: no windows, where it asks
+// for them.
+func excluded(date types.JSDate, reason, code string, rule MuhurtaRule) MuhurtaScore {
+	score := MuhurtaScore{
 		Date:    date,
 		Score:   0,
 		Passes:  false,
 		Reasons: []string{reason},
 		Factors: []MuhurtaFactor{{Code: code, Axis: AxisExclusion, Delta: 0}},
 	}
+	if rule.Window != nil {
+		score.Windows = &[]types.TimePeriod{}
+	}
+	return score
 }
 
 func ComputeAuspiciousDatesForYear(ctx context.Context,

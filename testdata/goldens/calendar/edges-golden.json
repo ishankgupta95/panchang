@@ -3071,6 +3071,228 @@
   {
    "rule": {
     "occasion": "x",
+    "excludePitruPaksha": true,
+    "excludeCombustion": true
+   },
+   "date": 1736920800000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "d63aff73c3b7d26f4b1decab192f4f9d2d81320c7c186f77fb4246fa0c674671"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {}
+   },
+   "date": 1736920800000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": "Asia/Kolkata",
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "9e0ab611d137ed62dc51bd726f1c9013c40fa5fcfd6542aa91dc09d33020ead5"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {
+     "tithis": []
+    }
+   },
+   "date": 1736920800000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "ca4229c7a7a8cb3ab2b6b8d91e396e96edd430b00bae4e3c9226d16e7bae2c5e"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "excludeCombustion": false,
+    "window": {
+     "nakshatras": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+     ],
+     "tithis": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+     ],
+     "varas": [
+      0,
+      3,
+      6,
+      99
+     ],
+     "excludeYogas": [
+      -1,
+      3,
+      13,
+      99
+     ],
+     "excludeVishti": true,
+     "excludeFixedKaranas": true,
+     "excludeGandanta": true,
+     "daylightShare": 1.5,
+     "latestStartHours": 20
+    }
+   },
+   "date": 1736920800000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "raman",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "5a638c3cfe3fd7442b82fe9c9e6b3bb91ed7e989d6bf39c97475f07ae0796430"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {
+     "daylightShare": 0
+    }
+   },
+   "date": 1736920800000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "ca4229c7a7a8cb3ab2b6b8d91e396e96edd430b00bae4e3c9226d16e7bae2c5e"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {
+     "daylightShare": 3
+    }
+   },
+   "date": 1736920800000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "9e0ab611d137ed62dc51bd726f1c9013c40fa5fcfd6542aa91dc09d33020ead5"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {
+     "latestStartHours": 0
+    }
+   },
+   "date": 1736920800000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "9e0ab611d137ed62dc51bd726f1c9013c40fa5fcfd6542aa91dc09d33020ead5"
+  },
+  {
+   "rule": {
+    "occasion": "x",
     "bhadra": "ignore",
     "excludeBhadra": true,
     "varaTithiYogas": false
@@ -3252,6 +3474,228 @@
     "region": "all"
    },
    "score": "d335b330418a0a89d8ac69eb9eebe2b066836c0c0aa753c001dbee279511b04e"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "excludePitruPaksha": true,
+    "excludeCombustion": true
+   },
+   "date": 1749276000000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "1ede6afe74672b1c9377aa22151f666a1938c2972656a9c8043a179fe82ef591"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {}
+   },
+   "date": 1749276000000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": "Asia/Kolkata",
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "e322b1c0e34d49d2661f7f71cb261f803f2d9d3f257ae6d042baaa22fd260848"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {
+     "tithis": []
+    }
+   },
+   "date": 1749276000000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "ac61301ecb1483c01c4e92f73361cf36909387591bf6e9dbc080447b61ab900f"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "excludeCombustion": false,
+    "window": {
+     "nakshatras": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+     ],
+     "tithis": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+     ],
+     "varas": [
+      0,
+      3,
+      6,
+      99
+     ],
+     "excludeYogas": [
+      -1,
+      3,
+      13,
+      99
+     ],
+     "excludeVishti": true,
+     "excludeFixedKaranas": true,
+     "excludeGandanta": true,
+     "daylightShare": 1.5,
+     "latestStartHours": 20
+    }
+   },
+   "date": 1749276000000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "raman",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "d30946eed4f75ddbba7c4e87015dd6708e3479c3846cec790c15c4196a8d3de2"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {
+     "daylightShare": 0
+    }
+   },
+   "date": 1749276000000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "ac61301ecb1483c01c4e92f73361cf36909387591bf6e9dbc080447b61ab900f"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {
+     "daylightShare": 3
+    }
+   },
+   "date": 1749276000000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "e322b1c0e34d49d2661f7f71cb261f803f2d9d3f257ae6d042baaa22fd260848"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {
+     "latestStartHours": 0
+    }
+   },
+   "date": 1749276000000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "e322b1c0e34d49d2661f7f71cb261f803f2d9d3f257ae6d042baaa22fd260848"
   },
   {
    "rule": {
@@ -3441,6 +3885,228 @@
   {
    "rule": {
     "occasion": "x",
+    "excludePitruPaksha": true,
+    "excludeCombustion": true
+   },
+   "date": 1757224800000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "a423af1de8bbc96764cd4c2cfd99f90e870cad148281bea4e24a0323c57e7229"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {}
+   },
+   "date": 1757224800000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": "Asia/Kolkata",
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "a0d285eb51170a29dd8083a86f9d100e4da528e6c14c0765d1437d9e614866b5"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {
+     "tithis": []
+    }
+   },
+   "date": 1757224800000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "6a244aa51205e8bd1f5636573305effd3903b092a7e681fcc06acc9061a45486"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "excludeCombustion": false,
+    "window": {
+     "nakshatras": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+     ],
+     "tithis": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+     ],
+     "varas": [
+      0,
+      3,
+      6,
+      99
+     ],
+     "excludeYogas": [
+      -1,
+      3,
+      13,
+      99
+     ],
+     "excludeVishti": true,
+     "excludeFixedKaranas": true,
+     "excludeGandanta": true,
+     "daylightShare": 1.5,
+     "latestStartHours": 20
+    }
+   },
+   "date": 1757224800000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "raman",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "d28836121d63cf0c862914cfa6fdc012749bf778f03cd541d0ffe145611435ae"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {
+     "daylightShare": 0
+    }
+   },
+   "date": 1757224800000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "6a244aa51205e8bd1f5636573305effd3903b092a7e681fcc06acc9061a45486"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {
+     "daylightShare": 3
+    }
+   },
+   "date": 1757224800000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "a0d285eb51170a29dd8083a86f9d100e4da528e6c14c0765d1437d9e614866b5"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {
+     "latestStartHours": 0
+    }
+   },
+   "date": 1757224800000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "a3666113ca3d1aa0954d444798796992f502ba37b957a965cb63ce4f1e1f7530"
+  },
+  {
+   "rule": {
+    "occasion": "x",
     "bhadra": "ignore",
     "excludeBhadra": true,
     "varaTithiYogas": false
@@ -3461,6 +4127,101 @@
   },
   {
    "rule": {
+    "occasion": "x",
+    "window": {}
+   },
+   "date": 1666677600000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "014f9c27ae19d4e9f41c958a3764207b96b82c09275e3b8382d3c5fb1de25a91"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {}
+   },
+   "date": 1772517600000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "67f86f8d160a614e141c62185abfc0e217e6d99ddf95328f2df40b19ce09a642"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {}
+   },
+   "date": 1741932000000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "0d51fd67a887758e1d19f0e73def85ee76b3d8ddb5d841d25dd10c3a344ee4ce"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {}
+   },
+   "date": 1683266400000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "4169dfe1804a1c848d553468fe75eb0502178704f572c30372964a6ad06b1865"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {}
+   },
+   "date": 2430799200000,
+   "location": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   },
+   "options": {
+    "timezone": 330,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "dc3aa3cd32d41da8512f8465a54ddee9701543fe4f0c3284576062c88d4bd589"
+  },
+  {
+   "rule": {
     "occasion": "x"
    },
    "date": 1750464000000,
@@ -3476,6 +4237,25 @@
     "region": "all"
    },
    "score": "7eff5e16a57cdcc0da5e40da10b66a23eaa71e17625c748c155a8edff0d7cab6"
+  },
+  {
+   "rule": {
+    "occasion": "x",
+    "window": {}
+   },
+   "date": 1750464000000,
+   "location": {
+    "latitude": 82.5018,
+    "longitude": -62.3481
+   },
+   "options": {
+    "timezone": -300,
+    "ayanamsa": "lahiri",
+    "masaSystem": "purnimanta",
+    "language": "en",
+    "region": "all"
+   },
+   "score": "2f914d8462c38a7401abbabe8c508fa20fdcd9316645a59964d12cb9ed8cffa4"
   },
   {
    "rule": {

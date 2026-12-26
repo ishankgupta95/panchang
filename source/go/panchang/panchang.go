@@ -287,6 +287,9 @@ type (
 	// MuhurtaScoreOptions is an alias for [types.MuhurtaScoreOptions].
 	MuhurtaScoreOptions = types.MuhurtaScoreOptions
 
+	// MuhurtaWindowRule is an alias for [types.MuhurtaWindowRule].
+	MuhurtaWindowRule = types.MuhurtaWindowRule
+
 	// NarayanDashaResult is an alias for [types.NarayanDashaResult].
 	NarayanDashaResult = types.NarayanDashaResult
 
@@ -2086,7 +2089,8 @@ func IsPanchakaDosha(t types.PanchakaType) bool {
 
 // ScoreMuhurta scores one day against rule, starting from 50 and clamped to 0
 // through 100, with Passes true at 50 or above and Reasons and Factors
-// recording what moved it. A polar day with no sunrise or no sunset scores 0
+// recording what moved it. For a rule with a Window, Windows are the times of
+// the day that suit. A polar day with no sunrise or no sunset scores 0
 // with a no_sunrise factor rather than returning an error. options.Timezone is
 // required: it errors for an unset or unresolvable timezone, for a date outside
 // 1900 to 2100, for an invalid location, and for an unrecognised
@@ -2147,7 +2151,7 @@ func deepRule(r types.MuhurtaRule) types.MuhurtaRule {
 		if s == nil {
 			return nil
 		}
-		return append([]int(nil), s...)
+		return append([]int{}, s...)
 	}
 	r.AuspiciousTithis = cp(r.AuspiciousTithis)
 	r.InauspiciousTithis = cp(r.InauspiciousTithis)
@@ -2166,6 +2170,22 @@ func deepRule(r types.MuhurtaRule) types.MuhurtaRule {
 	if r.VaraTithiYogas != nil {
 		v := *r.VaraTithiYogas
 		r.VaraTithiYogas = &v
+	}
+	if r.Window != nil {
+		w := *r.Window
+		w.Nakshatras = cp(w.Nakshatras)
+		w.Tithis = cp(w.Tithis)
+		w.Varas = cp(w.Varas)
+		w.ExcludeYogas = cp(w.ExcludeYogas)
+		if w.DaylightShare != nil {
+			v := *w.DaylightShare
+			w.DaylightShare = &v
+		}
+		if w.LatestStartHours != nil {
+			v := *w.LatestStartHours
+			w.LatestStartHours = &v
+		}
+		r.Window = &w
 	}
 	return r
 }

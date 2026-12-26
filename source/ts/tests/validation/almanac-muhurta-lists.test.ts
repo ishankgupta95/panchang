@@ -1,17 +1,17 @@
 /**
  * @tier 1  Reference-almanac shubh-dates calendars, 2025-2027 (Mumbai)
  *
- * A list validation, not day parity: the almanac folds in factors this library
- * does not model. Its windows are nakshatra-led, so the nakshatra sets must
- * match exactly while tithi and weekday only have to not contradict; Vivah is
- * exempt from both, the almanac applying no shuddhi for marriage.
+ * The rule lists against the lists' own nakshatras, tithis and weekdays, then the
+ * days themselves, and last the windows and asta printed for Delhi. Vivah is exempt
+ * from tithi and weekday, the almanac applying no shuddhi for marriage.
  *
  * `FREQ` = 4: genuine cells appear at least 9 times in three years, strays at
  * most 3.
  */
 
 import { describe, it, expect } from 'vitest';
-import { scoreMuhurta, STOCK_MUHURTA_RULES } from '../../src/index';
+import { computeAuspiciousDatesInRange, getDailyPanchang, scoreMuhurta, STOCK_MUHURTA_RULES } from '../../src/index';
+import { isAstaDay } from '../../src/astronomy/asta';
 import { readTestData } from '../testdata';
 
 interface MuhuratDay {
@@ -73,10 +73,10 @@ describe.each(CASES)('$occasion: reference-almanac shubh-dates list parity, 2025
   });
 
   if (tithiAndVara) {
-    it('no operative tithi number is in the inauspicious list', () => {
+    it('the window allows every operative tithi number', () => {
       const almanac = frequent(rows.flatMap((r) => r.tithis.map((t) => TITHI_NUMBER[t]!)));
-      const banned = new Set((rule.inauspiciousTithis ?? []).map(tithiNumberOf));
-      expect([...almanac].filter((n) => banned.has(n))).toEqual([]);
+      const allowed = new Set(rule.window!.tithis!.map(tithiNumberOf));
+      expect([...almanac].filter((n) => !allowed.has(n))).toEqual([]);
     });
 
     it('every auspicious tithi is one the almanac actually uses', () => {
@@ -94,17 +94,91 @@ describe.each(CASES)('$occasion: reference-almanac shubh-dates list parity, 2025
 });
 
 const MUMBAI = { latitude: 19.076, longitude: 72.8777 };
-/** Published although Amavasya holds the sunrise: its window opens later, when Amavasya has ended. */
-const AFTER_AMAVASYA: Readonly<Record<string, readonly string[]>> = { vivah: ['2025-05-27'], grihaPravesh: [] };
+const noon = (date: string): Date => new Date(`${date}T06:30:00Z`);
+const isoDay = (d: Date): string => new Date(d.getTime() + 330 * 60_000).toISOString().slice(0, 10);
+const daysAfter = (date: string, n: number): string => isoDay(new Date(noon(date).getTime() + n * 86_400_000));
+
+/**
+ * `missed`: a barred yoga is the third yoga of the day, and the almanac opens a window under it all the same.
+ * `extra`: windows of the library's on days the almanac leaves out, for a reason not found.
+ */
+const DAY_DIFFERENCES: Readonly<Record<string, { missed: string[]; extra: string[] }>> = {
+  vivah: { missed: ['2025-11-06', '2026-02-24'], extra: ['2026-04-19', '2027-04-17'] },
+  grihaPravesh: { missed: [], extra: ['2025-12-04'] },
+  vahanKharidi: { missed: [], extra: [] },
+};
+
+describe('the stock rules pick the published days, 2025-2027', () => {
+  it.each(Object.keys(DAY_DIFFERENCES))('%s', (occasion) => {
+    const published = FIXTURE[occasion]!.map((d) => d.date);
+    const picked = computeAuspiciousDatesInRange(
+      STOCK_MUHURTA_RULES[occasion]!, noon('2025-01-01'), noon('2027-12-31'), MUMBAI, { timezone: 330 },
+    ).map((d) => isoDay(d.date));
+    expect({
+      missed: published.filter((d) => !picked.includes(d)),
+      extra: picked.filter((d) => !published.includes(d)).sort(),
+    }).toEqual(DAY_DIFFERENCES[occasion]);
+  }, 60_000);
+});
+
+interface DelhiFixture {
+  windows: Record<string, [date: string, ...periods: [string, string][]][]>;
+  asta: ['venus' | 'jupiter', string, string][];
+}
+const DELHI_FIXTURE = readTestData<DelhiFixture>('almanac', 'almanac-muhurta-windows-delhi.json');
+const DELHI = { latitude: 28.6139, longitude: 77.209 };
+
+/** Garbled rows (the times of two days run together), and 2026-02-24, whose barred yoga is the day's third. */
+const WINDOW_DIFFERENCES: Readonly<Record<string, readonly string[]>> = {
+  vivah: ['2023-06-01', '2024-02-29', '2026-02-24'],
+  grihaPravesh: ['2027-11-11'],
+  vahanKharidi: [],
+};
+
+describe('the windows are those printed for Delhi', () => {
+  const minutes = (hhmm: string): number => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
+  const minutesIst = (d: Date): number => ((d.getTime() / 60_000 + 330) % 1440 + 1440) % 1440;
+  const near = (a: number, b: number): boolean => Math.abs(((a - b + 2160) % 1440) - 720) <= 2.5;
+
+  it.each([['vivah', 104], ['grihaPravesh', 51], ['vahanKharidi', 53]] as const)('%s, %i days', (occasion, count) => {
+    const rows = DELHI_FIXTURE.windows[occasion]!;
+    expect(rows).toHaveLength(count);
+    const off = rows.filter(([date, ...periods]) => {
+      const { windows } = scoreMuhurta(noon(date), DELHI, STOCK_MUHURTA_RULES[occasion]!, { timezone: 330 });
+      return !periods.every(([from, to]) => windows!.some(
+        (w) => near(minutesIst(w.start), minutes(from)) && near(minutesIst(w.end), minutes(to))));
+    });
+    expect(off.map(([date]) => date)).toEqual(WINDOW_DIFFERENCES[occasion]);
+  }, 60_000);
+});
+
+describe('asta bars the days printed for Delhi, with three more on each side', () => {
+  it.each(DELHI_FIXTURE.asta)('%s, %s to %s', (body, from, to) => {
+    /** A time before sunrise belongs to the Hindu day before. */
+    const hinduDay = (at: string): string => daysAfter(at.slice(0, 10), Number(at.slice(11, 13)) < 12 ? -1 : 0);
+    const [first, last] = [daysAfter(hinduDay(from), -3), daysAfter(hinduDay(to), 3)];
+    const isAsta = (date: string): boolean => {
+      const { sun } = getDailyPanchang(noon(date), DELHI, { timezone: 330 })!;
+      return isAstaDay(body, sun.set, sun.nextRise, DELHI);
+    };
+    expect(isAsta(daysAfter(first, -1))).toBe(false);
+    expect(isAsta(daysAfter(last, 1))).toBe(false);
+    for (let date = first; date <= last; date = daysAfter(date, 1)) {
+      expect(isAsta(date), date).toBe(true);
+      const { factors } = scoreMuhurta(noon(date), DELHI, { occasion: 'x', excludeCombustion: true }, { timezone: 330 });
+      // Venus is named when both are combust.
+      expect(['venus_combust', `${body}_combust`], date).toContain(factors[0]?.code);
+    }
+  });
+});
 
 describe('the months and days a rule leaves out hold no published day', () => {
-  it.each(['vivah', 'grihaPravesh'])('%s', (occasion) => {
-    const { excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths } =
-      STOCK_MUHURTA_RULES[occasion]!;
-    const rule = { occasion, excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths };
+  it.each(Object.keys(DAY_DIFFERENCES))('%s', (occasion) => {
+    const rule = { ...STOCK_MUHURTA_RULES[occasion]! };
+    delete rule.window;
     const left = FIXTURE[occasion]!.filter(({ date }) =>
-      scoreMuhurta(new Date(`${date}T06:30:00Z`), MUMBAI, rule, { timezone: 330 }).score === 0);
-    expect(left.map((d) => d.date)).toEqual(AFTER_AMAVASYA[occasion]);
+      scoreMuhurta(noon(date), MUMBAI, rule, { timezone: 330 }).factors[0]?.axis === 'exclusion');
+    expect(left.map((d) => d.date)).toEqual([]);
   }, 60_000);
 
   it('housewarming days are published in Kharmas and before Devuthani, so its rule goes by the lunar month', () => {

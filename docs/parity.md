@@ -77,7 +77,7 @@ one diff run still notices a regression, and `cmp` says where it is.
 A band moves only after a written prediction of the delta and its cause
 (`docs/validation-tiers.md` discipline), never by observing an excess and accepting it.
 
-The `full` document byte pins have moved twenty-two times. The first four were the festival registry and
+The `full` document byte pins have moved twenty-three times. The first four were the festival registry and
 none of them the arithmetic: no numeric pin moved, the 105 byte TS-to-Go gap survived all four, and
 none touched the `g2` or `g3` pins, which exclude the festival block. The next nine are the 2026-09-24
 audit fixes and festival-rule corrections; the first five of those are the first to move numeric pins,
@@ -107,12 +107,13 @@ and three of them also move the `g2` and `g3` pins (see below the table). In ord
 | -3    | 255593901 to 255593898 | Raja Parba on Odisha's date at every location (New York 1912 moves a day) |
 | -66   | 255593898 to 255593832 | a Sankranti at night keeps its day until the middle of the night; Sharad Purnima and Vat Savitri Purnima on the almanac's day |
 | -255363 | 255593832 to 255338469 | vivah and grihaPravesh days in the months custom avoids no longer pass (-257405); Ayudha Puja added, Yajur Upakarma on the almanac's day (+1890); the rules' new fields (+152) |
+| +87595 | 255338469 to 255426064 | the stock muhurta rules give the times of the day they allow and leave out the asta of Venus and Jupiter: scores and passing days (+85594), the rules themselves (+2001) |
 
 The +3 row closes the TS-to-Go gap: **the two documents are the same bytes at every stage**, and
 so are all twelve tables. `numericLeaves`, `changedNumericValues` and the worst delta are 0. The bands
 stay as they are, because they say what a port must reach, not what this one does. The same change
 moves `g2` to 250798256 and `g3` to 251403025; its cause is in `docs/porting.md` 1.4. The +2984
-row moves them to 250801580 and 251406333. The last three rows are festival text and leave them alone.
+row moves them to 250801580 and 251406333. The rows after it are festival text, muhurta scores and muhurta rules, and leave them alone.
 
 A change can also keep the count. `mahalaya_amavasya` moved from sunrise to aparahna on 2026-12-24: the same
 festival on another day is the same number of bytes, so no pin moved, and the goldens show it instead.

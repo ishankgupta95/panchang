@@ -2,7 +2,9 @@ package io.github.ishankgupta95.panchang;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -13,7 +15,9 @@ import io.github.ishankgupta95.panchang.types.Calendar.TableYearRange;
 import io.github.ishankgupta95.panchang.types.Calendar.YearlyListingOptions;
 import io.github.ishankgupta95.panchang.types.GeoLocation;
 import io.github.ishankgupta95.panchang.types.Muhurta.BuildMuhurtaTableOptions;
+import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaDay;
 import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaRule;
+import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaScore;
 import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaScoreOptions;
 import io.github.ishankgupta95.panchang.types.PanchangException;
 import io.github.ishankgupta95.panchang.types.PanchangException.PanchangErrorCode;
@@ -180,6 +184,21 @@ class OnlyHereTest {
         assertEquals(List.of(), wrong);
         assertEquals(MAY_BE_NULL, allowed);
         assertTrue(checked > 200, "checked only " + checked);
+    }
+
+    /** The constructors from before a rule could have a window. */
+    @Test
+    void whatHasNoWindowIsMadeAsBefore() {
+        Instant date = Instant.parse("2026-02-01T00:00:00Z");
+        MuhurtaScore score = new MuhurtaScore(date, 50, true, List.of(), List.of());
+        assertEquals(new MuhurtaScore(date, 50, true, List.of(), List.of(), null), score);
+        assertFalse(Panchang.toJson(score).contains("windows"));
+        assertNull(new MuhurtaDay(date, 50, true, List.of(), List.of(), null).windows());
+        MuhurtaRule rule = new MuhurtaRule(
+            "x", null, null, null, null, null, null, null, null, null, null, false, false, null, false, false, false,
+            false, true);
+        assertEquals(MuhurtaRule.of("x"), rule);
+        assertNull(rule.window());
     }
 
     /** A public record of a user's own, which has no generated writer. */

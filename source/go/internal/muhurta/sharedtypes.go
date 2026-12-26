@@ -11,6 +11,7 @@ type (
 	BhadraMode               = types.BhadraMode
 	Paksha                   = types.Paksha
 	MuhurtaRule              = types.MuhurtaRule
+	MuhurtaWindowRule        = types.MuhurtaWindowRule
 	MuhurtaScore             = types.MuhurtaScore
 	MuhurtaDay               = types.MuhurtaDay
 	MuhurtaScoreOptions      = types.MuhurtaScoreOptions

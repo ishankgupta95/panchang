@@ -273,17 +273,50 @@ func TestStockRuleAccessorsReturnIndependentCopies(t *testing.T) {
 	if all := StockMuhurtaRules(); all[0].AuspiciousTithis[0] == -99 {
 		t.Error("the mutation reached StockMuhurtaRules' backing table")
 	}
-	// Every list of every rule, so that a field added later is not forgotten.
-	for i, r := range StockMuhurtaRules() {
-		v := reflect.ValueOf(r)
-		for f := 0; f < v.NumField(); f++ {
-			if v.Field(f).Kind() != reflect.Slice || v.Field(f).Len() == 0 {
-				continue
+	// Every list and pointer of a rule with all of them set, so that a field added later is not forgotten.
+	full := reflect.New(reflect.TypeOf(types.MuhurtaRule{})).Elem()
+	fillShared(full)
+	rule := full.Interface().(types.MuhurtaRule)
+	assertNothingShared(t, "MuhurtaRule", full, reflect.ValueOf(deepRule(rule)))
+
+	// An empty list of a window allows nothing and a nil one anything, so a copy keeps them apart.
+	w := deepRule(types.MuhurtaRule{Window: &types.MuhurtaWindowRule{Tithis: []int{}}}).Window
+	if w.Tithis == nil || w.Nakshatras != nil {
+		t.Errorf("the copy has Tithis %#v and Nakshatras %#v", w.Tithis, w.Nakshatras)
+	}
+}
+
+// fillShared gives every pointer and slice under v, a struct, something to point at.
+func fillShared(v reflect.Value) {
+	for i := 0; i < v.NumField(); i++ {
+		switch f := v.Field(i); f.Kind() {
+		case reflect.Slice:
+			f.Set(reflect.MakeSlice(f.Type(), 2, 2))
+		case reflect.Pointer:
+			f.Set(reflect.New(f.Type().Elem()))
+			if f.Elem().Kind() == reflect.Struct {
+				fillShared(f.Elem())
 			}
-			v.Field(f).Index(0).SetInt(-99)
-			if got := reflect.ValueOf(StockMuhurtaRules()[i]).Field(f).Index(0).Int(); got == -99 {
-				t.Errorf("%s: mutating %s reached the package's own table", r.Occasion, v.Type().Field(f).Name)
+		}
+	}
+}
+
+func assertNothingShared(t *testing.T, name string, a, b reflect.Value) {
+	t.Helper()
+	if !reflect.DeepEqual(a.Interface(), b.Interface()) {
+		t.Errorf("%s: the copy differs", name)
+	}
+	for i := 0; i < a.NumField(); i++ {
+		field := name + "." + a.Type().Field(i).Name
+		switch x, y := a.Field(i), b.Field(i); x.Kind() {
+		case reflect.Slice, reflect.Pointer:
+			if x.Pointer() == y.Pointer() {
+				t.Errorf("%s: the copy shares it", field)
+			} else if x.Kind() == reflect.Pointer && x.Elem().Kind() == reflect.Struct {
+				assertNothingShared(t, field, x.Elem(), y.Elem())
 			}
+		case reflect.Map, reflect.Struct, reflect.Interface:
+			t.Errorf("%s: this test does not look into a %s", field, x.Kind())
 		}
 	}
 }

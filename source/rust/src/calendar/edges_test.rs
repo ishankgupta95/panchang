@@ -111,8 +111,30 @@ fn rule(json: &Json) -> MuhurtaRule {
         exclude_amavasya: flag("excludeAmavasya"),
         exclude_solar_months: indices("excludeSolarMonths"),
         exclude_lunar_months: indices("excludeLunarMonths"),
+        exclude_pitru_paksha: flag("excludePitruPaksha"),
+        exclude_combustion: flag("excludeCombustion"),
+        window: json.field("window").map(window),
         vara_tithi_yogas: json.field("varaTithiYogas") != Some(&Json::Bool(false)),
         ..MuhurtaRule::new(json.get("occasion").str().to_string())
+    }
+}
+
+pub(crate) fn window(json: &Json) -> MuhurtaWindowRule {
+    let indices = |key: &str| {
+        let list = json.field(key)?.items().iter();
+        Some(list.map(|i| i.whole() as i32).collect::<Vec<_>>())
+    };
+    let flag = |key: &str| json.field(key) == Some(&Json::Bool(true));
+    MuhurtaWindowRule {
+        nakshatras: indices("nakshatras"),
+        tithis: indices("tithis"),
+        varas: indices("varas"),
+        exclude_yogas: indices("excludeYogas").unwrap_or_default(),
+        exclude_vishti: flag("excludeVishti"),
+        exclude_fixed_karanas: flag("excludeFixedKaranas"),
+        exclude_gandanta: flag("excludeGandanta"),
+        daylight_share: json.field("daylightShare").map(Json::num),
+        latest_start_hours: json.field("latestStartHours").map(Json::num),
     }
 }
 
@@ -261,7 +283,7 @@ fn tables_with_other_options() {
 fn scores_of_rules_no_stock_rule_is_like() {
     let golden = read_golden(GOLDEN);
     let (e, zones) = (Ephemeris::new(), Zones::system());
-    for case in cases(&golden, "scores", 19, 4, 1) {
+    for case in cases(&golden, "scores", 46, 4, 1) {
         let (ms, options) = (
             case.get("date").whole(),
             scoring(case.get("options"), false),
@@ -285,6 +307,7 @@ fn scores_of_rules_no_stock_rule_is_like() {
                 passes: day.passes,
                 reasons: day.reasons,
                 factors: day.factors,
+                windows: day.windows,
             };
             days.into_iter().map(alone).collect::<Vec<_>>()
         });

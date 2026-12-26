@@ -560,8 +560,31 @@ fn rule(value: &Json) -> MuhurtaRule {
             "excludeAmavasya" => out.exclude_amavasya = flag(value),
             "excludeSolarMonths" => out.exclude_solar_months = ints(value),
             "excludeLunarMonths" => out.exclude_lunar_months = ints(value),
+            "excludePitruPaksha" => out.exclude_pitru_paksha = flag(value),
+            "excludeCombustion" => out.exclude_combustion = flag(value),
+            "window" => out.window = Some(window_rule(value)),
             "varaTithiYogas" => out.vara_tithi_yogas = flag(value),
             _ => unknown("MuhurtaRule", key),
+        }
+    }
+    out
+}
+
+fn window_rule(value: &Json) -> MuhurtaWindowRule {
+    let mut out = MuhurtaWindowRule::default();
+    let ints = |value| list(value, whole);
+    for (key, value) in entries(value) {
+        match key {
+            "nakshatras" => out.nakshatras = Some(ints(value)),
+            "tithis" => out.tithis = Some(ints(value)),
+            "varas" => out.varas = Some(ints(value)),
+            "excludeYogas" => out.exclude_yogas = ints(value),
+            "excludeVishti" => out.exclude_vishti = flag(value),
+            "excludeFixedKaranas" => out.exclude_fixed_karanas = flag(value),
+            "excludeGandanta" => out.exclude_gandanta = flag(value),
+            "daylightShare" => out.daylight_share = Some(number(value)),
+            "latestStartHours" => out.latest_start_hours = Some(number(value)),
+            _ => unknown("MuhurtaWindowRule", key),
         }
     }
     out

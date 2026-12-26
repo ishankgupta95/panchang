@@ -165,6 +165,7 @@ final class RecordWriters {
         Muhurta.MuhurtaRule.class,
         Muhurta.MuhurtaScore.class,
         Muhurta.MuhurtaScoreOptions.class,
+        Muhurta.MuhurtaWindowRule.class,
         Muhurta.VaraTithiYoga.class,
         MuhurtaTables.MuhurtaFactor.class,
         MuhurtaTables.MuhurtaFile.class,
@@ -357,39 +358,40 @@ final class RecordWriters {
             case 136 -> muhurtaMuhurtaRule(out, (Muhurta.MuhurtaRule) value);
             case 137 -> muhurtaMuhurtaScore(out, (Muhurta.MuhurtaScore) value);
             case 138 -> muhurtaMuhurtaScoreOptions(out, (Muhurta.MuhurtaScoreOptions) value);
-            case 139 -> muhurtaVaraTithiYoga(out, (Muhurta.VaraTithiYoga) value);
-            case 140 -> muhurtaTablesMuhurtaFactor(out, (MuhurtaTables.MuhurtaFactor) value);
-            case 141 -> muhurtaTablesMuhurtaFile(out, (MuhurtaTables.MuhurtaFile) value);
-            case 142 -> muhurtaTablesMuhurtaTableDay(out, (MuhurtaTables.MuhurtaTableDay) value);
-            case 143 -> muhurtaTablesMuhurtaTableMeta(out, (MuhurtaTables.MuhurtaTableMeta) value);
-            case 144 -> muhurtaTablesPackedMuhurtaTableDay(out, (MuhurtaTables.PackedMuhurtaTableDay) value);
-            case 145 -> optionsBirthChartOptions(out, (Options.BirthChartOptions) value);
-            case 146 -> optionsInstantPanchangOptions(out, (Options.InstantPanchangOptions) value);
-            case 147 -> optionsPanchangOptions(out, (Options.PanchangOptions) value);
-            case 148 -> referencesResolvedLocation(out, (References.ResolvedLocation) value);
-            case 149 -> resultsCalendarLabels(out, (Results.CalendarLabels) value);
-            case 150 -> resultsDailyAngas(out, (Results.DailyAngas) value);
-            case 151 -> resultsDailyCalendarLabels(out, (Results.DailyCalendarLabels) value);
-            case 152 -> resultsDailyMoon(out, (Results.DailyMoon) value);
-            case 153 -> resultsDailyPanchangResult(out, (Results.DailyPanchangResult) value);
-            case 154 -> resultsDailySun(out, (Results.DailySun) value);
-            case 155 -> resultsDayPeriods(out, (Results.DayPeriods) value);
-            case 156 -> resultsInauspiciousWindows(out, (Results.InauspiciousWindows) value);
-            case 157 -> resultsInstantAngas(out, (Results.InstantAngas) value);
-            case 158 -> resultsInstantInauspicious(out, (Results.InstantInauspicious) value);
-            case 159 -> resultsInstantPanchangResult(out, (Results.InstantPanchangResult) value);
-            case 160 -> resultsMasaInfo(out, (Results.MasaInfo) value);
-            case 161 -> resultsMoonPosition(out, (Results.MoonPosition) value);
-            case 162 -> resultsMuhurtaWindows(out, (Results.MuhurtaWindows) value);
-            case 163 -> resultsResolvedTimezone(out, (Results.ResolvedTimezone) value);
-            case 164 -> resultsSunPosition(out, (Results.SunPosition) value);
-            case 165 -> timezoneName(out, (Timezone.Name) value);
-            case 166 -> timezoneOffset(out, (Timezone.Offset) value);
-            case 167 -> unlocalizedUnlocalizedBhadraInfo(out, (Unlocalized.UnlocalizedBhadraInfo) value);
-            case 168 -> unlocalizedUnlocalizedBhadraVasaSegment(out, (Unlocalized.UnlocalizedBhadraVasaSegment) value);
-            case 169 -> unlocalizedUnlocalizedChoghadiyaSlot(out, (Unlocalized.UnlocalizedChoghadiyaSlot) value);
-            case 170 -> unlocalizedUnlocalizedDurMuhurtaPeriod(out, (Unlocalized.UnlocalizedDurMuhurtaPeriod) value);
-            case 171 -> unlocalizedUnlocalizedHoraSlot(out, (Unlocalized.UnlocalizedHoraSlot) value);
+            case 139 -> muhurtaMuhurtaWindowRule(out, (Muhurta.MuhurtaWindowRule) value);
+            case 140 -> muhurtaVaraTithiYoga(out, (Muhurta.VaraTithiYoga) value);
+            case 141 -> muhurtaTablesMuhurtaFactor(out, (MuhurtaTables.MuhurtaFactor) value);
+            case 142 -> muhurtaTablesMuhurtaFile(out, (MuhurtaTables.MuhurtaFile) value);
+            case 143 -> muhurtaTablesMuhurtaTableDay(out, (MuhurtaTables.MuhurtaTableDay) value);
+            case 144 -> muhurtaTablesMuhurtaTableMeta(out, (MuhurtaTables.MuhurtaTableMeta) value);
+            case 145 -> muhurtaTablesPackedMuhurtaTableDay(out, (MuhurtaTables.PackedMuhurtaTableDay) value);
+            case 146 -> optionsBirthChartOptions(out, (Options.BirthChartOptions) value);
+            case 147 -> optionsInstantPanchangOptions(out, (Options.InstantPanchangOptions) value);
+            case 148 -> optionsPanchangOptions(out, (Options.PanchangOptions) value);
+            case 149 -> referencesResolvedLocation(out, (References.ResolvedLocation) value);
+            case 150 -> resultsCalendarLabels(out, (Results.CalendarLabels) value);
+            case 151 -> resultsDailyAngas(out, (Results.DailyAngas) value);
+            case 152 -> resultsDailyCalendarLabels(out, (Results.DailyCalendarLabels) value);
+            case 153 -> resultsDailyMoon(out, (Results.DailyMoon) value);
+            case 154 -> resultsDailyPanchangResult(out, (Results.DailyPanchangResult) value);
+            case 155 -> resultsDailySun(out, (Results.DailySun) value);
+            case 156 -> resultsDayPeriods(out, (Results.DayPeriods) value);
+            case 157 -> resultsInauspiciousWindows(out, (Results.InauspiciousWindows) value);
+            case 158 -> resultsInstantAngas(out, (Results.InstantAngas) value);
+            case 159 -> resultsInstantInauspicious(out, (Results.InstantInauspicious) value);
+            case 160 -> resultsInstantPanchangResult(out, (Results.InstantPanchangResult) value);
+            case 161 -> resultsMasaInfo(out, (Results.MasaInfo) value);
+            case 162 -> resultsMoonPosition(out, (Results.MoonPosition) value);
+            case 163 -> resultsMuhurtaWindows(out, (Results.MuhurtaWindows) value);
+            case 164 -> resultsResolvedTimezone(out, (Results.ResolvedTimezone) value);
+            case 165 -> resultsSunPosition(out, (Results.SunPosition) value);
+            case 166 -> timezoneName(out, (Timezone.Name) value);
+            case 167 -> timezoneOffset(out, (Timezone.Offset) value);
+            case 168 -> unlocalizedUnlocalizedBhadraInfo(out, (Unlocalized.UnlocalizedBhadraInfo) value);
+            case 169 -> unlocalizedUnlocalizedBhadraVasaSegment(out, (Unlocalized.UnlocalizedBhadraVasaSegment) value);
+            case 170 -> unlocalizedUnlocalizedChoghadiyaSlot(out, (Unlocalized.UnlocalizedChoghadiyaSlot) value);
+            case 171 -> unlocalizedUnlocalizedDurMuhurtaPeriod(out, (Unlocalized.UnlocalizedDurMuhurtaPeriod) value);
+            case 172 -> unlocalizedUnlocalizedHoraSlot(out, (Unlocalized.UnlocalizedHoraSlot) value);
             default -> throw new IllegalStateException("no writer for " + value.getClass());
         }
         return true;
@@ -2078,6 +2080,10 @@ final class RecordWriters {
         JsonValues.write(out, value.reasons());
         out.key("factors");
         JsonValues.write(out, value.factors());
+        if (value.windows() != null) {
+            out.key("windows");
+            JsonValues.write(out, value.windows());
+        }
         out.key("panchang");
         JsonValues.write(out, value.panchang());
     }
@@ -2129,6 +2135,14 @@ final class RecordWriters {
         JsonValues.write(out, value.excludeSolarMonths());
         out.key("excludeLunarMonths");
         JsonValues.write(out, value.excludeLunarMonths());
+        out.key("excludePitruPaksha");
+        out.bool(value.excludePitruPaksha());
+        out.key("excludeCombustion");
+        out.bool(value.excludeCombustion());
+        if (value.window() != null) {
+            out.key("window");
+            JsonValues.write(out, value.window());
+        }
         out.key("varaTithiYogas");
         out.bool(value.varaTithiYogas());
     }
@@ -2144,6 +2158,10 @@ final class RecordWriters {
         JsonValues.write(out, value.reasons());
         out.key("factors");
         JsonValues.write(out, value.factors());
+        if (value.windows() != null) {
+            out.key("windows");
+            JsonValues.write(out, value.windows());
+        }
     }
 
     private static void muhurtaMuhurtaScoreOptions(JsonWriter out, Muhurta.MuhurtaScoreOptions value) {
@@ -2157,6 +2175,37 @@ final class RecordWriters {
         JsonValues.write(out, value.masaSystem());
         out.key("includeFailures");
         out.bool(value.includeFailures());
+    }
+
+    private static void muhurtaMuhurtaWindowRule(JsonWriter out, Muhurta.MuhurtaWindowRule value) {
+        if (value.nakshatras() != null) {
+            out.key("nakshatras");
+            JsonValues.write(out, value.nakshatras());
+        }
+        if (value.tithis() != null) {
+            out.key("tithis");
+            JsonValues.write(out, value.tithis());
+        }
+        if (value.varas() != null) {
+            out.key("varas");
+            JsonValues.write(out, value.varas());
+        }
+        out.key("excludeYogas");
+        JsonValues.write(out, value.excludeYogas());
+        out.key("excludeVishti");
+        out.bool(value.excludeVishti());
+        out.key("excludeFixedKaranas");
+        out.bool(value.excludeFixedKaranas());
+        out.key("excludeGandanta");
+        out.bool(value.excludeGandanta());
+        if (value.daylightShare() != null) {
+            out.key("daylightShare");
+            JsonValues.write(out, value.daylightShare());
+        }
+        if (value.latestStartHours() != null) {
+            out.key("latestStartHours");
+            JsonValues.write(out, value.latestStartHours());
+        }
     }
 
     private static void muhurtaVaraTithiYoga(JsonWriter out, Muhurta.VaraTithiYoga value) {

@@ -186,7 +186,7 @@ func ExampleSession_BuildFestivalsTable() {
 }
 
 // A muhurta search scores every day in a range against an occasion's rule
-// and returns the days that pass, best first.
+// and returns the days that pass, best first, with the times that suit.
 func ExampleSession_FindAuspiciousDates() {
 	s := panchang.New()
 	ist := time.FixedZone("IST", 330*60)
@@ -199,13 +199,15 @@ func ExampleSession_FindAuspiciousDates() {
 		panic(err)
 	}
 	for _, d := range days[:3] {
-		fmt.Println(d.Date.Time().In(ist).Format("Mon 2 Jan"), d.Score,
-			d.Panchang.Angas.Nakshatras[0].Name)
+		for _, w := range *d.Windows {
+			fmt.Println(d.Score, w.Start.Time().In(ist).Format("Mon 2 Jan 15:04"), "to",
+				w.End.Time().In(ist).Format("15:04"))
+		}
 	}
 	// Output:
-	// Fri 21 Nov 85 Anuradha
-	// Mon 3 Nov 80 Uttara Bhadrapada
-	// Fri 7 Nov 75 Rohini
+	// 85 Fri 21 Nov 10:44 to 13:56
+	// 80 Mon 3 Nov 06:34 to 19:40
+	// 80 Tue 18 Nov 05:02 to 06:46
 }
 
 // A muhurta table keeps a whole year of scores for one occasion, and the
@@ -232,7 +234,7 @@ func ExampleReadBestMuhurtaDays() {
 	// Output:
 	// vivah {2025 2025}
 	// 2025-05-23 100
+	// 2025-01-24 95
 	// 2025-03-12 90
-	// 2025-06-27 85
 	// 2025-11-21 85 true
 }

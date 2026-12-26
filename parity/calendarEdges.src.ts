@@ -279,9 +279,27 @@ function scores(): object[] {
         occasion: 'x', excludeKharmas: true, excludeChaturmas: true, excludeAmavasya: true,
         excludeSolarMonths: [1, 9, 99], excludeLunarMonths: [2, 5],
       }, day, PUNE, usual(330)],
+      [{ occasion: 'x', excludePitruPaksha: true, excludeCombustion: true }, day, PUNE, usual(330)],
+      // One of the days has an eclipse, whose time is cut out; an empty list allows nothing, an unset one everything.
+      [{ occasion: 'x', window: {} }, day, PUNE, usual('Asia/Kolkata')],
+      [{ occasion: 'x', window: { tithis: [] } }, day, PUNE, usual(330)],
+      [{
+        occasion: 'x', excludeCombustion: false,
+        window: {
+          nakshatras: all(27), tithis: all(30), varas: [0, 3, 6, 99], excludeYogas: [-1, 3, 13, 99], excludeVishti: true,
+          excludeFixedKaranas: true, excludeGandanta: true, daylightShare: 1.5, latestStartHours: 20,
+        },
+      }, day, PUNE, usual(330, { ayanamsa: 'raman' })],
+      [{ occasion: 'x', window: { daylightShare: 0 } }, day, PUNE, usual(330)],
+      [{ occasion: 'x', window: { daylightShare: 3 } }, day, PUNE, usual(330)],
+      [{ occasion: 'x', window: { latestStartHours: 0 } }, day, PUNE, usual(330)],
       [{ occasion: 'x', bhadra: 'ignore', excludeBhadra: true, varaTithiYogas: false }, day, PUNE, usual(330)],
     ]),
-    [{ occasion: 'x' }, at(2025, 5, 21), ALERT, usual(-300)], [{ occasion: 'x' }, at(1899, 11, 31), NOWHERE, usual(841)],
+    // An eclipse at sunset, of the Sun; at moonrise, by day, penumbral and at moonset with its peak the next day, of the Moon.
+    ...[at(2022, 9, 25, 6), at(2026, 2, 3, 6), at(2025, 2, 14, 6), at(2023, 4, 5, 6), at(2047, 0, 11, 6)].map(
+      (day): [MuhurtaRule, number, GeoLocation, Choices] => [{ occasion: 'x', window: {} }, day, PUNE, usual(330)]),
+    [{ occasion: 'x' }, at(2025, 5, 21), ALERT, usual(-300)], [{ occasion: 'x', window: {} }, at(2025, 5, 21), ALERT, usual(-300)],
+    [{ occasion: 'x' }, at(1899, 11, 31), NOWHERE, usual(841)],
     [{ occasion: 'x' }, days[0]!, NOWHERE, usual(841)], [{ occasion: 'x' }, days[0]!, PUNE, usual(841)],
   ];
   return cases.map(([rule, date, location, options]) => ({

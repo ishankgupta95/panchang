@@ -1,16 +1,19 @@
 package muhurta_test
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strconv"
 	"strings"
 	"testing"
 
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/astronomy"
+	"github.com/ishankgupta95/panchang/source/go/v5/internal/jsnum"
 	mu "github.com/ishankgupta95/panchang/source/go/v5/internal/muhurta"
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/muhurta/rules"
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/repopath"
@@ -19,31 +22,46 @@ import (
 )
 
 type muRuleJSON struct {
-	Occasion               string   `json:"occasion"`
-	Name                   *string  `json:"name"`
-	AuspiciousTithis       *[]int   `json:"auspiciousTithis"`
-	InauspiciousTithis     *[]int   `json:"inauspiciousTithis"`
-	AuspiciousNakshatras   *[]int   `json:"auspiciousNakshatras"`
-	InauspiciousNakshatras *[]int   `json:"inauspiciousNakshatras"`
-	AuspiciousVaras        *[]int   `json:"auspiciousVaras"`
-	InauspiciousVaras      *[]int   `json:"inauspiciousVaras"`
-	AuspiciousYogas        *[]int   `json:"auspiciousYogas"`
-	InauspiciousYogas      *[]int   `json:"inauspiciousYogas"`
-	Bhadra                 *string  `json:"bhadra"`
-	ExcludeBhadra          *bool    `json:"excludeBhadra"`
-	ExcludeEkadashi        *bool    `json:"excludeEkadashi"`
-	RequirePaksha          *string  `json:"requirePaksha"`
-	ExcludeAdhikaMasa      *bool    `json:"excludeAdhikaMasa"`
-	ExcludeEclipse         *bool    `json:"excludeEclipse"`
-	ExcludeGandaMula       *bool    `json:"excludeGandaMula"`
-	ExcludePanchaka        *bool    `json:"excludePanchaka"`
-	ExcludeKharmas         *bool    `json:"excludeKharmas"`
-	ExcludeChaturmas       *bool    `json:"excludeChaturmas"`
-	ExcludeAmavasya        *bool    `json:"excludeAmavasya"`
-	ExcludeSolarMonths     *[]int   `json:"excludeSolarMonths"`
-	ExcludeLunarMonths     *[]int   `json:"excludeLunarMonths"`
-	VaraTithiYogas         *bool    `json:"varaTithiYogas"`
-	_                      struct{} // forces keyed literals
+	Occasion               string        `json:"occasion"`
+	Name                   *string       `json:"name"`
+	AuspiciousTithis       *[]int        `json:"auspiciousTithis"`
+	InauspiciousTithis     *[]int        `json:"inauspiciousTithis"`
+	AuspiciousNakshatras   *[]int        `json:"auspiciousNakshatras"`
+	InauspiciousNakshatras *[]int        `json:"inauspiciousNakshatras"`
+	AuspiciousVaras        *[]int        `json:"auspiciousVaras"`
+	InauspiciousVaras      *[]int        `json:"inauspiciousVaras"`
+	AuspiciousYogas        *[]int        `json:"auspiciousYogas"`
+	InauspiciousYogas      *[]int        `json:"inauspiciousYogas"`
+	Bhadra                 *string       `json:"bhadra"`
+	ExcludeBhadra          *bool         `json:"excludeBhadra"`
+	ExcludeEkadashi        *bool         `json:"excludeEkadashi"`
+	RequirePaksha          *string       `json:"requirePaksha"`
+	ExcludeAdhikaMasa      *bool         `json:"excludeAdhikaMasa"`
+	ExcludeEclipse         *bool         `json:"excludeEclipse"`
+	ExcludeGandaMula       *bool         `json:"excludeGandaMula"`
+	ExcludePanchaka        *bool         `json:"excludePanchaka"`
+	ExcludeKharmas         *bool         `json:"excludeKharmas"`
+	ExcludeChaturmas       *bool         `json:"excludeChaturmas"`
+	ExcludeAmavasya        *bool         `json:"excludeAmavasya"`
+	ExcludeSolarMonths     *[]int        `json:"excludeSolarMonths"`
+	ExcludeLunarMonths     *[]int        `json:"excludeLunarMonths"`
+	ExcludePitruPaksha     *bool         `json:"excludePitruPaksha"`
+	ExcludeCombustion      *bool         `json:"excludeCombustion"`
+	Window                 *muWindowJSON `json:"window"`
+	VaraTithiYogas         *bool         `json:"varaTithiYogas"`
+	_                      struct{}      // forces keyed literals
+}
+
+type muWindowJSON struct {
+	Nakshatras          *[]int   `json:"nakshatras"`
+	Tithis              *[]int   `json:"tithis"`
+	Varas               *[]int   `json:"varas"`
+	ExcludeYogas        *[]int   `json:"excludeYogas"`
+	ExcludeVishti       *bool    `json:"excludeVishti"`
+	ExcludeFixedKaranas *bool    `json:"excludeFixedKaranas"`
+	ExcludeGandanta     *bool    `json:"excludeGandanta"`
+	DaylightShare       *float64 `json:"daylightShare"`
+	LatestStartHours    *float64 `json:"latestStartHours"`
 }
 
 type muRuleEntry struct {
@@ -70,6 +88,8 @@ type muScoreCase struct {
 	Passes  bool           `json:"passes"`
 	Reasons []string       `json:"reasons"`
 	Factors []muFactorJSON `json:"factors"`
+	// Windows is absent for a rule without a window.
+	Windows *[]string `json:"windows"`
 }
 
 type muSpan struct {
@@ -142,6 +162,7 @@ func synthetic() []struct {
 	rule mu.MuhurtaRule
 } {
 	yes, no := true, false
+	share, hours := 0.7, 5.5
 	exclude, ignore, pen := mu.BhadraExclude, mu.BhadraIgnore, mu.BhadraPenalize
 	seq := func(n int) []int {
 		out := make([]int, n)
@@ -185,6 +206,30 @@ func synthetic() []struct {
 		{"syn-amavasya", mu.MuhurtaRule{Occasion: "syn-amavasya", ExcludeAmavasya: true}},
 		{"syn-solar-months", mu.MuhurtaRule{Occasion: "syn-solar-months", ExcludeSolarMonths: []int{3, 9}}},
 		{"syn-lunar-months", mu.MuhurtaRule{Occasion: "syn-lunar-months", ExcludeLunarMonths: []int{0, 4, 9}}},
+		{"syn-pitru", mu.MuhurtaRule{Occasion: "syn-pitru", ExcludePitruPaksha: true}},
+		{"syn-combustion", mu.MuhurtaRule{Occasion: "syn-combustion", ExcludeCombustion: true}},
+		{"syn-window-any", mu.MuhurtaRule{Occasion: "syn-window-any", Window: &mu.MuhurtaWindowRule{}}},
+		{"syn-window-cuts", mu.MuhurtaRule{
+			Occasion: "syn-window-cuts", Bhadra: &pen,
+			Window: &mu.MuhurtaWindowRule{
+				ExcludeYogas:  []int{0, 5, 8, 9, 12, 14, 16, 18, 26},
+				ExcludeVishti: true, ExcludeFixedKaranas: true,
+			},
+		}},
+		{"syn-window-gandanta", mu.MuhurtaRule{
+			Occasion: "syn-window-gandanta", Bhadra: &pen,
+			Window: &mu.MuhurtaWindowRule{Nakshatras: []int{9, 18, 26}, ExcludeGandanta: true},
+		}},
+		{"syn-window-limits", mu.MuhurtaRule{
+			Occasion: "syn-window-limits",
+			Window: &mu.MuhurtaWindowRule{
+				Tithis: []int{1, 4, 6, 9, 11, 16, 19, 21, 24, 26}, Varas: []int{1, 2, 4, 6},
+				DaylightShare: &share, LatestStartHours: &hours,
+			},
+		}},
+		{"syn-window-none", mu.MuhurtaRule{
+			Occasion: "syn-window-none", Window: &mu.MuhurtaWindowRule{Nakshatras: []int{}},
+		}},
 		{"syn-clamp-high", mu.MuhurtaRule{
 			Occasion:             "syn-clamp-high",
 			AuspiciousTithis:     seq(30),
@@ -260,15 +305,7 @@ func TestStockRulesMatchTypeScript(t *testing.T) {
 			{"excludeSolarMonths", r.ExcludeSolarMonths},
 			{"excludeLunarMonths", r.ExcludeLunarMonths},
 		} {
-			v := "<none>"
-			if f.list != nil {
-				parts := make([]string, len(f.list))
-				for i, n := range f.list {
-					parts[i] = strconv.Itoa(n)
-				}
-				v = strings.Join(parts, ",")
-			}
-			h.Write([]byte(f.key + "=" + v + ";"))
+			h.Write([]byte(f.key + "=" + optList(f.list) + ";"))
 		}
 		h.Write([]byte("bhadra=" + optString(r.Bhadra) + ";"))
 		h.Write([]byte("excludeBhadra=" + optBoolFalseAsAbsent(r.ExcludeBhadra) + ";"))
@@ -281,13 +318,50 @@ func TestStockRulesMatchTypeScript(t *testing.T) {
 		h.Write([]byte("excludeKharmas=" + optBoolFalseAsAbsent(r.ExcludeKharmas) + ";"))
 		h.Write([]byte("excludeChaturmas=" + optBoolFalseAsAbsent(r.ExcludeChaturmas) + ";"))
 		h.Write([]byte("excludeAmavasya=" + optBoolFalseAsAbsent(r.ExcludeAmavasya) + ";"))
+		h.Write([]byte("excludePitruPaksha=" + optBoolFalseAsAbsent(r.ExcludePitruPaksha) + ";"))
+		h.Write([]byte("excludeCombustion=" + optBoolFalseAsAbsent(r.ExcludeCombustion) + ";"))
 		h.Write([]byte("varaTithiYogas=" + optBoolPtr(r.VaraTithiYogas) + ";"))
+		w := windowOf(r)
+		h.Write([]byte("window.nakshatras=" + optList(w.Nakshatras) + ";"))
+		h.Write([]byte("window.tithis=" + optList(w.Tithis) + ";"))
+		h.Write([]byte("window.varas=" + optList(w.Varas) + ";"))
+		h.Write([]byte("window.excludeYogas=" + optList(w.ExcludeYogas) + ";"))
+		h.Write([]byte("window.excludeVishti=" + optBoolFalseAsAbsent(w.ExcludeVishti) + ";"))
+		h.Write([]byte("window.excludeFixedKaranas=" + optBoolFalseAsAbsent(w.ExcludeFixedKaranas) + ";"))
+		h.Write([]byte("window.excludeGandanta=" + optBoolFalseAsAbsent(w.ExcludeGandanta) + ";"))
+		h.Write([]byte("window.daylightShare=" + optFloat(w.DaylightShare) + ";"))
+		h.Write([]byte("window.latestStartHours=" + optFloat(w.LatestStartHours) + ";"))
 		h.Write([]byte("\n"))
 	}
 
 	if got := hex.EncodeToString(h.Sum(nil)); got != g.RuleDigest {
 		t.Errorf("rule table digest mismatch:\n  want %s\n  got  %s", g.RuleDigest, got)
 	}
+}
+
+func windowOf(r mu.MuhurtaRule) mu.MuhurtaWindowRule {
+	if r.Window == nil {
+		return mu.MuhurtaWindowRule{}
+	}
+	return *r.Window
+}
+
+func optList(list []int) string {
+	if list == nil {
+		return "<none>"
+	}
+	parts := make([]string, len(list))
+	for i, n := range list {
+		parts[i] = strconv.Itoa(n)
+	}
+	return strings.Join(parts, ",")
+}
+
+func optFloat(v *float64) string {
+	if v == nil {
+		return "<none>"
+	}
+	return jsnum.FormatFloat(*v)
 }
 
 func optString(m *mu.BhadraMode) string {
@@ -339,6 +413,13 @@ func TestStockRulesExplicitFields(t *testing.T) {
 		if r.Name != wantName {
 			t.Errorf("%s name: want %q, got %q", entry.ID, wantName, r.Name)
 		}
+		if (r.Window == nil) != (w.Window == nil) {
+			t.Errorf("%s.window: want set %v, got set %v", entry.ID, w.Window != nil, r.Window != nil)
+		}
+		window, wantWindow := windowOf(r), muWindowJSON{}
+		if w.Window != nil {
+			wantWindow = *w.Window
+		}
 		for _, f := range []struct {
 			key  string
 			got  []int
@@ -354,6 +435,10 @@ func TestStockRulesExplicitFields(t *testing.T) {
 			{"inauspiciousYogas", r.InauspiciousYogas, w.InauspiciousYogas},
 			{"excludeSolarMonths", r.ExcludeSolarMonths, w.ExcludeSolarMonths},
 			{"excludeLunarMonths", r.ExcludeLunarMonths, w.ExcludeLunarMonths},
+			{"window.nakshatras", window.Nakshatras, wantWindow.Nakshatras},
+			{"window.tithis", window.Tithis, wantWindow.Tithis},
+			{"window.varas", window.Varas, wantWindow.Varas},
+			{"window.excludeYogas", window.ExcludeYogas, wantWindow.ExcludeYogas},
 		} {
 			if f.want == nil {
 				if f.got != nil {
@@ -404,6 +489,27 @@ func TestStockRulesExplicitFields(t *testing.T) {
 		}
 		if r.ExcludeAmavasya != boolOr(w.ExcludeAmavasya) {
 			t.Errorf("%s.excludeAmavasya: want %v, got %v", entry.ID, w.ExcludeAmavasya, r.ExcludeAmavasya)
+		}
+		for _, f := range []struct {
+			key  string
+			got  bool
+			want *bool
+		}{
+			{"excludePitruPaksha", r.ExcludePitruPaksha, w.ExcludePitruPaksha},
+			{"excludeCombustion", r.ExcludeCombustion, w.ExcludeCombustion},
+			{"window.excludeVishti", window.ExcludeVishti, wantWindow.ExcludeVishti},
+			{"window.excludeFixedKaranas", window.ExcludeFixedKaranas, wantWindow.ExcludeFixedKaranas},
+			{"window.excludeGandanta", window.ExcludeGandanta, wantWindow.ExcludeGandanta},
+		} {
+			if f.got != boolOr(f.want) {
+				t.Errorf("%s.%s: want %v, got %v", entry.ID, f.key, boolOr(f.want), f.got)
+			}
+		}
+		if got, want := optFloat(window.DaylightShare), optFloat(wantWindow.DaylightShare); got != want {
+			t.Errorf("%s.window.daylightShare: want %s, got %s", entry.ID, want, got)
+		}
+		if got, want := optFloat(window.LatestStartHours), optFloat(wantWindow.LatestStartHours); got != want {
+			t.Errorf("%s.window.latestStartHours: want %s, got %s", entry.ID, want, got)
 		}
 		if optBoolPtr(r.VaraTithiYogas) != optBoolPtr(w.VaraTithiYogas) {
 			t.Errorf("%s.varaTithiYogas: want %v, got %v", entry.ID, w.VaraTithiYogas, r.VaraTithiYogas)
@@ -500,6 +606,9 @@ func TestMuhurtaScoresMatchTypeScript(t *testing.T) {
 					}
 					h.Write([]byte(fmt.Sprintf("%s/%s/%s/%d;", f.Code, f.Axis, idx, f.Delta)))
 				}
+				if r.Windows != nil {
+					h.Write([]byte("w " + strings.Join(windowStrings(*r.Windows), ",") + " "))
+				}
 				h.Write([]byte("| " + strings.Join(r.Reasons, " ~ ") + "\n"))
 
 				if want, ok := byLabel[label]; ok {
@@ -528,6 +637,14 @@ func TestMuhurtaScoresMatchTypeScript(t *testing.T) {
 	}
 }
 
+func windowStrings(windows []types.TimePeriod) []string {
+	out := make([]string, len(windows))
+	for i, w := range windows {
+		out[i] = fmt.Sprintf("%d/%d", w.Start.Ms(), w.End.Ms())
+	}
+	return out
+}
+
 func checkScoreCase(t *testing.T, label string, want muScoreCase, got mu.MuhurtaScore) {
 	t.Helper()
 	if got.Score != want.Score || got.Passes != want.Passes {
@@ -542,6 +659,13 @@ func checkScoreCase(t *testing.T, label string, want muScoreCase, got mu.Muhurta
 			if got.Reasons[i] != want.Reasons[i] {
 				t.Errorf("%s reason[%d]: want %q, got %q", label, i, want.Reasons[i], got.Reasons[i])
 			}
+		}
+	}
+	if (got.Windows == nil) != (want.Windows == nil) {
+		t.Errorf("%s: want windows given %v, got %v", label, want.Windows != nil, got.Windows != nil)
+	} else if want.Windows != nil {
+		if g, w := strings.Join(windowStrings(*got.Windows), " "), strings.Join(*want.Windows, " "); g != w {
+			t.Errorf("%s windows:\n  want %s\n  got  %s", label, w, g)
 		}
 	}
 	if len(got.Factors) != len(want.Factors) {
@@ -578,6 +702,13 @@ func muCountArms(r mu.MuhurtaScore, rule mu.MuhurtaRule, hits map[string]int) {
 	if len(r.Factors) == 1 && r.Factors[0].Axis == mu.AxisExclusion {
 		bump("excl_" + r.Factors[0].Code)
 		return
+	}
+	if r.Windows != nil {
+		if len(*r.Windows) == 1 {
+			bump("one_window")
+		} else {
+			bump("many_windows")
+		}
 	}
 	for _, f := range r.Factors {
 		switch {
@@ -832,4 +963,62 @@ func metaKeyOrder(t *testing.T, raw []byte) []string {
 		}
 	}
 	return keys
+}
+
+// Rules at the edges: indices no day has, empty lists and more than one exclusion on a day.
+func TestEdgeScoresMatchTypeScript(t *testing.T) {
+	raw, err := repopath.ReadTestData("goldens", "calendar", "edges-golden.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var g struct {
+		Scores []struct {
+			Rule     mu.MuhurtaRule         `json:"rule"`
+			Date     int64                  `json:"date"`
+			Location types.GeoLocation      `json:"location"`
+			Options  mu.MuhurtaScoreOptions `json:"options"`
+			Score    json.RawMessage        `json:"score"`
+		} `json:"scores"`
+	}
+	if err := json.Unmarshal(raw, &g); err != nil {
+		t.Fatal(err)
+	}
+	windows := 0
+	for i, c := range g.Scores {
+		if c.Rule.Window != nil {
+			windows++
+		}
+		r, err := mu.ScoreMuhurta(astronomy.NewEphemerisCtx(), c.Date, c.Location, c.Rule, c.Options)
+
+		var got any
+		if err == nil {
+			out, err := json.Marshal(r)
+			if err != nil {
+				t.Fatal(err)
+			}
+			sum := sha256.Sum256(out)
+			got = hex.EncodeToString(sum[:])
+		} else {
+			var refused *types.PanchangError
+			if !errors.As(err, &refused) {
+				t.Fatalf("score %d: %v", i, err)
+			}
+			got = map[string][]string{"refused": {string(refused.Code), refused.Error()}}
+		}
+		if text, err := json.Marshal(got); err != nil || string(text) != compact(t, c.Score) {
+			t.Errorf("score %d: want %s, got %s", i, c.Score, text)
+		}
+	}
+	if len(g.Scores) < 46 || windows < 15 {
+		t.Errorf("%d scores, %d with a window", len(g.Scores), windows)
+	}
+}
+
+func compact(t *testing.T, raw json.RawMessage) string {
+	t.Helper()
+	var b bytes.Buffer
+	if err := json.Compact(&b, raw); err != nil {
+		t.Fatal(err)
+	}
+	return b.String()
 }
