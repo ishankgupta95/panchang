@@ -732,6 +732,11 @@ public final class Dump {
             valueIfAny("excludeAdhikaMasa", rule.excludeAdhikaMasa());
             valueIfAny("excludeEclipse", rule.excludeEclipse());
             valueIfAny("excludeGandaMula", rule.excludeGandaMula());
+            valueIfAny("excludeKharmas", rule.excludeKharmas());
+            valueIfAny("excludeChaturmas", rule.excludeChaturmas());
+            valueIfAny("excludeAmavasya", rule.excludeAmavasya());
+            valueIfAny("excludeSolarMonths", rule.excludeSolarMonths());
+            valueIfAny("excludeLunarMonths", rule.excludeLunarMonths());
             out.endObject();
         });
         out.endObject();

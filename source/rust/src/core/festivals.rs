@@ -39,7 +39,6 @@ enum TithiSelection {
     Daytime,
     /// The last day whose window touches the tithi (Rama Navami rejects Ashtami-viddha Navami).
     MadhyahnaLast,
-    AparahnaLast,
     /// The first full aparahna, else the larger overlap; none, udaya. Then `udaya_nakshatra` may move it a
     /// day.
     Aparahna,
@@ -47,8 +46,10 @@ enum TithiSelection {
     Nishita,
     /// The first day whose arunodaya touches the tithi, else the day it begins.
     Arunodaya,
-    /// The first day whose sunrise + 2/5 daytime (end of sangava) follows the tithi's start.
-    SangavaStart,
+    /// The first day whose midday follows the tithi's start.
+    MiddayStart,
+    /// The first day whose aparahna starts after the tithi does (the Savitri vratas join the tithi before).
+    AparahnaStart,
     /// The first day whose sunset less 2 muhurtas follows the tithi's start.
     NavamiStart,
     /// The Holika Dahan ladder on Phalguna Purnima: pradosha free of Bhadra, else Bhadra-puchha.
@@ -56,6 +57,9 @@ enum TithiSelection {
     /// The first udaya day, unless that is the tenth from the Amavasya's and the tithi had begun by sunset on
     /// the ninth: then the ninth (Saddula Bathukamma, fitted to the dates kept; no source states it).
     UdayaByNinth,
+    /// The last udaya day if it has 6 muhurtas of the tithi after sunrise, else the day before it. When
+    /// `upakarma_barred` rejects that day, the `fallback_nakshatra` day of the same paksha, by 3 muhurtas.
+    Upakarma,
 }
 
 /// `Skip` and `ShiftToNija` are deliberately identical: one Nija per masa index per year.
@@ -95,11 +99,13 @@ struct FestivalRule {
     prefers_last: bool,
     /// Kala the anchor NAKSHATRA must pervade. Sama Upakarma is aparahna.
     nakshatra_date_rule: FestivalDateRule,
-    /// Second choice, used only when the anchor is absent from the rest of the paksha. Touching no
-    /// sunrise, it takes the day that contains it.
+    /// Second choice, used only when the anchor is absent from the rest of the paksha or `upakarma_barred`
+    /// rejects its day. Touching no sunrise, it takes the day that contains it.
     fallback_nakshatra: Option<i32>,
     /// Day choice with a day geometry.
     select: Option<TithiSelection>,
+    /// Regions whose almanac ignores `select` and takes the first udaya day.
+    udaya_regions: &'static [FestivalRegion],
     /// The festival falls `anchor_offset` days after the day chosen for `anchor_tithi` (default `tithi`).
     anchor_tithi: Option<i32>,
     anchor_offset: i32,
@@ -134,6 +140,7 @@ const fn rule(key: &'static str, r#type: FestivalType) -> FestivalRule {
         nakshatra_date_rule: FestivalDateRule::Sunrise,
         fallback_nakshatra: None,
         select: None,
+        udaya_regions: &[],
         anchor_tithi: None,
         anchor_offset: 0,
         udaya_nakshatra: None,
@@ -211,6 +218,11 @@ impl FestivalRule {
         self
     }
 
+    const fn udaya_regions(mut self, value: &'static [FestivalRegion]) -> FestivalRule {
+        self.udaya_regions = value;
+        self
+    }
+
     const fn anchor_tithi(mut self, value: i32) -> FestivalRule {
         self.anchor_tithi = Some(value);
         self
@@ -270,16 +282,6 @@ struct SankrantiRegionalRule {
 
 fn sankranti_regional(rashi: i32) -> &'static [SankrantiRegionalRule] {
     match rashi {
-        0 => &[
-            SankrantiRegionalRule {
-                key: "puthandu",
-                regions: &[TamilNadu],
-            },
-            SankrantiRegionalRule {
-                key: "bohag_bihu",
-                regions: &[Assam],
-            },
-        ],
         3 => &[
             SankrantiRegionalRule {
                 key: "dakshinayana",
@@ -297,10 +299,6 @@ fn sankranti_regional(rashi: i32) -> &'static [SankrantiRegionalRule] {
         5 => &[SankrantiRegionalRule {
             key: "sair",
             regions: &[HimachalPradesh],
-        }],
-        6 => &[SankrantiRegionalRule {
-            key: "kati_bihu",
-            regions: &[Assam],
         }],
         9 => &[
             SankrantiRegionalRule {
@@ -328,6 +326,27 @@ fn sankranti_regional(rashi: i32) -> &'static [SankrantiRegionalRule] {
     }
 }
 
+/// Those that keep the sunset rule of Tamil Nadu's calendar: a transit after sunset is the next day's.
+fn sunset_sankranti_regional(rashi: i32) -> &'static [SankrantiRegionalRule] {
+    match rashi {
+        0 => &[
+            SankrantiRegionalRule {
+                key: "puthandu",
+                regions: &[TamilNadu],
+            },
+            SankrantiRegionalRule {
+                key: "bohag_bihu",
+                regions: &[Assam],
+            },
+        ],
+        6 => &[SankrantiRegionalRule {
+            key: "kati_bihu",
+            regions: &[Assam],
+        }],
+        _ => &[],
+    }
+}
+
 const LOHRI_REGIONS: &[FestivalRegion] = &[Punjab, Haryana, HimachalPradesh];
 
 /// Raja Parba: the days before, of and after Mithuna Sankranti; no 4th day.
@@ -338,7 +357,7 @@ const KARTHIGAI_DEEPAM_REGIONS: &[FestivalRegion] = &[TamilNadu];
 
 /// Chandra masa (Amanta) 0=Chaitra … 11=Phalguna; tithi 0=Shukla Pratipada … 14=Purnima … 15=Krishna
 /// Pratipada … 29=Amavasya; nakshatra 0=Ashwini … 26=Revati; solar masa 0=Mesha … 11=Meena.
-static FESTIVAL_REGISTRY: [FestivalRule; 54] = [
+static FESTIVAL_REGISTRY: [FestivalRule; 55] = [
     major("ugadi").tithi(0, 0),
     major("rama_navami")
         .tithi(0, 8)
@@ -375,13 +394,17 @@ static FESTIVAL_REGISTRY: [FestivalRule; 54] = [
     major("durga_ashtami").tithi(6, 7),
     major("maha_navami")
         .tithi(6, 8)
-        .select(TithiSelection::NavamiStart),
+        .select(TithiSelection::NavamiStart)
+        .udaya_regions(&[Kerala]),
     major("dussehra")
         .tithi(6, 9)
         .date_rule(FestivalDateRule::AparahnaFull)
         .select(TithiSelection::Aparahna)
-        .udaya_nakshatra(21),
-    major("sharad_purnima").tithi(6, 14),
+        .udaya_nakshatra(21)
+        .udaya_regions(&[Kerala]),
+    major("sharad_purnima")
+        .tithi(6, 14)
+        .select(TithiSelection::Nishita),
     major("karva_chauth")
         .tithi(6, 18)
         .date_rule(FestivalDateRule::Chandrodaya)
@@ -404,7 +427,7 @@ static FESTIVAL_REGISTRY: [FestivalRule; 54] = [
     major("vasant_panchami")
         .tithi(10, 4)
         .date_rule(FestivalDateRule::Madhyahna)
-        .select(TithiSelection::SangavaStart),
+        .select(TithiSelection::MiddayStart),
     major("maha_shivaratri")
         .tithi(10, 28)
         .date_rule(FestivalDateRule::Nishita)
@@ -437,11 +460,14 @@ static FESTIVAL_REGISTRY: [FestivalRule; 54] = [
         .tithi(1, 29)
         .date_rule(FestivalDateRule::Aparahna)
         .prefers_last()
-        .select(TithiSelection::AparahnaLast),
-    major("vat_savitri_purnima").tithi(2, 14),
+        .select(TithiSelection::AparahnaStart),
+    major("vat_savitri_purnima")
+        .tithi(2, 14)
+        .select(TithiSelection::AparahnaStart),
     major("yajur_upakarma")
         .tithi(4, 14)
-        .select(TithiSelection::Trimuhurta),
+        .select(TithiSelection::Upakarma)
+        .fallback_nakshatra(12),
     minor("shravan_somvar")
         .vara(4, 1)
         .adhika_behaviour(AdhikaBehaviour::ObserveInBoth)
@@ -518,7 +544,7 @@ static FESTIVAL_REGISTRY: [FestivalRule; 54] = [
             Jharkhand,
             Nepal,
         ])
-        .select(TithiSelection::AparahnaLast),
+        .select(TithiSelection::Aparahna),
     minor("phagli")
         .tithi(11, 14)
         .regions(&[HimachalPradesh])
@@ -540,6 +566,13 @@ static FESTIVAL_REGISTRY: [FestivalRule; 54] = [
         .tithi(6, 7)
         .select(TithiSelection::UdayaByNinth)
         .regions(&[Telangana]),
+    major("ayudha_puja").tithi(6, 8).regions(&[
+        TamilNadu,
+        Karnataka,
+        AndhraPradesh,
+        Telangana,
+        Kerala,
+    ]),
 ];
 
 /// Named by (amanta masa, paksha): paksha 0 = Shukla (tithi 10), 1 = Krishna (tithi 25). Almanacs file the
@@ -691,6 +724,9 @@ pub struct FestivalComputeContext<'a> {
     pub lost_masa_index: Option<&'a dyn Fn() -> Result<Option<i32>, PanchangError>>,
     /// Lazy: whether the lunation after today's is adhika. Absent: it is not.
     pub is_next_masa_adhika: Option<&'a dyn Fn() -> Result<bool, PanchangError>>,
+    /// Lazy: Simha Sankranti, or an umbral lunar eclipse seen here, begins on this day before the middle of
+    /// its night. Absent: never.
+    pub upakarma_barred: Option<&'a dyn Fn(&KalaDay) -> Selected>,
     /// Absent (the instant path), every rule falls back to its `date_rule` samples.
     pub day_geometry: Option<&'a DayGeometry<'a>>,
     /// Amanta.
@@ -711,7 +747,11 @@ pub struct FestivalComputeContext<'a> {
     pub prior_day_tithi_by_rule_start: ByRule,
     /// Absent, `JanmashtamiNishita` degrades to plain nishita prevalence.
     pub janmashtami_nishita: Option<JanmashtamiNishita>,
+    /// The sign the Sun enters between the middle of last night and of tonight; Makara goes by the sunsets.
+    /// In Odisha the cut is 22:00 local mean time, Makara included.
     pub sankranti_rashi: Option<i32>,
+    /// The sign it enters between yesterday's sunset and today's.
+    pub sunset_sankranti_rashi: Option<i32>,
     pub next_day_sankranti_rashi: Option<i32>,
     /// The key of the day of Raja Parba this is, by Odisha's own Mithuna Sankranti.
     pub raja_parba_day: Option<&'static str>,
@@ -835,7 +875,7 @@ fn starts_in(d: Option<&KalaDay>, sp: TithiSpan) -> bool {
     d.is_some_and(|d| d.sunrise <= sp.start && sp.start < d.next_sunrise)
 }
 
-type Selected = Result<bool, PanchangError>;
+pub type Selected = Result<bool, PanchangError>;
 
 /// Day choice for the tithi rules, measured on the anchor tithi's span against today's and its neighbours'
 /// windows.
@@ -1034,6 +1074,61 @@ impl<'a> TithiSelector<'a> {
         Ok(!tomorrow.is_some_and(|d| udaya_in(Some(&d), sp) && lasts(&d)))
     }
 
+    /// Day `k` is the last whose sunrise has `target`, if it still holds that many of the daytime's 15
+    /// muhurtas later, else the day before that one. Touching no sunrise, the day that contains it.
+    fn last_udaya_for(
+        &self,
+        muhurtas: i64,
+        index_at: &dyn Fn(i64) -> i32,
+        (target, size): (i32, i32),
+        k: i32,
+    ) -> Selected {
+        let (Some(d), Some(next)) = (self.day(k)?, self.day(k + 1)?) else {
+            return Ok(false);
+        };
+        let lasts =
+            |x: &KalaDay| index_at(part(x.sunrise, x.sunset - x.sunrise, muhurtas, 15)) == target;
+        let here = index_at(d.sunrise);
+        let after = index_at(next.sunrise);
+        if after != target {
+            return Ok(if here == target {
+                lasts(&d)
+            } else {
+                here == (target + size - 1) % size && after == (target + 1) % size
+            });
+        }
+        let second = self.day(k + 2)?;
+        Ok(second.is_some_and(|second| index_at(second.sunrise) != target && !lasts(&next)))
+    }
+
+    /// The month is judged first: the rest looks up to 15 days ahead.
+    fn upakarma(&self, rule: &FestivalRule, tithi: i32) -> Selected {
+        let ctx = self.ctx;
+        if Some(ctx.chandra_masa_index) != rule.masa || ctx.is_adhika || ctx.tithi_index > tithi {
+            return Ok(false);
+        }
+        let is_day = |k| self.last_udaya_for(6, self.g.tithi_at, (tithi, 30), k);
+        let barred = |k| match self.day(k)? {
+            Some(d) => ctx.is_upakarma_barred(&d),
+            None => Ok(false),
+        };
+        if is_day(0)? {
+            return Ok(!barred(0)?);
+        }
+        let Some(fallback) = rule.fallback_nakshatra else {
+            return Ok(false);
+        };
+        if !self.last_udaya_for(3, self.g.nakshatra_at, (fallback, 27), 0)? {
+            return Ok(false);
+        }
+        for k in 1..=15 {
+            if is_day(k)? {
+                return barred(k);
+            }
+        }
+        Ok(false)
+    }
+
     /// Cut at sunrise + num/den of the daytime: the first day whose cut follows the tithi's start.
     fn starts_before(&self, tithi: i32, num: i64, den: i64) -> Selected {
         let sp = self.span_of(tithi);
@@ -1128,7 +1223,11 @@ impl<'a> TithiSelector<'a> {
         use TithiSelection as S;
         let k = -rule.anchor_offset;
         let near = |lo, hi| self.near(tithi, lo, hi);
-        Ok(match rule.select {
+        let select = match self.ctx.region {
+            Some(region) if rule.udaya_regions.contains(&region) => None,
+            _ => rule.select,
+        };
+        Ok(match select {
             None => near(-k - 2, -k + 2) && self.udaya_at(tithi, k, false)?,
             Some(S::UdayaLast) => near(-1, 0) && self.udaya_at(tithi, 0, true)?,
             Some(S::Trimuhurta) => near(-1, 0) && self.trimuhurta(tithi)?,
@@ -1136,11 +1235,11 @@ impl<'a> TithiSelector<'a> {
             Some(S::Pradosha) => near(-1, 0) && self.max_overlap(tithi, kala::pradosha, true)?,
             Some(S::Daytime) => near(-1, 0) && self.max_overlap(tithi, kala::daytime, true)?,
             Some(S::MadhyahnaLast) => near(-1, 0) && self.last_overlap(tithi, kala::madhyahna)?,
-            Some(S::AparahnaLast) => near(-1, 0) && self.last_overlap(tithi, kala::aparahna)?,
             Some(S::Aparahna) => near(-1, 0) && self.vijaya(tithi, rule.udaya_nakshatra)?,
-            Some(S::Nishita) => near(-1, 0) && self.nishita_ladder(tithi)?,
+            Some(S::Nishita) => near(-2, 0) && self.nishita_ladder(tithi)?,
             Some(S::Arunodaya) => near(-1, 1) && self.arunodaya_first(tithi)?,
-            Some(S::SangavaStart) => near(-1, 0) && self.starts_before(tithi, 2, 5)?,
+            Some(S::MiddayStart) => near(-1, 0) && self.starts_before(tithi, 1, 2)?,
+            Some(S::AparahnaStart) => near(-1, 0) && self.starts_before(tithi, 3, 5)?,
             Some(S::NavamiStart) => near(-1, 0) && self.starts_before(tithi, 13, 15)?,
             Some(S::Holika) => near(-1, 2) && self.holika_day()? == Some(k),
             Some(S::UdayaByNinth) => {
@@ -1151,6 +1250,7 @@ impl<'a> TithiSelector<'a> {
                         self.is_ninth_day(tithi, 0)?
                     }
             }
+            Some(S::Upakarma) => self.upakarma(rule, tithi)?,
             Some(S::UdayaEach) => self.ctx.tithi_index == tithi,
         })
     }
@@ -1169,7 +1269,7 @@ impl<'a> TithiSelector<'a> {
 
     /// Masik Shivaratri and Pradosh vrat: one day per span; a Trayodashi touching no pradosha has none.
     fn shivaratri(&self) -> Selected {
-        Ok(self.near(28, -1, 0) && self.nishita_ladder(28)?)
+        Ok(self.near(28, -2, 0) && self.nishita_ladder(28)?)
     }
 
     fn vinayaka(&self) -> Selected {
@@ -1246,6 +1346,26 @@ impl FestivalComputeContext<'_> {
         !self
             .next_day_nakshatra_by_rule
             .is_some_and(|next| next().has(date_rule, nakshatra))
+    }
+
+    fn is_upakarma_barred(&self, d: &KalaDay) -> Result<bool, PanchangError> {
+        self.upakarma_barred.map_or(Ok(false), |barred| barred(d))
+    }
+
+    /// `upakarma_barred` rejects the first day from today whose sunrise has the nakshatra.
+    fn nakshatra_day_barred(&self, nakshatra: i32) -> Result<bool, PanchangError> {
+        let Some(g) = self.day_geometry else {
+            return Ok(false);
+        };
+        for k in 0..=15 {
+            let Some(d) = (g.day)(k)? else {
+                return Ok(false);
+            };
+            if (g.nakshatra_at)(d.sunrise) == nakshatra {
+                return self.is_upakarma_barred(&d);
+            }
+        }
+        Ok(false)
     }
 
     fn tithi_for_rule(&self, rule: FestivalDateRule) -> i32 {
@@ -1514,16 +1634,19 @@ pub fn compute_festivals(
             } => {
                 let masa_matches = masa == ctx.chandra_masa_index && not_shifted;
                 let paksha_matches = !rule.shukla_only || ctx.tithi_index < 15;
-                masa_matches
-                    && paksha_matches
-                    && (ctx.nakshatra_prevails(rule, n)
-                        || rule.fallback_nakshatra.is_some_and(|fallback| {
-                            (ctx.nakshatra_prevails(rule, fallback)
-                                || ctx.is_kshaya_nakshatra(fallback))
-                                && ctx
-                                    .remaining_paksha_sunrise_nakshatras
-                                    .is_some_and(|remaining| !remaining().contains(&n))
-                        }))
+                match rule.fallback_nakshatra {
+                    _ if !(masa_matches && paksha_matches) => false,
+                    None => ctx.nakshatra_prevails(rule, n),
+                    Some(_) if ctx.nakshatra_prevails(rule, n) => !ctx.nakshatra_day_barred(n)?,
+                    Some(fallback) => {
+                        (ctx.nakshatra_prevails(rule, fallback)
+                            || ctx.is_kshaya_nakshatra(fallback))
+                            && (ctx
+                                .remaining_paksha_sunrise_nakshatras
+                                .is_some_and(|remaining| !remaining().contains(&n))
+                                || ctx.nakshatra_day_barred(n)?)
+                    }
+                }
             }
             FestivalRule {
                 vara: Some(vara),
@@ -1623,16 +1746,21 @@ pub fn compute_festivals(
     }
 
     if let Some(rashi) = ctx.sankranti_rashi {
-        let rashi_name = rashi_name_resolver(rashi);
-        results.push(
-            "sankranti",
-            FestivalType::Sankranti,
-            Some(rashi_name.clone()),
-        );
-
-        for r in sankranti_regional(rashi) {
+        let name = rashi_name_resolver(rashi);
+        results.push("sankranti", FestivalType::Sankranti, Some(name));
+    }
+    for (rashi, rules) in [
+        (ctx.sankranti_rashi, sankranti_regional as fn(i32) -> _),
+        (ctx.sunset_sankranti_rashi, sunset_sankranti_regional),
+    ] {
+        let Some(rashi) = rashi else { continue };
+        for r in rules(rashi) {
             if r.regions.contains(&All) || ctx.is_in_region(r.regions) {
-                results.push(r.key, FestivalType::Sankranti, Some(rashi_name.clone()));
+                results.push(
+                    r.key,
+                    FestivalType::Sankranti,
+                    Some(rashi_name_resolver(rashi)),
+                );
             }
         }
     }

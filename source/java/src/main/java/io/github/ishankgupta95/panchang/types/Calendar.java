@@ -115,9 +115,10 @@ public final class Calendar {
      * One solar ingress from {@code Session.sankrantisForYear}: the Sun's sidereal longitude crossing a 30 degree
      * sign boundary.
      *
-     * @param date Civil day the transit is observed on, per the almanac's sunset rule, as the UTC midnight that falls
-     *     within that local day: the date's own UTC midnight at or east of UTC, the next one west of it, so read it in
-     *     the listing's time zone
+     * @param date Civil day the transit is observed on, as the UTC midnight that falls within that local day: the
+     *     date's own UTC midnight at or east of UTC, the next one west of it, so read it in the listing's time zone. A
+     *     transit in the first half of the night keeps the day before it; Makara after sunset does not. In region
+     *     Odisha every transit keeps the day before it until 22:00 local mean time
      * @param moment the transit instant in UTC, found by bisection to within one second
      * @param rashi Rashi the Sun transitioned INTO (0..11)
      * @param rashiName rashi's name in language: Mesha, Vrishabha, ... Meena in English.

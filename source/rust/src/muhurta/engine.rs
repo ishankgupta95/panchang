@@ -1,13 +1,14 @@
 use super::rules::StockMuhurtaRule;
 use super::vara_tithi_yogas::compute_vara_tithi_yogas;
 use crate::astronomy::ephemeris::Ephemeris;
+use crate::astronomy::sun::get_sidereal_sun_longitude;
 use crate::calendar::yearly::validate_order;
 use crate::core::panchang::get_daily_panchang;
 use crate::types::{
-    BhadraMode, DailyPanchangResult, GandaMulaInfo, GeoLocation, JsDate, MuhurtaAxis, MuhurtaDay,
-    MuhurtaFactor, MuhurtaRule, MuhurtaScore, MuhurtaScoreOptions, Paksha, PanchakaInfo,
-    PanchangError, PanchangOptions, PanchangSection, SpecialYogaType, Text, VaraTithiYogaPolarity,
-    VaraTithiYogaType,
+    AyanamsaType, BhadraMode, DailyPanchangResult, GandaMulaInfo, GeoLocation, JsDate, MuhurtaAxis,
+    MuhurtaDay, MuhurtaFactor, MuhurtaRule, MuhurtaScore, MuhurtaScoreOptions, Paksha,
+    PanchakaInfo, PanchangError, PanchangOptions, PanchangSection, SpecialYogaType, Text,
+    VaraTithiYogaPolarity, VaraTithiYogaType,
 };
 use crate::utils::cancel::{check_stop, ShouldStop};
 use crate::utils::timezone::{civil_day_stepper, clamp_to_supported, local_year_window};
@@ -39,6 +40,11 @@ impl From<&StockMuhurtaRule> for MuhurtaRule {
             exclude_adhika_masa: stock.exclude_adhika_masa == Some(true),
             exclude_eclipse: stock.exclude_eclipse == Some(true),
             exclude_ganda_mula: stock.exclude_ganda_mula == Some(true),
+            exclude_kharmas: stock.exclude_kharmas == Some(true),
+            exclude_chaturmas: stock.exclude_chaturmas == Some(true),
+            exclude_amavasya: stock.exclude_amavasya == Some(true),
+            exclude_solar_months: list(stock.exclude_solar_months),
+            exclude_lunar_months: list(stock.exclude_lunar_months),
             ..MuhurtaRule::new(stock.occasion)
         }
     }
@@ -70,7 +76,7 @@ pub fn score_muhurta(
         ..day_options(options)
     };
     match get_daily_panchang(ephemeris, zones, ms, location, &day_options)? {
-        Some(panchang) => score_from_panchang(&panchang, rule),
+        Some(panchang) => score_from_panchang(ephemeris, &panchang, rule, options.ayanamsa),
         None => Ok(zero(
             JsDate::from_ms(ms),
             "polar location with no sunrise, Hindu day undefined".into(),
@@ -133,7 +139,7 @@ pub fn score_civil_days(
         else {
             continue;
         };
-        let result = score_from_panchang(&panchang, rule)?;
+        let result = score_from_panchang(ephemeris, &panchang, rule, options.ayanamsa)?;
         if result.passes || options.include_failures {
             out.push(MuhurtaDay {
                 date: result.date,
@@ -183,7 +189,7 @@ pub fn score_only_civil_days(
         else {
             continue;
         };
-        let result = score_from_panchang(&panchang, rule)?;
+        let result = score_from_panchang(ephemeris, &panchang, rule, options.ayanamsa)?;
         if result.passes || options.include_failures {
             out.push(result);
         }
@@ -193,9 +199,34 @@ pub fn score_only_civil_days(
     Ok(out)
 }
 
+const DHANU: i32 = 8;
+const MEENA: i32 = 11;
+const ASHADHA: i32 = 3;
+const KARTIKA: i32 = 7;
+
+fn is_chaturmas(amanta_masa: i32, is_adhika: bool, tithi: i32) -> bool {
+    match amanta_masa {
+        ASHADHA => !is_adhika && tithi >= 10,
+        KARTIKA => is_adhika || tithi < 10,
+        _ => amanta_masa > ASHADHA && amanta_masa < KARTIKA,
+    }
+}
+
+/// The Sun's signs at sunrise and at sunset: two on the day of a daylight Sankranti.
+fn daylight_solar_months(
+    ephemeris: &Ephemeris,
+    p: &DailyPanchangResult,
+    ayanamsa: AyanamsaType,
+) -> Result<[i32; 2], PanchangError> {
+    let sun = get_sidereal_sun_longitude(ephemeris, p.sun.set.ms(), ayanamsa)?;
+    Ok([p.calendar.masa.index, (sun / 30.0).floor() as i32 % 12])
+}
+
 fn score_from_panchang(
+    ephemeris: &Ephemeris,
     p: &DailyPanchangResult,
     rule: &MuhurtaRule,
+    ayanamsa: AyanamsaType,
 ) -> Result<MuhurtaScore, PanchangError> {
     let tithi_at_sunrise = p.angas.tithis[0].index;
     let nak_at_sunrise = p.angas.nakshatras[0].index;
@@ -244,6 +275,40 @@ fn score_from_panchang(
             let reason = format!("paksha is {paksha}, rule requires {required}");
             return zeroed(reason, "paksha");
         }
+    }
+
+    let solar_months = match rule.exclude_kharmas || !rule.exclude_solar_months.is_empty() {
+        true => Some(daylight_solar_months(ephemeris, p, ayanamsa)?),
+        false => None,
+    };
+    let solar_month = |wanted: &dyn Fn(i32) -> bool| {
+        let mut months = solar_months.into_iter().flatten();
+        months.find(|&month| wanted(month))
+    };
+    let chandramasa = &p.calendar.chandramasa;
+    let lunar_month = chandramasa.amanta_index;
+    if let (true, Some(month)) = (
+        rule.exclude_kharmas,
+        solar_month(&|month| month == DHANU || month == MEENA),
+    ) {
+        let sign = if month == DHANU { "Dhanu" } else { "Meena" };
+        return zeroed(format!("Kharmas (Sun in {sign})"), "kharmas");
+    }
+    if rule.exclude_chaturmas && is_chaturmas(lunar_month, chandramasa.is_adhika, tithi_at_sunrise)
+    {
+        return zeroed("Chaturmas".into(), "chaturmas");
+    }
+    if let Some(month) = solar_month(&|month| rule.exclude_solar_months.contains(&month)) {
+        return zeroed(format!("excluded solar month ({month})"), "solar_month");
+    }
+    if rule.exclude_lunar_months.contains(&lunar_month) {
+        return zeroed(
+            format!("excluded lunar month ({lunar_month})"),
+            "lunar_month",
+        );
+    }
+    if rule.exclude_amavasya && tithi_at_sunrise == 29 {
+        return zeroed("Amavasya tithi at sunrise".into(), "amavasya");
     }
 
     let mut reasons = Vec::new();

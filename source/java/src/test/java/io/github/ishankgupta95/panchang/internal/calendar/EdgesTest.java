@@ -120,6 +120,11 @@ class EdgesTest {
             .withExcludeEclipse(flag(json, "excludeEclipse", false))
             .withExcludeGandaMula(flag(json, "excludeGandaMula", false))
             .withExcludePanchaka(flag(json, "excludePanchaka", false))
+            .withExcludeKharmas(flag(json, "excludeKharmas", false))
+            .withExcludeChaturmas(flag(json, "excludeChaturmas", false))
+            .withExcludeAmavasya(flag(json, "excludeAmavasya", false))
+            .withExcludeSolarMonths(indices(json, "excludeSolarMonths"))
+            .withExcludeLunarMonths(indices(json, "excludeLunarMonths"))
             .withVaraTithiYogas(flag(json, "varaTithiYogas", true));
     }
 
@@ -223,7 +228,7 @@ class EdgesTest {
     void scoresOfRulesNoStockRuleIsLike() {
         Ephemeris e = new Ephemeris();
         Zones zones = Zones.system();
-        for (Golden c : cases("scores", 16, 4, 1)) {
+        for (Golden c : cases("scores", 19, 4, 1)) {
             check(c, "score", () -> Engine.scoreMuhurta(e, zones, c.get("date").whole(), at(c),
                 rule(c.get("rule")), scoring(c.get("options"), false)));
         }

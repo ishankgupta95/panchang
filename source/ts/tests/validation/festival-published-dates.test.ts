@@ -4,8 +4,9 @@
  * Every festival the library emits has a day someone else published, or is on `UNCHECKED` with the reason. The
  * goldens and parity hold the library to its own past output, so a rule that was wrong from its first commit
  * passes both in every language; only a published date can fail it. A new festival needs a row in
- * testdata/almanac/almanac-festival-selection-2026-09.json. One date is enough to pass here, so it shows that a rule
- * was compared, not that it is right every year: known misses are `disagreements` in that fixture.
+ * testdata/almanac/almanac-festival-selection-2026-09.json, or a page of almanac-year-calendars.json that has it.
+ * One date is enough to pass here, so it shows that a rule was compared, not that it is right every year: known
+ * misses are `disagreements` in the first and `open` in the second.
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -36,20 +37,12 @@ const UNCHECKED: Readonly<Record<string, string>> = {
   bohag_bihu: DISPUTED,
   magh_bihu: DISPUTED,
   kati_bihu: OPEN,
-  pongal: OPEN,
-  uttarayan: OPEN,
-  ayyappa_makara_jyothi: OPEN,
-  singh_sankranti: OPEN,
-  sair: OPEN,
-  harela: OPEN,
   dakshinayana: 'published for 21 June, 16 July or 17 July, by region',
   karaga: 'one night, published under either of its two dates',
   magha_shanivar: NONE,
-  sankashti_chaturthi: NONE,
   guru_pushya: NONE,
   ravi_pushya: NONE,
   lohri: NONE,
-  makar_sankranti: 'the Sankranti day itself is checked (sankranti-2027-almanac), this name on it is not',
   surya_grahan: 'eclipses are checked against the Five Millennium Canon (tier0-own-eclipses)',
   chandra_grahan: 'eclipses are checked against the Five Millennium Canon (tier0-own-eclipses)',
 };
@@ -59,6 +52,9 @@ const selection = readTestData<{ dates: { festival: string }[]; lists: { keys: s
 );
 const nakshatraSolar = readTestData<{ yearLists: { key: string }[]; entries: { key: string }[] }>(
   'almanac', 'almanac-festival-rules-2026-09-nakshatra-solar.json',
+);
+const calendars = readTestData<{ calendars: { days: Record<string, string[]> }[] }>(
+  'almanac', 'almanac-year-calendars.json',
 );
 const byName = readTestData<{ expectedFestival: string }[]>('almanac', 'almanac-festivals.json');
 
@@ -74,6 +70,7 @@ const names = new Set(byName.map((c) => c.expectedFestival));
 const published = new Set([
   ...selection.dates.map((c) => c.festival),
   ...selection.lists.flatMap((l) => l.keys),
+  ...calendars.calendars.flatMap((c) => Object.keys(c.days)),
   ...nakshatraSolar.yearLists.map((l) => l.key),
   ...nakshatraSolar.entries.map((e) => e.key),
   ...Object.keys(IN_TESTS),

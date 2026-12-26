@@ -11,7 +11,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { STOCK_MUHURTA_RULES } from '../../src/index';
+import { scoreMuhurta, STOCK_MUHURTA_RULES } from '../../src/index';
 import { readTestData } from '../testdata';
 
 interface MuhuratDay {
@@ -91,4 +91,27 @@ describe.each(CASES)('$occasion: reference-almanac shubh-dates list parity, 2025
       expect((rule.auspiciousVaras ?? []).filter((v) => !almanac.has(v))).toEqual([]);
     });
   }
+});
+
+const MUMBAI = { latitude: 19.076, longitude: 72.8777 };
+/** Published although Amavasya holds the sunrise: its window opens later, when Amavasya has ended. */
+const AFTER_AMAVASYA: Readonly<Record<string, readonly string[]>> = { vivah: ['2025-05-27'], grihaPravesh: [] };
+
+describe('the months and days a rule leaves out hold no published day', () => {
+  it.each(['vivah', 'grihaPravesh'])('%s', (occasion) => {
+    const { excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths } =
+      STOCK_MUHURTA_RULES[occasion]!;
+    const rule = { occasion, excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths };
+    const left = FIXTURE[occasion]!.filter(({ date }) =>
+      scoreMuhurta(new Date(`${date}T06:30:00Z`), MUMBAI, rule, { timezone: 330 }).score === 0);
+    expect(left.map((d) => d.date)).toEqual(AFTER_AMAVASYA[occasion]);
+  }, 60_000);
+
+  it('housewarming days are published in Kharmas and before Devuthani, so its rule goes by the lunar month', () => {
+    const rule = { occasion: 'x', excludeKharmas: true, excludeChaturmas: true };
+    const barred = FIXTURE.grihaPravesh!.filter(({ date }) =>
+      scoreMuhurta(new Date(`${date}T06:30:00Z`), MUMBAI, rule, { timezone: 330 }).score === 0);
+    expect(barred.length).toBeGreaterThan(10);
+    expect(barred.map((d) => d.date)).toContain('2026-12-30');
+  }, 60_000);
 });

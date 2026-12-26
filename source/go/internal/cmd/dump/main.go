@@ -1033,6 +1033,21 @@ func writeMuhurtaRule(parent *obj, id string, r muhurta.MuhurtaRule) {
 	if r.ExcludePanchaka {
 		o.put("excludePanchaka", true)
 	}
+	if r.ExcludeKharmas {
+		o.put("excludeKharmas", true)
+	}
+	if r.ExcludeChaturmas {
+		o.put("excludeChaturmas", true)
+	}
+	if r.ExcludeAmavasya {
+		o.put("excludeAmavasya", true)
+	}
+	if r.ExcludeSolarMonths != nil {
+		o.put("excludeSolarMonths", r.ExcludeSolarMonths)
+	}
+	if r.ExcludeLunarMonths != nil {
+		o.put("excludeLunarMonths", r.ExcludeLunarMonths)
+	}
 	if r.VaraTithiYogas != nil {
 		o.put("varaTithiYogas", *r.VaraTithiYogas)
 	}

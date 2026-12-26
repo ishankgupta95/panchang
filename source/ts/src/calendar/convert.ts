@@ -1,4 +1,5 @@
 import { getDailyLabels } from '../core/panchang';
+import { odiaSankrantiCutMs } from '../core/dayFestivals';
 import { computeSamvat, chaitraNewMoon } from '../core/samvat';
 import { computeSunrise, computeSunset } from '../astronomy/sunrise';
 import { getSiderealSunLongitude } from '../astronomy/sun';
@@ -173,7 +174,7 @@ export function getKaliYugaYear(date: Date): number {
  * The day the Hindu year begins: Chaitra Shukla Pratipada (the day containing it when no sunrise
  * does, as for Ugadi), or, in Tamil Nadu, Kerala, Punjab, Bengal, Assam, Odisha and Nepal, the Mesha
  * Sankranti day by that region's rule (Nepal's Baisakh 1: the transit's civil date; Odisha's Pana
- * Sankranti: the same, or the next date when the transit falls later than 0.315 of the night after sunset). Either way the value is the
+ * Sankranti: the same, or the next date when the transit falls after 22:00 local mean time). Either way the value is the
  * UTC midnight that falls within that local day, the date's own UTC midnight at or east of UTC and
  * the next one west of it, so read it in `options.timezone`.
  */
@@ -234,13 +235,6 @@ function findChaitraShuklaPratipada(
 }
 
 type MeshaDayRule = 'sankranti-day' | 'civil-day' | 'next-sunrise' | 'civil-day-plus-1' | 'night-cutoff';
-
-/**
- * Pana Sankranti moves to the next civil date once the transit is this far into the night, in
- * thousandths of sunset to sunrise: the reference almanac's Bhubaneswar dates put the boundary
- * between 305 (2067, same date) and 327 (2028, next date).
- */
-const PANA_NIGHT_CUTOFF_PER_MILLE = 315;
 
 function meshaDayRuleFor(region: FestivalRegion | LegacyFestivalRegion): MeshaDayRule {
   switch (region) {
@@ -319,10 +313,9 @@ function findMeshaSankranti(
     const dayEnd = computeSunset(dayStart, location);
     if (rule === 'night-cutoff') {
       if (transitMs <= dayEnd.getTime()) return civilDay(transitMs);
-      const nextSunrise = computeSunrise(dayEnd, location).getTime();
-      const late = 1000 * (transitMs - dayEnd.getTime())
-        > PANA_NIGHT_CUTOFF_PER_MILLE * (nextSunrise - dayEnd.getTime());
-      return civilDay(late ? nextSunrise : transitMs);
+      const nextSunrise = computeSunrise(dayEnd, location);
+      const late = transitMs > odiaSankrantiCutMs(dayEnd, nextSunrise, location);
+      return civilDay(late ? nextSunrise.getTime() : transitMs);
     }
     const anchor = transitMs <= dayEnd.getTime()
       ? dayStart

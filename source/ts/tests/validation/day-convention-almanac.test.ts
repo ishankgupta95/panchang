@@ -40,7 +40,7 @@ describe('Odisha new year (Pana Sankranti), Bhubaneswar', () => {
   it('fixture shape', () => {
     expect(entries).toHaveLength(18);
     expect(disagreements).toHaveLength(2);
-    expect(FIXTURE.westOfUtc2027.sankrantis).toHaveLength(11);
+    expect(FIXTURE.westOfUtc2027.sankrantis).toHaveLength(12);
     expect(FIXTURE.westOfUtc2027.newYears).toHaveLength(6);
   });
   for (const { year, date } of entries) {

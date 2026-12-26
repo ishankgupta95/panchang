@@ -535,7 +535,7 @@ func readDayConventionFixture(t *testing.T) dayConventionFixture {
 	if err := json.Unmarshal(raw, &fx); err != nil {
 		t.Fatal(err)
 	}
-	if len(fx.PanaSankranti.Entries) != 18 || len(fx.WestOfUtc2027.Sankrantis) != 11 || len(fx.WestOfUtc2027.NewYears) != 6 {
+	if len(fx.PanaSankranti.Entries) != 18 || len(fx.WestOfUtc2027.Sankrantis) != 12 || len(fx.WestOfUtc2027.NewYears) != 6 {
 		t.Fatalf("fixture shape changed: %d Pana Sankranti entries, %d Sankrantis, %d new years",
 			len(fx.PanaSankranti.Entries), len(fx.WestOfUtc2027.Sankrantis), len(fx.WestOfUtc2027.NewYears))
 	}
@@ -601,5 +601,19 @@ func TestWestOfUTCSankrantisAndSolarNewYearsFallWithinTheLocalDay(t *testing.T) 
 				t.Errorf("%s: %s new year %s reads %s, want %s", z.name, want.Region, d.ISOString(), got, want.Day)
 			}
 		}
+	}
+}
+
+// In UTC the day Purnima begins at Delhi in 2041 is a civil day whose sunrise is two tithis earlier.
+func TestAForeignZoneLosesNoSharadPurnima(t *testing.T) {
+	days, err := new(Session).ComputeFestivalsForYear(2041, listingDelhi, YearlyListingOptions{Timezone: types.TimezoneOffset(0)})
+	n := 0
+	for _, d := range days {
+		if d.Festival.Key == "sharad_purnima" {
+			n++
+		}
+	}
+	if err != nil || n != 1 {
+		t.Errorf("%d Sharad Purnima days in 2041 (%v), want 1", n, err)
 	}
 }

@@ -8,6 +8,7 @@ import io.github.ishankgupta95.panchang.testing.Golden;
 import io.github.ishankgupta95.panchang.types.Calendar.ConvertOptions;
 import io.github.ishankgupta95.panchang.types.Calendar.YearlyListingOptions;
 import io.github.ishankgupta95.panchang.types.Elements.FestivalInfo;
+import io.github.ishankgupta95.panchang.types.GeoLocation;
 import io.github.ishankgupta95.panchang.types.Options.FestivalRegion;
 import io.github.ishankgupta95.panchang.types.Options.Language;
 import io.github.ishankgupta95.panchang.types.Options.MasaSystem;
@@ -70,7 +71,7 @@ class AlmanacTest {
     @Test
     void festivalsFallOnThePublishedDays() {
         List<Golden> rows = Golden.testData("almanac/almanac-festival-selection-2026-09.json").get("dates").items();
-        assertTrue(rows.size() >= 272, rows.size() + " dates");
+        assertTrue(rows.size() >= 290, rows.size() + " dates");
         for (Golden row : rows) {
             String key = row.get("festival").str();
             int minutes = (int) row.get("timezone").whole();
@@ -108,6 +109,15 @@ class AlmanacTest {
                 .toList();
             assertEquals(published, found, keys + " " + year);
         }
+    }
+
+    /** In UTC the day Purnima begins at Delhi in 2041 is a civil day whose sunrise is two tithis earlier. */
+    @Test
+    void aForeignZoneLosesNoSharadPurnima() {
+        GeoLocation delhi = new GeoLocation(28.6139, 77.209);
+        long found = session.festivalsForYear(2041, delhi, YearlyListingOptions.of(Timezone.offset(0))).stream()
+            .filter(day -> day.festival().key().equals("sharad_purnima")).count();
+        assertEquals(1, found);
     }
 
     @Test

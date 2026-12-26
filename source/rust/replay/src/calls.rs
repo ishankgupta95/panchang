@@ -73,9 +73,20 @@ fn rule_json(rule: &MuhurtaRule) -> String {
         ("excludeEclipse", rule.exclude_eclipse),
         ("excludeGandaMula", rule.exclude_ganda_mula),
         ("excludePanchaka", rule.exclude_panchaka),
+        ("excludeKharmas", rule.exclude_kharmas),
+        ("excludeChaturmas", rule.exclude_chaturmas),
+        ("excludeAmavasya", rule.exclude_amavasya),
     ] {
         if on {
             out.push((key, to_json(&true)));
+        }
+    }
+    for (key, of) in [
+        ("excludeSolarMonths", &rule.exclude_solar_months),
+        ("excludeLunarMonths", &rule.exclude_lunar_months),
+    ] {
+        if !of.is_empty() {
+            out.push((key, to_json(of)));
         }
     }
     // This one is on unless it is turned off.

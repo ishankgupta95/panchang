@@ -1,4 +1,5 @@
 import { getDailyPanchang } from '../core/panchang';
+import { getSiderealSunLongitude } from '../astronomy/sun';
 import { computeVaraTithiYogas } from './varaTithiYogas';
 import { validateLocation, validateDate, validateLocalYearWindow } from '../utils/validation';
 import { localYearWindow, civilDayStepper, clampToSupported } from '../utils/timezone';
@@ -36,6 +37,19 @@ export interface MuhurtaRule {
   excludeGandaMula?: boolean;
   /** Only a Panchaka carrying a dosha vetoes; a Wednesday or Thursday spell ("Samanya") has none. */
   excludePanchaka?: boolean;
+  /** Kharmas: the Sun in sidereal Dhanu or Meena at sunrise or at sunset, so the day of a Sankranti in daylight counts. */
+  excludeKharmas?: boolean;
+  /**
+   * Chaturmas by the tithi at sunrise: from the first sunrise in Ashadha Shukla Ekadashi or later, up to but not
+   * including the first in Kartika Shukla Ekadashi or later. An adhika month inside it counts; Adhika Ashadha does not.
+   */
+  excludeChaturmas?: boolean;
+  /** Amavasya at sunrise. */
+  excludeAmavasya?: boolean;
+  /** The Sun's sidereal sign at sunrise or at sunset, 0 = Mesha … 11 = Meena. */
+  excludeSolarMonths?: readonly number[];
+  /** Amanta lunar month at sunrise whatever `masaSystem` says, 0 = Chaitra … 11 = Phalguna. */
+  excludeLunarMonths?: readonly number[];
   /** Score the classical Vara x Tithi yogas at +10 / −15. Defaults to `true`. */
   varaTithiYogas?: boolean;
 }
@@ -95,7 +109,7 @@ export function scoreMuhurta(
       factors: [{ code: 'no_sunrise', axis: 'exclusion', delta: 0 }],
     };
   }
-  return scoreFromPanchang(panchang, rule);
+  return scoreFromPanchang(panchang, rule, options.ayanamsa);
 }
 
 /**
@@ -130,7 +144,7 @@ export function scoreCivilDays(
   for (let t = next(); t <= endMs; t = next()) {
     const panchang = getDailyPanchang(new Date(clampToSupported(t)), location, options);
     if (panchang === null) continue;
-    const result = scoreFromPanchang(panchang, rule);
+    const result = scoreFromPanchang(panchang, rule, options.ayanamsa);
     if (result.passes || options.includeFailures) {
       out.push({ ...result, panchang });
     }
@@ -159,7 +173,7 @@ export function scoreOnlyCivilDays(
   for (let t = next(); t <= endMs; t = next()) {
     const panchang = getDailyPanchang(new Date(clampToSupported(t)), location, dayOptions);
     if (panchang === null) continue;
-    const result = scoreFromPanchang(panchang, rule);
+    const result = scoreFromPanchang(panchang, rule, options.ayanamsa);
     if (result.passes || options.includeFailures) out.push(result);
   }
 
@@ -167,7 +181,23 @@ export function scoreOnlyCivilDays(
   return out;
 }
 
-function scoreFromPanchang(p: DailyPanchangResult, rule: MuhurtaRule): MuhurtaScore {
+const DHANU = 8;
+const MEENA = 11;
+const ASHADHA = 3;
+const KARTIKA = 7;
+
+function isChaturmas(amantaMasa: number, isAdhika: boolean, tithi: number): boolean {
+  if (amantaMasa === ASHADHA) return !isAdhika && tithi >= 10;
+  if (amantaMasa === KARTIKA) return isAdhika || tithi < 10;
+  return amantaMasa > ASHADHA && amantaMasa < KARTIKA;
+}
+
+/** The Sun's signs at sunrise and at sunset: two on the day of a daylight Sankranti. */
+function daylightSolarMonths(p: DailyPanchangResult, ayanamsa: AyanamsaType): readonly number[] {
+  return [p.calendar.masa.index, Math.floor(getSiderealSunLongitude(p.sun.set, ayanamsa) / 30) % 12];
+}
+
+function scoreFromPanchang(p: DailyPanchangResult, rule: MuhurtaRule, ayanamsa: AyanamsaType = 'lahiri'): MuhurtaScore {
   const reasons: string[] = [];
   const factors: MuhurtaFactor[] = [];
   let score = 50;
@@ -207,6 +237,27 @@ function scoreFromPanchang(p: DailyPanchangResult, rule: MuhurtaRule): MuhurtaSc
     if (paksha !== rule.requirePaksha) {
       return zero(p.date, `paksha is ${paksha}, rule requires ${rule.requirePaksha}`, 'paksha');
     }
+  }
+
+  const solarMonths = rule.excludeKharmas || rule.excludeSolarMonths?.length
+    ? daylightSolarMonths(p, ayanamsa) : [];
+  const { chandramasa } = p.calendar;
+  const kharmas = solarMonths.find((m) => m === DHANU || m === MEENA);
+  if (rule.excludeKharmas && kharmas !== undefined) {
+    return zero(p.date, `Kharmas (Sun in ${kharmas === DHANU ? 'Dhanu' : 'Meena'})`, 'kharmas');
+  }
+  if (rule.excludeChaturmas && isChaturmas(chandramasa.amantaIndex, chandramasa.isAdhika, tithiAtSunrise)) {
+    return zero(p.date, 'Chaturmas', 'chaturmas');
+  }
+  const solarMonth = solarMonths.find((m) => rule.excludeSolarMonths?.includes(m));
+  if (solarMonth !== undefined) {
+    return zero(p.date, `excluded solar month (${solarMonth})`, 'solar_month');
+  }
+  if (rule.excludeLunarMonths?.includes(chandramasa.amantaIndex)) {
+    return zero(p.date, `excluded lunar month (${chandramasa.amantaIndex})`, 'lunar_month');
+  }
+  if (rule.excludeAmavasya && tithiAtSunrise === 29) {
+    return zero(p.date, 'Amavasya tithi at sunrise', 'amavasya');
   }
 
   if (rule.auspiciousTithis?.includes(tithiAtSunrise)) {

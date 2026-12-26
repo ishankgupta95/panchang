@@ -73,6 +73,12 @@ const (
 
 var penalize = func() *muhurta.BhadraMode { m := muhurta.BhadraPenalize; return &m }()
 
+// VivahRule's months are the North Indian custom, as the reference almanac
+// prints it: no wedding in Kharmas, in Chaturmas, or with the Sun in Karka even
+// before Chaturmas opens. Tamil custom allows Panguni (Meena) and Aavani
+// (Simha), and avoids Aadi, Purattasi and Margazhi: copy the rule with both
+// flags off and ExcludeSolarMonths 3, 5 and 8. The combustion of Venus and
+// Jupiter, which almanacs also avoid, is not checked.
 var VivahRule = muhurta.MuhurtaRule{
 	Occasion:           "vivah",
 	Name:               "Vivah (wedding)",
@@ -88,8 +94,16 @@ var VivahRule = muhurta.MuhurtaRule{
 	Bhadra:                 penalize,
 	ExcludeAdhikaMasa:      true,
 	ExcludeEclipse:         true,
+	ExcludeKharmas:         true,
+	ExcludeChaturmas:       true,
+	ExcludeSolarMonths:     []int{3},
+	ExcludeAmavasya:        true,
 }
 
+// GrihaPraveshRule chooses by the lunar month, as the reference almanac does,
+// not by Kharmas or Chaturmas: only Vaishakha, Jyeshtha, Kartika, Margashirsha,
+// Magha and Phalguna (amanta). Set ExcludeKharmas and ExcludeChaturmas too for
+// the stricter custom. The combustion of Venus and Jupiter is not checked.
 var GrihaPraveshRule = muhurta.MuhurtaRule{
 	Occasion:           "grihaPravesh",
 	Name:               "Griha Pravesh (housewarming)",
@@ -99,11 +113,13 @@ var GrihaPraveshRule = muhurta.MuhurtaRule{
 		nRohini, nMrigashira, nUttaraPhalguni, nChitra, nAnuradha,
 		nUttaraAshadha, nUttaraBhadrapada, nRevati,
 	},
-	AuspiciousVaras:   []int{1, 3, 4, 5, 6},
-	InauspiciousVaras: []int{0, 2},
-	Bhadra:            penalize,
-	ExcludeAdhikaMasa: true,
-	ExcludeEclipse:    true,
+	AuspiciousVaras:    []int{1, 3, 4, 5, 6},
+	InauspiciousVaras:  []int{0, 2},
+	Bhadra:             penalize,
+	ExcludeAdhikaMasa:  true,
+	ExcludeEclipse:     true,
+	ExcludeLunarMonths: []int{0, 3, 4, 5, 6, 9},
+	ExcludeAmavasya:    true,
 }
 
 var NamakaranaRule = muhurta.MuhurtaRule{

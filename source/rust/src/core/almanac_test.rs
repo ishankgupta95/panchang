@@ -79,7 +79,7 @@ fn festivals_fall_on_the_published_days() {
     let text = read_test_data("almanac/almanac-festival-selection-2026-09.json");
     let fixture = Json::parse(&text).unwrap();
     let rows = fixture.get("dates").items();
-    assert!(rows.len() >= 272, "{} dates", rows.len());
+    assert!(rows.len() >= 290, "{} dates", rows.len());
     for_each_in_parallel(rows, |row| {
         let (key, date) = (row.get("festival").str(), row.get("date").str());
         let part = |from: usize, to: usize| date[from..to].parse::<i32>().unwrap();
@@ -134,6 +134,17 @@ fn festivals_of_a_year_are_the_published_lists() {
             .collect();
         assert_eq!(found, published, "{keys:?} {year}");
     });
+}
+
+/// In UTC the day Purnima begins at Delhi in 2041 is a civil day whose sunrise is two tithis earlier.
+#[test]
+fn a_foreign_zone_loses_no_sharad_purnima() {
+    let delhi = GeoLocation::new(28.6139, 77.209);
+    let options = YearlyListingOptions::new(0);
+    let days = Session::new().festivals_for_year(2041, &delhi, &options);
+    let days = days.unwrap();
+    let found = days.iter().filter(|d| d.festival.key == "sharad_purnima");
+    assert_eq!(found.count(), 1);
 }
 
 #[test]

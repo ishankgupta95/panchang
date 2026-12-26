@@ -148,7 +148,7 @@ A function of `core/` takes `Ephemeris` and `Zones` only when it, or something i
 - **A sum can pass 2^53.** `(lo + hi) / 2` of two instants near the end of JavaScript's dates is rounded
   before it is halved. Add as whole numbers, turn the sum into a double, then halve and round down.
 - **A listing belongs to the local year, its search does not.** The scan for a sankranti begins a day early and ends a
-  day late, and a sankranti in the night of 31 December is on the day of the next year.
+  day late, and a sankranti after the middle of the night of 31 December is on the day of the next year.
 - **A search for eclipses that starts during one can miss it.** That is why the range looks a second time, from a day
   before its start, and then has to drop an eclipse it already has.
 - **A dictionary of a table is filled in the order of the search**, not of the written days. The muhurta

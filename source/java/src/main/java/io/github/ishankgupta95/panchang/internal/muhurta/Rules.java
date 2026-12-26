@@ -30,25 +30,42 @@ public final class Rules {
             Boolean excludeEkadashi,
             Boolean excludeAdhikaMasa,
             Boolean excludeEclipse,
+            Boolean excludeKharmas,
+            Boolean excludeChaturmas,
+            Boolean excludeAmavasya,
+            List<Integer> excludeSolarMonths,
+            List<Integer> excludeLunarMonths,
             Boolean excludeGandaMula
     ) {}
 
     /**
      * `excludeGandaMula` is deliberately unset: Magha, Mula and Revati are Ganda Mula *and*
      * canonical vivah nakshatras, rejected only at *pada* granularity, which this model cannot resolve.
+     *
+     * The months are the North Indian custom, as the reference almanac prints it: no wedding in Kharmas, in Chaturmas,
+     * or with the Sun in Karka even before Chaturmas opens. Tamil custom allows Panguni (Meena) and Aavani (Simha), and
+     * avoids Aadi, Purattasi and Margazhi: spread this rule with both flags off and `excludeSolarMonths: [3, 5, 8]`.
+     * The combustion of Venus and Jupiter, which almanacs also avoid, is not checked.
      */
     public static final StockMuhurtaRule VIVAH_RULE = new StockMuhurtaRule(
         "vivah", "Vivah (wedding)", List.of(1, 2, 4, 6, 10, 12, 16, 17, 19, 21, 25, 27),
         List.of(3, 8, 13, 18, 23, 28, 7, 22, 14, 29),
         List.of(3, 4, 9, 11, 12, 14, 16, 18, 20, 25, 26), List.of(1, 2, 8, 15, 17),
-        List.of(1, 3, 4, 5), List.of(0, 2, 6), BhadraMode.PENALIZE, null, true, true, null
+        List.of(1, 3, 4, 5), List.of(0, 2, 6), BhadraMode.PENALIZE, null, true, true, true,
+        true, true, List.of(3), null, null
     );
 
+    /**
+     * The reference almanac chooses housewarming days by the lunar month, not by Kharmas or Chaturmas: only Vaishakha,
+     * Jyeshtha, Kartika, Margashirsha, Magha and Phalguna (amanta). Set `excludeKharmas` and `excludeChaturmas` too for
+     * the stricter custom. The combustion of Venus and Jupiter is not checked.
+     */
     public static final StockMuhurtaRule GRIHA_PRAVESH_RULE = new StockMuhurtaRule(
         "grihaPravesh", "Griha Pravesh (housewarming)",
         List.of(1, 2, 4, 6, 9, 10, 12, 16, 17, 19, 21, 24, 25, 27),
         List.of(3, 8, 13, 18, 23, 28, 14, 29), List.of(3, 4, 11, 13, 16, 20, 25, 26), null,
-        List.of(1, 3, 4, 5, 6), List.of(0, 2), BhadraMode.PENALIZE, null, true, true, null
+        List.of(1, 3, 4, 5, 6), List.of(0, 2), BhadraMode.PENALIZE, null, true, true, null,
+        null, true, null, List.of(0, 3, 4, 5, 6, 9), null
     );
 
     public static final StockMuhurtaRule NAMAKARANA_RULE = new StockMuhurtaRule(
@@ -56,7 +73,7 @@ public final class Rules {
         List.of(0, 1, 4, 5, 6, 9, 10, 12, 15, 16, 19, 20, 21, 24, 25, 27),
         List.of(3, 8, 13, 18, 23, 28, 7, 22, 14, 29),
         List.of(0, 3, 4, 6, 7, 11, 12, 13, 16, 20, 21, 25, 26), null, List.of(1, 3, 4, 5), null,
-        BhadraMode.PENALIZE, null, null, null, null
+        BhadraMode.PENALIZE, null, null, null, null, null, null, null, null, null
     );
 
     public static final StockMuhurtaRule VIDYARAMBH_RULE = new StockMuhurtaRule(
@@ -64,7 +81,8 @@ public final class Rules {
         List.of(0, 1, 2, 4, 5, 6, 9, 10, 11, 12, 15, 16, 17, 19, 20, 21, 24, 25, 26, 27),
         List.of(3, 8, 13, 18, 23, 28, 7, 22, 14, 29),
         List.of(3, 6, 7, 11, 12, 14, 16, 20, 21, 25, 26), null, List.of(1, 3, 4, 5),
-        List.of(0, 2, 6), BhadraMode.PENALIZE, null, null, null, null
+        List.of(0, 2, 6), BhadraMode.PENALIZE, null, null, null, null, null, null, null, null,
+        null
     );
 
     /** The classical "shopping" muhurta, also used for gold and property. */
@@ -73,7 +91,7 @@ public final class Rules {
         List.of(0, 2, 4, 5, 7, 9, 10, 12, 15, 17, 19, 20, 22, 24, 25, 27, 14),
         List.of(3, 8, 13, 18, 23, 28, 29), List.of(3, 4, 6, 7, 16, 12, 13, 14, 21, 22, 23, 26),
         null, List.of(0, 1, 3, 4, 5), List.of(2, 6), BhadraMode.PENALIZE, null, null, null,
-        null
+        null, null, null, null, null, null
     );
 
     public static final StockMuhurtaRule ANNAPRASHAN_RULE = new StockMuhurtaRule(
@@ -81,7 +99,7 @@ public final class Rules {
         List.of(1, 2, 4, 5, 6, 9, 10, 11, 12, 16, 17, 19, 20, 21, 24, 25, 26, 27),
         List.of(3, 8, 13, 18, 23, 28, 7, 22, 14, 29),
         List.of(3, 6, 7, 11, 12, 14, 16, 20, 21, 25, 26), null, List.of(1, 3, 4, 5), null,
-        BhadraMode.PENALIZE, null, null, null, null
+        BhadraMode.PENALIZE, null, null, null, null, null, null, null, null, null
     );
 
     /**
@@ -92,7 +110,8 @@ public final class Rules {
         List.of(1, 2, 4, 5, 6, 9, 10, 11, 12, 16, 17, 19, 20, 21, 24, 25, 26, 27),
         List.of(3, 8, 13, 18, 23, 28, 7, 22, 14, 29),
         List.of(0, 4, 6, 7, 12, 13, 14, 17, 21, 22, 23, 26), null, List.of(1, 3, 4, 5),
-        List.of(2, 6), BhadraMode.PENALIZE, null, null, null, null
+        List.of(2, 6), BhadraMode.PENALIZE, null, null, null, null, null, null, null, null,
+        null
     );
 
     public static final StockMuhurtaRule UPANAYANAM_RULE = new StockMuhurtaRule(
@@ -100,21 +119,22 @@ public final class Rules {
         List.of(1, 2, 4, 5, 6, 9, 11, 12, 16, 17, 19, 20, 21, 24, 26, 27),
         List.of(3, 8, 13, 18, 23, 28, 7, 22, 14, 29),
         List.of(3, 4, 7, 11, 12, 16, 20, 21, 25, 26), null, List.of(1, 3, 4, 5), null,
-        BhadraMode.PENALIZE, true, null, null, null
+        BhadraMode.PENALIZE, true, null, null, null, null, null, null, null, null
     );
 
     public static final StockMuhurtaRule KARNAVEDHA_RULE = new StockMuhurtaRule(
         "karnavedha", "Karnavedha (ear piercing)",
         List.of(1, 5, 6, 9, 10, 11, 12, 16, 20, 21, 24, 25, 26, 27),
         List.of(3, 8, 13, 18, 23, 28, 29), List.of(4, 7, 11, 12, 16, 20, 21, 26), null,
-        List.of(1, 3, 4, 5), null, BhadraMode.PENALIZE, null, null, null, null
+        List.of(1, 3, 4, 5), null, BhadraMode.PENALIZE, null, null, null, null, null, null,
+        null, null, null
     );
 
     public static final StockMuhurtaRule AKSHARABHYASAM_RULE = new StockMuhurtaRule(
         "aksharabhyasam", "Aksharabhyasam (introduction to letters)",
         List.of(4, 5, 9, 10, 11, 12, 19, 20, 24, 25, 26, 27), List.of(3, 8, 13, 18, 23, 28, 29),
         List.of(3, 6, 7, 11, 12, 14, 16, 20, 21, 25, 26), null, List.of(1, 3, 4, 5), null,
-        BhadraMode.PENALIZE, null, null, null, null
+        BhadraMode.PENALIZE, null, null, null, null, null, null, null, null, null
     );
 
     /**
@@ -125,14 +145,15 @@ public final class Rules {
         List.of(1, 2, 4, 5, 6, 9, 11, 12, 16, 17, 19, 20, 21, 24, 26, 27),
         List.of(3, 8, 13, 18, 23, 28, 7, 22, 14, 29),
         List.of(3, 4, 6, 11, 12, 14, 16, 20, 21, 25), null, List.of(1, 3, 4, 5), null,
-        BhadraMode.PENALIZE, true, null, null, true
+        BhadraMode.PENALIZE, true, null, null, null, null, null, null, null, true
     );
 
     public static final StockMuhurtaRule SHOP_OPENING_RULE = new StockMuhurtaRule(
         "shopOpening", "Shop / business opening",
         List.of(0, 1, 4, 5, 9, 10, 12, 15, 16, 19, 20, 24, 25, 27),
         List.of(3, 8, 13, 18, 23, 28, 29), List.of(3, 6, 7, 11, 12, 16, 20, 21, 25, 26), null,
-        List.of(1, 3, 4, 5), List.of(0, 2, 6), BhadraMode.PENALIZE, null, true, null, null
+        List.of(1, 3, 4, 5), List.of(0, 2, 6), BhadraMode.PENALIZE, null, true, null, null,
+        null, null, null, null, null
     );
 
     public static final StockMuhurtaRule TRAVEL_START_RULE = new StockMuhurtaRule(
@@ -140,7 +161,7 @@ public final class Rules {
         List.of(1, 2, 4, 5, 6, 9, 11, 12, 16, 17, 19, 20, 21, 24, 26, 27),
         List.of(3, 8, 13, 18, 23, 28, 7, 22, 14, 29),
         List.of(3, 6, 7, 11, 12, 16, 20, 21, 25, 26), null, null, List.of(2, 6),
-        BhadraMode.PENALIZE, true, null, null, null
+        BhadraMode.PENALIZE, true, null, null, null, null, null, null, null, null
     );
 
     public static final Map<String, StockMuhurtaRule> STOCK_MUHURTA_RULES = stockMuhurtaRules();

@@ -5,7 +5,11 @@ use super::festivals::{
     JanmashtamiNishita, KalaDay, KalaSamples, MonthOfDay,
 };
 use super::tithi::get_tithi_index_from_lons;
+use crate::astronomy::eclipse::{
+    get_upcoming_lunar_eclipse, is_body_above_horizon, LUNAR_SUTAK_MS,
+};
 use crate::astronomy::ephemeris::Ephemeris;
+use crate::astronomy::horizon::HorizonBody;
 use crate::astronomy::lunation::search_moon_phase;
 use crate::astronomy::moonrise::get_moonrise;
 use crate::astronomy::sunrise::{compute_sunrise, compute_sunset, DEFAULT_LIMIT_DAYS};
@@ -112,6 +116,14 @@ fn samples_of_day(sunrise: i64, sunset: i64, at: &dyn Fn(i64) -> i32) -> KalaSam
 const ODIA_MITHUNA_TRANSIT_MS: i64 = 1_465_957_320_000;
 /// 1577917828 days in 4320000 years.
 const SIDDHANTIC_YEAR_MS: i64 = 31_558_356_560;
+
+/// Where the Odia calendar cuts the night for a Sankranti: 22:00 local mean time, kept within the night. A
+/// later transit is the next day's, Makara included. Fitted to its published dates; no source states it.
+pub fn odia_sankranti_cut_ms(sunset: i64, next_sunrise: i64, location: &GeoLocation) -> i64 {
+    let mean_time = (location.longitude * 240_000.0) as i64;
+    let date = (sunset + mean_time).div_euclid(DAY_MS) * DAY_MS;
+    sunset.max(next_sunrise.min(date + 22 * HOUR_MS - mean_time))
+}
 
 const PURI: GeoLocation = GeoLocation {
     latitude: 19.8135,
@@ -267,7 +279,24 @@ pub fn compute_day_festivals(
 
     let rashi_at_sunset = rashi_at(sunset);
     let rashi_at_yesterday_sunset = rashi_at(yesterday_sunset);
-    let sankranti_rashi = (rashi_at_yesterday_sunset != rashi_at_sunset).then_some(rashi_at_sunset);
+    let sunset_sankranti_rashi =
+        (rashi_at_yesterday_sunset != rashi_at_sunset).then_some(rashi_at_sunset);
+    // A Sankranti keeps its day until the middle of the night. Makara, whose rites need daylight, only until
+    // sunset.
+    const MAKARA: i32 = 9;
+    let is_odisha = region == FestivalRegion::Odisha;
+    let night_cut = |sunset, next_sunrise, nishita| match is_odisha {
+        true => odia_sankranti_cut_ms(sunset, next_sunrise, location),
+        false => nishita,
+    };
+    let rashi_at_cut = rashi_at(night_cut(sunset, next_sunrise, anchors.nishita));
+    let rashi_at_yesterday_cut = rashi_at(night_cut(yesterday_sunset, sunrise, yesterday.nishita));
+    let sankranti_rashi =
+        if rashi_at_cut != rashi_at_yesterday_cut && (is_odisha || rashi_at_cut != MAKARA) {
+            Some(rashi_at_cut)
+        } else {
+            sunset_sankranti_rashi.filter(|&rashi| !is_odisha && rashi == MAKARA)
+        };
 
     let next_day_sankranti_rashi = unless_polar(sunset_from(next_sunrise))?
         .map(rashi_at)
@@ -385,7 +414,7 @@ pub fn compute_day_festivals(
     let mut vishu_today = false;
     let mut pohela_boishakh_today = false;
     let near_mesha = [
-        sankranti_rashi,
+        sunset_sankranti_rashi,
         next_day_sankranti_rashi,
         prev_day_sankranti_rashi,
     ];
@@ -520,6 +549,25 @@ pub fn compute_day_festivals(
         local_day: &|ms| utc_to_local_display(ms, offset_minutes).div_euclid(DAY_MS),
     };
 
+    // An eclipse is seen here when the Moon is up as it leaves the umbra: it began before the middle of the
+    // night.
+    let upakarma_barred = |d: &KalaDay| -> Result<bool, PanchangError> {
+        const SIMHA: i32 = 4;
+        let middle = midpoint(d.sunset, d.next_sunrise);
+        if rashi_at(middle) == SIMHA && rashi_at(d.sunrise) != SIMHA {
+            return Ok(true);
+        }
+        let eclipse =
+            get_upcoming_lunar_eclipse(ephemeris, d.sunrise, location, 1.0, Language::En)?;
+        let sutak = eclipse.and_then(|e| e.sutak_start.zip(e.sutak_end));
+        Ok(sutak.is_some_and(|(start, end)| {
+            let umbra = start.ms() + LUNAR_SUTAK_MS;
+            umbra >= d.sunrise
+                && umbra < middle
+                && is_body_above_horizon(ephemeris, end.ms(), location, HorizonBody::Moon)
+        }))
+    };
+
     let format_clock = |ms: i64| {
         let d = JsDate::from_ms(ms);
         format!("{:02}:{:02}", d.utc_hours(), d.utc_minutes())
@@ -558,10 +606,12 @@ pub fn compute_day_festivals(
             next_day_masa: Some(next_day_masa),
             lost_masa_index: Some(lost_masa_index),
             is_next_masa_adhika: Some(is_next_masa_adhika),
+            upakarma_barred: Some(&upakarma_barred),
             day_geometry: Some(&day_geometry),
             next_day_masa_index: next_day_masa_for_kshaya.map(|next| next.index),
             next_day_is_adhika: next_day_masa_for_kshaya.map(|next| next.is_adhika),
             sankranti_rashi,
+            sunset_sankranti_rashi,
             next_day_sankranti_rashi,
             raja_parba_day,
             vaisakhi_today,

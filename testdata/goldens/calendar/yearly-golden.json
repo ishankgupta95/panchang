@@ -96,7 +96,7 @@
     "bengal",
     "north-india"
   ],
-  "digest": "911784d03da3deb7aa7706fa1c517c644e1ee2d6af2755819f75c95c9749e5ba",
+  "digest": "534eadc09bbe5eb2e0e9fcad67edf9d73e3420e965e033f6380e5e95e51f2b66",
   "convertDigest": "2999720924c4035bea5cc00a486fb6f10bf33a1f6af28d87bf0413632c13f7b2",
   "eraDigest": "d85b2575843fb8fe609983734720682b06bdd9ae31ba23f72576d5293662bed5",
   "newYearDigest": "bb3b1742fea07c3c03a3cad896ff154ae6dbb9a896e2f553f78a30543a86f63e",
@@ -153,13 +153,13 @@
           "rashiName": "Makara"
         },
         {
-          "date": -1826668800000,
+          "date": -1826755200000,
           "moment": -1826694249830,
           "rashi": 10,
           "rashiName": "Kumbha"
         },
         {
-          "date": -1824076800000,
+          "date": -1824163200000,
           "moment": -1824113185622,
           "rashi": 11,
           "rashiName": "Meena"
@@ -245,7 +245,7 @@
           "sutakEnd": -1807097665004
         }
       ],
-      "festivalCount": 258,
+      "festivalCount": 259,
       "festivalFirst": "-1830403800000|vaishnava_ekadashi",
       "festivalLast": "-1799213400000|sankashti_chaturthi"
     },
@@ -286,13 +286,13 @@
           "rashiName": "Makara"
         },
         {
-          "date": 1739404800000,
+          "date": 1739318400000,
           "moment": 1739378099706,
           "rashi": 10,
           "rashiName": "Kumbha"
         },
         {
-          "date": 1741996800000,
+          "date": 1741910400000,
           "moment": 1741958996484,
           "rashi": 11,
           "rashiName": "Meena"
@@ -304,7 +304,7 @@
           "rashiName": "Mesha"
         },
         {
-          "date": 1747267200000,
+          "date": 1747180800000,
           "moment": 1747248718359,
           "rashi": 1,
           "rashiName": "Vrishabha"
@@ -378,7 +378,7 @@
           "sutakEnd": 1757274993726
         }
       ],
-      "festivalCount": 254,
+      "festivalCount": 255,
       "festivalFirst": "1735842600000|vinayaka_chaturthi",
       "festivalLast": "1767119400000|masik_karthigai"
     },
@@ -448,7 +448,7 @@
           "rashiName": "Mithuna"
         },
         {
-          "date": 1784246400000,
+          "date": 1784160000000,
           "moment": 1784225740429,
           "rashi": 3,
           "rashiName": "Karka"
@@ -466,13 +466,13 @@
           "rashiName": "Kanya"
         },
         {
-          "date": 1792281600000,
+          "date": 1792195200000,
           "moment": 1792247290136,
           "rashi": 6,
           "rashiName": "Tula"
         },
         {
-          "date": 1794873600000,
+          "date": 1794787200000,
           "moment": 1794838767406,
           "rashi": 7,
           "rashiName": "Vrischika"
@@ -510,7 +510,7 @@
           "sutakEnd": 1787896323077
         }
       ],
-      "festivalCount": 253,
+      "festivalCount": 254,
       "festivalFirst": "1767205800000|pradosha",
       "festivalLast": "1798223400000|sankashti_chaturthi"
     },
@@ -667,7 +667,7 @@
           "sutakEnd": null
         }
       ],
-      "festivalCount": 260,
+      "festivalCount": 261,
       "festivalFirst": "1798914600000|vaishnava_ekadashi",
       "festivalLast": "1830191400000|vinayaka_chaturthi"
     },
@@ -714,7 +714,7 @@
           "rashiName": "Kumbha"
         },
         {
-          "date": 3730147200000,
+          "date": 3730060800000,
           "moment": 3730122299266,
           "rashi": 11,
           "rashiName": "Meena"
@@ -738,7 +738,7 @@
           "rashiName": "Mithuna"
         },
         {
-          "date": 3740860800000,
+          "date": 3740774400000,
           "moment": 3740830698339,
           "rashi": 3,
           "rashiName": "Karka"
@@ -812,7 +812,7 @@
           "sutakEnd": 3749946445128
         }
       ],
-      "festivalCount": 269,
+      "festivalCount": 270,
       "festivalFirst": "3723993000000|smarta_ekadashi",
       "festivalLast": "3755183400000|guru_pushya"
     },
@@ -882,7 +882,7 @@
           "rashiName": "Mithuna"
         },
         {
-          "date": 1784246400000,
+          "date": 1784160000000,
           "moment": 1784225740429,
           "rashi": 3,
           "rashiName": "Karka"
@@ -900,13 +900,13 @@
           "rashiName": "Kanya"
         },
         {
-          "date": 1792281600000,
+          "date": 1792195200000,
           "moment": 1792247290136,
           "rashi": 6,
           "rashiName": "Tula"
         },
         {
-          "date": 1794873600000,
+          "date": 1794787200000,
           "moment": 1794838767406,
           "rashi": 7,
           "rashiName": "Vrischika"
@@ -944,7 +944,7 @@
           "sutakEnd": 1787896323077
         }
       ],
-      "festivalCount": 253,
+      "festivalCount": 254,
       "festivalFirst": "1767205800000|pradosha",
       "festivalLast": "1798223400000|sankashti_chaturthi"
     },
@@ -997,13 +997,13 @@
           "rashiName": "Meena"
         },
         {
-          "date": 1839283200000,
+          "date": 1839196800000,
           "moment": 1839255499730,
           "rashi": 0,
           "rashiName": "Mesha"
         },
         {
-          "date": 1841961600000,
+          "date": 1841875200000,
           "moment": 1841922648193,
           "rashi": 1,
           "rashiName": "Vrishabha"
@@ -1021,13 +1021,13 @@
           "rashiName": "Karka"
         },
         {
-          "date": 1850083200000,
+          "date": 1849996800000,
           "moment": 1850050905248,
           "rashi": 4,
           "rashiName": "Simha"
         },
         {
-          "date": 1852761600000,
+          "date": 1852675200000,
           "moment": 1852728881396,
           "rashi": 5,
           "rashiName": "Kanya"
@@ -1045,7 +1045,7 @@
           "rashiName": "Vrischika"
         },
         {
-          "date": 1860537600000,
+          "date": 1860451200000,
           "moment": 1860513231884,
           "rashi": 8,
           "rashiName": "Dhanus"
@@ -1101,7 +1101,7 @@
           "sutakEnd": 1861900592763
         }
       ],
-      "festivalCount": 255,
+      "festivalCount": 256,
       "festivalFirst": "1830882600000|vaishnava_ekadashi",
       "festivalLast": "1861813800000|chandra_grahan"
     },
@@ -1166,7 +1166,7 @@
           "rashiName": "Vrishabha"
         },
         {
-          "date": 1750032000000,
+          "date": 1749945600000,
           "moment": 1749950623828,
           "rashi": 2,
           "rashiName": "Mithuna"
@@ -1202,7 +1202,7 @@
           "rashiName": "Vrischika"
         },
         {
-          "date": 1765929600000,
+          "date": 1765843200000,
           "moment": 1765839467943,
           "rashi": 8,
           "rashiName": "Dhanus"
@@ -1246,7 +1246,7 @@
           "sutakEnd": 1757274993726
         }
       ],
-      "festivalCount": 254,
+      "festivalCount": 255,
       "festivalFirst": "1735880400000|vinayaka_chaturthi",
       "festivalLast": "1767157200000|pradosha"
     },
@@ -1286,7 +1286,7 @@
           "rashiName": "Makara"
         },
         {
-          "date": 1771027200000,
+          "date": 1770940800000,
           "moment": 1770936340209,
           "rashi": 10,
           "rashiName": "Kumbha"
@@ -1298,13 +1298,13 @@
           "rashiName": "Meena"
         },
         {
-          "date": 1776211200000,
+          "date": 1776124800000,
           "moment": 1776139807762,
           "rashi": 0,
           "rashiName": "Mesha"
         },
         {
-          "date": 1778889600000,
+          "date": 1778803200000,
           "moment": 1778806784179,
           "rashi": 1,
           "rashiName": "Vrishabha"
@@ -1322,13 +1322,13 @@
           "rashiName": "Karka"
         },
         {
-          "date": 1787011200000,
+          "date": 1786924800000,
           "moment": 1786934094652,
           "rashi": 4,
           "rashiName": "Simha"
         },
         {
-          "date": 1789689600000,
+          "date": 1789603200000,
           "moment": 1789612156493,
           "rashi": 5,
           "rashiName": "Kanya"
@@ -1390,7 +1390,7 @@
           "sutakEnd": 1787896323077
         }
       ],
-      "festivalCount": 252,
+      "festivalCount": 253,
       "festivalFirst": "1767416400000|magha_shanivar",
       "festivalLast": "1798261200000|sankashti_chaturthi"
     },
@@ -1454,7 +1454,7 @@
           "rashiName": "Vrishabha"
         },
         {
-          "date": 1781568000000,
+          "date": 1781481600000,
           "moment": 1781508604394,
           "rashi": 2,
           "rashiName": "Mithuna"
@@ -1522,7 +1522,7 @@
           "sutakEnd": 1787896323077
         }
       ],
-      "festivalCount": 249,
+      "festivalCount": 250,
       "festivalFirst": "1767186000000|pradosha",
       "festivalLast": "1798290000000|sankashti_chaturthi"
     },
@@ -1558,7 +1558,7 @@
           "rashiName": "Meena"
         },
         {
-          "date": 1744588800000,
+          "date": 1744502400000,
           "moment": 1744581678661,
           "rashi": 0,
           "rashiName": "Mesha"
@@ -1588,7 +1588,7 @@
           "rashiName": "Simha"
         },
         {
-          "date": 1758067200000,
+          "date": 1757980800000,
           "moment": 1758054355003,
           "rashi": 5,
           "rashiName": "Kanya"
@@ -1650,7 +1650,7 @@
           "sutakEnd": 1757274993726
         }
       ],
-      "festivalCount": 94,
+      "festivalCount": 95,
       "festivalFirst": "1739574000000|sankashti_chaturthi",
       "festivalLast": "1761346800000|vinayaka_chaturthi"
     },
@@ -1680,7 +1680,7 @@
           "rashiName": "Kumbha"
         },
         {
-          "date": 1773532800000,
+          "date": 1773446400000,
           "moment": 1773517198974,
           "rashi": 11,
           "rashiName": "Meena"
@@ -1722,7 +1722,7 @@
           "rashiName": "Kanya"
         },
         {
-          "date": 1792281600000,
+          "date": 1792195200000,
           "moment": 1792247290136,
           "rashi": 6,
           "rashiName": "Tula"
@@ -1778,7 +1778,7 @@
           "sutakEnd": 1787896323077
         }
       ],
-      "festivalCount": 92,
+      "festivalCount": 93,
       "festivalFirst": "1771110000000|maha_shivaratri",
       "festivalLast": "1792882800000|sharad_purnima"
     },
@@ -1842,7 +1842,7 @@
           "rashiName": "Simha"
         },
         {
-          "date": 1789689600000,
+          "date": 1789603200000,
           "moment": 1789612156713,
           "rashi": 5,
           "rashiName": "Kanya"
@@ -1932,7 +1932,7 @@
           "rashiName": "Kumbha"
         },
         {
-          "date": 1805155200000,
+          "date": 1805068800000,
           "moment": 1805074513549,
           "rashi": 11,
           "rashiName": "Meena"
@@ -2030,7 +2030,7 @@
           "sutakEnd": null
         }
       ],
-      "festivalCount": 49,
+      "festivalCount": 50,
       "festivalFirst": "1804050000000|vaishnava_ekadashi",
       "festivalLast": "1823317200000|pradosha"
     }

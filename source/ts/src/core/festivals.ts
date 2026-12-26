@@ -32,15 +32,16 @@ type TithiSelection =
   | 'daytime'
   /** The last day whose window touches the tithi (Rama Navami rejects Ashtami-viddha Navami). */
   | 'madhyahna-last'
-  | 'aparahna-last'
   /** The first full aparahna, else the larger overlap; none, udaya. Then `udayaNakshatra` may move it a day. */
   | 'aparahna'
   /** One full nishita wins, two full the later, else the larger overlap; none, the civil day it begins. */
   | 'nishita'
   /** The first day whose arunodaya touches the tithi, else the day it begins. */
   | 'arunodaya'
-  /** The first day whose sunrise + 2/5 daytime (end of sangava) follows the tithi's start. */
-  | 'sangava-start'
+  /** The first day whose midday follows the tithi's start. */
+  | 'midday-start'
+  /** The first day whose aparahna starts after the tithi does (the Savitri vratas join the tithi before). */
+  | 'aparahna-start'
   /** The first day whose sunset less 2 muhurtas follows the tithi's start. */
   | 'navami-start'
   /** The Holika Dahan ladder on Phalguna Purnima: pradosha free of Bhadra, else Bhadra-puchha. */
@@ -49,7 +50,12 @@ type TithiSelection =
    * The first udaya day, unless that is the tenth from the Amavasya's and the tithi had begun by sunset on the
    * ninth: then the ninth (Saddula Bathukamma, fitted to the dates kept; no source states it).
    */
-  | 'udaya-by-ninth';
+  | 'udaya-by-ninth'
+  /**
+   * The last udaya day if it has 6 muhurtas of the tithi after sunrise, else the day before it. When
+   * `upakarmaBarred` rejects that day, the `fallbackNakshatra` day of the same paksha, by 3 muhurtas.
+   */
+  | 'upakarma';
 
 /**
  * `skip` and `shift-to-nija` are deliberately identical: one Nija per masa index per year. `before-next-nija` ties
@@ -82,10 +88,15 @@ interface FestivalRule {
   kalaPrefers?: 'first' | 'last';
   /** Kala the anchor NAKSHATRA must pervade. Default sunrise; Sama Upakarma is aparahna. */
   nakshatraDateRule?: FestivalDateRule;
-  /** Second choice, used only when the anchor is absent from the rest of the paksha. Touching no sunrise, it takes the day that contains it. */
+  /**
+   * Second choice, used only when the anchor is absent from the rest of the paksha or `upakarmaBarred` rejects its
+   * day. Touching no sunrise, it takes the day that contains it.
+   */
   fallbackNakshatra?: number;
   /** Day choice with a day geometry. */
   select?: TithiSelection;
+  /** Regions whose almanac ignores `select` and takes the first udaya day. */
+  udayaRegions?: readonly FestivalRegion[];
   /** The festival falls `anchorOffset` days after the day chosen for `anchorTithi` (default `tithi`). */
   anchorTithi?: number;
   anchorOffset?: number;
@@ -104,10 +115,6 @@ interface SankrantiRegionalRule {
 }
 
 const SANKRANTI_REGIONAL: Readonly<Record<number, readonly SankrantiRegionalRule[]>> = {
-  0: [
-    { key: 'puthandu',         regions: ['tamil-nadu'],           type: 'major' },
-    { key: 'bohag_bihu',       regions: ['assam'],                type: 'major' },
-  ],
   3: [
     { key: 'dakshinayana',     regions: ['all'],                  type: 'minor' },
     { key: 'harela',           regions: ['uttarakhand'],          type: 'major' },
@@ -118,15 +125,23 @@ const SANKRANTI_REGIONAL: Readonly<Record<number, readonly SankrantiRegionalRule
   5: [
     { key: 'sair',             regions: ['himachal-pradesh'],     type: 'minor' },
   ],
-  6: [
-    { key: 'kati_bihu',        regions: ['assam'],                type: 'minor' },
-  ],
   9: [
     { key: 'makar_sankranti',    regions: ['all'],                type: 'major' },
     { key: 'pongal',             regions: ['tamil-nadu'],         type: 'major' },
     { key: 'uttarayan',          regions: ['gujarat'],            type: 'major' },
     { key: 'magh_bihu',          regions: ['assam'],              type: 'major' },
     { key: 'ayyappa_makara_jyothi', regions: ['kerala'],          type: 'major' },
+  ],
+};
+
+/** Those that keep the sunset rule of Tamil Nadu's calendar: a transit after sunset is the next day's. */
+const SUNSET_SANKRANTI_REGIONAL: Readonly<Record<number, readonly SankrantiRegionalRule[]>> = {
+  0: [
+    { key: 'puthandu',         regions: ['tamil-nadu'],           type: 'major' },
+    { key: 'bohag_bihu',       regions: ['assam'],                type: 'major' },
+  ],
+  6: [
+    { key: 'kati_bihu',        regions: ['assam'],                type: 'minor' },
   ],
 };
 
@@ -157,10 +172,11 @@ const FESTIVAL_REGISTRY: readonly FestivalRule[] = [
   { key: 'anant_chaturdashi',  masa: 5,  tithi: 13, type: 'major' },
   { key: 'navaratri',          masa: 6,  tithi: 0,  type: 'major' },
   { key: 'durga_ashtami',      masa: 6,  tithi: 7,  type: 'major' },
-  { key: 'maha_navami',        masa: 6,  tithi: 8,  type: 'major', select: 'navami-start' },
+  { key: 'maha_navami',        masa: 6,  tithi: 8,  type: 'major', select: 'navami-start',
+    udayaRegions: ['kerala'] },
   { key: 'dussehra',           masa: 6,  tithi: 9,  type: 'major', dateRule: 'aparahna-full', select: 'aparahna',
-    udayaNakshatra: 21 },
-  { key: 'sharad_purnima',     masa: 6,  tithi: 14, type: 'major' },
+    udayaNakshatra: 21, udayaRegions: ['kerala'] },
+  { key: 'sharad_purnima',     masa: 6,  tithi: 14, type: 'major', select: 'nishita' },
   { key: 'karva_chauth',       masa: 6,  tithi: 18, type: 'major', dateRule: 'chandrodaya', namingSystem: 'purnimanta' },
   { key: 'dhanteras',          masa: 6,  tithi: 27, type: 'major', dateRule: 'pradosha', namingSystem: 'purnimanta',
     select: 'pradosha' },
@@ -169,7 +185,7 @@ const FESTIVAL_REGISTRY: readonly FestivalRule[] = [
   { key: 'diwali',             masa: 6,  tithi: 29, type: 'major', dateRule: 'pradosha', namingSystem: 'purnimanta',
     select: 'pradosha' },
   { key: 'kartika_purnima',    masa: 7,  tithi: 14, type: 'minor' },
-  { key: 'vasant_panchami',    masa: 10, tithi: 4,  type: 'major', dateRule: 'madhyahna', select: 'sangava-start' },
+  { key: 'vasant_panchami',    masa: 10, tithi: 4,  type: 'major', dateRule: 'madhyahna', select: 'midday-start' },
   { key: 'maha_shivaratri',    masa: 10, tithi: 28, type: 'major', dateRule: 'nishita', select: 'nishita' },
   { key: 'holika_dahan',       masa: 11, tithi: 14, type: 'major', select: 'holika' },
   { key: 'holi',               masa: 11, tithi: 14, type: 'major', select: 'holika', anchorOffset: 1 },
@@ -179,9 +195,10 @@ const FESTIVAL_REGISTRY: readonly FestivalRule[] = [
   { key: 'chhath_sandhya_arghya',   masa: 7, tithi: 5, type: 'major' },
   { key: 'chhath_usha_arghya',      masa: 7, tithi: 6, type: 'major', anchorTithi: 5, anchorOffset: 1 },
   { key: 'vat_savitri_amavasya', masa: 1, tithi: 29, type: 'major',
-    dateRule: 'aparahna', kalaPrefers: 'last', select: 'aparahna-last' },
-  { key: 'vat_savitri_purnima',  masa: 2, tithi: 14, type: 'major' },
-  { key: 'yajur_upakarma',       masa: 4, tithi: 14, type: 'major', select: 'trimuhurta' },
+    dateRule: 'aparahna', kalaPrefers: 'last', select: 'aparahna-start' },
+  { key: 'vat_savitri_purnima',  masa: 2, tithi: 14, type: 'major', select: 'aparahna-start' },
+  { key: 'yajur_upakarma',       masa: 4, tithi: 14, type: 'major', select: 'upakarma',
+    fallbackNakshatra: 12 },
   { key: 'shravan_somvar',   masa: 4,  vara: 1, type: 'minor', adhikaBehaviour: 'observe-in-both', followsMasaSystem: true },
   { key: 'mangala_gauri',    masa: 4,  vara: 2, type: 'minor', adhikaBehaviour: 'observe-in-both', followsMasaSystem: true },
   { key: 'kartik_somvar',    masa: 7,  vara: 1, type: 'minor', adhikaBehaviour: 'observe-in-both', followsMasaSystem: true },
@@ -210,7 +227,7 @@ const FESTIVAL_REGISTRY: readonly FestivalRule[] = [
   { key: 'govardhan_puja',     masa: 7,  tithi: 0,  type: 'major', select: 'daytime',
     regions: ['uttar-pradesh', 'bihar', 'haryana', 'rajasthan', 'gujarat',
               'madhya-pradesh', 'punjab', 'jharkhand'] },
-  { key: 'bhai_dooj',          masa: 7,  tithi: 1,  type: 'major', select: 'aparahna-last',
+  { key: 'bhai_dooj',          masa: 7,  tithi: 1,  type: 'major', select: 'aparahna',
     regions: ['uttar-pradesh', 'bihar', 'haryana', 'maharashtra', 'gujarat',
               'rajasthan', 'madhya-pradesh', 'west-bengal', 'jharkhand', 'nepal'] },
   { key: 'phagli',             masa: 11, tithi: 14, type: 'minor', select: 'udaya-each',
@@ -223,6 +240,8 @@ const FESTIVAL_REGISTRY: readonly FestivalRule[] = [
     regions: ['telangana'] },
   { key: 'bathukamma_saddula', masa: 6,  tithi: 7,  type: 'major', select: 'udaya-by-ninth',
     regions: ['telangana'] },
+  { key: 'ayudha_puja',        masa: 6,  tithi: 8,  type: 'major',
+    regions: ['tamil-nadu', 'karnataka', 'andhra-pradesh', 'telangana', 'kerala'] },
 ];
 
 /**
@@ -329,6 +348,8 @@ export interface FestivalComputeContext {
   lostMasaIndex?: () => number | null;
   /** Lazy: whether the lunation after today's is adhika. Absent: it is not. */
   isNextMasaAdhika?: () => boolean;
+  /** Lazy: Simha Sankranti, or an umbral lunar eclipse seen here, begins on day `d` before the middle of its night. */
+  upakarmaBarred?: (d: KalaDay) => boolean;
   /** Absent (the instant path), every rule falls back to its `dateRule` samples. */
   dayGeometry?: DayGeometry;
   /** Amanta. */
@@ -357,7 +378,13 @@ export interface FestivalComputeContext {
     /** Udaya Ashtami that touches neither last night's nishita nor tonight's: no other day can claim it. */
     ashtamiBetweenNishitas?: boolean;
   };
+  /**
+   * The sign the Sun enters between the middle of last night and of tonight; Makara goes by the sunsets.
+   * In Odisha the cut is 22:00 local mean time, Makara included.
+   */
   sankrantiRashi?: number | null;
+  /** The sign it enters between yesterday's sunset and today's. Left out, it is `sankrantiRashi`. */
+  sunsetSankrantiRashi?: number | null;
   nextDaySankrantiRashi?: number | null;
   /** Which day of Raja Parba this is, by Odisha's own Mithuna Sankranti. */
   rajaParbaDay?: RajaParbaDay | null;
@@ -570,6 +597,42 @@ function tithiSelector(ctx: FestivalComputeContext, g: DayGeometry) {
     return tomorrow === null || !udayaIn(tomorrow, sp) || !lasts(tomorrow);
   };
 
+  /**
+   * Day `k` is the last whose sunrise has `target`, if it still holds that many of the daytime's 15 muhurtas later,
+   * else the day before that one. Touching no sunrise, the day that contains it.
+   */
+  const lastUdayaFor = (
+    muhurtas: number, indexAt: (ms: number) => number, target: number, size: number, k: number,
+  ): boolean => {
+    const d = g.day(k);
+    const next = g.day(k + 1);
+    if (d === null || next === null) return false;
+    const lasts = (x: KalaDay): boolean =>
+      indexAt(Math.trunc(x.sunrise + ((x.sunset - x.sunrise) * muhurtas) / 15)) === target;
+    const here = indexAt(d.sunrise);
+    const after = indexAt(next.sunrise);
+    if (after !== target) {
+      return here === target ? lasts(d) : here === (target + size - 1) % size && after === (target + 1) % size;
+    }
+    const second = g.day(k + 2);
+    return second !== null && indexAt(second.sunrise) !== target && !lasts(next);
+  };
+
+  /** The month is judged first: the rest looks up to 15 days ahead. */
+  const upakarma = (rule: FestivalRule, tithi: number): boolean => {
+    if (ctx.chandraMasaIndex !== rule.masa || ctx.isAdhika || ctx.tithiIndex > tithi) return false;
+    const isDay = (k: number): boolean => lastUdayaFor(6, g.tithiAt, tithi, 30, k);
+    const barred = (k: number): boolean => {
+      const d = g.day(k);
+      return d !== null && ctx.upakarmaBarred?.(d) === true;
+    };
+    if (isDay(0)) return !barred(0);
+    const fallback = rule.fallbackNakshatra;
+    if (fallback === undefined || !lastUdayaFor(3, g.nakshatraAt, fallback, 27, 0)) return false;
+    for (let k = 1; k <= 15; k++) if (isDay(k)) return barred(k);
+    return false;
+  };
+
   /** Cut at sunrise + num/den of the daytime: the first day whose cut follows the tithi's start. */
   const startsBefore = (tithi: number, num: number, den: number): boolean => {
     const sp = spanOf(tithi);
@@ -625,7 +688,8 @@ function tithiSelector(ctx: FestivalComputeContext, g: DayGeometry) {
     /** Whether today is the rule's day; masa and adhika are the caller's. */
     selects(rule: FestivalRule, tithi: number): boolean {
       const k = 0 - (rule.anchorOffset ?? 0);
-      switch (rule.select) {
+      const select = ctx.region !== undefined && rule.udayaRegions?.includes(ctx.region) ? undefined : rule.select;
+      switch (select) {
         case undefined: return near(tithi, -k - 2, -k + 2) && udayaAt(tithi, k, false);
         case 'udaya-last': return near(tithi, -1, 0) && udayaAt(tithi, 0, true);
         case 'trimuhurta': return near(tithi, -1, 0) && trimuhurta(tithi);
@@ -633,15 +697,16 @@ function tithiSelector(ctx: FestivalComputeContext, g: DayGeometry) {
         case 'pradosha': return near(tithi, -1, 0) && maxOverlap(tithi, KALA.pradosha, true);
         case 'daytime': return near(tithi, -1, 0) && maxOverlap(tithi, KALA.daytime, true);
         case 'madhyahna-last': return near(tithi, -1, 0) && lastOverlap(tithi, KALA.madhyahna);
-        case 'aparahna-last': return near(tithi, -1, 0) && lastOverlap(tithi, KALA.aparahna);
         case 'aparahna': return near(tithi, -1, 0) && vijaya(tithi, rule.udayaNakshatra);
-        case 'nishita': return near(tithi, -1, 0) && nishitaLadder(tithi);
+        case 'nishita': return near(tithi, -2, 0) && nishitaLadder(tithi);
         case 'arunodaya': return near(tithi, -1, 1) && arunodayaFirst(tithi);
-        case 'sangava-start': return near(tithi, -1, 0) && startsBefore(tithi, 2, 5);
+        case 'midday-start': return near(tithi, -1, 0) && startsBefore(tithi, 1, 2);
+        case 'aparahna-start': return near(tithi, -1, 0) && startsBefore(tithi, 3, 5);
         case 'navami-start': return near(tithi, -1, 0) && startsBefore(tithi, 13, 15);
         case 'holika': return near(tithi, -1, 2) && holikaDay() === k;
         case 'udaya-by-ninth': return near(tithi, -2, 0) &&
           (udayaAt(tithi, 0, false) ? !isNinthDay(tithi, -1) : isNinthDay(tithi, 0));
+        case 'upakarma': return upakarma(rule, tithi);
         case 'udaya-each': return ctx.tithiIndex === tithi;
       }
     },
@@ -653,7 +718,7 @@ function tithiSelector(ctx: FestivalComputeContext, g: DayGeometry) {
       };
     },
     /** Masik Shivaratri and Pradosh vrat: one day per span; a Trayodashi touching no pradosha has none. */
-    shivaratri: (): boolean => near(28, -1, 0) && nishitaLadder(28),
+    shivaratri: (): boolean => near(28, -2, 0) && nishitaLadder(28),
     vinayaka: (): boolean => near(3, -1, 0) && maxOverlap(3, KALA.madhyahna, true),
     pradosh: (tithi: number): boolean => near(tithi, -1, 0) && maxOverlap(tithi, KALA.pradosha, false),
     /** The Friday (or any `vara`) in the 7 days that end on the tithi's udaya day. */
@@ -708,6 +773,17 @@ export function computeFestivals(
       next === undefined ||
       (next.start[dateRule] !== nakshatra && next.end[dateRule] !== nakshatra)
     );
+  };
+
+  /** `upakarmaBarred` rejects the first day from today whose sunrise has the nakshatra. */
+  const nakshatraDayBarred = (nakshatra: number): boolean => {
+    const g = ctx.dayGeometry;
+    for (let k = 0; g !== undefined && k <= 15; k++) {
+      const d = g.day(k);
+      if (d === null) return false;
+      if (g.nakshatraAt(d.sunrise) === nakshatra) return ctx.upakarmaBarred?.(d) === true;
+    }
+    return false;
   };
 
   const tithiForRule = (rule: FestivalDateRule): number => {
@@ -899,11 +975,12 @@ export function computeFestivals(
       const pakshaMatches =
         rule.paksha === undefined || (rule.paksha === 'shukla') === (ctx.tithiIndex < 15);
       if (masaMatches && pakshaMatches) {
-        match =
-          nakshatraPrevails(rule, rule.nakshatra) ||
-          (rule.fallbackNakshatra !== undefined &&
-            (nakshatraPrevails(rule, rule.fallbackNakshatra) || isKshayaNakshatra(rule.fallbackNakshatra)) &&
-            ctx.remainingPakshaSunriseNakshatras?.().has(rule.nakshatra) === false);
+        const { nakshatra, fallbackNakshatra: fallback } = rule;
+        match = nakshatraPrevails(rule, nakshatra)
+          ? fallback === undefined || !nakshatraDayBarred(nakshatra)
+          : fallback !== undefined &&
+            (nakshatraPrevails(rule, fallback) || isKshayaNakshatra(fallback)) &&
+            (ctx.remainingPakshaSunriseNakshatras?.().has(nakshatra) === false || nakshatraDayBarred(nakshatra));
       }
     } else if (rule.vara !== undefined && rule.masa !== undefined) {
       const varaMasa = rule.followsMasaSystem === true
@@ -1103,30 +1180,26 @@ export function computeFestivals(
   }
 
   const region: FestivalRegion = ctx.region ?? 'all';
-  if (ctx.sankrantiRashi !== undefined && ctx.sankrantiRashi !== null) {
-    const rashiName = rashiNameResolver
-      ? rashiNameResolver(ctx.sankrantiRashi)
-      : `Rashi ${ctx.sankrantiRashi}`;
+  const sankrantiRashi = ctx.sankrantiRashi ?? null;
+  const sunsetSankrantiRashi = ctx.sunsetSankrantiRashi === undefined ? sankrantiRashi : ctx.sunsetSankrantiRashi;
+  const pushSankranti = (key: string, rashi: number): void => {
     results.push({
-      key: 'sankranti',
-      name: nameResolver('sankranti'),
+      key,
+      name: nameResolver(key),
       type: 'sankranti',
-      description: rashiName,
+      description: rashiNameResolver ? rashiNameResolver(rashi) : `Rashi ${rashi}`,
     });
-
-    const regionalRules = SANKRANTI_REGIONAL[ctx.sankrantiRashi];
-    if (regionalRules) {
-      for (const r of regionalRules) {
-        if (region !== 'all' && !r.regions.includes('all') && !r.regions.includes(region)) continue;
-        results.push({
-          key: r.key,
-          name: nameResolver(r.key),
-          type: 'sankranti',
-          description: rashiName,
-        });
-      }
+  };
+  const pushRegional = (rashi: number | null, rules: typeof SANKRANTI_REGIONAL): void => {
+    if (rashi === null) return;
+    for (const r of rules[rashi] ?? []) {
+      if (region !== 'all' && !r.regions.includes('all') && !r.regions.includes(region)) continue;
+      pushSankranti(r.key, rashi);
     }
-  }
+  };
+  if (sankrantiRashi !== null) pushSankranti('sankranti', sankrantiRashi);
+  pushRegional(sankrantiRashi, SANKRANTI_REGIONAL);
+  pushRegional(sunsetSankrantiRashi, SUNSET_SANKRANTI_REGIONAL);
 
   {
     const MESHA_NEW_YEARS: readonly {

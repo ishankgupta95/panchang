@@ -349,6 +349,11 @@ func ruleJSON(r types.MuhurtaRule) object {
 	add("excludeEclipse", true, r.ExcludeEclipse)
 	add("excludeGandaMula", true, r.ExcludeGandaMula)
 	add("excludePanchaka", true, r.ExcludePanchaka)
+	add("excludeKharmas", true, r.ExcludeKharmas)
+	add("excludeChaturmas", true, r.ExcludeChaturmas)
+	add("excludeAmavasya", true, r.ExcludeAmavasya)
+	add("excludeSolarMonths", r.ExcludeSolarMonths, r.ExcludeSolarMonths != nil)
+	add("excludeLunarMonths", r.ExcludeLunarMonths, r.ExcludeLunarMonths != nil)
 	add("varaTithiYogas", r.VaraTithiYogas, r.VaraTithiYogas != nil)
 	return o
 }

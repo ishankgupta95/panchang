@@ -3,13 +3,14 @@ use crate::astronomy::ephemeris::Ephemeris;
 use crate::astronomy::moon::get_sidereal_moon_longitude;
 use crate::astronomy::sun::get_sidereal_sun_longitude;
 use crate::astronomy::sunrise::{compute_sunrise, compute_sunset, DEFAULT_LIMIT_DAYS};
+use crate::core::day_festivals::odia_sankranti_cut_ms;
 use crate::core::panchang::get_daily_labels;
 use crate::core::tithi::get_tithi_index_from_lons;
 use crate::i18n::resolver::resolve_masa_name;
 use crate::jsnum::is_date;
 use crate::types::{
-    AyanamsaType, EclipseInfo, FestivalDay, GeoLocation, JsDate, Language, PanchangError,
-    PanchangErrorCode, PanchangOptions, PanchangSection, SankrantiEvent, Timezone,
+    AyanamsaType, EclipseInfo, FestivalDay, FestivalRegion, GeoLocation, JsDate, Language,
+    PanchangError, PanchangErrorCode, PanchangOptions, PanchangSection, SankrantiEvent, Timezone,
     YearlyListingOptions,
 };
 use crate::utils::cancel::{check_stop, ShouldStop};
@@ -153,6 +154,8 @@ pub(super) fn rashi_at(
     Ok((sun / 30.0).floor() as i32 % 12)
 }
 
+const MAKARA: i32 = 9;
+
 /// All 12 Sankranti (solar transit) dates for a Gregorian year, one per rashi.
 pub fn compute_sankrantis_for_year(
     ephemeris: &Ephemeris,
@@ -186,11 +189,18 @@ pub fn compute_sankrantis_for_year(
             let transit = bisect_transit(prev_ms, t, prev_rashi, rashi_at)?;
 
             let anchor = sunrise_before(ephemeris, transit, location).and_then(|day_start| {
-                let day_end = compute_sunset(ephemeris, day_start, location, DEFAULT_LIMIT_DAYS)?;
-                if transit <= day_end {
+                let sunset = compute_sunset(ephemeris, day_start, location, DEFAULT_LIMIT_DAYS)?;
+                if transit <= sunset {
                     return Ok(day_start);
                 }
-                compute_sunrise(ephemeris, day_end, location, DEFAULT_LIMIT_DAYS)
+                let next_sunrise =
+                    compute_sunrise(ephemeris, sunset, location, DEFAULT_LIMIT_DAYS)?;
+                let keeps_day = if options.region == FestivalRegion::Odisha {
+                    transit <= odia_sankranti_cut_ms(sunset, next_sunrise, location)
+                } else {
+                    rashi != MAKARA && transit <= (sunset + next_sunrise) / 2
+                };
+                Ok(if keeps_day { day_start } else { next_sunrise })
             });
             let anchor = match anchor {
                 Ok(anchor) => anchor,

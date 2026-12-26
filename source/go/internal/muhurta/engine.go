@@ -3,6 +3,7 @@ package muhurta
 import (
 	"context"
 	"fmt"
+	"math"
 	"sort"
 
 	"github.com/ishankgupta95/panchang/source/go/v5/internal/astronomy"
@@ -45,7 +46,7 @@ func ScoreMuhurta(
 			Factors: []MuhurtaFactor{{Code: "no_sunrise", Axis: AxisExclusion, Delta: 0}},
 		}, nil
 	}
-	return scoreFromPanchang(p, rule)
+	return scoreFromPanchang(eph, p, rule, options.Ayanamsa)
 }
 
 func ComputeAuspiciousDatesInRange(ctx context.Context,
@@ -148,7 +149,7 @@ func scoreCivilDays(ctx context.Context,
 		if !ok {
 			continue
 		}
-		result, err := scoreFromPanchang(p, rule)
+		result, err := scoreFromPanchang(eph, p, rule, options.Ayanamsa)
 		if err != nil {
 			return nil, err
 		}
@@ -165,7 +166,33 @@ func scoreCivilDays(ctx context.Context,
 	return out, nil
 }
 
-func scoreFromPanchang(p types.DailyPanchangResult, rule MuhurtaRule) (MuhurtaScore, error) {
+func isChaturmas(amantaMasa int, isAdhika bool, tithi int) bool {
+	const ashadha, kartika = 3, 7
+	switch amantaMasa {
+	case ashadha:
+		return !isAdhika && tithi >= 10
+	case kartika:
+		return isAdhika || tithi < 10
+	}
+	return amantaMasa > ashadha && amantaMasa < kartika
+}
+
+// daylightSolarMonths are the Sun's signs at sunrise and at sunset: two on the
+// day of a daylight Sankranti.
+func daylightSolarMonths(eph *astronomy.EphemerisCtx, p types.DailyPanchangResult, ayanamsa types.AyanamsaType) ([]int, error) {
+	if ayanamsa == "" {
+		ayanamsa = types.Lahiri
+	}
+	sun, err := astronomy.GetSiderealSunLongitude(eph, int64(p.Sun.Set), ayanamsa)
+	if err != nil {
+		return nil, err
+	}
+	return []int{p.Calendar.Masa.Index, int(math.Floor(sun/30)) % 12}, nil
+}
+
+func scoreFromPanchang(eph *astronomy.EphemerisCtx, p types.DailyPanchangResult, rule MuhurtaRule,
+	ayanamsa types.AyanamsaType,
+) (MuhurtaScore, error) {
 	reasons := []string{}
 	factors := []MuhurtaFactor{}
 	score := 50
@@ -216,6 +243,39 @@ func scoreFromPanchang(p types.DailyPanchangResult, rule MuhurtaRule) (MuhurtaSc
 				fmt.Sprintf("paksha is %s, rule requires %s", paksha, rule.RequirePaksha),
 				"paksha"), nil
 		}
+	}
+
+	const dhanu, meena = 8, 11
+	chandramasa := p.Calendar.Chandramasa
+	var solarMonths []int
+	if rule.ExcludeKharmas || len(rule.ExcludeSolarMonths) > 0 {
+		var err error
+		if solarMonths, err = daylightSolarMonths(eph, p, ayanamsa); err != nil {
+			return MuhurtaScore{}, err
+		}
+	}
+	for _, m := range solarMonths {
+		if rule.ExcludeKharmas && (m == dhanu || m == meena) {
+			sign := "Meena"
+			if m == dhanu {
+				sign = "Dhanu"
+			}
+			return zero(p.Date, fmt.Sprintf("Kharmas (Sun in %s)", sign), "kharmas"), nil
+		}
+	}
+	if rule.ExcludeChaturmas && isChaturmas(chandramasa.AmantaIndex, chandramasa.IsAdhika, tithiAtSunrise) {
+		return zero(p.Date, "Chaturmas", "chaturmas"), nil
+	}
+	for _, m := range solarMonths {
+		if containsInt(rule.ExcludeSolarMonths, m) {
+			return zero(p.Date, fmt.Sprintf("excluded solar month (%d)", m), "solar_month"), nil
+		}
+	}
+	if containsInt(rule.ExcludeLunarMonths, chandramasa.AmantaIndex) {
+		return zero(p.Date, fmt.Sprintf("excluded lunar month (%d)", chandramasa.AmantaIndex), "lunar_month"), nil
+	}
+	if rule.ExcludeAmavasya && tithiAtSunrise == 29 {
+		return zero(p.Date, "Amavasya tithi at sunrise", "amavasya"), nil
 	}
 
 	type axis struct {

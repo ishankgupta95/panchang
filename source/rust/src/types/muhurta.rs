@@ -19,7 +19,8 @@ string_enum! {
     }
 }
 
-/// What makes a day fit for an occasion. Start from [`MuhurtaRule::new`], which asks for nothing.
+/// What makes a day fit for an occasion. Start from [`MuhurtaRule::new`], which asks for nothing, and end a
+/// literal with `..MuhurtaRule::new(occasion)`: a minor release may add fields.
 ///
 /// Rule indices: tithi 0..29 (0 = Shukla Pratipada, 29 = Amavasya), nakshatra 0..26 (Ashwini = 0), vara
 /// 0..6 (Sunday = 0), yoga 0..26 (Vishkambha = 0). An index outside these never matches. An empty list is
@@ -74,6 +75,20 @@ pub struct MuhurtaRule {
     pub exclude_ganda_mula: bool,
     /// Only a Panchaka carrying a dosha vetoes; a Wednesday or Thursday spell ("Samanya") has none.
     pub exclude_panchaka: bool,
+    /// Kharmas: the Sun in sidereal Dhanu or Meena at sunrise or at sunset, so the day of a
+    /// Sankranti in daylight counts. Factor code kharmas.
+    pub exclude_kharmas: bool,
+    /// Chaturmas by the tithi at sunrise: from the first sunrise in Ashadha Shukla Ekadashi or later, up
+    /// to but not including the first in Kartika Shukla Ekadashi or later. An adhika month inside it
+    /// counts; Adhika Ashadha does not. Factor code chaturmas.
+    pub exclude_chaturmas: bool,
+    /// Amavasya at sunrise. Factor code amavasya.
+    pub exclude_amavasya: bool,
+    /// The Sun's sidereal sign at sunrise or at sunset, 0 = Mesha … 11 = Meena. Factor code solar_month.
+    pub exclude_solar_months: Vec<i32>,
+    /// Amanta lunar month at sunrise whatever the masa system, 0 = Chaitra … 11 = Phalguna. Factor code
+    /// lunar_month.
+    pub exclude_lunar_months: Vec<i32>,
     /// Score the classical Vara x Tithi yogas at +10 / −15. Defaults to `true`.
     pub vara_tithi_yogas: bool,
 }
@@ -100,6 +115,11 @@ impl MuhurtaRule {
             exclude_eclipse: false,
             exclude_ganda_mula: false,
             exclude_panchaka: false,
+            exclude_kharmas: false,
+            exclude_chaturmas: false,
+            exclude_amavasya: false,
+            exclude_solar_months: Vec::new(),
+            exclude_lunar_months: Vec::new(),
             vara_tithi_yogas: true,
         }
     }

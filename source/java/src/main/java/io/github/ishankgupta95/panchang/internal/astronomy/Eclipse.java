@@ -28,7 +28,7 @@ import java.util.function.LongToDoubleFunction;
 public final class Eclipse {
     private static final long HOUR_MS = 3_600_000;
     private static final long SOLAR_SUTAK_MS = 12 * HOUR_MS;
-    private static final long LUNAR_SUTAK_MS = 9 * HOUR_MS;
+    public static final long LUNAR_SUTAK_MS = 9 * HOUR_MS;
 
     private static final double DAY_MS = 86_400_000;
 

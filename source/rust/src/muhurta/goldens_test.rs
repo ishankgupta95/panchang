@@ -55,6 +55,11 @@ fn synthetic(id: &str) -> MuhurtaRule {
         "syn-eclipse" => rule.exclude_eclipse = true,
         "syn-adhika" => rule.exclude_adhika_masa = true,
         "syn-ekadashi" => rule.exclude_ekadashi = true,
+        "syn-kharmas" => rule.exclude_kharmas = true,
+        "syn-chaturmas" => rule.exclude_chaturmas = true,
+        "syn-amavasya" => rule.exclude_amavasya = true,
+        "syn-solar-months" => rule.exclude_solar_months = vec![3, 9],
+        "syn-lunar-months" => rule.exclude_lunar_months = vec![0, 4, 9],
         "syn-clamp-high" => {
             rule.auspicious_tithis = all(30);
             rule.auspicious_nakshatras = all(27);
@@ -105,6 +110,11 @@ fn the_stock_rules_are_those_of_the_typescript() {
         expected.exclude_adhika_masa = flag("excludeAdhikaMasa");
         expected.exclude_eclipse = flag("excludeEclipse");
         expected.exclude_ganda_mula = flag("excludeGandaMula");
+        expected.exclude_kharmas = flag("excludeKharmas");
+        expected.exclude_chaturmas = flag("excludeChaturmas");
+        expected.exclude_amavasya = flag("excludeAmavasya");
+        expected.exclude_solar_months = indices("excludeSolarMonths");
+        expected.exclude_lunar_months = indices("excludeLunarMonths");
         assert_eq!(rule, expected, "{id}");
         // No stock rule has any of the others, for which the struct has no field.
         for (key, _) in want.entries() {
@@ -144,9 +154,9 @@ fn every_score_is_that_of_the_typescript() {
             .iter()
             .map(|id| (*id, synthetic(id))),
     );
-    assert_eq!(rules.len(), 30);
+    assert_eq!(rules.len(), 35);
     let cases = golden.get("scoreCases").items();
-    assert_eq!(cases.len(), 7298);
+    assert_eq!(cases.len(), 8393);
     let cases: HashMap<&str, &Json> = cases.iter().map(|c| (c.get("label").str(), c)).collect();
 
     let mut days = Vec::new();

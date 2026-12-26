@@ -38,7 +38,7 @@ export interface EclipseInfo {
 }
 
 const SOLAR_SUTAK_HOURS = 12;
-const LUNAR_SUTAK_HOURS = 9;
+export const LUNAR_SUTAK_HOURS = 9;
 
 const DAY_MS = 86_400_000;
 

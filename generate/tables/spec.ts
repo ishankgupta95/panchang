@@ -167,6 +167,11 @@ const STOCK_RULE: Shape = struct('StockMuhurtaRule', {
   excludeEkadashi: optional(bool),
   excludeAdhikaMasa: optional(bool),
   excludeEclipse: optional(bool),
+  excludeKharmas: optional(bool),
+  excludeChaturmas: optional(bool),
+  excludeAmavasya: optional(bool),
+  excludeSolarMonths: indices,
+  excludeLunarMonths: indices,
   excludeGandaMula: optional(bool),
 });
 

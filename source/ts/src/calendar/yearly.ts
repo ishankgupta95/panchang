@@ -6,6 +6,7 @@ import { computeSunrise, computeSunset } from '../astronomy/sunrise';
 import { getSiderealSunLongitude } from '../astronomy/sun';
 import { getSiderealMoonLongitude } from '../astronomy/moon';
 import { getTithiIndexFromLons } from '../core/tithi';
+import { odiaSankrantiCutMs } from '../core/dayFestivals';
 import { PanchangError } from '../types/errors';
 import {
   resolveUtcOffset, utcToLocalDisplay, utcDateMs, wallClockToUtc, localYearWindow,
@@ -18,6 +19,7 @@ import type { EclipseInfo, FestivalInfo } from '../types/elements';
 import { resolveMasaName } from '../i18n/resolver';
 
 const DAY_MS = 24 * 3600_000;
+const MAKARA = 9;
 
 export interface YearlyListingOptions {
   /** UTC offset in minutes (e.g. 330 for IST), or an IANA zone name. */
@@ -40,9 +42,10 @@ export interface FestivalDay {
 
 export interface SankrantiEvent {
   /**
-   * Civil day the transit is observed on, per the almanac's sunset rule, as the UTC midnight that falls
-   * within that local day: the date's own UTC midnight at or east of UTC, the next one west of it, so
-   * read it in the listing's timezone.
+   * Civil day the transit is observed on, as the UTC midnight that falls within that local day: the
+   * date's own UTC midnight at or east of UTC, the next one west of it, so read it in the listing's
+   * timezone. A transit in the first half of the night keeps the day before it; Makara after sunset does not.
+   * With `region: 'odisha'` every transit keeps the day before it until 22:00 local mean time.
    */
   date: Date;
   moment: Date;
@@ -154,10 +157,15 @@ export function computeSankrantisForYear(
         const next = computeSunrise(computeSunset(dayStart, location), location);
         if (next.getTime() <= hi) dayStart = next; else break;
       }
-      const dayEnd = computeSunset(dayStart, location);
-      anchor = hi <= dayEnd.getTime()
-        ? dayStart
-        : computeSunrise(dayEnd, location);
+      const sunset = computeSunset(dayStart, location);
+      anchor = dayStart;
+      if (hi > sunset.getTime()) {
+        const nextSunrise = computeSunrise(sunset, location);
+        const isLate = options.region === 'odisha'
+          ? hi > odiaSankrantiCutMs(sunset, nextSunrise, location)
+          : rashi === MAKARA || hi > new Date((sunset.getTime() + nextSunrise.getTime()) / 2).getTime();
+        if (isLate) anchor = nextSunrise;
+      }
     } catch (e: unknown) {
       if (!(e instanceof PanchangError && (e.code === 'NO_SUNRISE' || e.code === 'NO_SUNSET'))) throw e;
       anchor = transitUtc;

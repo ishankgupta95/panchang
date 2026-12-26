@@ -106,6 +106,11 @@ fn rule(json: &Json) -> MuhurtaRule {
         exclude_eclipse: flag("excludeEclipse"),
         exclude_ganda_mula: flag("excludeGandaMula"),
         exclude_panchaka: flag("excludePanchaka"),
+        exclude_kharmas: flag("excludeKharmas"),
+        exclude_chaturmas: flag("excludeChaturmas"),
+        exclude_amavasya: flag("excludeAmavasya"),
+        exclude_solar_months: indices("excludeSolarMonths"),
+        exclude_lunar_months: indices("excludeLunarMonths"),
         vara_tithi_yogas: json.field("varaTithiYogas") != Some(&Json::Bool(false)),
         ..MuhurtaRule::new(json.get("occasion").str().to_string())
     }
@@ -256,7 +261,7 @@ fn tables_with_other_options() {
 fn scores_of_rules_no_stock_rule_is_like() {
     let golden = read_golden(GOLDEN);
     let (e, zones) = (Ephemeris::new(), Zones::system());
-    for case in cases(&golden, "scores", 16, 4, 1) {
+    for case in cases(&golden, "scores", 19, 4, 1) {
         let (ms, options) = (
             case.get("date").whole(),
             scoring(case.get("options"), false),

@@ -2119,6 +2119,16 @@ final class RecordWriters {
         out.bool(value.excludeGandaMula());
         out.key("excludePanchaka");
         out.bool(value.excludePanchaka());
+        out.key("excludeKharmas");
+        out.bool(value.excludeKharmas());
+        out.key("excludeChaturmas");
+        out.bool(value.excludeChaturmas());
+        out.key("excludeAmavasya");
+        out.bool(value.excludeAmavasya());
+        out.key("excludeSolarMonths");
+        JsonValues.write(out, value.excludeSolarMonths());
+        out.key("excludeLunarMonths");
+        JsonValues.write(out, value.excludeLunarMonths());
         out.key("varaTithiYogas");
         out.bool(value.varaTithiYogas());
     }

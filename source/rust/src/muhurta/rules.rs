@@ -21,11 +21,21 @@ pub struct StockMuhurtaRule {
     pub exclude_ekadashi: Option<bool>,
     pub exclude_adhika_masa: Option<bool>,
     pub exclude_eclipse: Option<bool>,
+    pub exclude_kharmas: Option<bool>,
+    pub exclude_chaturmas: Option<bool>,
+    pub exclude_amavasya: Option<bool>,
+    pub exclude_solar_months: Option<&'static [i32]>,
+    pub exclude_lunar_months: Option<&'static [i32]>,
     pub exclude_ganda_mula: Option<bool>,
 }
 
 /// `excludeGandaMula` is deliberately unset: Magha, Mula and Revati are Ganda Mula *and*
 /// canonical vivah nakshatras, rejected only at *pada* granularity, which this model cannot resolve.
+///
+/// The months are the North Indian custom, as the reference almanac prints it: no wedding in Kharmas, in Chaturmas,
+/// or with the Sun in Karka even before Chaturmas opens. Tamil custom allows Panguni (Meena) and Aavani (Simha), and
+/// avoids Aadi, Purattasi and Margazhi: spread this rule with both flags off and `excludeSolarMonths: [3, 5, 8]`.
+/// The combustion of Venus and Jupiter, which almanacs also avoid, is not checked.
 #[rustfmt::skip]
 pub static VIVAH_RULE: StockMuhurtaRule = StockMuhurtaRule {
     occasion: "vivah",
@@ -40,9 +50,17 @@ pub static VIVAH_RULE: StockMuhurtaRule = StockMuhurtaRule {
     exclude_ekadashi: None,
     exclude_adhika_masa: Some(true),
     exclude_eclipse: Some(true),
+    exclude_kharmas: Some(true),
+    exclude_chaturmas: Some(true),
+    exclude_amavasya: Some(true),
+    exclude_solar_months: Some(&[3]),
+    exclude_lunar_months: None,
     exclude_ganda_mula: None,
 };
 
+/// The reference almanac chooses housewarming days by the lunar month, not by Kharmas or Chaturmas: only Vaishakha,
+/// Jyeshtha, Kartika, Margashirsha, Magha and Phalguna (amanta). Set `excludeKharmas` and `excludeChaturmas` too for
+/// the stricter custom. The combustion of Venus and Jupiter is not checked.
 #[rustfmt::skip]
 pub static GRIHA_PRAVESH_RULE: StockMuhurtaRule = StockMuhurtaRule {
     occasion: "grihaPravesh",
@@ -57,6 +75,11 @@ pub static GRIHA_PRAVESH_RULE: StockMuhurtaRule = StockMuhurtaRule {
     exclude_ekadashi: None,
     exclude_adhika_masa: Some(true),
     exclude_eclipse: Some(true),
+    exclude_kharmas: None,
+    exclude_chaturmas: None,
+    exclude_amavasya: Some(true),
+    exclude_solar_months: None,
+    exclude_lunar_months: Some(&[0, 3, 4, 5, 6, 9]),
     exclude_ganda_mula: None,
 };
 
@@ -74,6 +97,11 @@ pub static NAMAKARANA_RULE: StockMuhurtaRule = StockMuhurtaRule {
     exclude_ekadashi: None,
     exclude_adhika_masa: None,
     exclude_eclipse: None,
+    exclude_kharmas: None,
+    exclude_chaturmas: None,
+    exclude_amavasya: None,
+    exclude_solar_months: None,
+    exclude_lunar_months: None,
     exclude_ganda_mula: None,
 };
 
@@ -93,6 +121,11 @@ pub static VIDYARAMBH_RULE: StockMuhurtaRule = StockMuhurtaRule {
     exclude_ekadashi: None,
     exclude_adhika_masa: None,
     exclude_eclipse: None,
+    exclude_kharmas: None,
+    exclude_chaturmas: None,
+    exclude_amavasya: None,
+    exclude_solar_months: None,
+    exclude_lunar_months: None,
     exclude_ganda_mula: None,
 };
 
@@ -111,6 +144,11 @@ pub static VAHAN_KHARIDI_RULE: StockMuhurtaRule = StockMuhurtaRule {
     exclude_ekadashi: None,
     exclude_adhika_masa: None,
     exclude_eclipse: None,
+    exclude_kharmas: None,
+    exclude_chaturmas: None,
+    exclude_amavasya: None,
+    exclude_solar_months: None,
+    exclude_lunar_months: None,
     exclude_ganda_mula: None,
 };
 
@@ -130,6 +168,11 @@ pub static ANNAPRASHAN_RULE: StockMuhurtaRule = StockMuhurtaRule {
     exclude_ekadashi: None,
     exclude_adhika_masa: None,
     exclude_eclipse: None,
+    exclude_kharmas: None,
+    exclude_chaturmas: None,
+    exclude_amavasya: None,
+    exclude_solar_months: None,
+    exclude_lunar_months: None,
     exclude_ganda_mula: None,
 };
 
@@ -150,6 +193,11 @@ pub static MUNDAN_RULE: StockMuhurtaRule = StockMuhurtaRule {
     exclude_ekadashi: None,
     exclude_adhika_masa: None,
     exclude_eclipse: None,
+    exclude_kharmas: None,
+    exclude_chaturmas: None,
+    exclude_amavasya: None,
+    exclude_solar_months: None,
+    exclude_lunar_months: None,
     exclude_ganda_mula: None,
 };
 
@@ -167,6 +215,11 @@ pub static UPANAYANAM_RULE: StockMuhurtaRule = StockMuhurtaRule {
     exclude_ekadashi: Some(true),
     exclude_adhika_masa: None,
     exclude_eclipse: None,
+    exclude_kharmas: None,
+    exclude_chaturmas: None,
+    exclude_amavasya: None,
+    exclude_solar_months: None,
+    exclude_lunar_months: None,
     exclude_ganda_mula: None,
 };
 
@@ -184,6 +237,11 @@ pub static KARNAVEDHA_RULE: StockMuhurtaRule = StockMuhurtaRule {
     exclude_ekadashi: None,
     exclude_adhika_masa: None,
     exclude_eclipse: None,
+    exclude_kharmas: None,
+    exclude_chaturmas: None,
+    exclude_amavasya: None,
+    exclude_solar_months: None,
+    exclude_lunar_months: None,
     exclude_ganda_mula: None,
 };
 
@@ -201,6 +259,11 @@ pub static AKSHARABHYASAM_RULE: StockMuhurtaRule = StockMuhurtaRule {
     exclude_ekadashi: None,
     exclude_adhika_masa: None,
     exclude_eclipse: None,
+    exclude_kharmas: None,
+    exclude_chaturmas: None,
+    exclude_amavasya: None,
+    exclude_solar_months: None,
+    exclude_lunar_months: None,
     exclude_ganda_mula: None,
 };
 
@@ -219,6 +282,11 @@ pub static SEEMANTHAM_RULE: StockMuhurtaRule = StockMuhurtaRule {
     exclude_ekadashi: Some(true),
     exclude_adhika_masa: None,
     exclude_eclipse: None,
+    exclude_kharmas: None,
+    exclude_chaturmas: None,
+    exclude_amavasya: None,
+    exclude_solar_months: None,
+    exclude_lunar_months: None,
     exclude_ganda_mula: Some(true),
 };
 
@@ -236,6 +304,11 @@ pub static SHOP_OPENING_RULE: StockMuhurtaRule = StockMuhurtaRule {
     exclude_ekadashi: None,
     exclude_adhika_masa: Some(true),
     exclude_eclipse: None,
+    exclude_kharmas: None,
+    exclude_chaturmas: None,
+    exclude_amavasya: None,
+    exclude_solar_months: None,
+    exclude_lunar_months: None,
     exclude_ganda_mula: None,
 };
 
@@ -253,6 +326,11 @@ pub static TRAVEL_START_RULE: StockMuhurtaRule = StockMuhurtaRule {
     exclude_ekadashi: Some(true),
     exclude_adhika_masa: None,
     exclude_eclipse: None,
+    exclude_kharmas: None,
+    exclude_chaturmas: None,
+    exclude_amavasya: None,
+    exclude_solar_months: None,
+    exclude_lunar_months: None,
     exclude_ganda_mula: None,
 };
 

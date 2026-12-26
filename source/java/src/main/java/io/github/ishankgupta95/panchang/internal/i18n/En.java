@@ -195,6 +195,7 @@ public final class En {
         map.put("varamahalakshmi", "Varamahalakshmi Vratam");
         map.put("bathukamma_start", "Bathukamma: Engili Pula");
         map.put("bathukamma_saddula", "Bathukamma: Saddula");
+        map.put("ayudha_puja", "Ayudha Puja");
         map.put("chhath_nahay_khay", "Chhath: Nahay Khay");
         map.put("chhath_kharna", "Chhath: Kharna");
         map.put("chhath_sandhya_arghya", "Chhath: Sandhya Arghya");

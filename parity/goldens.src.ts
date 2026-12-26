@@ -5386,6 +5386,11 @@ const MU_SYNTHETIC: readonly { id: string; rule: MuhurtaRule }[] = [
   { id: 'syn-eclipse', rule: { occasion: 'syn-eclipse', excludeEclipse: true } },
   { id: 'syn-adhika', rule: { occasion: 'syn-adhika', excludeAdhikaMasa: true } },
   { id: 'syn-ekadashi', rule: { occasion: 'syn-ekadashi', excludeEkadashi: true } },
+  { id: 'syn-kharmas', rule: { occasion: 'syn-kharmas', excludeKharmas: true } },
+  { id: 'syn-chaturmas', rule: { occasion: 'syn-chaturmas', excludeChaturmas: true } },
+  { id: 'syn-amavasya', rule: { occasion: 'syn-amavasya', excludeAmavasya: true } },
+  { id: 'syn-solar-months', rule: { occasion: 'syn-solar-months', excludeSolarMonths: [3, 9] } },
+  { id: 'syn-lunar-months', rule: { occasion: 'syn-lunar-months', excludeLunarMonths: [0, 4, 9] } },
   { id: 'syn-clamp-high', rule: {
     occasion: 'syn-clamp-high',
     auspiciousTithis: Array.from({ length: 30 }, (_, i) => i),
@@ -5433,6 +5438,7 @@ function writeMuhurtaGolden(): void {
   for (const k of [
     'excl_bhadra', 'excl_ekadashi', 'excl_eclipse', 'excl_adhika_masa',
     'excl_ganda_mula', 'excl_panchaka', 'excl_paksha', 'excl_no_sunrise',
+    'excl_kharmas', 'excl_chaturmas', 'excl_solar_month', 'excl_lunar_month', 'excl_amavasya',
     'auspicious_tithi', 'inauspicious_tithi',
     'auspicious_nakshatra', 'inauspicious_nakshatra',
     'auspicious_vara', 'inauspicious_vara',
@@ -5454,7 +5460,7 @@ function writeMuhurtaGolden(): void {
     for (const k of [
       'auspiciousTithis', 'inauspiciousTithis', 'auspiciousNakshatras',
       'inauspiciousNakshatras', 'auspiciousVaras', 'inauspiciousVaras',
-      'auspiciousYogas', 'inauspiciousYogas',
+      'auspiciousYogas', 'inauspiciousYogas', 'excludeSolarMonths', 'excludeLunarMonths',
     ] as const) {
       const v = r[k];
       rh.update(`${k}=${v === undefined ? '<none>' : v.join(',')};`);
@@ -5462,7 +5468,8 @@ function writeMuhurtaGolden(): void {
     for (const k of [
       'bhadra', 'excludeBhadra', 'excludeEkadashi', 'requirePaksha',
       'excludeAdhikaMasa', 'excludeEclipse', 'excludeGandaMula',
-      'excludePanchaka', 'varaTithiYogas',
+      'excludePanchaka', 'excludeKharmas', 'excludeChaturmas', 'excludeAmavasya',
+      'varaTithiYogas',
     ] as const) {
       const v = r[k];
       rh.update(`${k}=${v === undefined ? '<none>' : String(v)};`);

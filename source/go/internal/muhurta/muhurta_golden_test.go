@@ -37,6 +37,11 @@ type muRuleJSON struct {
 	ExcludeEclipse         *bool    `json:"excludeEclipse"`
 	ExcludeGandaMula       *bool    `json:"excludeGandaMula"`
 	ExcludePanchaka        *bool    `json:"excludePanchaka"`
+	ExcludeKharmas         *bool    `json:"excludeKharmas"`
+	ExcludeChaturmas       *bool    `json:"excludeChaturmas"`
+	ExcludeAmavasya        *bool    `json:"excludeAmavasya"`
+	ExcludeSolarMonths     *[]int   `json:"excludeSolarMonths"`
+	ExcludeLunarMonths     *[]int   `json:"excludeLunarMonths"`
 	VaraTithiYogas         *bool    `json:"varaTithiYogas"`
 	_                      struct{} // forces keyed literals
 }
@@ -175,6 +180,11 @@ func synthetic() []struct {
 		{"syn-eclipse", mu.MuhurtaRule{Occasion: "syn-eclipse", ExcludeEclipse: true}},
 		{"syn-adhika", mu.MuhurtaRule{Occasion: "syn-adhika", ExcludeAdhikaMasa: true}},
 		{"syn-ekadashi", mu.MuhurtaRule{Occasion: "syn-ekadashi", ExcludeEkadashi: true}},
+		{"syn-kharmas", mu.MuhurtaRule{Occasion: "syn-kharmas", ExcludeKharmas: true}},
+		{"syn-chaturmas", mu.MuhurtaRule{Occasion: "syn-chaturmas", ExcludeChaturmas: true}},
+		{"syn-amavasya", mu.MuhurtaRule{Occasion: "syn-amavasya", ExcludeAmavasya: true}},
+		{"syn-solar-months", mu.MuhurtaRule{Occasion: "syn-solar-months", ExcludeSolarMonths: []int{3, 9}}},
+		{"syn-lunar-months", mu.MuhurtaRule{Occasion: "syn-lunar-months", ExcludeLunarMonths: []int{0, 4, 9}}},
 		{"syn-clamp-high", mu.MuhurtaRule{
 			Occasion:             "syn-clamp-high",
 			AuspiciousTithis:     seq(30),
@@ -247,6 +257,8 @@ func TestStockRulesMatchTypeScript(t *testing.T) {
 			{"inauspiciousVaras", r.InauspiciousVaras},
 			{"auspiciousYogas", r.AuspiciousYogas},
 			{"inauspiciousYogas", r.InauspiciousYogas},
+			{"excludeSolarMonths", r.ExcludeSolarMonths},
+			{"excludeLunarMonths", r.ExcludeLunarMonths},
 		} {
 			v := "<none>"
 			if f.list != nil {
@@ -266,6 +278,9 @@ func TestStockRulesMatchTypeScript(t *testing.T) {
 		h.Write([]byte("excludeEclipse=" + optBoolFalseAsAbsent(r.ExcludeEclipse) + ";"))
 		h.Write([]byte("excludeGandaMula=" + optBoolFalseAsAbsent(r.ExcludeGandaMula) + ";"))
 		h.Write([]byte("excludePanchaka=" + optBoolFalseAsAbsent(r.ExcludePanchaka) + ";"))
+		h.Write([]byte("excludeKharmas=" + optBoolFalseAsAbsent(r.ExcludeKharmas) + ";"))
+		h.Write([]byte("excludeChaturmas=" + optBoolFalseAsAbsent(r.ExcludeChaturmas) + ";"))
+		h.Write([]byte("excludeAmavasya=" + optBoolFalseAsAbsent(r.ExcludeAmavasya) + ";"))
 		h.Write([]byte("varaTithiYogas=" + optBoolPtr(r.VaraTithiYogas) + ";"))
 		h.Write([]byte("\n"))
 	}
@@ -337,6 +352,8 @@ func TestStockRulesExplicitFields(t *testing.T) {
 			{"inauspiciousVaras", r.InauspiciousVaras, w.InauspiciousVaras},
 			{"auspiciousYogas", r.AuspiciousYogas, w.AuspiciousYogas},
 			{"inauspiciousYogas", r.InauspiciousYogas, w.InauspiciousYogas},
+			{"excludeSolarMonths", r.ExcludeSolarMonths, w.ExcludeSolarMonths},
+			{"excludeLunarMonths", r.ExcludeLunarMonths, w.ExcludeLunarMonths},
 		} {
 			if f.want == nil {
 				if f.got != nil {
@@ -378,6 +395,15 @@ func TestStockRulesExplicitFields(t *testing.T) {
 		}
 		if r.ExcludePanchaka != boolOr(w.ExcludePanchaka) {
 			t.Errorf("%s.excludePanchaka: want %v, got %v", entry.ID, w.ExcludePanchaka, r.ExcludePanchaka)
+		}
+		if r.ExcludeKharmas != boolOr(w.ExcludeKharmas) {
+			t.Errorf("%s.excludeKharmas: want %v, got %v", entry.ID, w.ExcludeKharmas, r.ExcludeKharmas)
+		}
+		if r.ExcludeChaturmas != boolOr(w.ExcludeChaturmas) {
+			t.Errorf("%s.excludeChaturmas: want %v, got %v", entry.ID, w.ExcludeChaturmas, r.ExcludeChaturmas)
+		}
+		if r.ExcludeAmavasya != boolOr(w.ExcludeAmavasya) {
+			t.Errorf("%s.excludeAmavasya: want %v, got %v", entry.ID, w.ExcludeAmavasya, r.ExcludeAmavasya)
 		}
 		if optBoolPtr(r.VaraTithiYogas) != optBoolPtr(w.VaraTithiYogas) {
 			t.Errorf("%s.varaTithiYogas: want %v, got %v", entry.ID, w.VaraTithiYogas, r.VaraTithiYogas)

@@ -85,6 +85,11 @@ class GoldensTest {
             case "syn-eclipse" -> rule.withExcludeEclipse(true);
             case "syn-adhika" -> rule.withExcludeAdhikaMasa(true);
             case "syn-ekadashi" -> rule.withExcludeEkadashi(true);
+            case "syn-kharmas" -> rule.withExcludeKharmas(true);
+            case "syn-chaturmas" -> rule.withExcludeChaturmas(true);
+            case "syn-amavasya" -> rule.withExcludeAmavasya(true);
+            case "syn-solar-months" -> rule.withExcludeSolarMonths(List.of(3, 9));
+            case "syn-lunar-months" -> rule.withExcludeLunarMonths(List.of(0, 4, 9));
             case "syn-clamp-high" -> rule.withAuspiciousTithis(all(30)).withAuspiciousNakshatras(all(27))
                 .withAuspiciousVaras(all(7)).withAuspiciousYogas(all(27));
             case "syn-clamp-low" -> rule.withInauspiciousTithis(all(30)).withInauspiciousNakshatras(all(27))
@@ -135,9 +140,9 @@ class GoldensTest {
         Map<String, MuhurtaRule> rules = new LinkedHashMap<>();
         texts(GOLDEN.get("stockIds")).forEach(id -> rules.put(id, stock(id)));
         texts(GOLDEN.get("syntheticIds")).forEach(id -> rules.put(id, synthetic(id)));
-        assertEquals(30, rules.size());
+        assertEquals(35, rules.size());
         Map<String, Golden> wanted = new HashMap<>();
-        cases("scoreCases", 7298).forEach(c -> wanted.put(c.get("label").str(), c));
+        cases("scoreCases", 8393).forEach(c -> wanted.put(c.get("label").str(), c));
 
         List<Day> days = new ArrayList<>();
         for (Golden span : GOLDEN.get("spans").items()) {

@@ -273,6 +273,19 @@ func TestStockRuleAccessorsReturnIndependentCopies(t *testing.T) {
 	if all := StockMuhurtaRules(); all[0].AuspiciousTithis[0] == -99 {
 		t.Error("the mutation reached StockMuhurtaRules' backing table")
 	}
+	// Every list of every rule, so that a field added later is not forgotten.
+	for i, r := range StockMuhurtaRules() {
+		v := reflect.ValueOf(r)
+		for f := 0; f < v.NumField(); f++ {
+			if v.Field(f).Kind() != reflect.Slice || v.Field(f).Len() == 0 {
+				continue
+			}
+			v.Field(f).Index(0).SetInt(-99)
+			if got := reflect.ValueOf(StockMuhurtaRules()[i]).Field(f).Index(0).Int(); got == -99 {
+				t.Errorf("%s: mutating %s reached the package's own table", r.Occasion, v.Type().Field(f).Name)
+			}
+		}
+	}
 }
 
 // TestContextTwinsStopOnACancelledContext checks that every Context method

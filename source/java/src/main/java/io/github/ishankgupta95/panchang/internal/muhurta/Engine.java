@@ -1,6 +1,7 @@
 package io.github.ishankgupta95.panchang.internal.muhurta;
 
 import io.github.ishankgupta95.panchang.internal.astronomy.Ephemeris;
+import io.github.ishankgupta95.panchang.internal.astronomy.Sun;
 import io.github.ishankgupta95.panchang.internal.calendar.Yearly;
 import io.github.ishankgupta95.panchang.internal.core.Panchang;
 import io.github.ishankgupta95.panchang.internal.muhurta.Rules.StockMuhurtaRule;
@@ -23,6 +24,7 @@ import io.github.ishankgupta95.panchang.types.Muhurta.VaraTithiYoga;
 import io.github.ishankgupta95.panchang.types.Muhurta.VaraTithiYogaPolarity;
 import io.github.ishankgupta95.panchang.types.MuhurtaTables.MuhurtaAxis;
 import io.github.ishankgupta95.panchang.types.MuhurtaTables.MuhurtaFactor;
+import io.github.ishankgupta95.panchang.types.Options.AyanamsaType;
 import io.github.ishankgupta95.panchang.types.Options.PanchangOptions;
 import io.github.ishankgupta95.panchang.types.Options.PanchangSection;
 import io.github.ishankgupta95.panchang.types.Results.DailyPanchangResult;
@@ -59,7 +61,12 @@ public final class Engine {
             .withExcludeEkadashi(Boolean.TRUE.equals(stock.excludeEkadashi()))
             .withExcludeAdhikaMasa(Boolean.TRUE.equals(stock.excludeAdhikaMasa()))
             .withExcludeEclipse(Boolean.TRUE.equals(stock.excludeEclipse()))
-            .withExcludeGandaMula(Boolean.TRUE.equals(stock.excludeGandaMula()));
+            .withExcludeGandaMula(Boolean.TRUE.equals(stock.excludeGandaMula()))
+            .withExcludeKharmas(Boolean.TRUE.equals(stock.excludeKharmas()))
+            .withExcludeChaturmas(Boolean.TRUE.equals(stock.excludeChaturmas()))
+            .withExcludeAmavasya(Boolean.TRUE.equals(stock.excludeAmavasya()))
+            .withExcludeSolarMonths(stock.excludeSolarMonths())
+            .withExcludeLunarMonths(stock.excludeLunarMonths());
     }
 
     private static PanchangOptions dayOptions(MuhurtaScoreOptions options) {
@@ -83,7 +90,7 @@ public final class Engine {
         if (panchang == null) {
             return zero(Instant.ofEpochMilli(ms), "polar location with no sunrise, Hindu day undefined", "no_sunrise");
         }
-        return scoreFromPanchang(panchang, rule);
+        return scoreFromPanchang(ephemeris, panchang, rule, options.ayanamsa());
     }
 
     /**
@@ -115,7 +122,7 @@ public final class Engine {
             if (panchang == null) {
                 continue;
             }
-            MuhurtaScore result = scoreFromPanchang(panchang, rule);
+            MuhurtaScore result = scoreFromPanchang(ephemeris, panchang, rule, options.ayanamsa());
             if (result.passes() || options.includeFailures()) {
                 out.add(new MuhurtaDay(result.date(), result.score(), result.passes(), result.reasons(),
                     result.factors(), panchang));
@@ -149,7 +156,7 @@ public final class Engine {
             if (panchang == null) {
                 continue;
             }
-            MuhurtaScore result = scoreFromPanchang(panchang, rule);
+            MuhurtaScore result = scoreFromPanchang(ephemeris, panchang, rule, options.ayanamsa());
             if (result.passes() || options.includeFailures()) {
                 out.add(result);
             }
@@ -172,7 +179,28 @@ public final class Engine {
         }
     }
 
-    private static MuhurtaScore scoreFromPanchang(DailyPanchangResult p, MuhurtaRule rule) {
+    private static final int DHANU = 8;
+    private static final int MEENA = 11;
+    private static final int ASHADHA = 3;
+    private static final int KARTIKA = 7;
+
+    private static boolean isChaturmas(int amantaMasa, boolean isAdhika, int tithi) {
+        return switch (amantaMasa) {
+            case ASHADHA -> !isAdhika && tithi >= 10;
+            case KARTIKA -> isAdhika || tithi < 10;
+            default -> amantaMasa > ASHADHA && amantaMasa < KARTIKA;
+        };
+    }
+
+    /** The Sun's signs at sunrise and at sunset: two on the day of a daylight Sankranti. */
+    private static List<Integer> daylightSolarMonths(Ephemeris ephemeris, DailyPanchangResult p,
+        AyanamsaType ayanamsa) {
+        double sun = Sun.getSiderealSunLongitude(ephemeris, p.sun().set().toEpochMilli(), ayanamsa);
+        return List.of(p.calendar().masa().index(), (int) Math.floor(sun / 30) % 12);
+    }
+
+    private static MuhurtaScore scoreFromPanchang(Ephemeris ephemeris, DailyPanchangResult p, MuhurtaRule rule,
+        AyanamsaType ayanamsa) {
         int tithiAtSunrise = p.angas().tithis().get(0).index();
         int nakAtSunrise = p.angas().nakshatras().get(0).index();
         int yogaAtSunrise = p.angas().yogas().get(0).index();
@@ -208,6 +236,30 @@ public final class Engine {
                 return zero(p.date(),
                     "paksha is " + paksha.value() + ", rule requires " + rule.requirePaksha().value(), "paksha");
             }
+        }
+
+        List<Integer> solarMonths = rule.excludeKharmas() || !rule.excludeSolarMonths().isEmpty()
+            ? daylightSolarMonths(ephemeris, p, ayanamsa) : List.of();
+        int lunarMonth = p.calendar().chandramasa().amantaIndex();
+        for (int month : solarMonths) {
+            if (rule.excludeKharmas() && (month == DHANU || month == MEENA)) {
+                return zero(p.date(), "Kharmas (Sun in " + (month == DHANU ? "Dhanu" : "Meena") + ")", "kharmas");
+            }
+        }
+        if (rule.excludeChaturmas()
+            && isChaturmas(lunarMonth, p.calendar().chandramasa().isAdhika(), tithiAtSunrise)) {
+            return zero(p.date(), "Chaturmas", "chaturmas");
+        }
+        for (int month : solarMonths) {
+            if (rule.excludeSolarMonths().contains(month)) {
+                return zero(p.date(), "excluded solar month (" + month + ")", "solar_month");
+            }
+        }
+        if (rule.excludeLunarMonths().contains(lunarMonth)) {
+            return zero(p.date(), "excluded lunar month (" + lunarMonth + ")", "lunar_month");
+        }
+        if (rule.excludeAmavasya() && tithiAtSunrise == 29) {
+            return zero(p.date(), "Amavasya tithi at sunrise", "amavasya");
         }
 
         Tally tally = new Tally();

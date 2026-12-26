@@ -485,8 +485,8 @@ every decade from 1980, where 4.x was seconds out.
 
 That last row is the one to know about. `computeSankrantisForYear` publishes a
 date, and the date is decided by whether the transit precedes sunrise. The 2025
-Tula Sankranti at Reykjavik is such a case: it still falls on Oct 16, but its
-margin narrowed from 7.1 s to 1.4 s. Locations at high latitude with a transit
+Tula Sankranti at Reykjavik is such a case: its margin narrowed from 7.1 s to
+1.4 s. Locations at high latitude with a transit
 near sunrise are where a day could flip.
 
 ### Instant-mode vara was wrong after ~19:00
@@ -881,6 +881,33 @@ computeAuspiciousDatesInRange(vivahRule, start, end, DELHI, { timezone: 330 });
 jointly. Pre-compute a table with `buildMuhurtaTable` and read it back through
 `panchang-ts/muhurta` (~1.7 KB, no astronomy code).
 
+A rule can leave whole periods out. Each field is off unless set and gives the day score 0 with one
+factor of its own. The tithi and the lunar month are read at sunrise, the Sun's sign at sunrise and at sunset, so a
+Sankranti in daylight takes its day out:
+
+| Field | Leaves out | Factor code | `vivahRule` | `grihaPraveshRule` |
+|---|---|---|---|---|
+| `excludeKharmas` | the Sun in Dhanu or Meena | `kharmas` | yes | |
+| `excludeChaturmas` | Devshayani Ekadashi up to Devuthani Ekadashi | `chaturmas` | yes | |
+| `excludeAmavasya` | Amavasya | `amavasya` | yes | yes |
+| `excludeSolarMonths` | the Sun signs listed, 0 = Mesha | `solar_month` | Karka | |
+| `excludeLunarMonths` | the amanta months listed, 0 = Chaitra | `lunar_month` | | Chaitra, Ashadha to Ashwin, Pausha |
+
+The two rules follow the reference almanac's published lists, which are North Indian. Its housewarming days go by
+the lunar month, so some fall in Kharmas or in Kartika before Devuthani; for the stricter custom, or for Tamil
+weddings, change the rule:
+
+```typescript
+const strictHousewarming = { ...grihaPraveshRule, excludeKharmas: true, excludeChaturmas: true };
+const tamilWedding = {
+  ...vivahRule, excludeKharmas: false, excludeChaturmas: false,
+  excludeSolarMonths: [3, 5, 8],   // Aadi, Purattasi, Margazhi; Panguni and Aavani stay
+};
+```
+
+The combustion of Venus and Jupiter (Shukra and Guru Asta), which almanacs also avoid, is **not** checked, and
+neither is a time of day: the score is for the whole day.
+
 ## Planetary Positions & Birth Charts
 
 📖 [Birth Charts →](https://dharmagya.app/docs/panchang-ts/birth-chart)
@@ -1076,14 +1103,25 @@ London, Sydney, Dubai, Singapore (diaspora fixtures cover DST on
 - **Pradosh** is left out of a fortnight whose Trayodashi touches no evening window (3 at Delhi from 2000 to 2040).
 - **Guru Purnima** is the day with Purnima at sunrise, however briefly. In 2007 it lasted 37 minutes
   and another almanac took the day before.
-- **Odisha's new year** uses a night cutoff fitted to the reference almanac's Bhubaneswar dates. Elsewhere it
-  follows the local night, so distant cities can differ by a day. In 2024 it gives 13 April, as that almanac
+- **Odisha's new year** ends the day at 22:00 local mean time, an hour fitted to the reference almanac's
+  Bhubaneswar dates, so distant cities can differ by a day. In 2024 it gives 13 April, as that almanac
   does, while the state's holiday list and the Puri temple had 14 April.
 - **Raja Parba** follows the classical Sun of most Odia almanacs, which differ by about an hour, and
   the sunrise-to-sunrise day at Puri. It keeps Odisha's date everywhere. The general `sankranti` entry
-  follows the modern Sun where you are, so the two can be a day apart: in Odisha Raja Sankranti is a
-  day earlier in 2023 and 2027, in New York a day later in 2024. That hour leaves some doubt: for 2035
+  follows the modern Sun where you are, so the two can be a day apart: Raja Sankranti is a day later in
+  Odisha in some years (2035 and 2039), in New York in about every second one (2024 and 2025). That hour leaves some doubt: for 2035
   the library gives 16 June and one projected calendar 15 June.
+- **A Sankranti at night** belongs to the day that is ending if it comes before the middle of the night,
+  and to the next day if later. For Makara, Puthandu and the three Bihus sunset is the limit instead. Region
+  `odisha` ends the day at 22:00 local mean time, for every Sankranti: Karka 2026 is on 17 July there and on
+  the 16th elsewhere. No source states that hour; it fits the reference almanac's Odia calendars.
+- **Regional calendars** of the reference almanac differ from its Hindu calendar in some years. Region `kerala`
+  has Maha Navami and Vijayadashami by the tithi at sunrise, 20 and 21 October in 2026, a day after the
+  others. The southern states also have `ayudha_puja`, Navami at sunrise, listed for `all` too.
+- **Yajur Upakarma** needs Purnima for six muhurtas after sunrise, else it is the day before. It and Rig
+  Upakarma move about ten days earlier when an eclipse or a Sankranti spoils the day. The published dates
+  bracket these limits but do not settle them for every year, and the almanac's own page for Jandhyala Purnima has 28 August 2026, its Telugu calendar and
+  the library the 27th.
 - **Bathukamma** opens on the last new moon before Navaratri. When Ashwin is doubled that is in October,
   as most reports of 2020 have it (the 16th). Some priests' associations resolved on 17 September that
   year, then a month's pause, and the town of Vemulawada kept it so; the library does not list that day.
@@ -1099,9 +1137,11 @@ London, Sydney, Dubai, Singapore (diaspora fixtures cover DST on
 **Festival dating** follows the reference almanac's day choice when a tithi
 touches two days: the first of two sunrise days (the later one for the Teej and
 Gangaur Tritiya vratas and Rath Yatra); the day holding more of madhyahna (Ganesh
-and Vinayaka Chaturthi), of pradosha (Diwali, Dhanteras, Pradosh vrat) or of the
-nishita muhurta (Shivaratri); three muhurtas after sunrise for Raksha Bandhan,
-Upakarma, Nag Panchami and Akshaya Tritiya; the Holika Dahan ladder, with Holi on
+and Vinayaka Chaturthi), of aparahna (Mahalaya, Bhai Dooj), of pradosha (Diwali,
+Dhanteras, Pradosh vrat) or of the nishita muhurta (Shivaratri, Sharad Purnima); the
+first whose midday (Vasant Panchami) or aparahna (both Vat Savitri vratas) follows the
+tithi's start; three muhurtas after sunrise for Raksha Bandhan,
+Nag Panchami and Akshaya Tritiya, six for Yajur Upakarma; the Holika Dahan ladder, with Holi on
 the next day; Chhath counted from its Shashthi. Rules with few published years to
 check against can still drift ±1 day. The exact list is
 [documented](https://dharmagya.app/docs/panchang-ts/accuracy#festival-tradeoff).

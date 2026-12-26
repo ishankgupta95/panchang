@@ -1052,11 +1052,13 @@ type FestivalDay struct {
 // are epoch milliseconds and marshal as ISO 8601 UTC strings.
 type SankrantiEvent struct {
 	// Date is the civil day the Sankranti is observed on: the
-	// sunrise-to-sunset day containing the transit, else the next sunrise's
-	// day; the transit's own local date if no sunrise can be computed. It is
-	// the UTC midnight that falls within that local day in the listing's
-	// Timezone (the date's own UTC midnight at or east of UTC, the following
-	// one west of it), so read it in that zone.
+	// sunrise-to-sunrise day containing the transit, or the next one if it falls
+	// after the middle of the night (for Makara, after sunset; with
+	// RegionOdisha, for every sign after 22:00 local mean time); the transit's
+	// own local date if no sunrise can be computed. It is the UTC midnight
+	// that falls within that local day in the listing's Timezone (the date's
+	// own UTC midnight at or east of UTC, the following one west of it), so
+	// read it in that zone.
 	Date JSDate `json:"date"`
 	// Moment is the transit instant in UTC, found by bisection to within one
 	// second.

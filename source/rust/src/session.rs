@@ -691,8 +691,8 @@ impl Session {
     /// The day the Hindu year begins: Chaitra Shukla Pratipada (the day containing it when no
     /// sunrise does, as for Ugadi), or, in Tamil Nadu, Kerala, Punjab, Bengal, Assam, Odisha and
     /// Nepal, the Mesha Sankranti day by that region's rule (Nepal's Baisakh 1: the transit's civil
-    /// date; Odisha's Pana Sankranti: the same, or the next date when the transit falls later than
-    /// 0.315 of the night after sunset). Either way the value is the UTC midnight that falls within
+    /// date; Odisha's Pana Sankranti: the same, or the next date when the transit falls after
+    /// 22:00 local mean time). Either way the value is the UTC midnight that falls within
     /// that local day, the date's own UTC midnight at or east of UTC and the next one west of it,
     /// so read it in `options.timezone`.
     pub fn hindu_new_year(

@@ -275,6 +275,10 @@ function scores(): object[] {
         occasion: 'x', bhadra: 'exclude', excludeEkadashi: true, excludeEclipse: true, excludeAdhikaMasa: true,
         excludeGandaMula: true, excludePanchaka: true, requirePaksha: 'krishna',
       }, day, PUNE, usual('Asia/Kolkata', { ayanamsa: 'raman', masaSystem: 'amanta' })],
+      [{
+        occasion: 'x', excludeKharmas: true, excludeChaturmas: true, excludeAmavasya: true,
+        excludeSolarMonths: [1, 9, 99], excludeLunarMonths: [2, 5],
+      }, day, PUNE, usual(330)],
       [{ occasion: 'x', bhadra: 'ignore', excludeBhadra: true, varaTithiYogas: false }, day, PUNE, usual(330)],
     ]),
     [{ occasion: 'x' }, at(2025, 5, 21), ALERT, usual(-300)], [{ occasion: 'x' }, at(1899, 11, 31), NOWHERE, usual(841)],

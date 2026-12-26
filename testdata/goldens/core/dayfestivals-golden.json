@@ -364,8 +364,8 @@
     "odisha"
   ],
   "totalDays": 16385,
-  "emittingDays": 4790,
-  "digest": "9b1b9136832630cdfb1c9a72483c6dc20f8caac2951f4ba5e24d9809a8a46800",
+  "emittingDays": 4814,
+  "digest": "4ab1c0c4b960bec1437e7674ded6814ad87f6ca11b6c6f57595d1f3d0418a41a",
   "anchorDigest": "0babac5051ab3fdd9b7b6fb411e0a5a763d6f24f2c7cfc4fd9ca39daf664e861",
   "outcomeCounts": {
     "ok": 11744,
@@ -439,8 +439,8 @@
     "hartalika_teej": 30,
     "ganesh_chaturthi": 30,
     "onam": 29,
-    "anant_chaturdashi": 33,
     "sair": 34,
+    "anant_chaturdashi": 33,
     "mahalaya_amavasya": 34,
     "bathukamma_start": 34,
     "navaratri": 34,
@@ -448,6 +448,7 @@
     "durga_ashtami": 32,
     "maha_navami": 32,
     "dussehra": 32,
+    "ayudha_puja": 32,
     "sharad_purnima": 28,
     "kati_bihu": 28,
     "karva_chauth": 26,
@@ -470,7 +471,7 @@
     "ekadashi": 788,
     "minor": 1759,
     "pradosha": 792,
-    "major": 2032,
+    "major": 2064,
     "sankranti": 924
   },
   "cases": [
@@ -1417,6 +1418,11 @@
       ],
       "festivals": [
         {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Mesha"
+        },
+        {
           "key": "baisakhi",
           "type": "sankranti",
           "description": "Mesha"
@@ -1441,11 +1447,6 @@
         1713112940401
       ],
       "festivals": [
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
         {
           "key": "puthandu",
           "type": "sankranti",
@@ -2010,20 +2011,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Jaipur|2024-06-22|all",
-      "sunrise": 1719014633450,
-      "sunset": 1719064438837,
-      "nextSunrise": 1719101048042,
+      "label": "Jaipur|2024-06-21|all",
+      "sunrise": 1718928219834,
+      "sunset": 1718978027180,
+      "nextSunrise": 1719014633450,
       "anchors": [
-        1719039536143,
-        1719054477759,
-        1719068038837,
-        1719082743439,
-        1719008873450,
-        1719027084796,
-        1719044516682,
-        1719064438837,
-        1719075421598
+        1718953123507,
+        1718968065710,
+        1718981627180,
+        1718996330315,
+        1718922459834,
+        1718940671670,
+        1718958104241,
+        1718978027180,
+        1718989009061
       ],
       "festivals": [
         {
@@ -2784,31 +2785,6 @@
           "key": "ekadashi",
           "type": "ekadashi",
           "description": "Putrada (Pavitra) Ekadashi"
-        }
-      ],
-      "outcome": "ok"
-    },
-    {
-      "label": "Jaipur|2024-08-17|all",
-      "sunrise": 1723854568736,
-      "sunset": 1723901512891,
-      "nextSunrise": 1723940997471,
-      "anchors": [
-        1723878040813,
-        1723892124060,
-        1723905112891,
-        1723921255181,
-        1723848808736,
-        1723866304774,
-        1723882735229,
-        1723901512891,
-        1723913358265
-      ],
-      "festivals": [
-        {
-          "key": "pradosha",
-          "type": "pradosha",
-          "description": "Shani Pradosha"
         },
         {
           "key": "sankranti",
@@ -3119,6 +3095,36 @@
       "outcome": "ok"
     },
     {
+      "label": "Jaipur|2024-09-16|all",
+      "sunrise": 1726447370499,
+      "sunset": 1726491596808,
+      "nextSunrise": 1726533796145,
+      "anchors": [
+        1726469483653,
+        1726482751546,
+        1726495196808,
+        1726512696476,
+        1726441610499,
+        1726458427076,
+        1726473906284,
+        1726491596808,
+        1726504256609
+      ],
+      "festivals": [
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Kanya"
+        },
+        {
+          "key": "sair",
+          "type": "sankranti",
+          "description": "Kanya"
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
       "label": "Jaipur|2024-09-17|all",
       "sunrise": 1726533796145,
       "sunset": 1726577928120,
@@ -3139,16 +3145,6 @@
           "key": "anant_chaturdashi",
           "type": "major",
           "description": null
-        },
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Kanya"
-        },
-        {
-          "key": "sair",
-          "type": "sankranti",
-          "description": "Kanya"
         }
       ],
       "outcome": "ok"
@@ -3394,6 +3390,11 @@
           "key": "dussehra",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -3454,6 +3455,31 @@
       "outcome": "ok"
     },
     {
+      "label": "Jaipur|2024-10-16|all",
+      "sunrise": 1729040222989,
+      "sunset": 1729081635938,
+      "nextSunrise": 1729126656077,
+      "anchors": [
+        1729060929463,
+        1729073353348,
+        1729085235938,
+        1729104146007,
+        1729034462989,
+        1729050576226,
+        1729065070758,
+        1729081635938,
+        1729095141979
+      ],
+      "festivals": [
+        {
+          "key": "sharad_purnima",
+          "type": "major",
+          "description": null
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
       "label": "Jaipur|2024-10-17|all",
       "sunrise": 1729126656077,
       "sunset": 1729167978253,
@@ -3470,11 +3496,6 @@
         1729181511650
       ],
       "festivals": [
-        {
-          "key": "sharad_purnima",
-          "type": "major",
-          "description": null
-        },
         {
           "key": "sankranti",
           "type": "sankranti",
@@ -4808,6 +4829,11 @@
           "key": "phagli",
           "type": "minor",
           "description": null
+        },
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Meena"
         }
       ],
       "outcome": "ok"
@@ -5593,20 +5619,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Jaipur|2025-06-11|all",
-      "sunrise": 1749600140573,
-      "sunset": 1749649847936,
-      "nextSunrise": 1749686542918,
+      "label": "Jaipur|2025-06-10|all",
+      "sunrise": 1749513739427,
+      "sunset": 1749563425480,
+      "nextSunrise": 1749600140573,
       "anchors": [
-        1749624994254,
-        1749639906463,
-        1749653447936,
-        1749668195427,
-        1749594380573,
-        1749612567413,
-        1749629964990,
-        1749649847936,
-        1749660856430
+        1749538582453,
+        1749553488269,
+        1749567025480,
+        1749581783026,
+        1749507979427,
+        1749526160940,
+        1749543551058,
+        1749563425480,
+        1749574440007
       ],
       "festivals": [
         {
@@ -6953,6 +6979,11 @@
           "key": "maha_navami",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -7018,20 +7049,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Jaipur|2025-10-07|all",
-      "sunrise": 1759798335847,
-      "sunset": 1759840601973,
-      "nextSunrise": 1759884765480,
+      "label": "Jaipur|2025-10-06|all",
+      "sunrise": 1759711906532,
+      "sunset": 1759754266194,
+      "nextSunrise": 1759798335847,
       "anchors": [
-        1759819468910,
-        1759832148747,
-        1759844201973,
-        1759862683726,
-        1759792575847,
-        1759808902378,
-        1759823695522,
-        1759840601973,
-        1759853851025
+        1759733086363,
+        1759745794261,
+        1759757866194,
+        1759776301020,
+        1759706146532,
+        1759722496447,
+        1759737322329,
+        1759754266194,
+        1759767487089
       ],
       "festivals": [
         {
@@ -9596,6 +9627,21 @@
           "key": "jagannath_rath_yatra",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Karka"
+        },
+        {
+          "key": "dakshinayana",
+          "type": "sankranti",
+          "description": "Karka"
+        },
+        {
+          "key": "harela",
+          "type": "sankranti",
+          "description": "Karka"
         }
       ],
       "outcome": "ok"
@@ -9621,21 +9667,6 @@
           "key": "vinayaka_chaturthi",
           "type": "minor",
           "description": null
-        },
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Karka"
-        },
-        {
-          "key": "dakshinayana",
-          "type": "sankranti",
-          "description": "Karka"
-        },
-        {
-          "key": "harela",
-          "type": "sankranti",
-          "description": "Karka"
         }
       ],
       "outcome": "ok"
@@ -10186,7 +10217,13 @@
         1787836953518,
         1787849046591
       ],
-      "festivals": [],
+      "festivals": [
+        {
+          "key": "yajur_upakarma",
+          "type": "major",
+          "description": null
+        }
+      ],
       "outcome": "ok"
     },
     {
@@ -10208,11 +10245,6 @@
       "festivals": [
         {
           "key": "raksha_bandhan",
-          "type": "major",
-          "description": null
-        },
-        {
-          "key": "yajur_upakarma",
           "type": "major",
           "description": null
         },
@@ -10677,11 +10709,6 @@
           "description": null
         },
         {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Tula"
-        },
-        {
           "key": "kati_bihu",
           "type": "sankranti",
           "description": "Tula"
@@ -10740,6 +10767,11 @@
           "key": "dussehra",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -10780,20 +10812,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Jaipur|2026-10-26|all",
-      "sunrise": 1792976557371,
-      "sunset": 1793017123236,
-      "nextSunrise": 1793062994577,
+      "label": "Jaipur|2026-10-25|all",
+      "sunrise": 1792890120609,
+      "sunset": 1792930773296,
+      "nextSunrise": 1792976557371,
       "anchors": [
-        1792996840303,
-        1793009010063,
-        1793020723236,
-        1793040058906,
-        1792970797371,
-        1792986698837,
-        1793000896890,
-        1793017123236,
-        1793030884638
+        1792910446952,
+        1792922642758,
+        1792934373296,
+        1792953665333,
+        1792884360609,
+        1792900283780,
+        1792914512221,
+        1792930773296,
+        1792944508518
       ],
       "festivals": [
         {
@@ -11185,6 +11217,11 @@
           "key": "kartik_somvar",
           "type": "minor",
           "description": null
+        },
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Vrischika"
         }
       ],
       "outcome": "ok"
@@ -13658,6 +13695,11 @@
           "key": "nag_panchami",
           "type": "minor",
           "description": null
+        },
+        {
+          "key": "yajur_upakarma",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -13821,11 +13863,6 @@
       "festivals": [
         {
           "key": "raksha_bandhan",
-          "type": "major",
-          "description": null
-        },
-        {
-          "key": "yajur_upakarma",
           "type": "major",
           "description": null
         },
@@ -14378,6 +14415,11 @@
           "key": "dussehra",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -14418,20 +14460,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Jaipur|2027-10-15|all",
-      "sunrise": 1823561767142,
-      "sunset": 1823603337373,
-      "nextSunrise": 1823648199534,
+      "label": "Jaipur|2027-10-14|all",
+      "sunrise": 1823475335144,
+      "sunset": 1823516997075,
+      "nextSunrise": 1823561767142,
       "anchors": [
-        1823582552257,
-        1823595023326,
-        1823606937373,
-        1823625768453,
-        1823556007142,
-        1823572159699,
-        1823586709280,
-        1823603337373,
-        1823616796021
+        1823496166109,
+        1823508664688,
+        1823520597075,
+        1823539382108,
+        1823469575144,
+        1823485750626,
+        1823500332302,
+        1823516997075,
+        1823530428095
       ],
       "festivals": [
         {
@@ -16134,6 +16176,11 @@
       ],
       "festivals": [
         {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Mesha"
+        },
+        {
           "key": "baisakhi",
           "type": "sankranti",
           "description": "Mesha"
@@ -16158,11 +16205,6 @@
         1839343340151
       ],
       "festivals": [
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
         {
           "key": "puthandu",
           "type": "sankranti",
@@ -16512,20 +16554,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Jaipur|2028-06-07|all",
-      "sunrise": 1843948942975,
-      "sunset": 1843998560352,
-      "nextSunrise": 1844035340733,
+      "label": "Jaipur|2028-06-06|all",
+      "sunrise": 1843862546462,
+      "sunset": 1843912135148,
+      "nextSunrise": 1843948942975,
       "anchors": [
-        1843973751663,
-        1843988636876,
-        1844002160352,
-        1844016950542,
-        1843943182975,
-        1843961347319,
-        1843978713401,
-        1843998560352,
-        1844009594466
+        1843887340805,
+        1843902217410,
+        1843915735148,
+        1843930539061,
+        1843856786462,
+        1843874943633,
+        1843892299673,
+        1843912135148,
+        1843923177496
       ],
       "festivals": [
         {
@@ -17357,6 +17399,16 @@
           "key": "ekadashi",
           "type": "ekadashi",
           "description": "Dashami-viddha: Smarta fast observed today; Vaishnava fast next day (Dwadashi)."
+        },
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Simha"
+        },
+        {
+          "key": "singh_sankranti",
+          "type": "sankranti",
+          "description": "Simha"
         }
       ],
       "outcome": "ok"
@@ -17382,16 +17434,6 @@
           "key": "vaishnava_ekadashi",
           "type": "vaishnava_ekadashi",
           "description": "Dashami-viddha Ekadashi: Vaishnava fast observed today (Dwadashi)."
-        },
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Simha"
-        },
-        {
-          "key": "singh_sankranti",
-          "type": "sankranti",
-          "description": "Simha"
         }
       ],
       "outcome": "ok"
@@ -17632,6 +17674,41 @@
       "outcome": "ok"
     },
     {
+      "label": "Jaipur|2028-09-16|all",
+      "sunrise": 1852677771256,
+      "sunset": 1852721994246,
+      "nextSunrise": 1852764197121,
+      "anchors": [
+        1852699882751,
+        1852713149648,
+        1852725594246,
+        1852743095683,
+        1852672011256,
+        1852688827003,
+        1852704305050,
+        1852721994246,
+        1852734655108
+      ],
+      "festivals": [
+        {
+          "key": "pradosha",
+          "type": "pradosha",
+          "description": "Shani Pradosha"
+        },
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Kanya"
+        },
+        {
+          "key": "sair",
+          "type": "sankranti",
+          "description": "Kanya"
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
       "label": "Jaipur|2028-09-17|all",
       "sunrise": 1852764197121,
       "sunset": 1852808325695,
@@ -17652,16 +17729,6 @@
           "key": "masik_shivaratri",
           "type": "minor",
           "description": null
-        },
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Kanya"
-        },
-        {
-          "key": "sair",
-          "type": "sankranti",
-          "description": "Kanya"
         }
       ],
       "outcome": "ok"
@@ -17802,6 +17869,11 @@
           "key": "dussehra",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -17842,20 +17914,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Jaipur|2028-10-03|all",
-      "sunrise": 1854147026973,
-      "sunset": 1854189642788,
-      "nextSunrise": 1854233455504,
+      "label": "Jaipur|2028-10-02|all",
+      "sunrise": 1854060598715,
+      "sunset": 1854103308643,
+      "nextSunrise": 1854147026973,
       "anchors": [
-        1854168334880,
-        1854181119625,
-        1854193242788,
-        1854211549146,
-        1854141266973,
-        1854157680926,
-        1854172596462,
-        1854189642788,
-        1854202786602
+        1854081953679,
+        1854094766657,
+        1854106908643,
+        1854125167808,
+        1854054838715,
+        1854071276197,
+        1854086224671,
+        1854103308643,
+        1854116424142
       ],
       "festivals": [
         {
@@ -19652,6 +19724,11 @@
       ],
       "festivals": [
         {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Mesha"
+        },
+        {
           "key": "baisakhi",
           "type": "sankranti",
           "description": "Mesha"
@@ -19676,11 +19753,6 @@
         1713112636079
       ],
       "festivals": [
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
         {
           "key": "puthandu",
           "type": "sankranti",
@@ -20264,20 +20336,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Delhi|2024-06-22|all",
-      "sunrise": 1719014054955,
-      "sunset": 1719064334740,
-      "nextSunrise": 1719100469674,
+      "label": "Delhi|2024-06-21|all",
+      "sunrise": 1718927641294,
+      "sunset": 1718977923181,
+      "nextSunrise": 1719014054955,
       "anchors": [
-        1719039194847,
-        1719054278783,
-        1719067934740,
-        1719082402207,
-        1719008294955,
-        1719026624901,
-        1719044222826,
-        1719064334740,
-        1719075175220
+        1718952782237,
+        1718967866803,
+        1718981523181,
+        1718995989068,
+        1718921881294,
+        1718940211765,
+        1718957810426,
+        1718977923181,
+        1718988762713
       ],
       "festivals": [
         {
@@ -21019,31 +21091,6 @@
           "key": "ekadashi",
           "type": "ekadashi",
           "description": "Putrada (Pavitra) Ekadashi"
-        }
-      ],
-      "outcome": "ok"
-    },
-    {
-      "label": "Delhi|2024-08-17|all",
-      "sunrise": 1723854098986,
-      "sunset": 1723901298468,
-      "nextSunrise": 1723940530908,
-      "anchors": [
-        1723877698727,
-        1723891858571,
-        1723904898468,
-        1723920914688,
-        1723848338986,
-        1723865898856,
-        1723882418675,
-        1723901298468,
-        1723913068200
-      ],
-      "festivals": [
-        {
-          "key": "pradosha",
-          "type": "pradosha",
-          "description": "Shani Pradosha"
         },
         {
           "key": "sankranti",
@@ -21354,6 +21401,36 @@
       "outcome": "ok"
     },
     {
+      "label": "Delhi|2024-09-16|all",
+      "sunrise": 1726447002669,
+      "sunset": 1726491280557,
+      "nextSunrise": 1726533431844,
+      "anchors": [
+        1726469141613,
+        1726482424979,
+        1726494880557,
+        1726512356200,
+        1726441242669,
+        1726458072141,
+        1726473569401,
+        1726491280557,
+        1726503925943
+      ],
+      "festivals": [
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Kanya"
+        },
+        {
+          "key": "sair",
+          "type": "sankranti",
+          "description": "Kanya"
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
       "label": "Delhi|2024-09-17|all",
       "sunrise": 1726533431844,
       "sunset": 1726577608346,
@@ -21374,16 +21451,6 @@
           "key": "anant_chaturdashi",
           "type": "major",
           "description": null
-        },
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Kanya"
-        },
-        {
-          "key": "sair",
-          "type": "sankranti",
-          "description": "Kanya"
         }
       ],
       "outcome": "ok"
@@ -21629,6 +21696,11 @@
           "key": "dussehra",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -21689,6 +21761,31 @@
       "outcome": "ok"
     },
     {
+      "label": "Delhi|2024-10-16|all",
+      "sunrise": 1729039960891,
+      "sunset": 1729081214160,
+      "nextSunrise": 1729126397422,
+      "anchors": [
+        1729060587525,
+        1729072963506,
+        1729084814160,
+        1729103805791,
+        1729034200891,
+        1729050274208,
+        1729064712852,
+        1729081214160,
+        1729094769138
+      ],
+      "festivals": [
+        {
+          "key": "sharad_purnima",
+          "type": "major",
+          "description": null
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
       "label": "Delhi|2024-10-17|all",
       "sunrise": 1729126397422,
       "sunset": 1729167553040,
@@ -21705,11 +21802,6 @@
         1729181137434
       ],
       "festivals": [
-        {
-          "key": "sharad_purnima",
-          "type": "major",
-          "description": null
-        },
         {
           "key": "sankranti",
           "type": "sankranti",
@@ -23043,6 +23135,11 @@
           "key": "phagli",
           "type": "minor",
           "description": null
+        },
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Meena"
         }
       ],
       "outcome": "ok"
@@ -23853,20 +23950,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Delhi|2025-06-11|all",
-      "sunrise": 1749599566270,
-      "sunset": 1749649740244,
-      "nextSunrise": 1749685967831,
+      "label": "Delhi|2025-06-10|all",
+      "sunrise": 1749513165989,
+      "sunset": 1749563316977,
+      "nextSunrise": 1749599566270,
       "anchors": [
-        1749624653257,
-        1749639705449,
-        1749653340244,
-        1749667854037,
-        1749593806270,
-        1749612109763,
-        1749629670654,
-        1749649740244,
-        1749660608520
+        1749538241483,
+        1749553286779,
+        1749566916977,
+        1749581441623,
+        1749507405989,
+        1749525703736,
+        1749543256581,
+        1749563316977,
+        1749574191764
       ],
       "festivals": [
         {
@@ -25238,6 +25335,11 @@
           "key": "maha_navami",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -25303,20 +25405,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Delhi|2025-10-07|all",
-      "sunrise": 1759798041515,
-      "sunset": 1759840212359,
-      "nextSunrise": 1759884474666,
+      "label": "Delhi|2025-10-06|all",
+      "sunrise": 1759711608680,
+      "sunset": 1759753880095,
+      "nextSunrise": 1759798041515,
       "anchors": [
-        1759819126937,
-        1759831778190,
-        1759843812359,
-        1759862343512,
-        1759792281515,
-        1759808584226,
-        1759823344021,
-        1759840212359,
-        1759853491051
+        1759732744387,
+        1759745425812,
+        1759757480095,
+        1759775960805,
+        1759705848680,
+        1759722176533,
+        1759736971529,
+        1759753880095,
+        1759767128521
       ],
       "festivals": [
         {
@@ -27875,6 +27977,21 @@
           "key": "jagannath_rath_yatra",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Karka"
+        },
+        {
+          "key": "dakshinayana",
+          "type": "sankranti",
+          "description": "Karka"
+        },
+        {
+          "key": "harela",
+          "type": "sankranti",
+          "description": "Karka"
         }
       ],
       "outcome": "ok"
@@ -27900,21 +28017,6 @@
           "key": "vinayaka_chaturthi",
           "type": "minor",
           "description": null
-        },
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Karka"
-        },
-        {
-          "key": "dakshinayana",
-          "type": "sankranti",
-          "description": "Karka"
-        },
-        {
-          "key": "harela",
-          "type": "sankranti",
-          "description": "Karka"
         }
       ],
       "outcome": "ok"
@@ -28450,6 +28552,31 @@
       "outcome": "ok"
     },
     {
+      "label": "Delhi|2026-08-27|all",
+      "sunrise": 1787790398094,
+      "sunset": 1787836707962,
+      "nextSunrise": 1787876828501,
+      "anchors": [
+        1787813553028,
+        1787827445988,
+        1787840307962,
+        1787856768231,
+        1787784638094,
+        1787801975561,
+        1787818184014,
+        1787836707962,
+        1787848744123
+      ],
+      "festivals": [
+        {
+          "key": "yajur_upakarma",
+          "type": "major",
+          "description": null
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
       "label": "Delhi|2026-08-28|all",
       "sunrise": 1787876828501,
       "sunset": 1787923042279,
@@ -28468,11 +28595,6 @@
       "festivals": [
         {
           "key": "raksha_bandhan",
-          "type": "major",
-          "description": null
-        },
-        {
-          "key": "yajur_upakarma",
           "type": "major",
           "description": null
         },
@@ -28937,11 +29059,6 @@
           "description": null
         },
         {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Tula"
-        },
-        {
           "key": "kati_bihu",
           "type": "sankranti",
           "description": "Tula"
@@ -29000,6 +29117,11 @@
           "key": "dussehra",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -29040,20 +29162,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Delhi|2026-10-26|all",
-      "sunrise": 1792976327524,
-      "sunset": 1793016669286,
-      "nextSunrise": 1793062768030,
+      "label": "Delhi|2026-10-25|all",
+      "sunrise": 1792889887443,
+      "sunset": 1792930322656,
+      "nextSunrise": 1792976327524,
       "anchors": [
-        1792996498405,
-        1793008600933,
-        1793020269286,
-        1793039718658,
-        1792970567524,
-        1792986412964,
-        1793000532581,
-        1793016669286,
-        1793030498909
+        1792910105049,
+        1792922235613,
+        1792933922656,
+        1792953325090,
+        1792884127443,
+        1792899996246,
+        1792914148570,
+        1792930322656,
+        1792944124116
       ],
       "festivals": [
         {
@@ -29445,6 +29567,11 @@
           "key": "kartik_somvar",
           "type": "minor",
           "description": null
+        },
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Vrischika"
         }
       ],
       "outcome": "ok"
@@ -31899,6 +32026,11 @@
           "key": "nag_panchami",
           "type": "minor",
           "description": null
+        },
+        {
+          "key": "yajur_upakarma",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -32062,11 +32194,6 @@
       "festivals": [
         {
           "key": "raksha_bandhan",
-          "type": "major",
-          "description": null
-        },
-        {
-          "key": "yajur_upakarma",
           "type": "major",
           "description": null
         },
@@ -32638,6 +32765,11 @@
           "key": "dussehra",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -32678,20 +32810,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Delhi|2027-10-15|all",
-      "sunrise": 1823561499085,
-      "sunset": 1823602921540,
-      "nextSunrise": 1823647934938,
+      "label": "Delhi|2027-10-14|all",
+      "sunrise": 1823475063616,
+      "sunset": 1823516584705,
+      "nextSunrise": 1823561499085,
       "anchors": [
-        1823582210312,
-        1823594637049,
-        1823606521540,
-        1823625428239,
-        1823555739085,
-        1823571854698,
-        1823586352558,
-        1823602921540,
-        1823616425559
+        1823495824160,
+        1823508280487,
+        1823520184705,
+        1823539041895,
+        1823469303616,
+        1823485443888,
+        1823499976269,
+        1823516584705,
+        1823530059019
       ],
       "festivals": [
         {
@@ -34399,6 +34531,11 @@
       ],
       "festivals": [
         {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Mesha"
+        },
+        {
           "key": "baisakhi",
           "type": "sankranti",
           "description": "Mesha"
@@ -34423,11 +34560,6 @@
         1839343035873
       ],
       "festivals": [
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
         {
           "key": "puthandu",
           "type": "sankranti",
@@ -34796,20 +34928,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Delhi|2028-06-07|all",
-      "sunrise": 1843948372299,
-      "sunset": 1843998449226,
-      "nextSunrise": 1844034768984,
+      "label": "Delhi|2028-06-06|all",
+      "sunrise": 1843861976936,
+      "sunset": 1843912022922,
+      "nextSunrise": 1843948372299,
       "anchors": [
-        1843973410762,
-        1843988433840,
-        1844002049226,
-        1844016609105,
-        1843942612299,
-        1843960891530,
-        1843978418455,
-        1843998449226,
-        1844009345153
+        1843886999929,
+        1843902013724,
+        1843915622922,
+        1843930197610,
+        1843856216936,
+        1843874488432,
+        1843892004527,
+        1843912022922,
+        1843922927735
       ],
       "festivals": [
         {
@@ -35660,6 +35792,16 @@
           "key": "ekadashi",
           "type": "ekadashi",
           "description": "Dashami-viddha: Smarta fast observed today; Vaishnava fast next day (Dwadashi)."
+        },
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Simha"
+        },
+        {
+          "key": "singh_sankranti",
+          "type": "sankranti",
+          "description": "Simha"
         }
       ],
       "outcome": "ok"
@@ -35685,16 +35827,6 @@
           "key": "vaishnava_ekadashi",
           "type": "vaishnava_ekadashi",
           "description": "Dashami-viddha Ekadashi: Vaishnava fast observed today (Dwadashi)."
-        },
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Simha"
-        },
-        {
-          "key": "singh_sankranti",
-          "type": "sankranti",
-          "description": "Simha"
         }
       ],
       "outcome": "ok"
@@ -35935,6 +36067,41 @@
       "outcome": "ok"
     },
     {
+      "label": "Delhi|2028-09-16|all",
+      "sunrise": 1852677403552,
+      "sunset": 1852721677866,
+      "nextSunrise": 1852763832949,
+      "anchors": [
+        1852699540709,
+        1852712823003,
+        1852725277866,
+        1852742755407,
+        1852671643552,
+        1852688472130,
+        1852703968140,
+        1852721677866,
+        1852734324390
+      ],
+      "festivals": [
+        {
+          "key": "pradosha",
+          "type": "pradosha",
+          "description": "Shani Pradosha"
+        },
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Kanya"
+        },
+        {
+          "key": "sair",
+          "type": "sankranti",
+          "description": "Kanya"
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
       "label": "Delhi|2028-09-17|all",
       "sunrise": 1852763832949,
       "sunset": 1852808005790,
@@ -35955,16 +36122,6 @@
           "key": "masik_shivaratri",
           "type": "minor",
           "description": null
-        },
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Kanya"
-        },
-        {
-          "key": "sair",
-          "type": "sankranti",
-          "description": "Kanya"
         }
       ],
       "outcome": "ok"
@@ -36105,6 +36262,11 @@
           "key": "dussehra",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -36145,20 +36307,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Delhi|2028-10-03|all",
-      "sunrise": 1854146719487,
-      "sunset": 1854189266304,
-      "nextSunrise": 1854233151552,
+      "label": "Delhi|2028-10-02|all",
+      "sunrise": 1854060287692,
+      "sunset": 1854102935688,
+      "nextSunrise": 1854146719487,
       "anchors": [
-        1854167992895,
-        1854180756940,
-        1854192866304,
-        1854211208928,
-        1854140959487,
-        1854157356191,
-        1854172247577,
-        1854189266304,
-        1854202431878
+        1854081611690,
+        1854094406088,
+        1854106535688,
+        1854124827587,
+        1854054527692,
+        1854070949691,
+        1854085876489,
+        1854102935688,
+        1854116070827
       ],
       "festivals": [
         {
@@ -38458,20 +38620,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Delhi|2029-06-26|all",
-      "sunrise": 1877126116479,
-      "sunset": 1877176366978,
-      "nextSunrise": 1877212534963,
+      "label": "Delhi|2029-06-25|all",
+      "sunrise": 1877039698953,
+      "sunset": 1877089960054,
+      "nextSunrise": 1877126116479,
       "anchors": [
-        1877151241728,
-        1877166316878,
-        1877179966978,
-        1877194450970,
-        1877120356479,
-        1877138679103,
-        1877156266778,
-        1877176366978,
-        1877187217373
+        1877064829503,
+        1877079907833,
+        1877093560054,
+        1877108038266,
+        1877033938953,
+        1877052264228,
+        1877069855613,
+        1877089960054,
+        1877100806981
       ],
       "festivals": [
         {
@@ -39748,6 +39910,11 @@
           "key": "maha_navami",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -39843,20 +40010,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Delhi|2029-10-22|all",
-      "sunrise": 1887324978990,
-      "sunset": 1887365672537,
-      "nextSunrise": 1887411417947,
+      "label": "Delhi|2029-10-21|all",
+      "sunrise": 1887238540455,
+      "sunset": 1887279329526,
+      "nextSunrise": 1887324978990,
       "anchors": [
-        1887345325763,
-        1887357533827,
-        1887369272537,
-        1887388545242,
-        1887319218990,
-        1887335152376,
-        1887349395118,
-        1887365672537,
-        1887379396160
+        1887258934990,
+        1887271171711,
+        1887282929526,
+        1887302154258,
+        1887232780455,
+        1887248737722,
+        1887263013897,
+        1887279329526,
+        1887293024365
       ],
       "festivals": [
         {
@@ -42341,27 +42508,7 @@
           "key": "mangala_gauri",
           "type": "minor",
           "description": null
-        }
-      ],
-      "outcome": "ok"
-    },
-    {
-      "label": "Delhi|2030-07-17|all",
-      "sunrise": 1910477057021,
-      "sunset": 1910526610326,
-      "nextSunrise": 1910563488677,
-      "anchors": [
-        1910501833673,
-        1910516699665,
-        1910530210326,
-        1910545049501,
-        1910471297021,
-        1910489445347,
-        1910506789004,
-        1910526610326,
-        1910537673831
-      ],
-      "festivals": [
+        },
         {
           "key": "sankranti",
           "type": "sankranti",
@@ -43405,6 +43552,11 @@
           "key": "maha_navami",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -43470,20 +43622,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Delhi|2030-10-11|all",
-      "sunrise": 1917910168026,
-      "sunset": 1917951960037,
-      "nextSunrise": 1917996602466,
+      "label": "Delhi|2030-10-10|all",
+      "sunrise": 1917823733941,
+      "sunset": 1917865625669,
+      "nextSunrise": 1917910168026,
       "anchors": [
-        1917931064031,
-        1917943601634,
-        1917955560037,
-        1917974281251,
-        1917904408026,
-        1917920616028,
-        1917935243232,
-        1917951960037,
-        1917965352765
+        1917844679805,
+        1917857247323,
+        1917869225669,
+        1917887896847,
+        1917817973941,
+        1917834206873,
+        1917848868977,
+        1917865625669,
+        1917878988376
       ],
       "festivals": [
         {
@@ -43571,11 +43723,6 @@
         1918569920138
       ],
       "festivals": [
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Tula"
-        },
         {
           "key": "kati_bihu",
           "type": "sankranti",
@@ -44050,11 +44197,6 @@
           "key": "ravi_pushya",
           "type": "minor",
           "description": null
-        },
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Vrischika"
         }
       ],
       "outcome": "ok"
@@ -44884,6 +45026,11 @@
           "key": "phagli",
           "type": "minor",
           "description": null
+        },
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Meena"
         }
       ],
       "outcome": "ok"
@@ -45688,20 +45835,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Pune|2025-06-11|all",
-      "sunrise": 1749601650897,
-      "sunset": 1749649262252,
-      "nextSunrise": 1749688056685,
+      "label": "Pune|2025-06-10|all",
+      "sunrise": 1749515245963,
+      "sunset": 1749562843370,
+      "nextSunrise": 1749601650897,
       "anchors": [
-        1749625456574,
-        1749639739981,
-        1749652862252,
-        1749668659468,
-        1749595890897,
-        1749613553735,
-        1749630217710,
-        1749649262252,
-        1749660900581
+        1749539044666,
+        1749553323888,
+        1749566443370,
+        1749582247133,
+        1749509485963,
+        1749527145314,
+        1749543804407,
+        1749562843370,
+        1749574485628
       ],
       "festivals": [
         {
@@ -47067,6 +47214,11 @@
           "key": "maha_navami",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -47132,20 +47284,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Pune|2025-10-07|all",
-      "sunrise": 1759798582737,
-      "sunset": 1759841289248,
-      "nextSunrise": 1759884996383,
+      "label": "Pune|2025-10-06|all",
+      "sunrise": 1759712169437,
+      "sunset": 1759754937492,
+      "nextSunrise": 1759798582737,
       "anchors": [
-        1759819935992,
-        1759832747945,
-        1759844889248,
-        1759863142815,
-        1759792822737,
-        1759809259364,
-        1759824206643,
-        1759841289248,
-        1759854401388
+        1759733553464,
+        1759746383881,
+        1759758537492,
+        1759776760114,
+        1759706409437,
+        1759722861450,
+        1759737830270,
+        1759754937492,
+        1759768031065
       ],
       "festivals": [
         {
@@ -49685,6 +49837,21 @@
           "key": "jagannath_rath_yatra",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Karka"
+        },
+        {
+          "key": "dakshinayana",
+          "type": "sankranti",
+          "description": "Karka"
+        },
+        {
+          "key": "harela",
+          "type": "sankranti",
+          "description": "Karka"
         }
       ],
       "outcome": "ok"
@@ -49710,21 +49877,6 @@
           "key": "vinayaka_chaturthi",
           "type": "minor",
           "description": null
-        },
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Karka"
-        },
-        {
-          "key": "dakshinayana",
-          "type": "sankranti",
-          "description": "Karka"
-        },
-        {
-          "key": "harela",
-          "type": "sankranti",
-          "description": "Karka"
         }
       ],
       "outcome": "ok"
@@ -50260,6 +50412,31 @@
       "outcome": "ok"
     },
     {
+      "label": "Pune|2026-08-27|all",
+      "sunrise": 1787791739134,
+      "sunset": 1787836985979,
+      "nextSunrise": 1787878151007,
+      "anchors": [
+        1787814362556,
+        1787827936610,
+        1787840585979,
+        1787857568493,
+        1787785979134,
+        1787803050845,
+        1787818887241,
+        1787836985979,
+        1787849335487
+      ],
+      "festivals": [
+        {
+          "key": "yajur_upakarma",
+          "type": "major",
+          "description": null
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
       "label": "Pune|2026-08-28|all",
       "sunrise": 1787878151007,
       "sunset": 1787923338836,
@@ -50278,11 +50455,6 @@
       "festivals": [
         {
           "key": "raksha_bandhan",
-          "type": "major",
-          "description": null
-        },
-        {
-          "key": "yajur_upakarma",
           "type": "major",
           "description": null
         },
@@ -50747,11 +50919,6 @@
           "description": null
         },
         {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Tula"
-        },
-        {
           "key": "kati_bihu",
           "type": "sankranti",
           "description": "Tula"
@@ -50810,6 +50977,11 @@
           "key": "dussehra",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -50850,20 +51022,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Pune|2026-10-26|all",
-      "sunrise": 1792976511651,
-      "sunset": 1793018102257,
-      "nextSunrise": 1793062933924,
+      "label": "Pune|2026-10-25|all",
+      "sunrise": 1792890089913,
+      "sunset": 1792931737351,
+      "nextSunrise": 1792976511651,
       "anchors": [
-        1792997306954,
-        1793009784135,
-        1793021702257,
-        1793040518090,
-        1792970751651,
-        1792986909302,
-        1793001466014,
-        1793018102257,
-        1793031551757
+        1792910913632,
+        1792923407863,
+        1792935337351,
+        1792954124501,
+        1792884329913,
+        1792900501772,
+        1792915078375,
+        1792931737351,
+        1792945169641
       ],
       "festivals": [
         {
@@ -51255,6 +51427,11 @@
           "key": "kartik_somvar",
           "type": "minor",
           "description": null
+        },
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Vrischika"
         }
       ],
       "outcome": "ok"
@@ -57107,6 +57284,11 @@
       ],
       "festivals": [
         {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Mesha"
+        },
+        {
           "key": "baisakhi",
           "type": "sankranti",
           "description": "Mesha"
@@ -57132,6 +57314,11 @@
       ],
       "festivals": [
         {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Mesha"
+        },
+        {
           "key": "baisakhi",
           "type": "sankranti",
           "description": "Mesha"
@@ -57156,11 +57343,6 @@
         1839341999710
       ],
       "festivals": [
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
         {
           "key": "puthandu",
           "type": "sankranti",
@@ -57202,11 +57384,6 @@
       ],
       "festivals": [
         {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
-        {
           "key": "vishu",
           "type": "sankranti",
           "description": "Mesha"
@@ -57232,11 +57409,6 @@
       ],
       "festivals": [
         {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
-        {
           "key": "pohela_boishakh",
           "type": "sankranti",
           "description": "Mesha"
@@ -57261,11 +57433,6 @@
         1839341999710
       ],
       "festivals": [
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
         {
           "key": "puthandu",
           "type": "sankranti",
@@ -65263,6 +65430,11 @@
       ],
       "festivals": [
         {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Mesha"
+        },
+        {
           "key": "baisakhi",
           "type": "sankranti",
           "description": "Mesha"
@@ -65288,6 +65460,11 @@
       ],
       "festivals": [
         {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Mesha"
+        },
+        {
           "key": "baisakhi",
           "type": "sankranti",
           "description": "Mesha"
@@ -65312,11 +65489,6 @@
         1839342906215
       ],
       "festivals": [
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
         {
           "key": "puthandu",
           "type": "sankranti",
@@ -65358,11 +65530,6 @@
       ],
       "festivals": [
         {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
-        {
           "key": "vishu",
           "type": "sankranti",
           "description": "Mesha"
@@ -65388,11 +65555,6 @@
       ],
       "festivals": [
         {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
-        {
           "key": "pohela_boishakh",
           "type": "sankranti",
           "description": "Mesha"
@@ -65417,11 +65579,6 @@
         1839342906215
       ],
       "festivals": [
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
         {
           "key": "puthandu",
           "type": "sankranti",
@@ -73449,6 +73606,11 @@
       ],
       "festivals": [
         {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Mesha"
+        },
+        {
           "key": "baisakhi",
           "type": "sankranti",
           "description": "Mesha"
@@ -73474,6 +73636,11 @@
       ],
       "festivals": [
         {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Mesha"
+        },
+        {
           "key": "baisakhi",
           "type": "sankranti",
           "description": "Mesha"
@@ -73498,11 +73665,6 @@
         1839340232718
       ],
       "festivals": [
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
         {
           "key": "puthandu",
           "type": "sankranti",
@@ -73544,11 +73706,6 @@
       ],
       "festivals": [
         {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
-        {
           "key": "vishu",
           "type": "sankranti",
           "description": "Mesha"
@@ -73574,11 +73731,6 @@
       ],
       "festivals": [
         {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
-        {
           "key": "pohela_boishakh",
           "type": "sankranti",
           "description": "Mesha"
@@ -73603,11 +73755,6 @@
         1839340232718
       ],
       "festivals": [
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
         {
           "key": "puthandu",
           "type": "sankranti",
@@ -81607,6 +81754,11 @@
       ],
       "festivals": [
         {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Mesha"
+        },
+        {
           "key": "baisakhi",
           "type": "sankranti",
           "description": "Mesha"
@@ -81632,6 +81784,11 @@
       ],
       "festivals": [
         {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Mesha"
+        },
+        {
           "key": "baisakhi",
           "type": "sankranti",
           "description": "Mesha"
@@ -81656,11 +81813,6 @@
         1839343665685
       ],
       "festivals": [
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
         {
           "key": "puthandu",
           "type": "sankranti",
@@ -81702,11 +81854,6 @@
       ],
       "festivals": [
         {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
-        {
           "key": "vishu",
           "type": "sankranti",
           "description": "Mesha"
@@ -81732,11 +81879,6 @@
       ],
       "festivals": [
         {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
-        {
           "key": "pohela_boishakh",
           "type": "sankranti",
           "description": "Mesha"
@@ -81761,11 +81903,6 @@
         1839343665685
       ],
       "festivals": [
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
         {
           "key": "puthandu",
           "type": "sankranti",
@@ -88782,6 +88919,11 @@
       ],
       "festivals": [
         {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Mithuna"
+        },
+        {
           "key": "raja_sankranti",
           "type": "sankranti",
           "description": "Mithuna"
@@ -88806,11 +88948,6 @@
         1781608005294
       ],
       "festivals": [
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mithuna"
-        },
         {
           "key": "raja_basi",
           "type": "major",
@@ -88885,20 +89022,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Sydney|2026-06-30|all",
-      "sunrise": 1782766863968,
-      "sunset": 1782802594534,
-      "nextSunrise": 1782853263646,
+      "label": "Sydney|2026-06-29|all",
+      "sunrise": 1782680462750,
+      "sunset": 1782716171328,
+      "nextSunrise": 1782766863968,
       "anchors": [
-        1782784729251,
-        1782795448420,
-        1782806194534,
-        1782827929090,
-        1782761103968,
-        1782775796609,
-        1782788302307,
-        1782802594534,
-        1782817795267
+        1782698317039,
+        1782709029612,
+        1782719771328,
+        1782741517648,
+        1782674702750,
+        1782689389894,
+        1782701887896,
+        1782716171328,
+        1782731379120
       ],
       "festivals": [
         {
@@ -90179,6 +90316,31 @@
       "outcome": "ok"
     },
     {
+      "label": "Sydney|2026-10-20|all",
+      "sunrise": 1792436895233,
+      "sunset": 1792483942152,
+      "nextSunrise": 1792523224318,
+      "anchors": [
+        1792460418692,
+        1792474532768,
+        1792487542152,
+        1792503583235,
+        1792431135233,
+        1792448656962,
+        1792465123384,
+        1792483942152,
+        1792495726801
+      ],
+      "festivals": [
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
       "label": "Sydney|2026-10-21|all",
       "sunrise": 1792523224318,
       "sunset": 1792570392495,
@@ -90239,20 +90401,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Sydney|2026-10-26|all",
-      "sunrise": 1792954883741,
-      "sunset": 1793002649952,
-      "nextSunrise": 1793041218657,
+      "label": "Sydney|2026-10-25|all",
+      "sunrise": 1792868549880,
+      "sunset": 1792916197689,
+      "nextSunrise": 1792954883741,
       "anchors": [
-        1792978766846,
-        1792993096709,
-        1793006249952,
-        1793021934304,
-        1792949123741,
-        1792966825293,
-        1792983543467,
-        1793002649952,
-        1793014220563
+        1792892373784,
+        1792906668127,
+        1792919797689,
+        1792935540715,
+        1792862789880,
+        1792880461832,
+        1792897138565,
+        1792916197689,
+        1792927803504
       ],
       "festivals": [
         {
@@ -91418,6 +91580,11 @@
           "key": "ekadashi",
           "type": "ekadashi",
           "description": "Vriddha Dwadashi: Smarta fast observed today; Vaishnava fast next day (Dwadashi)."
+        },
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Kumbha"
         }
       ],
       "outcome": "ok"
@@ -91443,11 +91610,6 @@
           "key": "vaishnava_ekadashi",
           "type": "vaishnava_ekadashi",
           "description": "Vriddha Dwadashi: Vaishnava fast observed today; the Smarta fast was yesterday."
-        },
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Kumbha"
         }
       ],
       "outcome": "ok"
@@ -91648,6 +91810,11 @@
           "key": "ekadashi",
           "type": "ekadashi",
           "description": "Papamochani Ekadashi"
+        },
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Meena"
         }
       ],
       "outcome": "ok"
@@ -92168,11 +92335,6 @@
           "key": "masik_shivaratri",
           "type": "minor",
           "description": null
-        },
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Vrishabha"
         }
       ],
       "outcome": "ok"
@@ -93915,6 +94077,11 @@
       "festivals": [
         {
           "key": "maha_navami",
+          "type": "major",
+          "description": null
+        },
+        {
+          "key": "ayudha_puja",
           "type": "major",
           "description": null
         }
@@ -97340,6 +97507,11 @@
           "key": "maha_navami",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -97405,6 +97577,31 @@
       "outcome": "ok"
     },
     {
+      "label": "Longyearbyen|2024-10-16|all",
+      "sunrise": 1729064373164,
+      "sunset": 1729086227653,
+      "nextSunrise": 1729151378706,
+      "anchors": [
+        1729075300408,
+        1729081856755,
+        1729089827653,
+        1729118803179,
+        1729058613164,
+        1729069836786,
+        1729077485857,
+        1729086227653,
+        1729105772968
+      ],
+      "festivals": [
+        {
+          "key": "sharad_purnima",
+          "type": "major",
+          "description": null
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
       "label": "Longyearbyen|2024-10-17|all",
       "sunrise": 1729151378706,
       "sunset": 1729172000023,
@@ -97421,11 +97618,6 @@
         1729191924004
       ],
       "festivals": [
-        {
-          "key": "sharad_purnima",
-          "type": "major",
-          "description": null
-        },
         {
           "key": "sankranti",
           "type": "sankranti",
@@ -99049,11 +99241,6 @@
       ],
       "festivals": [
         {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
-        {
           "key": "puthandu",
           "type": "sankranti",
           "description": "Mesha"
@@ -100457,6 +100644,36 @@
       "outcome": "ok"
     },
     {
+      "label": "Longyearbyen|2025-09-16|all",
+      "sunrise": 1757994359199,
+      "sunset": 1758045241081,
+      "nextSunrise": 1758081202718,
+      "anchors": [
+        1758019800140,
+        1758035064704,
+        1758048841081,
+        1758063221899,
+        1757988599199,
+        1758007079669,
+        1758024888328,
+        1758045241081,
+        1758056029572
+      ],
+      "festivals": [
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Kanya"
+        },
+        {
+          "key": "sair",
+          "type": "sankranti",
+          "description": "Kanya"
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
       "label": "Longyearbyen|2025-09-17|all",
       "sunrise": 1758081202718,
       "sunset": 1758131161735,
@@ -100487,16 +100704,6 @@
           "key": "ekadashi",
           "type": "ekadashi",
           "description": "Indira Ekadashi"
-        },
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Kanya"
-        },
-        {
-          "key": "sair",
-          "type": "sankranti",
-          "description": "Kanya"
         }
       ],
       "outcome": "ok"
@@ -100655,6 +100862,31 @@
         },
         {
           "key": "maha_navami",
+          "type": "major",
+          "description": null
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "label": "Longyearbyen|2025-10-01|all",
+      "sunrise": 1759296869363,
+      "sunset": 1759334185224,
+      "nextSunrise": 1759383710646,
+      "anchors": [
+        1759315527293,
+        1759326722051,
+        1759337785224,
+        1759358947935,
+        1759291109363,
+        1759306198328,
+        1759319258879,
+        1759334185224,
+        1759349042850
+      ],
+      "festivals": [
+        {
+          "key": "ayudha_puja",
           "type": "major",
           "description": null
         }
@@ -102240,6 +102472,11 @@
           "key": "ekadashi",
           "type": "ekadashi",
           "description": "Papamochani Ekadashi"
+        },
+        {
+          "key": "sankranti",
+          "type": "sankranti",
+          "description": "Meena"
         }
       ],
       "outcome": "ok"
@@ -104368,11 +104605,6 @@
           "description": null
         },
         {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Tula"
-        },
-        {
           "key": "kati_bihu",
           "type": "sankranti",
           "description": "Tula"
@@ -104399,6 +104631,11 @@
       "festivals": [
         {
           "key": "maha_navami",
+          "type": "major",
+          "description": null
+        },
+        {
+          "key": "ayudha_puja",
           "type": "major",
           "description": null
         }
@@ -107762,6 +107999,11 @@
           "key": "maha_navami",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -107827,20 +108069,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Longyearbyen|2027-10-15|all",
-      "sunrise": 1823584984625,
-      "sunset": 1823608857361,
-      "nextSunrise": 1823671950624,
+      "label": "Longyearbyen|2027-10-14|all",
+      "sunrise": 1823498037117,
+      "sunset": 1823523029952,
+      "nextSunrise": 1823584984625,
       "anchors": [
-        1823596920993,
-        1823604082813,
-        1823612457361,
-        1823640403992,
-        1823579224625,
-        1823590952809,
-        1823599308266,
-        1823608857361,
-        1823627785339
+        1823510533534,
+        1823518031385,
+        1823526629952,
+        1823554007288,
+        1823492277117,
+        1823504285325,
+        1823513032818,
+        1823523029952,
+        1823541616353
       ],
       "festivals": [
         {
@@ -107877,11 +108119,6 @@
           "key": "masik_karthigai",
           "type": "minor",
           "description": null
-        },
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Tula"
         },
         {
           "key": "kati_bihu",
@@ -111009,6 +111246,11 @@
           "key": "maha_navami",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -111093,20 +111335,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Longyearbyen|2028-10-03|all",
-      "sunrise": 1854165075581,
-      "sunset": 1854200298661,
-      "nextSunrise": 1854251925872,
+      "label": "Longyearbyen|2028-10-02|all",
+      "sunrise": 1854078229685,
+      "sunset": 1854114378737,
+      "nextSunrise": 1854165075581,
       "anchors": [
-        1854182687121,
-        1854193254045,
-        1854203898661,
-        1854226112266,
-        1854159315581,
-        1854173881351,
-        1854186209429,
-        1854200298661,
-        1854215786824
+        1854096304211,
+        1854107148926,
+        1854117978737,
+        1854139727159,
+        1854072469685,
+        1854087266948,
+        1854099919116,
+        1854114378737,
+        1854129587790
       ],
       "festivals": [
         {
@@ -112912,11 +113154,6 @@
           "description": null
         },
         {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Mesha"
-        },
-        {
           "key": "puthandu",
           "type": "sankranti",
           "description": "Mesha"
@@ -114326,20 +114563,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Longyearbyen|2029-09-17|all",
-      "sunrise": 1884311616332,
-      "sunset": 1884361545563,
-      "nextSunrise": 1884398455913,
+      "label": "Longyearbyen|2029-09-16|all",
+      "sunrise": 1884224773228,
+      "sunset": 1884275624585,
+      "nextSunrise": 1884311616332,
       "anchors": [
-        1884336580947,
-        1884351559716,
-        1884365145563,
-        1884380000738,
-        1884305856332,
-        1884324098639,
-        1884341573870,
-        1884361545563,
-        1884372618668
+        1884250198906,
+        1884265454313,
+        1884279224585,
+        1884293620458,
+        1884219013228,
+        1884237486067,
+        1884255284042,
+        1884275624585,
+        1884286422109
       ],
       "festivals": [
         {
@@ -114649,6 +114886,11 @@
       "festivals": [
         {
           "key": "maha_navami",
+          "type": "major",
+          "description": null
+        },
+        {
+          "key": "ayudha_puja",
           "type": "major",
           "description": null
         }
@@ -115933,11 +116175,6 @@
           "key": "ekadashi",
           "type": "ekadashi",
           "description": "Amalaki Ekadashi"
-        },
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Meena"
         }
       ],
       "outcome": "ok"
@@ -117884,6 +118121,11 @@
           "key": "maha_navami",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -117949,20 +118191,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Longyearbyen|2030-10-11|all",
-      "sunrise": 1917931816898,
-      "sunset": 1917959722523,
-      "nextSunrise": 1918018725326,
+      "label": "Longyearbyen|2030-10-10|all",
+      "sunrise": 1917844919630,
+      "sunset": 1917873848530,
+      "nextSunrise": 1917931816898,
       "anchors": [
-        1917945769710,
-        1917954141398,
-        1917963322523,
-        1917989223924,
-        1917926056898,
-        1917938793304,
-        1917948560273,
-        1917959722523,
-        1917977423363
+        1917859384080,
+        1917868062750,
+        1917877448530,
+        1917902832714,
+        1917839159630,
+        1917852151855,
+        1917862276970,
+        1917873848530,
+        1917891239040
       ],
       "festivals": [
         {
@@ -118050,11 +118292,6 @@
         1918580584177
       ],
       "festivals": [
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Tula"
-        },
         {
           "key": "kati_bihu",
           "type": "sankranti",
@@ -121532,11 +121769,6 @@
       ],
       "festivals": [
         {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Tula"
-        },
-        {
           "key": "kati_bihu",
           "type": "sankranti",
           "description": "Tula"
@@ -121618,6 +121850,11 @@
       "festivals": [
         {
           "key": "maha_navami",
+          "type": "major",
+          "description": null
+        },
+        {
+          "key": "ayudha_puja",
           "type": "major",
           "description": null
         }
@@ -124832,6 +125069,11 @@
           "key": "maha_navami",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -124914,6 +125156,11 @@
       ],
       "festivals": [
         {
+          "key": "sharad_purnima",
+          "type": "major",
+          "description": null
+        },
+        {
           "key": "sankranti",
           "type": "sankranti",
           "description": "Tula"
@@ -124922,31 +125169,6 @@
           "key": "kati_bihu",
           "type": "sankranti",
           "description": "Tula"
-        }
-      ],
-      "outcome": "ok"
-    },
-    {
-      "label": "Longyearbyen|2032-10-18|all",
-      "sunrise": 1981699249352,
-      "sunset": 1981718506234,
-      "nextSunrise": 1981786321381,
-      "anchors": [
-        1981708877793,
-        1981714654857,
-        1981722106234,
-        1981752413807,
-        1981693489352,
-        1981704063572,
-        1981710803481,
-        1981718506234,
-        1981738850778
-      ],
-      "festivals": [
-        {
-          "key": "sharad_purnima",
-          "type": "major",
-          "description": null
         }
       ],
       "outcome": "ok"
@@ -127819,20 +128041,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Longyearbyen|2033-09-17|all",
-      "sunrise": 2010542030613,
-      "sunset": 2010591931217,
-      "nextSunrise": 2010628870223,
+      "label": "Longyearbyen|2033-09-16|all",
+      "sunrise": 2010455187595,
+      "sunset": 2010506010159,
+      "nextSunrise": 2010542030613,
       "anchors": [
-        2010566980915,
-        2010581951096,
-        2010595531217,
-        2010610400720,
-        2010536270613,
-        2010554505764,
-        2010571970975,
-        2010591931217,
-        2010603012918
+        2010480598877,
+        2010495845646,
+        2010509610159,
+        2010524020386,
+        2010449427595,
+        2010467893236,
+        2010485681133,
+        2010506010159,
+        2010516816295
       ],
       "festivals": [
         {
@@ -128059,6 +128281,11 @@
           "key": "maha_navami",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -128124,20 +128351,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Longyearbyen|2033-10-08|all",
-      "sunrise": 2012365682623,
-      "sunset": 2012396338108,
-      "nextSunrise": 2012452563495,
+      "label": "Longyearbyen|2033-10-07|all",
+      "sunrise": 2012278809735,
+      "sunset": 2012310442056,
+      "nextSunrise": 2012365682623,
       "anchors": [
-        2012381010365,
-        2012390207011,
-        2012399938108,
-        2012424450801,
-        2012359922623,
-        2012373346494,
-        2012384075914,
-        2012396338108,
-        2012413205724
+        2012294625895,
+        2012304115591,
+        2012314042056,
+        2012338062339,
+        2012273049735,
+        2012286717815,
+        2012297789127,
+        2012310442056,
+        2012327014226
       ],
       "festivals": [
         {
@@ -131778,11 +132005,6 @@
       ],
       "festivals": [
         {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Tula"
-        },
-        {
           "key": "kati_bihu",
           "type": "sankranti",
           "description": "Tula"
@@ -131839,6 +132061,11 @@
       "festivals": [
         {
           "key": "maha_navami",
+          "type": "major",
+          "description": null
+        },
+        {
+          "key": "ayudha_puja",
           "type": "major",
           "description": null
         }
@@ -135089,6 +135316,11 @@
           "key": "maha_navami",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -135195,11 +135427,6 @@
         2076347040569
       ],
       "festivals": [
-        {
-          "key": "sankranti",
-          "type": "sankranti",
-          "description": "Tula"
-        },
         {
           "key": "kati_bihu",
           "type": "sankranti",
@@ -138432,6 +138659,11 @@
           "key": "maha_navami",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -141655,6 +141887,31 @@
         },
         {
           "key": "maha_navami",
+          "type": "major",
+          "description": null
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "label": "Alert|2025-10-01|all",
+      "sunrise": 1759317487170,
+      "sunset": 1759350892531,
+      "nextSunrise": 1759404634504,
+      "anchors": [
+        1759334189850,
+        1759344211458,
+        1759354492531,
+        1759377763517,
+        1759311727170,
+        1759325838510,
+        1759337530386,
+        1759350892531,
+        1759367015122
+      ],
+      "festivals": [
+        {
+          "key": "ayudha_puja",
           "type": "major",
           "description": null
         }
@@ -144932,20 +145189,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Alert|2026-09-17|all",
-      "sunrise": 1789633750491,
-      "sunset": 1789687830816,
-      "nextSunrise": 1789720898039,
+      "label": "Alert|2026-09-16|all",
+      "sunrise": 1789546584362,
+      "sunset": 1789602213974,
+      "nextSunrise": 1789633750491,
       "anchors": [
-        1789660790653,
-        1789677014751,
-        1789691430816,
-        1789704364427,
-        1789627990491,
-        1789647270572,
-        1789666198686,
-        1789687830816,
-        1789697750982
+        1789574399168,
+        1789591088051,
+        1789605813974,
+        1789617982232,
+        1789540824362,
+        1789560491765,
+        1789579962129,
+        1789602213974,
+        1789611674929
       ],
       "festivals": [
         {
@@ -148383,6 +148640,11 @@
           "key": "maha_navami",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -151668,6 +151930,11 @@
           "key": "maha_navami",
           "type": "major",
           "description": null
+        },
+        {
+          "key": "ayudha_puja",
+          "type": "major",
+          "description": null
         }
       ],
       "outcome": "ok"
@@ -151733,20 +152000,20 @@
       "outcome": "ok"
     },
     {
-      "label": "Alert|2028-10-03|all",
-      "sunrise": 1854186409705,
-      "sunset": 1854216298176,
-      "nextSunrise": 1854273604188,
+      "label": "Alert|2028-10-02|all",
+      "sunrise": 1854099238744,
+      "sunset": 1854130699722,
+      "nextSunrise": 1854186409705,
       "anchors": [
-        1854201353940,
-        1854210320481,
-        1854219898176,
-        1854244951182,
-        1854180649705,
-        1854193881822,
-        1854204342787,
-        1854216298176,
-        1854233489979
+        1854114969233,
+        1854124407526,
+        1854134299722,
+        1854158554713,
+        1854093478744,
+        1854107103988,
+        1854118115330,
+        1854130699722,
+        1854147412716
       ],
       "festivals": [
         {

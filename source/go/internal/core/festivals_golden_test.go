@@ -176,7 +176,7 @@ func ctxForLabel(t *testing.T, label string) *FestivalComputeContext {
 		}
 		r := num(p[2])
 		if p[0] == "sk" {
-			c.SankrantiRashi = intp(r)
+			c.SankrantiRashi, c.SunsetSankrantiRashi = intp(r), intp(r)
 		} else {
 			c.NextDaySankrantiRashi = intp(r)
 		}
@@ -390,8 +390,8 @@ func TestFestivalDispatchMatchesTypeScript(t *testing.T) {
 }
 
 func TestFestivalRegistryShape(t *testing.T) {
-	if len(festivalRegistry) != 54 {
-		t.Errorf("registry holds %d rules, want 54", len(festivalRegistry))
+	if len(festivalRegistry) != 55 {
+		t.Errorf("registry holds %d rules, want 55", len(festivalRegistry))
 	}
 	kinds := map[FestivalRuleKind]int{}
 	seen := map[string]bool{}
@@ -424,7 +424,7 @@ func TestFestivalRegistryShape(t *testing.T) {
 		}
 	}
 	want := map[FestivalRuleKind]int{
-		KindMasaTithi: 45, KindMasaVara: 6, KindSolarNakshatra: 1, KindMasaNakshatra: 2,
+		KindMasaTithi: 46, KindMasaVara: 6, KindSolarNakshatra: 1, KindMasaNakshatra: 2,
 	}
 	for k, n := range want {
 		if kinds[k] != n {
@@ -438,17 +438,16 @@ func TestFestivalRegistryShape(t *testing.T) {
 			festivalRegistry[0])
 	}
 
-	if len(sankrantiRegional) != 6 {
-		t.Errorf("sankrantiRegional has %d rashi keys, want 6", len(sankrantiRegional))
-	}
-	total := 0
-	for rashi, rules := range sankrantiRegional {
-		if rashi < 0 || rashi > 11 {
-			t.Errorf("sankrantiRegional rashi key %d out of range", rashi)
+	total := func(rules map[int][]sankrantiRegionalRule) (n int) {
+		for rashi, r := range rules {
+			if rashi < 0 || rashi > 11 {
+				t.Errorf("rashi key %d out of range", rashi)
+			}
+			n += len(r)
 		}
-		total += len(rules)
+		return n
 	}
-	if total != 12 {
-		t.Errorf("sankrantiRegional holds %d regional rules, want 12", total)
+	if n, sunset := total(sankrantiRegional), total(sunsetSankrantiRegional); n != 9 || sunset != 3 {
+		t.Errorf("%d regional Sankranti rules and %d by sunset, want 9 and 3", n, sunset)
 	}
 }

@@ -555,6 +555,11 @@ fn rule(value: &Json) -> MuhurtaRule {
             "excludeEclipse" => out.exclude_eclipse = flag(value),
             "excludeGandaMula" => out.exclude_ganda_mula = flag(value),
             "excludePanchaka" => out.exclude_panchaka = flag(value),
+            "excludeKharmas" => out.exclude_kharmas = flag(value),
+            "excludeChaturmas" => out.exclude_chaturmas = flag(value),
+            "excludeAmavasya" => out.exclude_amavasya = flag(value),
+            "excludeSolarMonths" => out.exclude_solar_months = ints(value),
+            "excludeLunarMonths" => out.exclude_lunar_months = ints(value),
             "varaTithiYogas" => out.vara_tithi_yogas = flag(value),
             _ => unknown("MuhurtaRule", key),
         }

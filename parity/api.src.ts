@@ -431,7 +431,8 @@ const RARE_RULE = {
   auspiciousNakshatras: [3, 11], inauspiciousNakshatras: [0, 1, 2, 5, 6, 8, 9, 10, 14, 15, 16, 17, 18, 19, 20, 24, 25, 26],
   auspiciousVaras: [4], inauspiciousVaras: [0, 1, 2, 5, 6], auspiciousYogas: [1, 2], inauspiciousYogas: [0, 5, 8, 11, 14, 20],
   bhadra: 'exclude', excludeEkadashi: true, requirePaksha: 'shukla', excludeAdhikaMasa: true, excludeEclipse: true,
-  excludeGandaMula: true, excludePanchaka: true, varaTithiYogas: false,
+  excludeGandaMula: true, excludePanchaka: true, excludeKharmas: true, excludeChaturmas: true, excludeAmavasya: true,
+  excludeSolarMonths: [3], excludeLunarMonths: [0], varaTithiYogas: false,
 };
 const SCORE_DAY = D('2026-02-20T17:00:00.000Z');
 for (const occasion of Object.keys(root.STOCK_MUHURTA_RULES)) {

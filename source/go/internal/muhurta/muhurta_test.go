@@ -610,6 +610,8 @@ func TestScoreOnlyCivilDaysScoresLikeTheFullWalk(t *testing.T) {
 		{Occasion: "penalties", Bhadra: &penalize, RequirePaksha: PakshaShukla,
 			AuspiciousNakshatras: []int{3, 12, 21}, InauspiciousVaras: []int{2, 6},
 			AuspiciousYogas: []int{1, 2}, InauspiciousYogas: []int{0, 5}},
+		{Occasion: "months", ExcludeKharmas: true, ExcludeChaturmas: true, ExcludeAmavasya: true,
+			ExcludeSolarMonths: []int{3}, ExcludeLunarMonths: []int{0, 9}},
 	}
 	type walk struct {
 		loc        types.GeoLocation

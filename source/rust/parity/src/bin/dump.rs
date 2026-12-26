@@ -964,9 +964,20 @@ fn write_constants(doc: &mut Doc) {
             ("excludeAdhikaMasa", rule.exclude_adhika_masa),
             ("excludeEclipse", rule.exclude_eclipse),
             ("excludeGandaMula", rule.exclude_ganda_mula),
+            ("excludeKharmas", rule.exclude_kharmas),
+            ("excludeChaturmas", rule.exclude_chaturmas),
+            ("excludeAmavasya", rule.exclude_amavasya),
         ] {
             if let Some(flag) = flag {
                 doc.value(key, &flag);
+            }
+        }
+        for (key, list) in [
+            ("excludeSolarMonths", rule.exclude_solar_months),
+            ("excludeLunarMonths", rule.exclude_lunar_months),
+        ] {
+            if let Some(list) = list {
+                doc.value(key, list);
             }
         }
         doc.0.end_object();

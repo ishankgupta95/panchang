@@ -132,6 +132,26 @@ type MuhurtaRule struct {
 	// dosha (PanchakaInfo.Active and IsDosha); a Wednesday or Thursday onset
 	// is samanya and has none. Factor code panchaka.
 	ExcludePanchaka bool
+	// ExcludeKharmas zeroes a day with the Sun in sidereal Dhanu or Meena at
+	// sunrise or at sunset, so the day of a Sankranti in daylight counts; factor
+	// code kharmas.
+	ExcludeKharmas bool
+	// ExcludeChaturmas zeroes a day of Chaturmas by the tithi at sunrise: from
+	// the first sunrise in Ashadha Shukla Ekadashi or later, up to but not
+	// including the first in Kartika Shukla Ekadashi or later. An adhika month
+	// inside it counts; Adhika Ashadha does not. Factor code chaturmas.
+	ExcludeChaturmas bool
+	// ExcludeAmavasya zeroes a day whose tithi at sunrise is index 29; factor
+	// code amavasya.
+	ExcludeAmavasya bool
+	// ExcludeSolarMonths lists the Sun's sidereal signs (0 = Mesha to 11 =
+	// Meena) that zero a day having one at sunrise or at sunset; factor code
+	// solar_month.
+	ExcludeSolarMonths []int
+	// ExcludeLunarMonths lists the amanta lunar months at sunrise (0 = Chaitra
+	// to 11 = Phalguna, whatever MasaSystem says) that zero a day; factor code
+	// lunar_month.
+	ExcludeLunarMonths []int
 	// VaraTithiYogas scores the vara and tithi combination yogas from
 	// ComputeVaraTithiYogas at +10 or -15 each; nil means true.
 	VaraTithiYogas *bool
@@ -213,7 +233,8 @@ const (
 	AxisVaraTithiYoga MuhurtaFactorAxis = "varaTithiYoga"
 	// AxisExclusion means the day was zeroed; Delta is 0 and Code says why:
 	// no_sunrise, bhadra, ekadashi, eclipse, adhika_masa, ganda_mula,
-	// panchaka or paksha.
+	// panchaka, paksha, kharmas, chaturmas, solar_month, lunar_month or
+	// amavasya.
 	AxisExclusion MuhurtaFactorAxis = "exclusion"
 )
 

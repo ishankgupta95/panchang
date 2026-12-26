@@ -30,6 +30,11 @@ const N = {
 /**
  * `excludeGandaMula` is deliberately unset: Magha, Mula and Revati are Ganda Mula *and*
  * canonical vivah nakshatras, rejected only at *pada* granularity, which this model cannot resolve.
+ *
+ * The months are the North Indian custom, as the reference almanac prints it: no wedding in Kharmas, in Chaturmas,
+ * or with the Sun in Karka even before Chaturmas opens. Tamil custom allows Panguni (Meena) and Aavani (Simha), and
+ * avoids Aadi, Purattasi and Margazhi: spread this rule with both flags off and `excludeSolarMonths: [3, 5, 8]`.
+ * The combustion of Venus and Jupiter, which almanacs also avoid, is not checked.
  */
 export const vivahRule: MuhurtaRule = {
   occasion: 'vivah',
@@ -46,8 +51,17 @@ export const vivahRule: MuhurtaRule = {
   bhadra: 'penalize',
   excludeAdhikaMasa: true,
   excludeEclipse: true,
+  excludeKharmas: true,
+  excludeChaturmas: true,
+  excludeAmavasya: true,
+  excludeSolarMonths: [3],
 };
 
+/**
+ * The reference almanac chooses housewarming days by the lunar month, not by Kharmas or Chaturmas: only Vaishakha,
+ * Jyeshtha, Kartika, Margashirsha, Magha and Phalguna (amanta). Set `excludeKharmas` and `excludeChaturmas` too for
+ * the stricter custom. The combustion of Venus and Jupiter is not checked.
+ */
 export const grihaPraveshRule: MuhurtaRule = {
   occasion: 'grihaPravesh',
   name: 'Griha Pravesh (housewarming)',
@@ -62,6 +76,8 @@ export const grihaPraveshRule: MuhurtaRule = {
   bhadra: 'penalize',
   excludeAdhikaMasa: true,
   excludeEclipse: true,
+  excludeAmavasya: true,
+  excludeLunarMonths: [0, 3, 4, 5, 6, 9],
 };
 
 export const namakaranaRule: MuhurtaRule = {

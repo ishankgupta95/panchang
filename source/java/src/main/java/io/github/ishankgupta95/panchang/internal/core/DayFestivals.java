@@ -3,7 +3,9 @@ package io.github.ishankgupta95.panchang.internal.core;
 import static io.github.ishankgupta95.panchang.internal.astronomy.Sunrise.DEFAULT_LIMIT_DAYS;
 import static io.github.ishankgupta95.panchang.internal.utils.Constants.TOTAL_TITHIS;
 
+import io.github.ishankgupta95.panchang.internal.astronomy.Eclipse;
 import io.github.ishankgupta95.panchang.internal.astronomy.Ephemeris;
+import io.github.ishankgupta95.panchang.internal.astronomy.Horizon.HorizonBody;
 import io.github.ishankgupta95.panchang.internal.astronomy.Lunation;
 import io.github.ishankgupta95.panchang.internal.astronomy.Moonrise;
 import io.github.ishankgupta95.panchang.internal.astronomy.Sunrise;
@@ -20,6 +22,7 @@ import io.github.ishankgupta95.panchang.internal.utils.Angle;
 import io.github.ishankgupta95.panchang.internal.utils.Constants;
 import io.github.ishankgupta95.panchang.internal.utils.Timezones;
 import io.github.ishankgupta95.panchang.types.Elements.ChandraMasaInfo;
+import io.github.ishankgupta95.panchang.types.Elements.EclipseInfo;
 import io.github.ishankgupta95.panchang.types.Elements.FestivalInfo;
 import io.github.ishankgupta95.panchang.types.Elements.UtcWindow;
 import io.github.ishankgupta95.panchang.types.GeoLocation;
@@ -55,6 +58,8 @@ public final class DayFestivals {
     private static final GeoLocation PURI = new GeoLocation(19.8135, 85.8312);
     private static final long IST_MS = 330 * 60_000;
 
+    private static final int SIMHA = 4;
+    private static final int MAKARA = 9;
     private static final int KRITTIKA = 2;
     private static final int VRISCHIKA = 7;
     private static final int KRISHNA_ASHTAMI = 22;
@@ -205,6 +210,34 @@ public final class DayFestivals {
 
     private int rashiAt(long ms) {
         return Constants.rashiOf(in.getSun.applyAsDouble(ms)) % 12;
+    }
+
+    /**
+     * Where the Odia calendar cuts the night for a Sankranti: 22:00 local mean time, kept within the night. A later
+     * transit is the next day's, Makara included. Fitted to its published dates; no source states it.
+     */
+    public static long odiaSankrantiCutMs(long sunset, long nextSunrise, GeoLocation location) {
+        long meanTime = (long) (location.longitude() * 240_000);
+        long date = Math.floorDiv(sunset + meanTime, DAY_MS) * DAY_MS;
+        return Math.max(sunset, Math.min(nextSunrise, date + 22 * HOUR_MS - meanTime));
+    }
+
+    /**
+     * Simha Sankranti, or an umbral lunar eclipse seen here, begins on the day before the middle of its night. An
+     * eclipse is seen here when the Moon is up as it leaves the umbra: it began before the middle of the night.
+     */
+    private boolean upakarmaBarred(KalaDay d) {
+        long middle = (long) ((d.sunset() + d.nextSunrise()) / 2.0);
+        if (rashiAt(middle) == SIMHA && rashiAt(d.sunrise()) != SIMHA) {
+            return true;
+        }
+        EclipseInfo eclipse = Eclipse.getUpcomingLunarEclipse(ephemeris, d.sunrise(), in.location, 1, Language.EN);
+        if (eclipse == null || eclipse.sutakStart() == null || eclipse.sutakEnd() == null) {
+            return false;
+        }
+        long umbra = eclipse.sutakStart().toEpochMilli() + Eclipse.LUNAR_SUTAK_MS;
+        return umbra >= d.sunrise() && umbra < middle && Eclipse.isBodyAboveHorizon(
+            ephemeris, eclipse.sutakEnd().toEpochMilli(), in.location, HorizonBody.MOON);
     }
 
     /** The yearly return of that transit nearest to {@code ms}. */
@@ -467,7 +500,17 @@ public final class DayFestivals {
 
         int rashiAtSunset = rashiAt(sunset);
         int rashiAtYesterdaySunset = rashiAt(yesterdaySunset);
-        Integer sankrantiRashi = rashiAtYesterdaySunset != rashiAtSunset ? (Integer) rashiAtSunset : null;
+        Integer sunsetSankrantiRashi = rashiAtYesterdaySunset != rashiAtSunset ? (Integer) rashiAtSunset : null;
+        // A Sankranti keeps its day until the middle of the night. Makara, whose rites need daylight, only until
+        // sunset.
+        boolean isOdisha = in.region == FestivalRegion.ODISHA;
+        int rashiAtCut = rashiAt(isOdisha ? odiaSankrantiCutMs(sunset, nextSunrise, in.location) : anchors.nishita);
+        int rashiAtYesterdayCut =
+            rashiAt(isOdisha ? odiaSankrantiCutMs(yesterdaySunset, sunrise, in.location) : yesterday.nishita);
+        Integer sankrantiRashi = !isOdisha && is(sunsetSankrantiRashi, MAKARA) ? sunsetSankrantiRashi : null;
+        if (rashiAtCut != rashiAtYesterdayCut && (isOdisha || rashiAtCut != MAKARA)) {
+            sankrantiRashi = rashiAtCut;
+        }
 
         Integer nextDaySankrantiRashi = unlessPolar(() -> rashiAt(sunsetFrom(nextSunrise)));
         if (is(nextDaySankrantiRashi, rashiAtSunset)) {
@@ -504,7 +547,7 @@ public final class DayFestivals {
         boolean vaisakhiToday = false;
         boolean vishuToday = false;
         boolean pohelaBoishakhToday = false;
-        if (is(sankrantiRashi, 0) || is(nextDaySankrantiRashi, 0) || is(prevDaySankrantiRashi, 0)) {
+        if (is(sunsetSankrantiRashi, 0) || is(nextDaySankrantiRashi, 0) || is(prevDaySankrantiRashi, 0)) {
             int midnightToday = rashiAt(localMidnight(0));
             vaisakhiToday = midnightToday != 0 && rashiAt(localMidnight(1)) == 0;
             pohelaBoishakhToday = midnightToday == 0 && rashiAt(localMidnight(-1)) != 0;
@@ -566,6 +609,7 @@ public final class DayFestivals {
         ctx.lostMasaIndex = in.lostMasaIndex;
         ctx.isNextMasaAdhika = in.isNextMasaAdhika;
         ctx.sankrantiRashi = sankrantiRashi;
+        ctx.sunsetSankrantiRashi = sunsetSankrantiRashi;
         ctx.nextDaySankrantiRashi = nextDaySankrantiRashi;
         ctx.rajaParbaDay = rajaParbaDay();
         ctx.vaisakhiToday = vaisakhiToday;
@@ -595,6 +639,7 @@ public final class DayFestivals {
         if (tithiIndexAtSunrise == KRISHNA_ASHTAMI || tithiIndexAtSunrise == KRISHNA_SAPTAMI) {
             ctx.janmashtamiNishita = janmashtamiNishita(yesterdaySunset, tithiAtYesterdaySunrise, tithiAtNextSunrise);
         }
+        ctx.upakarmaBarred = this::upakarmaBarred;
         ctx.dayGeometry = new Geometry();
         if (in.bhadra != null) {
             ctx.bhadra = new UtcWindow(toLocal(in.bhadra.start()), toLocal(in.bhadra.end()));

@@ -37,8 +37,8 @@ func TestSymbolCensusIsPinned(t *testing.T) {
 		t.Fatal(err)
 	}
 	const (
-		wantChecked = 467
-		wantMatched = 439
+		wantChecked = 469
+		wantMatched = 441
 		wantAllowed = 28
 	)
 	if r.Checked != wantChecked {

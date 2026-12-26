@@ -1738,9 +1738,11 @@ func (s *Session) ComputeSamvat(date time.Time) (types.SamvatInfo, error) {
 // ComputeSankrantisForYear returns the Sankrantis (the Sun's sidereal sign
 // ingresses) whose observance date falls in the given Gregorian year by local
 // date, in time order. Moment is the exact transit instant in UTC, Date is the
-// local day the transit is reckoned to (the sunrise-to-sunset day containing
-// it, else the following sunrise's day) as the UTC midnight that falls within
-// that day in options.Timezone, and Rashi is 0-based with 0 = Mesha.
+// local day the transit is reckoned to (the sunrise-to-sunrise day containing
+// it, or the next one after the middle of the night, for Makara after sunset;
+// with RegionOdisha, for every sign after 22:00 local mean time) as the UTC
+// midnight that falls within that day in options.Timezone, and Rashi is
+// 0-based with 0 = Mesha.
 // It errors if the location is invalid, the timezone cannot be resolved, or
 // options.Ayanamsa is unrecognised.
 func (s *Session) ComputeSankrantisForYear(year int, location types.GeoLocation, options types.YearlyListingOptions) ([]types.SankrantiEvent, error) {
@@ -1983,7 +1985,7 @@ func (s *Session) GetEclipseDuringDay(sunrise, nextSunrise time.Time, location t
 // Tamil Nadu, Kerala, Punjab, West Bengal, Assam, Odisha and Nepal, where which
 // civil day the transit is reckoned to varies by region (Nepal's Baisakh 1: the
 // transit's civil date; Odisha's Pana Sankranti: the same, or the next one when
-// the transit falls later than 0.315 of the night after sunset). The value identifies a day, not a moment
+// the transit falls after 22:00 local mean time). The value identifies a day, not a moment
 // within it: the UTC midnight that falls within that local day in
 // options.Timezone, which is the date's own UTC midnight at or east of UTC and
 // the following one west of it, so read it in that zone.
@@ -2155,6 +2157,8 @@ func deepRule(r types.MuhurtaRule) types.MuhurtaRule {
 	r.InauspiciousVaras = cp(r.InauspiciousVaras)
 	r.AuspiciousYogas = cp(r.AuspiciousYogas)
 	r.InauspiciousYogas = cp(r.InauspiciousYogas)
+	r.ExcludeSolarMonths = cp(r.ExcludeSolarMonths)
+	r.ExcludeLunarMonths = cp(r.ExcludeLunarMonths)
 	if r.Bhadra != nil {
 		b := *r.Bhadra
 		r.Bhadra = &b

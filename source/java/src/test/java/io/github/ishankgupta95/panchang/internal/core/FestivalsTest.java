@@ -132,6 +132,7 @@ class FestivalsTest {
             case "sk" -> {
                 c.region = oneOf(FestivalRegion.values(), p[1]);
                 c.sankrantiRashi = maybe(p[2]);
+                c.sunsetSankrantiRashi = c.sankrantiRashi;
             }
             case "skn" -> {
                 c.region = oneOf(FestivalRegion.values(), p[1]);
