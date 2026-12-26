@@ -121,8 +121,10 @@ func TestSankrantisAreTwelvePerYear(t *testing.T) {
 	}
 }
 
+// A transit between midnight and the middle of the night belongs to the day before its civil date; Makara
+// after sunset to the day after.
 func TestSankrantiDateIsTheObservanceDayNotTheTransitDay(t *testing.T) {
-	same, next, other := 0, 0, 0
+	days := map[int64]int{}
 	for _, year := range []int{2025, 2026, 2027, 2028, 2029} {
 		ctx := &astronomy.EphemerisCtx{}
 		got, err := ComputeSankrantisForYear(context.Background(), ctx, year, pune, istOptions)
@@ -132,28 +134,16 @@ func TestSankrantiDateIsTheObservanceDayNotTheTransitDay(t *testing.T) {
 		for _, s := range got {
 			local := types.Date(s.Moment.Ms() + 330*60_000)
 			transitDay := types.DateUTC(local.UTCFullYear(), local.UTCMonth(), local.UTCDate())
-			switch s.Date.Ms() - transitDay.Ms() {
-			case 0:
-				same++
-			case dayMs:
-				next++
-			default:
-				other++
-				t.Errorf("%s: observance day is %s, %d ms from the transit's own day",
-					s.RashiName, s.Date.ISOString()[:10], s.Date.Ms()-transitDay.Ms())
+			moved := (s.Date.Ms() - transitDay.Ms()) / dayMs
+			days[moved]++
+			if s.Rashi == 9 && moved < 0 || s.Rashi != 9 && moved > 0 {
+				t.Errorf("%d %s moved by %d days", year, s.RashiName, moved)
 			}
 		}
 	}
-	if other != 0 {
-		t.Errorf("%d transits landed neither on their own day nor the next", other)
+	if days[-1] == 0 || days[1] == 0 || days[-1]+days[0]+days[1] != 60 {
+		t.Errorf("days moved at Pune, 2025-2029: %v; want some by -1, some by 1 and none by more", days)
 	}
-	if next == 0 {
-		t.Error("no transit in 2025-2029 at Pune moved to the next sunrise's day: " +
-			"the night-transit arm of the almanac's rule is not exercised, so an " +
-			"inversion of it would pass here")
-	}
-	t.Logf("Pune 2025-2029: %d transits observed on their own civil day, %d moved "+
-		"to the next sunrise's day", same, next)
 }
 
 func TestIsPolarRiseSetErrorClassifiesOnlyTheTwoSentinels(t *testing.T) {
@@ -182,7 +172,7 @@ func TestSankrantiAnchorReachesOnlyTheTwoSentinels(t *testing.T) {
 			t.Fatalf("%d: %v", year, err)
 		}
 		for _, s := range got {
-			if _, err := sankrantiAnchor(ctx, s.Moment.Ms(), longyearbyen); err != nil {
+			if _, err := sankrantiAnchor(ctx, s.Moment.Ms(), s.Rashi, longyearbyen, ""); err != nil {
 				if isPolarRiseSetError(err) {
 					sentinels++
 				} else {
@@ -716,8 +706,8 @@ func TestOnceAYearFestivalsFallOnce(t *testing.T) {
 					}
 				}
 			}
-			if len(keys) != 69 {
-				t.Errorf("%d once-a-year festivals, want 69", len(keys))
+			if len(keys) != 70 {
+				t.Errorf("%d once-a-year festivals, want 70", len(keys))
 			}
 			for _, y := range years {
 				for k := range keys {

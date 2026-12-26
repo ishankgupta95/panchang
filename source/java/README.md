@@ -11,7 +11,7 @@ results, byte for byte as JSON. That is checked on every change.
 <dependency>
   <groupId>io.github.ishankgupta95</groupId>
   <artifactId>panchang</artifactId>
-  <version>5.6.0</version>
+  <version>5.7.0</version>
 </dependency>
 ```
 

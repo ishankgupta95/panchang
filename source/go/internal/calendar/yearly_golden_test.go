@@ -709,7 +709,7 @@ func TestCalendarGuardsAreReached(t *testing.T) {
 			}
 			for _, s := range sank {
 				hits["sankrantiTransits"]++
-				if _, err := sankrantiAnchor(ctx, s.Moment.Ms(), geo); err != nil {
+				if _, err := sankrantiAnchor(ctx, s.Moment.Ms(), s.Rashi, geo, opts.Region); err != nil {
 					hits["yearlyBareCatch"]++
 				}
 			}

@@ -3,8 +3,8 @@
   "generator": "parity/goldens.src.ts (bash parity/goldens.sh)",
   "source": "src/core/festivals.ts",
   "claim": "computeFestivals emits the same festivals for the same context. Each grid varies exactly the fields one matcher arm reads, so a rule filed under the wrong D8 Kind fires under the wrong grid or not at all. ks pins the kshaya containing-day fallback and ksa the same fallback on the last day of an adhika month, kl the last-day kala tie-break, cf the chandrodaya ladder Sankashti and Karva Chauth share, nku and nkk the nakshatra arm, mvs the masaSystem month of the vara rules, sno the solar-month nakshatra arm and kt the Karthigai day. FESTIVAL_REGISTRY is module-private and cannot be pinned directly; this pins the dispatch over it.",
-  "cases": 4757,
-  "distinctKeysEmitted": 83
+  "cases": 4811,
+  "distinctKeysEmitted": 84
  },
  "cases": [
   {
@@ -181,17 +181,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -374,17 +374,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_varuthini"
+     "description": "ekadashi_apara"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_varuthini"
+     "description": "ekadashi_apara"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_varuthini"
+     "description": "ekadashi_apara"
     }
    ]
   },
@@ -568,17 +568,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_apara"
+     "description": "ekadashi_yogini"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_apara"
+     "description": "ekadashi_yogini"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_apara"
+     "description": "ekadashi_yogini"
     }
    ]
   },
@@ -762,17 +762,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_yogini"
+     "description": "ekadashi_kamika"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_yogini"
+     "description": "ekadashi_kamika"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_yogini"
+     "description": "ekadashi_kamika"
     }
    ]
   },
@@ -979,17 +979,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_kamika"
+     "description": "ekadashi_aja"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_kamika"
+     "description": "ekadashi_aja"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_kamika"
+     "description": "ekadashi_aja"
     }
    ]
   },
@@ -1173,17 +1173,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -1286,6 +1286,11 @@
    "festivals": [
     {
      "key": "maha_navami",
+     "type": "major",
+     "description": null
+    },
+    {
+     "key": "ayudha_puja",
      "type": "major",
      "description": null
     }
@@ -1406,17 +1411,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_indira"
+     "description": "ekadashi_rama"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_indira"
+     "description": "ekadashi_rama"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_indira"
+     "description": "ekadashi_rama"
     }
    ]
   },
@@ -1645,17 +1650,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_rama"
+     "description": "ekadashi_utpanna"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_rama"
+     "description": "ekadashi_utpanna"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_rama"
+     "description": "ekadashi_utpanna"
     }
    ]
   },
@@ -1827,17 +1832,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_utpanna"
+     "description": "ekadashi_saphala"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_utpanna"
+     "description": "ekadashi_saphala"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_utpanna"
+     "description": "ekadashi_saphala"
     }
    ]
   },
@@ -2009,17 +2014,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_saphala"
+     "description": "ekadashi_shattila"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_saphala"
+     "description": "ekadashi_shattila"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_saphala"
+     "description": "ekadashi_shattila"
     }
    ]
   },
@@ -2197,17 +2202,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_shattila"
+     "description": "ekadashi_vijaya"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_shattila"
+     "description": "ekadashi_vijaya"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_shattila"
+     "description": "ekadashi_vijaya"
     }
    ]
   },
@@ -2395,17 +2400,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -7032,7 +7037,13 @@
   },
   {
    "label": "A|mt|6|29",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "A|mt|7|0",
@@ -11267,17 +11278,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_kamika"
+     "description": "ekadashi_aja"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_kamika"
+     "description": "ekadashi_aja"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_kamika"
+     "description": "ekadashi_aja"
     }
    ]
   },
@@ -16066,7 +16077,7 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -16234,7 +16245,7 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -16402,7 +16413,7 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -17629,12 +17640,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -17668,12 +17679,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -17797,12 +17808,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -17836,12 +17847,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -17965,12 +17976,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -18004,12 +18015,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -18133,12 +18144,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -18148,7 +18159,7 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -18172,12 +18183,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -18301,12 +18312,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -18316,7 +18327,7 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -18340,12 +18351,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -18469,12 +18480,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -18484,7 +18495,7 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -18508,12 +18519,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -18619,17 +18630,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -18639,7 +18650,7 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "ekadashi",
@@ -18654,17 +18665,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -18674,17 +18685,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -18694,17 +18705,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -18714,17 +18725,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -18734,7 +18745,7 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "ekadashi",
@@ -18749,17 +18760,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -18769,7 +18780,7 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -18783,12 +18794,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -18977,17 +18988,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -18997,7 +19008,7 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "ekadashi",
@@ -19012,17 +19023,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -19032,17 +19043,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -19052,17 +19063,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -19072,17 +19083,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -19092,7 +19103,7 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "ekadashi",
@@ -19107,17 +19118,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -19127,7 +19138,7 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -19141,12 +19152,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -19335,17 +19346,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -19355,7 +19366,7 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "ekadashi",
@@ -19370,17 +19381,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -19390,17 +19401,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -19410,17 +19421,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -19430,17 +19441,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -19450,7 +19461,7 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "ekadashi",
@@ -19465,17 +19476,17 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -19485,7 +19496,7 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -19499,12 +19510,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -19711,12 +19722,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -19726,7 +19737,7 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -19750,12 +19761,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_papamochani"
+     "description": "ekadashi_varuthini"
     }
    ]
   },
@@ -19879,12 +19890,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -19894,7 +19905,7 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -19918,12 +19929,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_aja"
+     "description": "ekadashi_indira"
     }
    ]
   },
@@ -20047,12 +20058,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -20062,7 +20073,7 @@
     {
      "key": "vaishnava_ekadashi",
      "type": "vaishnava_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -20086,12 +20097,12 @@
     {
      "key": "smarta_ekadashi",
      "type": "smarta_ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     },
     {
      "key": "ekadashi",
      "type": "ekadashi",
-     "description": "ekadashi_vijaya"
+     "description": "ekadashi_papamochani"
     }
    ]
   },
@@ -20257,11 +20268,6 @@
      "description": "R3"
     },
     {
-     "key": "raja_sankranti",
-     "type": "sankranti",
-     "description": "R3"
-    },
-    {
      "key": "harela",
      "type": "sankranti",
      "description": "R3"
@@ -20270,18 +20276,7 @@
   },
   {
    "label": "skn|all|3",
-   "festivals": [
-    {
-     "key": "raja_pahili",
-     "type": "major",
-     "description": null
-    },
-    {
-     "key": "raja_basi",
-     "type": "major",
-     "description": null
-    }
-   ]
+   "festivals": []
   },
   {
    "label": "sk|all|4",
@@ -20440,6 +20435,36 @@
   {
    "label": "skn|all|11",
    "festivals": []
+  },
+  {
+   "label": "rj|all|raja_pahili",
+   "festivals": [
+    {
+     "key": "raja_pahili",
+     "type": "major",
+     "description": null
+    }
+   ]
+  },
+  {
+   "label": "rj|all|raja_sankranti",
+   "festivals": [
+    {
+     "key": "raja_sankranti",
+     "type": "sankranti",
+     "description": "R2"
+    }
+   ]
+  },
+  {
+   "label": "rj|all|raja_basi",
+   "festivals": [
+    {
+     "key": "raja_basi",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ny|all|vaisakhiToday",
@@ -20660,6 +20685,18 @@
    "festivals": []
   },
   {
+   "label": "rj|tamil-nadu|raja_pahili",
+   "festivals": []
+  },
+  {
+   "label": "rj|tamil-nadu|raja_sankranti",
+   "festivals": []
+  },
+  {
+   "label": "rj|tamil-nadu|raja_basi",
+   "festivals": []
+  },
+  {
    "label": "ny|tamil-nadu|vaisakhiToday",
    "festivals": []
   },
@@ -20852,6 +20889,18 @@
   },
   {
    "label": "skn|kerala|11",
+   "festivals": []
+  },
+  {
+   "label": "rj|kerala|raja_pahili",
+   "festivals": []
+  },
+  {
+   "label": "rj|kerala|raja_sankranti",
+   "festivals": []
+  },
+  {
+   "label": "rj|kerala|raja_basi",
    "festivals": []
   },
   {
@@ -21051,6 +21100,18 @@
    "festivals": []
   },
   {
+   "label": "rj|karnataka|raja_pahili",
+   "festivals": []
+  },
+  {
+   "label": "rj|karnataka|raja_sankranti",
+   "festivals": []
+  },
+  {
+   "label": "rj|karnataka|raja_basi",
+   "festivals": []
+  },
+  {
    "label": "ny|karnataka|vaisakhiToday",
    "festivals": []
   },
@@ -21238,6 +21299,18 @@
   },
   {
    "label": "skn|andhra-pradesh|11",
+   "festivals": []
+  },
+  {
+   "label": "rj|andhra-pradesh|raja_pahili",
+   "festivals": []
+  },
+  {
+   "label": "rj|andhra-pradesh|raja_sankranti",
+   "festivals": []
+  },
+  {
+   "label": "rj|andhra-pradesh|raja_basi",
    "festivals": []
   },
   {
@@ -21431,6 +21504,18 @@
    "festivals": []
   },
   {
+   "label": "rj|telangana|raja_pahili",
+   "festivals": []
+  },
+  {
+   "label": "rj|telangana|raja_sankranti",
+   "festivals": []
+  },
+  {
+   "label": "rj|telangana|raja_basi",
+   "festivals": []
+  },
+  {
    "label": "ny|telangana|vaisakhiToday",
    "festivals": []
   },
@@ -21621,6 +21706,18 @@
    "festivals": []
   },
   {
+   "label": "rj|west-bengal|raja_pahili",
+   "festivals": []
+  },
+  {
+   "label": "rj|west-bengal|raja_sankranti",
+   "festivals": []
+  },
+  {
+   "label": "rj|west-bengal|raja_basi",
+   "festivals": []
+  },
+  {
    "label": "ny|west-bengal|vaisakhiToday",
    "festivals": []
   },
@@ -21692,28 +21789,12 @@
      "key": "dakshinayana",
      "type": "sankranti",
      "description": "R3"
-    },
-    {
-     "key": "raja_sankranti",
-     "type": "sankranti",
-     "description": "R3"
     }
    ]
   },
   {
    "label": "skn|odisha|3",
-   "festivals": [
-    {
-     "key": "raja_pahili",
-     "type": "major",
-     "description": null
-    },
-    {
-     "key": "raja_basi",
-     "type": "major",
-     "description": null
-    }
-   ]
+   "festivals": []
   },
   {
    "label": "sk|odisha|4",
@@ -21836,6 +21917,36 @@
   {
    "label": "skn|odisha|11",
    "festivals": []
+  },
+  {
+   "label": "rj|odisha|raja_pahili",
+   "festivals": [
+    {
+     "key": "raja_pahili",
+     "type": "major",
+     "description": null
+    }
+   ]
+  },
+  {
+   "label": "rj|odisha|raja_sankranti",
+   "festivals": [
+    {
+     "key": "raja_sankranti",
+     "type": "sankranti",
+     "description": "R2"
+    }
+   ]
+  },
+  {
+   "label": "rj|odisha|raja_basi",
+   "festivals": [
+    {
+     "key": "raja_basi",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ny|odisha|vaisakhiToday",
@@ -22043,6 +22154,18 @@
    "festivals": []
   },
   {
+   "label": "rj|assam|raja_pahili",
+   "festivals": []
+  },
+  {
+   "label": "rj|assam|raja_sankranti",
+   "festivals": []
+  },
+  {
+   "label": "rj|assam|raja_basi",
+   "festivals": []
+  },
+  {
    "label": "ny|assam|vaisakhiToday",
    "festivals": []
   },
@@ -22235,6 +22358,18 @@
   },
   {
    "label": "skn|bihar|11",
+   "festivals": []
+  },
+  {
+   "label": "rj|bihar|raja_pahili",
+   "festivals": []
+  },
+  {
+   "label": "rj|bihar|raja_sankranti",
+   "festivals": []
+  },
+  {
+   "label": "rj|bihar|raja_basi",
    "festivals": []
   },
   {
@@ -22433,6 +22568,18 @@
    "festivals": []
   },
   {
+   "label": "rj|jharkhand|raja_pahili",
+   "festivals": []
+  },
+  {
+   "label": "rj|jharkhand|raja_sankranti",
+   "festivals": []
+  },
+  {
+   "label": "rj|jharkhand|raja_basi",
+   "festivals": []
+  },
+  {
    "label": "ny|jharkhand|vaisakhiToday",
    "festivals": []
   },
@@ -22628,6 +22775,18 @@
    "festivals": []
   },
   {
+   "label": "rj|gujarat|raja_pahili",
+   "festivals": []
+  },
+  {
+   "label": "rj|gujarat|raja_sankranti",
+   "festivals": []
+  },
+  {
+   "label": "rj|gujarat|raja_basi",
+   "festivals": []
+  },
+  {
    "label": "ny|gujarat|vaisakhiToday",
    "festivals": []
   },
@@ -22815,6 +22974,18 @@
   },
   {
    "label": "skn|maharashtra|11",
+   "festivals": []
+  },
+  {
+   "label": "rj|maharashtra|raja_pahili",
+   "festivals": []
+  },
+  {
+   "label": "rj|maharashtra|raja_sankranti",
+   "festivals": []
+  },
+  {
+   "label": "rj|maharashtra|raja_basi",
    "festivals": []
   },
   {
@@ -23011,6 +23182,18 @@
   },
   {
    "label": "skn|punjab|11",
+   "festivals": []
+  },
+  {
+   "label": "rj|punjab|raja_pahili",
+   "festivals": []
+  },
+  {
+   "label": "rj|punjab|raja_sankranti",
+   "festivals": []
+  },
+  {
+   "label": "rj|punjab|raja_basi",
    "festivals": []
   },
   {
@@ -23213,6 +23396,18 @@
   },
   {
    "label": "skn|haryana|11",
+   "festivals": []
+  },
+  {
+   "label": "rj|haryana|raja_pahili",
+   "festivals": []
+  },
+  {
+   "label": "rj|haryana|raja_sankranti",
+   "festivals": []
+  },
+  {
+   "label": "rj|haryana|raja_basi",
    "festivals": []
   },
   {
@@ -23423,6 +23618,18 @@
    "festivals": []
   },
   {
+   "label": "rj|himachal-pradesh|raja_pahili",
+   "festivals": []
+  },
+  {
+   "label": "rj|himachal-pradesh|raja_sankranti",
+   "festivals": []
+  },
+  {
+   "label": "rj|himachal-pradesh|raja_basi",
+   "festivals": []
+  },
+  {
    "label": "ny|himachal-pradesh|vaisakhiToday",
    "festivals": []
   },
@@ -23618,6 +23825,18 @@
    "festivals": []
   },
   {
+   "label": "rj|uttarakhand|raja_pahili",
+   "festivals": []
+  },
+  {
+   "label": "rj|uttarakhand|raja_sankranti",
+   "festivals": []
+  },
+  {
+   "label": "rj|uttarakhand|raja_basi",
+   "festivals": []
+  },
+  {
    "label": "ny|uttarakhand|vaisakhiToday",
    "festivals": []
   },
@@ -23810,6 +24029,18 @@
   },
   {
    "label": "skn|nepal|11",
+   "festivals": []
+  },
+  {
+   "label": "rj|nepal|raja_pahili",
+   "festivals": []
+  },
+  {
+   "label": "rj|nepal|raja_sankranti",
+   "festivals": []
+  },
+  {
+   "label": "rj|nepal|raja_basi",
    "festivals": []
   },
   {
@@ -28636,11 +28867,6 @@
    "label": "ks|5|29|x|N",
    "festivals": [
     {
-     "key": "mahalaya_amavasya",
-     "type": "major",
-     "description": null
-    },
-    {
      "key": "bathukamma_start",
      "type": "major",
      "description": null
@@ -28650,11 +28876,6 @@
   {
    "label": "ks|5|29|5|N",
    "festivals": [
-    {
-     "key": "mahalaya_amavasya",
-     "type": "major",
-     "description": null
-    },
     {
      "key": "bathukamma_start",
      "type": "major",
@@ -28666,11 +28887,6 @@
    "label": "ks|5|29|6|N",
    "festivals": [
     {
-     "key": "mahalaya_amavasya",
-     "type": "major",
-     "description": null
-    },
-    {
      "key": "bathukamma_start",
      "type": "major",
      "description": null
@@ -28680,11 +28896,6 @@
   {
    "label": "ks|5|29|6|A",
    "festivals": [
-    {
-     "key": "mahalaya_amavasya",
-     "type": "major",
-     "description": null
-    },
     {
      "key": "bathukamma_start",
      "type": "major",
@@ -28840,7 +29051,13 @@
   },
   {
    "label": "ksa|6|0|x|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|0|6|N",
@@ -28849,18 +29066,34 @@
      "key": "navaratri",
      "type": "major",
      "description": null
+    },
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
     }
    ]
   },
   {
    "label": "ksa|6|0|6|A",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|0|7|N",
    "festivals": [
     {
      "key": "govardhan_puja",
+     "type": "major",
+     "description": null
+    },
+    {
+     "key": "bathukamma_start",
      "type": "major",
      "description": null
     }
@@ -28884,19 +29117,43 @@
   },
   {
    "label": "ksa|6|1|x|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|1|6|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|1|6|A",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|1|7|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ks|6|2|x|N",
@@ -28916,19 +29173,43 @@
   },
   {
    "label": "ksa|6|2|x|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|2|6|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|2|6|A",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|2|7|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ks|6|4|x|N",
@@ -28948,19 +29229,43 @@
   },
   {
    "label": "ksa|6|4|x|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|4|6|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|4|6|A",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|4|7|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ks|6|6|x|N",
@@ -28980,19 +29285,43 @@
   },
   {
    "label": "ksa|6|6|x|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|6|6|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|6|6|A",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|6|7|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ks|6|13|x|N",
@@ -29012,19 +29341,43 @@
   },
   {
    "label": "ksa|6|13|x|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|13|6|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|13|6|A",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|13|7|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ks|6|14|x|N",
@@ -29068,19 +29421,43 @@
   },
   {
    "label": "ksa|6|14|x|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|14|6|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|14|6|A",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|14|7|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ks|6|28|x|N",
@@ -29124,19 +29501,43 @@
   },
   {
    "label": "ksa|6|28|x|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|28|6|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|28|6|A",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|28|7|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ks|6|29|x|N",
@@ -29156,19 +29557,43 @@
   },
   {
    "label": "ksa|6|29|x|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|29|6|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|29|6|A",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|29|7|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ks|6|0-1|x|N",
@@ -29188,19 +29613,43 @@
   },
   {
    "label": "ksa|6|0-1|x|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|0-1|6|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|0-1|6|A",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|0-1|7|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ks|6|13-14|x|N",
@@ -29220,19 +29669,43 @@
   },
   {
    "label": "ksa|6|13-14|x|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|13-14|6|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|13-14|6|A",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|13-14|7|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ks|6|x|x|N",
@@ -29252,19 +29725,43 @@
   },
   {
    "label": "ksa|6|x|x|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|x|6|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|x|6|A",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ksa|6|x|7|N",
-   "festivals": []
+   "festivals": [
+    {
+     "key": "bathukamma_start",
+     "type": "major",
+     "description": null
+    }
+   ]
   },
   {
    "label": "ks|7|0|x|N",

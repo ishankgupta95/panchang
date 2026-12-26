@@ -1,0 +1,291 @@
+{
+  "_meta": {
+    "purpose": "The name of every Smarta Ekadashi of 2026 and 2027, to hold the names and not only the dates. None is the library's own output.",
+    "semantics": "fasts: the smarta_ekadashi of `date` is described by `name` (and by `hindi` in Hindi). gauna: the days the almanac gives the second, Gauna fast of a kshaya or Trisprisha Ekadashi, whose vaishnava_ekadashi carries the same name. Names are as published. `spellings` gives the library's text where it writes or names the same Ekadashi another way; every other name must match as it is.",
+    "source": "Reference almanac, Ekadashi dates list, New Delhi: 2026 in English (archived 2026-02-13) and Hindi (archived 2026-11-12), 2027 in English (archived 2026-11-12). Its dates for both years are those the same almanac gives for the cities below, where the tests run; a name does not depend on the city.",
+    "crossChecked": "2026 names against ProKerala, 2027 names against HinduPad: the same Ekadashi on every date. Both compute their own tithi times.",
+    "captured": "2026-12-24"
+  },
+  "spellings": {
+    "en": {
+      "Papankusha Ekadashi": "Pashankusha Ekadashi",
+      "Parsva Ekadashi": "Parivartini Ekadashi",
+      "Shravana Putrada Ekadashi": "Putrada (Pavitra) Ekadashi",
+      "Devutthana Ekadashi": "Prabodhini (Devutthana) Ekadashi"
+    },
+    "hi": {
+      "षटतिला एकादशी": "षट्तिला एकादशी",
+      "पापमोचनी एकादशी": "पापमोचिनी एकादशी",
+      "वरूथिनी एकादशी": "वरुथिनी एकादशी",
+      "परम एकादशी": "परमा एकादशी",
+      "श्रावण पुत्रदा एकादशी": "पुत्रदा (पवित्रा) एकादशी",
+      "इन्दिरा एकादशी": "इंदिरा एकादशी",
+      "पापांकुशा एकादशी": "पाशांकुशा एकादशी",
+      "देवुत्थान एकादशी": "प्रबोधिनी (देवउठनी) एकादशी"
+    }
+  },
+  "years": [
+    {
+      "year": 2026,
+      "city": "Ujjain",
+      "location": {
+        "latitude": 23.1765,
+        "longitude": 75.7885
+      },
+      "timezone": 330,
+      "fasts": [
+        {
+          "date": "2026-01-14",
+          "name": "Shattila Ekadashi",
+          "hindi": "षटतिला एकादशी"
+        },
+        {
+          "date": "2026-01-29",
+          "name": "Jaya Ekadashi",
+          "hindi": "जया एकादशी"
+        },
+        {
+          "date": "2026-02-13",
+          "name": "Vijaya Ekadashi",
+          "hindi": "विजया एकादशी"
+        },
+        {
+          "date": "2026-02-27",
+          "name": "Amalaki Ekadashi",
+          "hindi": "आमलकी एकादशी"
+        },
+        {
+          "date": "2026-03-15",
+          "name": "Papamochani Ekadashi",
+          "hindi": "पापमोचनी एकादशी"
+        },
+        {
+          "date": "2026-03-29",
+          "name": "Kamada Ekadashi",
+          "hindi": "कामदा एकादशी"
+        },
+        {
+          "date": "2026-04-13",
+          "name": "Varuthini Ekadashi",
+          "hindi": "वरूथिनी एकादशी"
+        },
+        {
+          "date": "2026-04-27",
+          "name": "Mohini Ekadashi",
+          "hindi": "मोहिनी एकादशी"
+        },
+        {
+          "date": "2026-05-13",
+          "name": "Apara Ekadashi",
+          "hindi": "अपरा एकादशी"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Padmini Ekadashi",
+          "hindi": "पद्मिनी एकादशी"
+        },
+        {
+          "date": "2026-06-11",
+          "name": "Parama Ekadashi",
+          "hindi": "परम एकादशी"
+        },
+        {
+          "date": "2026-06-25",
+          "name": "Nirjala Ekadashi",
+          "hindi": "निर्जला एकादशी"
+        },
+        {
+          "date": "2026-07-10",
+          "name": "Yogini Ekadashi",
+          "hindi": "योगिनी एकादशी"
+        },
+        {
+          "date": "2026-07-25",
+          "name": "Devshayani Ekadashi",
+          "hindi": "देवशयनी एकादशी"
+        },
+        {
+          "date": "2026-08-09",
+          "name": "Kamika Ekadashi",
+          "hindi": "कामिका एकादशी"
+        },
+        {
+          "date": "2026-08-23",
+          "name": "Shravana Putrada Ekadashi",
+          "hindi": "श्रावण पुत्रदा एकादशी"
+        },
+        {
+          "date": "2026-09-07",
+          "name": "Aja Ekadashi",
+          "hindi": "अजा एकादशी"
+        },
+        {
+          "date": "2026-09-22",
+          "name": "Parsva Ekadashi",
+          "hindi": "परिवर्तिनी एकादशी"
+        },
+        {
+          "date": "2026-10-06",
+          "name": "Indira Ekadashi",
+          "hindi": "इन्दिरा एकादशी"
+        },
+        {
+          "date": "2026-10-22",
+          "name": "Papankusha Ekadashi",
+          "hindi": "पापांकुशा एकादशी"
+        },
+        {
+          "date": "2026-11-05",
+          "name": "Rama Ekadashi",
+          "hindi": "रमा एकादशी"
+        },
+        {
+          "date": "2026-11-20",
+          "name": "Devutthana Ekadashi",
+          "hindi": "देवुत्थान एकादशी"
+        },
+        {
+          "date": "2026-12-04",
+          "name": "Utpanna Ekadashi",
+          "hindi": "उत्पन्ना एकादशी"
+        },
+        {
+          "date": "2026-12-20",
+          "name": "Mokshada Ekadashi",
+          "hindi": "मोक्षदा एकादशी"
+        }
+      ],
+      "gauna": [
+        {
+          "date": "2026-07-11",
+          "name": "Yogini Ekadashi"
+        },
+        {
+          "date": "2026-11-21",
+          "name": "Devutthana Ekadashi"
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "city": "Jaipur",
+      "location": {
+        "latitude": 26.9124,
+        "longitude": 75.7873
+      },
+      "timezone": 330,
+      "fasts": [
+        {
+          "date": "2027-01-03",
+          "name": "Saphala Ekadashi"
+        },
+        {
+          "date": "2027-01-18",
+          "name": "Pausha Putrada Ekadashi"
+        },
+        {
+          "date": "2027-02-02",
+          "name": "Shattila Ekadashi"
+        },
+        {
+          "date": "2027-02-17",
+          "name": "Jaya Ekadashi"
+        },
+        {
+          "date": "2027-03-04",
+          "name": "Vijaya Ekadashi"
+        },
+        {
+          "date": "2027-03-18",
+          "name": "Amalaki Ekadashi"
+        },
+        {
+          "date": "2027-04-02",
+          "name": "Papamochani Ekadashi"
+        },
+        {
+          "date": "2027-04-17",
+          "name": "Kamada Ekadashi"
+        },
+        {
+          "date": "2027-05-02",
+          "name": "Varuthini Ekadashi"
+        },
+        {
+          "date": "2027-05-16",
+          "name": "Mohini Ekadashi"
+        },
+        {
+          "date": "2027-06-01",
+          "name": "Apara Ekadashi"
+        },
+        {
+          "date": "2027-06-14",
+          "name": "Nirjala Ekadashi"
+        },
+        {
+          "date": "2027-06-30",
+          "name": "Yogini Ekadashi"
+        },
+        {
+          "date": "2027-07-14",
+          "name": "Devshayani Ekadashi"
+        },
+        {
+          "date": "2027-07-29",
+          "name": "Kamika Ekadashi"
+        },
+        {
+          "date": "2027-08-12",
+          "name": "Shravana Putrada Ekadashi"
+        },
+        {
+          "date": "2027-08-28",
+          "name": "Aja Ekadashi"
+        },
+        {
+          "date": "2027-09-11",
+          "name": "Parsva Ekadashi"
+        },
+        {
+          "date": "2027-09-26",
+          "name": "Indira Ekadashi"
+        },
+        {
+          "date": "2027-10-11",
+          "name": "Papankusha Ekadashi"
+        },
+        {
+          "date": "2027-10-25",
+          "name": "Rama Ekadashi"
+        },
+        {
+          "date": "2027-11-10",
+          "name": "Devutthana Ekadashi"
+        },
+        {
+          "date": "2027-11-24",
+          "name": "Utpanna Ekadashi"
+        },
+        {
+          "date": "2027-12-09",
+          "name": "Mokshada Ekadashi"
+        },
+        {
+          "date": "2027-12-23",
+          "name": "Saphala Ekadashi"
+        }
+      ],
+      "gauna": [
+        {
+          "date": "2027-01-19",
+          "name": "Pausha Putrada Ekadashi"
+        },
+        {
+          "date": "2027-07-30",
+          "name": "Kamika Ekadashi"
+        }
+      ]
+    }
+  ]
+}

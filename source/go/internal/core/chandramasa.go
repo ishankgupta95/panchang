@@ -58,6 +58,23 @@ func ComputeChandraMasa(
 	}, nil
 }
 
+// IsNextMasaAdhika is whether the lunation after today's is adhika. Bathukamma opens on the last
+// Amavasya before Navaratri, so an Adhika Ashwin (2020) moves it on a month.
+func IsNextMasaAdhika(refDateMs int64, getSiderealSun LongitudeAt, getBounds BoundsAt) (bool, error) {
+	today, err := getBounds(refDateMs)
+	if err != nil {
+		return false, err
+	}
+	following, err := getBounds(today.NextMs + 15*86_400_000)
+	if err != nil {
+		return false, err
+	}
+	rashiAt := func(ms int64) int {
+		return int(math.Floor(jsnum.Mod(jsnum.Mod(getSiderealSun(ms), 360)+360, 360) / 30))
+	}
+	return rashiAt(today.NextMs) == rashiAt(following.NextMs), nil
+}
+
 // LostMasaIndex is the amanta month a kshaya lunation swallows (its two Sankrantis name two months,
 // and it keeps the first); ok is false for any other month. 1983: Pausha held Magha too, and Adhika
 // Phalguna followed.

@@ -9,6 +9,7 @@ use super::muhurta_table::*;
 use super::rules::STOCK_MUHURTA_RULES;
 use super::vara_tithi_yogas::compute_vara_tithi_yogas;
 use crate::astronomy::ephemeris::Ephemeris;
+use crate::calendar::edges_test::window;
 use crate::jsnum::utc_ms;
 use crate::json::Json;
 use crate::testing::{as_json, in_order, place, read_golden, sha};
@@ -55,6 +56,46 @@ fn synthetic(id: &str) -> MuhurtaRule {
         "syn-eclipse" => rule.exclude_eclipse = true,
         "syn-adhika" => rule.exclude_adhika_masa = true,
         "syn-ekadashi" => rule.exclude_ekadashi = true,
+        "syn-kharmas" => rule.exclude_kharmas = true,
+        "syn-chaturmas" => rule.exclude_chaturmas = true,
+        "syn-amavasya" => rule.exclude_amavasya = true,
+        "syn-solar-months" => rule.exclude_solar_months = vec![3, 9],
+        "syn-lunar-months" => rule.exclude_lunar_months = vec![0, 4, 9],
+        "syn-pitru" => rule.exclude_pitru_paksha = true,
+        "syn-combustion" => rule.exclude_combustion = true,
+        "syn-window-any" => rule.window = Some(MuhurtaWindowRule::default()),
+        "syn-window-cuts" => {
+            rule.bhadra = Some(BhadraMode::Penalize);
+            rule.window = Some(MuhurtaWindowRule {
+                exclude_yogas: vec![0, 5, 8, 9, 12, 14, 16, 18, 26],
+                exclude_vishti: true,
+                exclude_fixed_karanas: true,
+                ..MuhurtaWindowRule::default()
+            });
+        }
+        "syn-window-gandanta" => {
+            rule.bhadra = Some(BhadraMode::Penalize);
+            rule.window = Some(MuhurtaWindowRule {
+                nakshatras: Some(vec![9, 18, 26]),
+                exclude_gandanta: true,
+                ..MuhurtaWindowRule::default()
+            });
+        }
+        "syn-window-limits" => {
+            rule.window = Some(MuhurtaWindowRule {
+                tithis: Some(vec![1, 4, 6, 9, 11, 16, 19, 21, 24, 26]),
+                varas: Some(vec![1, 2, 4, 6]),
+                daylight_share: Some(0.7),
+                latest_start_hours: Some(5.5),
+                ..MuhurtaWindowRule::default()
+            });
+        }
+        "syn-window-none" => {
+            rule.window = Some(MuhurtaWindowRule {
+                nakshatras: Some(Vec::new()),
+                ..MuhurtaWindowRule::default()
+            });
+        }
         "syn-clamp-high" => {
             rule.auspicious_tithis = all(30);
             rule.auspicious_nakshatras = all(27);
@@ -96,20 +137,31 @@ fn the_stock_rules_are_those_of_the_typescript() {
         expected.auspicious_tithis = indices("auspiciousTithis");
         expected.inauspicious_tithis = indices("inauspiciousTithis");
         expected.auspicious_nakshatras = indices("auspiciousNakshatras");
-        expected.inauspicious_nakshatras = indices("inauspiciousNakshatras");
         expected.auspicious_varas = indices("auspiciousVaras");
         expected.inauspicious_varas = indices("inauspiciousVaras");
-        assert_eq!(want.get("bhadra").str(), "penalize");
-        expected.bhadra = Some(BhadraMode::Penalize);
-        expected.exclude_ekadashi = flag("excludeEkadashi");
         expected.exclude_adhika_masa = flag("excludeAdhikaMasa");
         expected.exclude_eclipse = flag("excludeEclipse");
-        expected.exclude_ganda_mula = flag("excludeGandaMula");
+        expected.exclude_kharmas = flag("excludeKharmas");
+        expected.exclude_chaturmas = flag("excludeChaturmas");
+        expected.exclude_amavasya = flag("excludeAmavasya");
+        expected.exclude_solar_months = indices("excludeSolarMonths");
+        expected.exclude_lunar_months = indices("excludeLunarMonths");
+        expected.exclude_pitru_paksha = flag("excludePitruPaksha");
+        expected.exclude_combustion = flag("excludeCombustion");
+        expected.window = want.field("window").map(window);
         assert_eq!(rule, expected, "{id}");
         // No stock rule has any of the others, for which the struct has no field.
         for (key, _) in want.entries() {
-            assert!(!key.contains("Yogas") && !key.contains("Paksha"), "{key}");
-            assert!(key != "excludeBhadra" && key != "excludePanchaka", "{key}");
+            assert!(!key.contains("Yogas") && !key.contains("Bhadra"), "{key}");
+            let others = [
+                "inauspiciousNakshatras",
+                "bhadra",
+                "excludeEkadashi",
+                "requirePaksha",
+                "excludeGandaMula",
+                "excludePanchaka",
+            ];
+            assert!(!others.contains(&key.as_str()), "{key}");
         }
     }
 }
@@ -144,9 +196,9 @@ fn every_score_is_that_of_the_typescript() {
             .iter()
             .map(|id| (*id, synthetic(id))),
     );
-    assert_eq!(rules.len(), 30);
+    assert_eq!(rules.len(), 42);
     let cases = golden.get("scoreCases").items();
-    assert_eq!(cases.len(), 7298);
+    assert_eq!(cases.len(), 11655);
     let cases: HashMap<&str, &Json> = cases.iter().map(|c| (c.get("label").str(), c)).collect();
 
     let mut days = Vec::new();
@@ -157,7 +209,7 @@ fn every_score_is_that_of_the_typescript() {
         let base = utc_ms(from[0], from[1], from[2]) + 6 * 3_600_000;
         days.extend((0..span.get("days").whole()).map(|i| (span, base + i * DAY_MS)));
     }
-    assert_eq!(days.len(), 275);
+    assert_eq!(days.len(), 320);
 
     let (e, zones) = (Ephemeris::new(), Zones::system());
     let all = in_order(&days, |(span, ms)| {
@@ -167,14 +219,25 @@ fn every_score_is_that_of_the_typescript() {
         for (id, rule) in &rules {
             let label = format!("{}|{date}|{id}", span.get("name").str());
             let r = score_muhurta(&e, &zones, *ms, &place(span), rule, &options).unwrap();
+            let windows = r.windows.as_ref().map(|windows| {
+                let flat = { windows.iter() }.map(|w| format!("{}/{}", w.start.ms(), w.end.ms()));
+                flat.collect::<Vec<_>>().join(",")
+            });
             if let Some(want) = cases.get(label.as_str()) {
                 assert_eq!(i64::from(r.score), want.get("score").whole(), "{label}");
                 assert_eq!(&as_json(&r.reasons), want.get("reasons"), "{label}");
+                let want = want
+                    .field("windows")
+                    .map(|windows| texts(windows).join(","));
+                assert_eq!(windows, want, "{label}");
             }
             lines += &format!("{label} {} {} ", r.score, i32::from(r.passes));
             for f in &r.factors {
                 let index = f.index.map_or("n".into(), |i| i.to_string());
                 lines += &format!("{}/{}/{index}/{};", f.code, f.axis, f.delta);
+            }
+            if let Some(windows) = windows {
+                lines += &format!("w {windows} ");
             }
             lines += &format!("| {}\n", r.reasons.join(" ~ "));
         }

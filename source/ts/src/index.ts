@@ -116,7 +116,7 @@ export {
   findAuspiciousDates,
 } from './muhurta/engine';
 export type {
-  MuhurtaRule, MuhurtaScore, MuhurtaDay, MuhurtaScoreOptions, MuhurtaFactor,
+  MuhurtaRule, MuhurtaWindowRule, MuhurtaScore, MuhurtaDay, MuhurtaScoreOptions, MuhurtaFactor,
 } from './muhurta/engine';
 export {
   computePanchaka, classifyPanchaka, isPanchakaDosha, findPanchakaOnset,

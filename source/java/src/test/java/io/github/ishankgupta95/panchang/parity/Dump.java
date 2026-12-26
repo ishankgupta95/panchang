@@ -724,16 +724,36 @@ public final class Dump {
             valueIfAny("auspiciousTithis", rule.auspiciousTithis());
             valueIfAny("inauspiciousTithis", rule.inauspiciousTithis());
             valueIfAny("auspiciousNakshatras", rule.auspiciousNakshatras());
-            valueIfAny("inauspiciousNakshatras", rule.inauspiciousNakshatras());
             valueIfAny("auspiciousVaras", rule.auspiciousVaras());
             valueIfAny("inauspiciousVaras", rule.inauspiciousVaras());
-            valueIfAny("bhadra", rule.bhadra());
-            valueIfAny("excludeEkadashi", rule.excludeEkadashi());
             valueIfAny("excludeAdhikaMasa", rule.excludeAdhikaMasa());
             valueIfAny("excludeEclipse", rule.excludeEclipse());
-            valueIfAny("excludeGandaMula", rule.excludeGandaMula());
+            valueIfAny("excludeKharmas", rule.excludeKharmas());
+            valueIfAny("excludeChaturmas", rule.excludeChaturmas());
+            valueIfAny("excludeAmavasya", rule.excludeAmavasya());
+            valueIfAny("excludeSolarMonths", rule.excludeSolarMonths());
+            valueIfAny("excludeLunarMonths", rule.excludeLunarMonths());
+            valueIfAny("excludePitruPaksha", rule.excludePitruPaksha());
+            valueIfAny("excludeCombustion", rule.excludeCombustion());
+            if (rule.window() != null) {
+                writeWindowRule(rule.window());
+            }
             out.endObject();
         });
+        out.endObject();
+    }
+
+    private void writeWindowRule(Rules.StockWindowRule window) {
+        object("window");
+        valueIfAny("nakshatras", window.nakshatras());
+        valueIfAny("tithis", window.tithis());
+        valueIfAny("varas", window.varas());
+        valueIfAny("excludeYogas", window.excludeYogas());
+        valueIfAny("excludeVishti", window.excludeVishti());
+        valueIfAny("excludeFixedKaranas", window.excludeFixedKaranas());
+        valueIfAny("excludeGandanta", window.excludeGandanta());
+        valueIfAny("daylightShare", window.daylightShare());
+        valueIfAny("latestStartHours", window.latestStartHours());
         out.endObject();
     }
 

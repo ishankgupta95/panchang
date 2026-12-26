@@ -57,9 +57,10 @@ json_object!(FestivalDay {
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct SankrantiEvent {
-    /// Civil day the transit is observed on, per the almanac's sunset rule, as the UTC midnight that
-    /// falls within that local day: the date's own UTC midnight at or east of UTC, the next one west of
-    /// it, so read it in the listing's time zone.
+    /// Civil day the transit is observed on, as the UTC midnight that falls within that local day: the
+    /// date's own UTC midnight at or east of UTC, the next one west of it, so read it in the listing's
+    /// time zone. A transit in the first half of the night keeps the day before it; Makara after sunset
+    /// does not. In region Odisha every transit keeps the day before it until 22:00 local mean time.
     pub date: JsDate,
     /// The transit instant in UTC, found by bisection to within one second.
     pub moment: JsDate,

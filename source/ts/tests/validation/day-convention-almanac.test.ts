@@ -1,5 +1,5 @@
 /**
- * @tier 1  reference-almanac Pana Sankranti pages (Bhubaneswar) and its 2027 Sankranti moments
+ * @tier 1  reference-almanac Pana Sankranti pages (Bhubaneswar), other published dates, and its 2027 Sankranti moments
  *
  * testdata/almanac/almanac-day-convention-2026-09.json. Odisha's new year is the Mesha Sankranti
  * day, moved to the next date by a transit late in the evening. West of UTC every Sankranti date and
@@ -16,6 +16,7 @@ interface Fixture {
   panaSankranti: {
     location: { latitude: number; longitude: number };
     entries: { year: number; date: string }[];
+    disagreements: { year: number; date: string }[];
   };
   westOfUtc2027: {
     location: { latitude: number; longitude: number };
@@ -35,10 +36,11 @@ function inZone(d: Date, zone: number | string): string {
 }
 
 describe('Odisha new year (Pana Sankranti), Bhubaneswar', () => {
-  const { location, entries } = FIXTURE.panaSankranti;
+  const { location, entries, disagreements } = FIXTURE.panaSankranti;
   it('fixture shape', () => {
-    expect(entries).toHaveLength(10);
-    expect(FIXTURE.westOfUtc2027.sankrantis).toHaveLength(11);
+    expect(entries).toHaveLength(18);
+    expect(disagreements).toHaveLength(2);
+    expect(FIXTURE.westOfUtc2027.sankrantis).toHaveLength(12);
     expect(FIXTURE.westOfUtc2027.newYears).toHaveLength(6);
   });
   for (const { year, date } of entries) {
@@ -49,6 +51,12 @@ describe('Odisha new year (Pana Sankranti), Bhubaneswar', () => {
         expect(inZone(d!, timezone)).toBe(date);
         expect(d!.toISOString().slice(0, 10)).toBe(date);
       }
+    });
+  }
+  for (const { year, date } of disagreements) {
+    it(`${year} is not ${date}, as some publish: move the row to entries if that changes`, () => {
+      const d = getHinduNewYear(year, 'odisha', location, { timezone: 330 });
+      expect(d!.toISOString().slice(0, 10)).not.toBe(date);
     });
   }
 });

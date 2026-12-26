@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "purpose": "External dates for the festival day-selection rules: vriddhi and kshaya tithis, kala windows (madhyahna, aparahna, pradosha, nishita, arunodaya), Holika Dahan, Chhath and the Diwali cluster. Every date comes from a reference-almanac page (tier reference-almanac) or a competitor calendar (tier competitor); none is the library's own output.",
-    "semantics": "dates: the festival key is emitted on `date` and on no other day within 3 days of it. lists: the keys emitted in `year` are exactly `dates`.",
-    "captured": "2026-09-24"
+    "purpose": "External dates for the festival day-selection rules: vriddhi and kshaya tithis, kala windows (madhyahna, aparahna, pradosha, nishita, arunodaya), Holika Dahan, Chhath, the Diwali cluster, Mahalaya Amavasya, the start and end of Bathukamma and Raja Parba. Every date comes from a reference-almanac page (tier reference-almanac), a competitor calendar (tier competitor), or a government holiday list, printed regional almanac or news report (tier published); none is the library's own output.",
+    "semantics": "dates: the festival key is emitted on `date` and on no other day within 3 days of it. lists: the keys emitted in `year` are exactly `dates`. disagreements: published dates the library does not give, each an open question or a source the others outvote; when a rule is corrected its rows move to dates. Raja rows abroad carry Odisha's published date: that every location keeps it is this library's choice, not something the sources say.",
+    "captured": "2026-09-24; tier published, Mahalaya Amavasya, Bathukamma and Vat Savitri (Amavasya) 2026-12-24; Raja Parba, Bathukamma in an adhika Ashwin year and Saddula 2026-12-25; Vasant Panchami, Sharad Purnima, Vat Purnima, Bhai Dooj, Sankranti at night and Chhath 2025: 2026-12-26; Upakarma, Ayudha Puja, Kerala Navami and Vijayadashami, Odia Sankrantis 2026-12-26"
   },
   "dates": [
     {
@@ -93,7 +93,7 @@
       "timezone": 330,
       "date": "2026-06-29",
       "tier": "reference-almanac",
-      "rule": "Q1 vriddhi first",
+      "rule": "Vat Savitri begins before aparahna",
       "_source": "Reference almanac, Vat Purnima page, 2026, New Delhi, captured 2026-09-24"
     },
     {
@@ -171,7 +171,7 @@
       "timezone": 330,
       "date": "2010-10-22",
       "tier": "competitor",
-      "rule": "Q1 vriddhi first",
+      "rule": "Sharad Purnima at midnight",
       "_source": "AstroSage Hindu calendar, New Delhi, 2010 (panchang.astrosage.com, captured 2026-09-24): \"Ashwin Purnima Vrat\""
     },
     {
@@ -184,7 +184,7 @@
       "timezone": 330,
       "date": "2011-10-11",
       "tier": "competitor",
-      "rule": "Q1 vriddhi first",
+      "rule": "Sharad Purnima at midnight",
       "_source": "AstroSage Hindu calendar, New Delhi, 2011 (panchang.astrosage.com, captured 2026-09-24): \"Ashwin Purnima Vrat\""
     },
     {
@@ -392,7 +392,7 @@
       "timezone": 330,
       "date": "2006-08-09",
       "tier": "reference-almanac",
-      "rule": "Q1b trimuhurta",
+      "rule": "Purnima for 6 muhurtas, else the day before",
       "_source": "Reference almanac, festivals of the month page, August 2006, New Delhi, captured 2026-09-24"
     },
     {
@@ -418,7 +418,7 @@
       "timezone": 330,
       "date": "2013-08-20",
       "tier": "reference-almanac",
-      "rule": "Q1b trimuhurta",
+      "rule": "Purnima for 6 muhurtas, else the day before",
       "_source": "Reference almanac, festivals of the month page, August 2013, New Delhi, captured 2026-09-24"
     },
     {
@@ -444,7 +444,7 @@
       "timezone": 330,
       "date": "2022-08-11",
       "tier": "reference-almanac",
-      "rule": "Q1b trimuhurta",
+      "rule": "Purnima for 6 muhurtas, else the day before",
       "_source": "Reference almanac, festivals of the month page, August 2022, New Delhi, captured 2026-09-24"
     },
     {
@@ -639,7 +639,7 @@
       "timezone": 330,
       "date": "2017-10-21",
       "tier": "reference-almanac",
-      "rule": "X2 aparahna last",
+      "rule": "Bhai Dooj larger aparahna",
       "_source": "Reference almanac, festivals of the month page, October 2017, New Delhi, captured 2026-09-24"
     },
     {
@@ -704,7 +704,7 @@
       "timezone": 330,
       "date": "2019-10-29",
       "tier": "reference-almanac",
-      "rule": "X2 aparahna last",
+      "rule": "Bhai Dooj larger aparahna",
       "_source": "Reference almanac, festivals of the month page, October 2019, New Delhi, captured 2026-09-24"
     },
     {
@@ -769,7 +769,7 @@
       "timezone": 330,
       "date": "2020-11-16",
       "tier": "reference-almanac",
-      "rule": "X2 aparahna last",
+      "rule": "Bhai Dooj larger aparahna",
       "_source": "Reference almanac, festivals of the month page, November 2020, New Delhi, captured 2026-09-24"
     },
     {
@@ -834,7 +834,7 @@
       "timezone": 330,
       "date": "2021-11-06",
       "tier": "reference-almanac",
-      "rule": "X2 aparahna last",
+      "rule": "Bhai Dooj larger aparahna",
       "_source": "Reference almanac, festivals of the month page, November 2021, New Delhi, captured 2026-09-24"
     },
     {
@@ -899,7 +899,7 @@
       "timezone": 330,
       "date": "2022-10-26",
       "tier": "reference-almanac",
-      "rule": "X2 aparahna last",
+      "rule": "Bhai Dooj larger aparahna",
       "_source": "Reference almanac, festivals of the month page, October 2022, New Delhi, captured 2026-09-24"
     },
     {
@@ -1053,49 +1053,10 @@
         "longitude": 77.209
       },
       "timezone": 330,
-      "date": "2019-02-10",
-      "tier": "competitor",
-      "rule": "Q2 sangava start",
-      "_source": "AstroSage Hindu calendar, New Delhi, 2019 (panchang.astrosage.com, captured 2026-09-24): \"Basant Panchmi\""
-    },
-    {
-      "festival": "vasant_panchami",
-      "city": "New Delhi",
-      "location": {
-        "latitude": 28.6139,
-        "longitude": 77.209
-      },
-      "timezone": 330,
       "date": "2020-01-29",
       "tier": "competitor",
-      "rule": "Q2 sangava start",
+      "rule": "Vasant Panchami begins before midday",
       "_source": "AstroSage Hindu calendar, New Delhi, 2020 (panchang.astrosage.com, captured 2026-09-24): \"Basant Panchmi\""
-    },
-    {
-      "festival": "vasant_panchami",
-      "city": "New Delhi",
-      "location": {
-        "latitude": 28.6139,
-        "longitude": 77.209
-      },
-      "timezone": 330,
-      "date": "2035-02-13",
-      "tier": "competitor",
-      "rule": "Q2 sangava start",
-      "_source": "AstroSage Hindu calendar, New Delhi, 2035 (panchang.astrosage.com, captured 2026-09-24): \"Basant Panchmi\""
-    },
-    {
-      "festival": "vasant_panchami",
-      "city": "New Delhi",
-      "location": {
-        "latitude": 28.6139,
-        "longitude": 77.209
-      },
-      "timezone": 330,
-      "date": "2040-02-17",
-      "tier": "competitor",
-      "rule": "Q2 sangava start",
-      "_source": "AstroSage Hindu calendar, New Delhi, 2040 (panchang.astrosage.com, captured 2026-09-24): \"Basant Panchmi\""
     },
     {
       "festival": "pradosha",
@@ -1846,10 +1807,193 @@
         "longitude": 78.4867
       },
       "timezone": 330,
-      "date": "2025-09-30",
-      "tier": "competitor",
-      "rule": "Q10 durgashtami",
-      "_source": "Sakshi Post and HinduPad, Saddula Bathukamma 2025 on Durgashtami (per the 2026-09-24 research)"
+      "date": "2014-10-02",
+      "tier": "published",
+      "rule": "Saddula by the ninth day",
+      "_source": "Deccan Chronicle and The Hans India, 2014-10-03, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_saddula",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2015-10-20",
+      "tier": "published",
+      "rule": "Saddula by the ninth day",
+      "_source": "Deccan Chronicle and The Hans India, 2015-10-21, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_saddula",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2016-10-09",
+      "tier": "published",
+      "rule": "Saddula by the ninth day",
+      "_source": "Deccan Chronicle, 2016-10-09, the tenth day; Ashtami began after sunset on the ninth, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_saddula",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2017-09-28",
+      "tier": "published",
+      "rule": "Saddula by the ninth day",
+      "_source": "The Hans India, 2017-09-08, and Deccan Chronicle, 2017-09-21, both before the day, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_saddula",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2018-10-17",
+      "tier": "published",
+      "rule": "Saddula by the ninth day",
+      "_source": "The Hans India, 2018-09-25, and ANI, 2018-10-10, both before the day, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_saddula",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2019-10-06",
+      "tier": "published",
+      "rule": "Saddula by the ninth day",
+      "_source": "The Hans India, 2019-10-08, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_saddula",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2020-10-24",
+      "tier": "published",
+      "rule": "Saddula by the ninth day",
+      "_source": "Telangana Today, 2020-10-24, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_saddula",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2021-10-13",
+      "tier": "published",
+      "rule": "Saddula by the ninth day",
+      "_source": "Telangana Today, 2021-10-12: the Vidwat Sabha for the state holiday, the eighth day, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_saddula",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2022-10-03",
+      "tier": "published",
+      "rule": "Saddula by the ninth day",
+      "_source": "Telangana Today, 2022-10-03, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_saddula",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2023-10-22",
+      "tier": "published",
+      "rule": "Saddula by the ninth day",
+      "_source": "Telangana Today, 2023-10-22, from Karimnagar and Adilabad, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_saddula",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2024-10-10",
+      "tier": "published",
+      "rule": "Saddula by the ninth day",
+      "_source": "The Hans India, 2024-10-09, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_saddula",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2025-09-29",
+      "tier": "published",
+      "rule": "Saddula by the ninth day",
+      "_source": "Deccan Chronicle, 2025-09-30: Hyderabad and many districts, a day before the state date, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_saddula",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2026-10-18",
+      "tier": "published",
+      "rule": "Saddula by the ninth day",
+      "_source": "Siasat Daily and Deccan Chronicle, 2026-10-18, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_saddula",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2027-10-07",
+      "tier": "published",
+      "rule": "Saddula by the ninth day",
+      "_source": "Telangana Today and a copy of G.O.Rt.No.1743 of 2026-11-28, the state holidays of 2027, read 2026-12-25",
+      "region": "telangana"
     },
     {
       "festival": "chhath_sandhya_arghya",
@@ -2071,6 +2215,2794 @@
       "tier": "reference-almanac",
       "rule": "N3 fallback Hasta on no sunrise",
       "_source": "Reference almanac, Rigveda Upakarma page, 2028, Toronto, captured 2026-12-22"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Ujjain",
+      "location": {
+        "latitude": 23.1765,
+        "longitude": 75.7885
+      },
+      "timezone": 330,
+      "date": "2005-10-03",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, year calendar, 2005, Ujjain, archived copy read 2026-12-24 (Sarva Pitru Amavasya)"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Ujjain",
+      "location": {
+        "latitude": 23.1765,
+        "longitude": 75.7885
+      },
+      "timezone": 330,
+      "date": "2014-09-23",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Amavasya Shraddha page, 2014, Ujjain, archived copy read 2026-12-24"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Ahmedabad",
+      "location": {
+        "latitude": 23.0225,
+        "longitude": 72.5714
+      },
+      "timezone": 330,
+      "date": "2017-09-19",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Amavasya Shraddha page, 2017, Ahmedabad, archived copy read 2026-12-24 (Amavasya 19 11:52 to 20 10:59)"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2017-09-19",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Amavasya Shraddha page, 2017, New Delhi, archived copy read 2026-12-24 (19 11:52 to 20 11:00)"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2018-10-08",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Amavasya Shraddha page, 2018, New Delhi, archived copy read 2026-12-24 (08 11:32 to 09 09:17)"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Woodbridge, New Jersey",
+      "location": {
+        "latitude": 40.5576,
+        "longitude": -74.2846
+      },
+      "timezone": -240,
+      "date": "2019-09-28",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Amavasya Shraddha page, 2019, Woodbridge, New Jersey, archived copy read 2026-12-24 (27 18:16 to 28 14:26: a fifth of one aparahna)"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Fairfield, Connecticut",
+      "location": {
+        "latitude": 41.1408,
+        "longitude": -73.2613
+      },
+      "timezone": -240,
+      "date": "2021-10-05",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Amavasya Shraddha page, 2021, Fairfield, Connecticut, archived copy read 2026-12-24 (05 09:34 to 06 07:04)"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2021-10-06",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Amavasya Shraddha page, 2021, New Delhi, archived copy read 2026-12-24 (05 19:04 to 06 16:34)"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "San Francisco, California",
+      "location": {
+        "latitude": 37.7749,
+        "longitude": -122.4194
+      },
+      "timezone": -420,
+      "date": "2022-09-24",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Amavasya Shraddha page, 2022, San Francisco, California, archived copy read 2026-12-24 (24 14:42 to 25 14:53: part of both aparahnas, more of the first)"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Ashburn, Virginia",
+      "location": {
+        "latitude": 39.0438,
+        "longitude": -77.4874
+      },
+      "timezone": -240,
+      "date": "2023-10-13",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Amavasya Shraddha page, 2023, Ashburn, Virginia, archived copy read 2026-12-24 (13 12:20 to 14 13:54)"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Ashburn, Virginia",
+      "location": {
+        "latitude": 39.0438,
+        "longitude": -77.4874
+      },
+      "timezone": -240,
+      "date": "2024-10-01",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Amavasya Shraddha page, 2024, Ashburn, Virginia, archived copy read 2026-12-24 (01 12:09 to 02 14:48: all of the first aparahna, part of the second)"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Cambridge, Massachusetts",
+      "location": {
+        "latitude": 42.375,
+        "longitude": -71.1056
+      },
+      "timezone": -240,
+      "date": "2024-10-01",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Shraddha dates list, 2024, Cambridge, Massachusetts, archived copy read 2026-12-24"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2024-10-02",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Amavasya Shraddha page, 2024, New Delhi, archived copy read 2026-12-24 (01 21:39 to 03 00:18)"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "San Diego, California",
+      "location": {
+        "latitude": 32.7157,
+        "longitude": -117.1611
+      },
+      "timezone": -420,
+      "date": "2025-09-20",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Amavasya Shraddha page, 2025, San Diego, California, archived copy read 2026-12-24 (20 11:46 to 21 12:53)"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Fairfield, Connecticut",
+      "location": {
+        "latitude": 41.1408,
+        "longitude": -73.2613
+      },
+      "timezone": -240,
+      "date": "2025-09-21",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Amavasya Shraddha page, 2025, Fairfield, Connecticut, archived copy read 2026-12-24 (20 14:46 to 21 15:53: part of both aparahnas, more of the second)"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2025-09-21",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Amavasya Shraddha page, 2025, New Delhi, archived copy read 2026-12-24 (21 00:16 to 22 01:23)"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Paris",
+      "location": {
+        "latitude": 48.8534,
+        "longitude": 2.3488
+      },
+      "timezone": 120,
+      "date": "2025-09-21",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Shraddha dates list, 2025, Paris, archived copy read 2026-12-24"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Sebastopol, California",
+      "location": {
+        "latitude": 38.4019,
+        "longitude": -122.8236
+      },
+      "timezone": -420,
+      "date": "2026-10-09",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Shraddha dates list, 2026, Sebastopol, California, archived copy read 2026-12-24"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Orlando, Florida",
+      "location": {
+        "latitude": 28.5383,
+        "longitude": -81.3792
+      },
+      "timezone": -240,
+      "date": "2026-10-09",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Shraddha dates list, 2026, Orlando, Florida, archived copy read 2026-12-24"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2026-10-10",
+      "tier": "reference-almanac",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Reference almanac, Shraddha dates list, 2026, New Delhi, archived copy read 2026-12-24"
+    },
+    {
+      "festival": "bathukamma_start",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2001-10-16",
+      "tier": "competitor",
+      "rule": "Bathukamma in an adhika Ashwin year",
+      "_source": "Prokerala Telugu calendar, October 2001, a table and not a report of the day; priests quoted in Sakshi, 2020-09-09, say the first day came a month before the rest in 1963, 1982 and 2001, read 2026-12-25",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_start",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2014-09-24",
+      "tier": "published",
+      "rule": "Bathukamma udaya Amavasya",
+      "_source": "The Hans India, 2014-09-24, and HinduPad, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_start",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2015-10-12",
+      "tier": "competitor",
+      "rule": "Bathukamma udaya Amavasya",
+      "_source": "HinduPad, posted on the day, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_start",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2016-09-30",
+      "tier": "published",
+      "rule": "Bathukamma udaya Amavasya",
+      "_source": "The Hans India, 2016-09-30 and 2016-10-01, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_start",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2017-09-20",
+      "tier": "published",
+      "rule": "Bathukamma udaya Amavasya",
+      "_source": "Telangana state holiday list for 2017 (Sakshi Post) and Deccan Chronicle, 2017-09-21, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_start",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2018-10-09",
+      "tier": "published",
+      "rule": "Bathukamma udaya Amavasya",
+      "_source": "Deccan Chronicle, 2018-10-10, and The Hans India, 2018-09-25 (government dates), read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_start",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2019-09-28",
+      "tier": "published",
+      "rule": "Bathukamma udaya Amavasya",
+      "_source": "Telangana G.O.Rt.No. 2493, holidays of 2019, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_start",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2020-10-16",
+      "tier": "published",
+      "rule": "Bathukamma in an adhika Ashwin year",
+      "_source": "The Hans India, 2020-09-14 (the Telangana Vidvatsabha sets 16 October because of the Adhika Ashwin) and 2020-10-17, TV9 Telugu, 2020-10-16, and Telangana Today, 2020-10-24; the state holiday list has 2020-10-17, read 2026-12-25",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_start",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2021-10-06",
+      "tier": "published",
+      "rule": "Bathukamma udaya Amavasya",
+      "_source": "Telangana High Court holiday notification for 2021, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_start",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2022-09-25",
+      "tier": "published",
+      "rule": "Bathukamma udaya Amavasya",
+      "_source": "Telangana Today, 2022-09-25, and The Hans India, 2022-09-20, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_start",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2023-10-14",
+      "tier": "published",
+      "rule": "Bathukamma udaya Amavasya",
+      "_source": "Telangana Today, 2023-10-14, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_start",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2024-10-02",
+      "tier": "published",
+      "rule": "Bathukamma udaya Amavasya",
+      "_source": "Deccan Chronicle and Telangana Today, 2024-10-02, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_start",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2025-09-21",
+      "tier": "published",
+      "rule": "Bathukamma udaya Amavasya",
+      "_source": "Deccan Chronicle, 2025-09-22, and Telangana Today, 2025-09-21, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_start",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2026-10-10",
+      "tier": "published",
+      "rule": "Bathukamma udaya Amavasya",
+      "_source": "Deccan Chronicle, 2026-10-11, and the Chief Secretary, 2026-10-03; the state holiday list printed a year earlier has 2026-10-11, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Bengaluru",
+      "location": {
+        "latitude": 12.9716,
+        "longitude": 77.5946
+      },
+      "timezone": 330,
+      "date": "2007-10-10",
+      "tier": "published",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Indian Statistical Institute, Bangalore Centre, restricted holidays of 2007, read 2026-12-24"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Kolkata",
+      "location": {
+        "latitude": 22.5726,
+        "longitude": 88.3639
+      },
+      "timezone": 330,
+      "date": "2014-09-23",
+      "tier": "published",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Government of West Bengal, list of holidays 2014, and PTI, 2014-09-23, read 2026-12-24"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Kolkata",
+      "location": {
+        "latitude": 22.5726,
+        "longitude": 88.3639
+      },
+      "timezone": 330,
+      "date": "2017-09-19",
+      "tier": "published",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "PTI and IANS, 2017-09-19, read 2026-12-24"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Chennai",
+      "location": {
+        "latitude": 13.0827,
+        "longitude": 80.2707
+      },
+      "timezone": 330,
+      "date": "2018-10-08",
+      "tier": "published",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "DT Next, 2018-10-08, read 2026-12-24"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Kolkata",
+      "location": {
+        "latitude": 22.5726,
+        "longitude": 88.3639
+      },
+      "timezone": 330,
+      "date": "2018-10-08",
+      "tier": "published",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "IANS, 2018-10-08, read 2026-12-24"
+    },
+    {
+      "festival": "puthandu",
+      "city": "Chennai",
+      "location": {
+        "latitude": 13.0827,
+        "longitude": 80.2707
+      },
+      "timezone": 330,
+      "date": "2024-04-14",
+      "tier": "published",
+      "rule": "Mesha Sankranti day",
+      "_source": "Deccan Herald, 2024-04-14, read 2026-12-24",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "puthandu",
+      "city": "Chennai",
+      "location": {
+        "latitude": 13.0827,
+        "longitude": 80.2707
+      },
+      "timezone": 330,
+      "date": "2025-04-14",
+      "tier": "published",
+      "rule": "Mesha Sankranti day",
+      "_source": "Akashvani News, 2025-04-14, read 2026-12-24",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "puthandu",
+      "city": "Chennai",
+      "location": {
+        "latitude": 13.0827,
+        "longitude": 80.2707
+      },
+      "timezone": 330,
+      "date": "2026-04-14",
+      "tier": "published",
+      "rule": "Mesha Sankranti day",
+      "_source": "Tamil Nadu Government Gazette Extraordinary No. 721 of 2025, read 2026-12-24",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "chhath_nahay_khay",
+      "city": "Patna",
+      "location": {
+        "latitude": 25.5941,
+        "longitude": 85.1376
+      },
+      "timezone": 330,
+      "date": "2023-11-17",
+      "tier": "published",
+      "rule": "Chhath counted from Shashthi",
+      "_source": "Patna Press, read 2026-12-24"
+    },
+    {
+      "festival": "chhath_nahay_khay",
+      "city": "Patna",
+      "location": {
+        "latitude": 25.5941,
+        "longitude": 85.1376
+      },
+      "timezone": 330,
+      "date": "2024-11-05",
+      "tier": "published",
+      "rule": "Chhath counted from Shashthi",
+      "_source": "Deccan Herald / PTI, read 2026-12-24"
+    },
+    {
+      "festival": "chhath_nahay_khay",
+      "city": "Patna",
+      "location": {
+        "latitude": 25.5941,
+        "longitude": 85.1376
+      },
+      "timezone": 330,
+      "date": "2026-11-13",
+      "tier": "published",
+      "rule": "Chhath counted from Shashthi",
+      "_source": "Hans India / IANS, read 2026-12-24"
+    },
+    {
+      "festival": "chhath_kharna",
+      "city": "Patna",
+      "location": {
+        "latitude": 25.5941,
+        "longitude": 85.1376
+      },
+      "timezone": 330,
+      "date": "2023-11-18",
+      "tier": "published",
+      "rule": "Chhath counted from Shashthi",
+      "_source": "Patna Press, read 2026-12-24"
+    },
+    {
+      "festival": "chhath_kharna",
+      "city": "Patna",
+      "location": {
+        "latitude": 25.5941,
+        "longitude": 85.1376
+      },
+      "timezone": 330,
+      "date": "2024-11-06",
+      "tier": "published",
+      "rule": "Chhath counted from Shashthi",
+      "_source": "Lokmat Times / IANS, read 2026-12-24"
+    },
+    {
+      "festival": "chhath_kharna",
+      "city": "Patna",
+      "location": {
+        "latitude": 25.5941,
+        "longitude": 85.1376
+      },
+      "timezone": 330,
+      "date": "2026-11-14",
+      "tier": "published",
+      "rule": "Chhath counted from Shashthi",
+      "_source": "Akashvani News, read 2026-12-24"
+    },
+    {
+      "festival": "chhath_usha_arghya",
+      "city": "Patna",
+      "location": {
+        "latitude": 25.5941,
+        "longitude": 85.1376
+      },
+      "timezone": 330,
+      "date": "2023-11-20",
+      "tier": "published",
+      "rule": "Chhath counted from Shashthi",
+      "_source": "India TV, read 2026-12-24"
+    },
+    {
+      "festival": "chhath_usha_arghya",
+      "city": "Patna",
+      "location": {
+        "latitude": 25.5941,
+        "longitude": 85.1376
+      },
+      "timezone": 330,
+      "date": "2024-11-08",
+      "tier": "published",
+      "rule": "Chhath counted from Shashthi",
+      "_source": "Deccan Herald / PTI, read 2026-12-24"
+    },
+    {
+      "festival": "chhath_usha_arghya",
+      "city": "Patna",
+      "location": {
+        "latitude": 25.5941,
+        "longitude": 85.1376
+      },
+      "timezone": 330,
+      "date": "2026-11-16",
+      "tier": "published",
+      "rule": "Chhath counted from Shashthi",
+      "_source": "Morung Express / IANS, read 2026-12-24"
+    },
+    {
+      "festival": "vat_savitri_amavasya",
+      "city": "Ujjain",
+      "location": {
+        "latitude": 23.1765,
+        "longitude": 75.7885
+      },
+      "timezone": 330,
+      "date": "2013-06-08",
+      "tier": "reference-almanac",
+      "rule": "Vat Savitri begins before aparahna",
+      "_source": "Reference almanac, Vat Savitri page, 2013, Ujjain, archived copy, read 2026-12-24"
+    },
+    {
+      "festival": "vat_savitri_amavasya",
+      "city": "Ujjain",
+      "location": {
+        "latitude": 23.1765,
+        "longitude": 75.7885
+      },
+      "timezone": 330,
+      "date": "2015-05-17",
+      "tier": "reference-almanac",
+      "rule": "Vat Savitri begins before aparahna",
+      "_source": "Reference almanac, Vat Savitri page, 2015, Ujjain, archived copy, read 2026-12-24"
+    },
+    {
+      "festival": "vat_savitri_amavasya",
+      "city": "Woodbridge, New Jersey",
+      "location": {
+        "latitude": 40.5576,
+        "longitude": -74.2846
+      },
+      "timezone": -240,
+      "date": "2018-05-14",
+      "tier": "reference-almanac",
+      "rule": "Vat Savitri begins before aparahna",
+      "_source": "Reference almanac, Vat Savitri page, 2018, Woodbridge, New Jersey, archived copy, read 2026-12-24"
+    },
+    {
+      "festival": "vat_savitri_amavasya",
+      "city": "Woodbridge, New Jersey",
+      "location": {
+        "latitude": 40.5576,
+        "longitude": -74.2846
+      },
+      "timezone": -240,
+      "date": "2019-06-02",
+      "tier": "reference-almanac",
+      "rule": "Vat Savitri begins before aparahna",
+      "_source": "Reference almanac, Vat Savitri page, 2019, Woodbridge, New Jersey, archived copy, read 2026-12-24"
+    },
+    {
+      "festival": "vat_savitri_amavasya",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2022-05-30",
+      "tier": "published",
+      "rule": "Vat Savitri begins before aparahna",
+      "_source": "OneIndia, read 2026-12-24"
+    },
+    {
+      "festival": "vat_savitri_amavasya",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2024-06-06",
+      "tier": "published",
+      "rule": "Vat Savitri begins before aparahna",
+      "_source": "India TV, read 2026-12-24"
+    },
+    {
+      "festival": "vat_savitri_amavasya",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2025-05-26",
+      "tier": "published",
+      "rule": "Vat Savitri begins before aparahna",
+      "_source": "PTI, read 2026-12-24"
+    },
+    {
+      "festival": "vat_savitri_amavasya",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2026-05-16",
+      "tier": "published",
+      "rule": "Vat Savitri begins before aparahna",
+      "_source": "Shri Jagannath Mandir, Thyagraj Nagar, read 2026-12-24"
+    },
+    {
+      "festival": "bonalu",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2023-07-16",
+      "tier": "published",
+      "rule": "Ashadha Sundays",
+      "_source": "Deccan Chronicle, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bonalu",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2024-07-07",
+      "tier": "published",
+      "rule": "Ashadha Sundays",
+      "_source": "Telangana Today, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bonalu",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2024-08-04",
+      "tier": "published",
+      "rule": "Ashadha Sundays",
+      "_source": "Telangana Today, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bonalu",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2025-07-20",
+      "tier": "published",
+      "rule": "Ashadha Sundays",
+      "_source": "Deccan Chronicle, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bonalu",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2026-07-19",
+      "tier": "published",
+      "rule": "Ashadha Sundays",
+      "_source": "Deccan Chronicle, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "bonalu",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2026-08-09",
+      "tier": "published",
+      "rule": "Ashadha Sundays",
+      "_source": "Telangana Today, read 2026-12-24",
+      "region": "telangana"
+    },
+    {
+      "festival": "mahalaya_amavasya",
+      "city": "Bengaluru",
+      "location": {
+        "latitude": 12.9716,
+        "longitude": 77.5946
+      },
+      "timezone": 330,
+      "date": "2008-09-28",
+      "tier": "published",
+      "rule": "Mahalaya larger aparahna",
+      "_source": "Indian Statistical Institute, Bangalore Centre, restricted holidays of 2008, and a Tamil tarpanam list; one almanac maker gives 2008-09-29 for India, read 2026-12-24"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2002-06-15",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Government of Orissa holiday list, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_pahili",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2012-06-14",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Odisha Revenue and Disaster Management Department holiday list and The Telegraph, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2012-06-15",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Odisha Revenue and Disaster Management Department holiday list, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_pahili",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2015-06-14",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Business Standard, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2015-06-15",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Bhagyajyoti almanac, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_pahili",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2016-06-14",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Kohinoor Press almanac and OrissaPost, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2016-06-15",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Kohinoor Press almanac and three other Odia almanacs; the Bhagyadeep almanac gives 14 June, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_basi",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2016-06-16",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Kohinoor Press almanac and The Telegraph, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_pahili",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2019-06-14",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Odisha government holiday list and Odisha TV, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2019-06-15",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Odisha government holiday list and Odisha TV, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_basi",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2019-06-16",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "OrissaPost, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_pahili",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2020-06-14",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Odisha Revenue and Disaster Management Department holiday list and Kohinoor Press almanac, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2020-06-15",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Odisha Revenue and Disaster Management Department holiday list and Kohinoor Press almanac, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_pahili",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2023-06-14",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Odisha Revenue and Disaster Management Department holiday list, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2023-06-15",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Odisha Revenue and Disaster Management Department holiday list and OdishaBytes, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_basi",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2023-06-16",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Odisha TV, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_pahili",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2024-06-14",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Odisha Revenue and Disaster Management Department holiday list and Kohinoor Press almanac, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2024-06-15",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Odisha Revenue and Disaster Management Department holiday list and Odisha TV, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_basi",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2024-06-16",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "OrissaPost, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2026-06-15",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Akashvani News and OrissaPost on the state holiday list, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_pahili",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2027-06-14",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Odisha Revenue and Disaster Management Department holiday list and Kohinoor Press almanac, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2027-06-15",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Odisha Revenue and Disaster Management Department holiday list and Kohinoor Press almanac, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_basi",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2027-06-16",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Kohinoor Press almanac, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "San Francisco, California",
+      "location": {
+        "latitude": 37.7749,
+        "longitude": -122.4194
+      },
+      "timezone": -420,
+      "date": "2012-06-15",
+      "tier": "published",
+      "rule": "Raja keeps Odisha's date everywhere",
+      "_source": "Published for Odisha: Odisha Revenue and Disaster Management Department holiday list, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "New York",
+      "location": {
+        "latitude": 40.7128,
+        "longitude": -74.006
+      },
+      "timezone": -240,
+      "date": "2016-06-15",
+      "tier": "published",
+      "rule": "Raja keeps Odisha's date everywhere",
+      "_source": "Published for Odisha: Kohinoor Press almanac and three other Odia almanacs; the Bhagyadeep almanac gives 14 June, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "London",
+      "location": {
+        "latitude": 51.5074,
+        "longitude": -0.1278
+      },
+      "timezone": 60,
+      "date": "2020-06-15",
+      "tier": "published",
+      "rule": "Raja keeps Odisha's date everywhere",
+      "_source": "Published for Odisha: Odisha Revenue and Disaster Management Department holiday list and Kohinoor Press almanac, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_pahili",
+      "city": "New York",
+      "location": {
+        "latitude": 40.7128,
+        "longitude": -74.006
+      },
+      "timezone": -240,
+      "date": "2024-06-14",
+      "tier": "published",
+      "rule": "Raja keeps Odisha's date everywhere",
+      "_source": "Published for Odisha: Odisha Revenue and Disaster Management Department holiday list and Kohinoor Press almanac, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "New York",
+      "location": {
+        "latitude": 40.7128,
+        "longitude": -74.006
+      },
+      "timezone": -240,
+      "date": "2024-06-15",
+      "tier": "published",
+      "rule": "Raja keeps Odisha's date everywhere",
+      "_source": "Published for Odisha: Odisha Revenue and Disaster Management Department holiday list and Odisha TV, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_basi",
+      "city": "New York",
+      "location": {
+        "latitude": 40.7128,
+        "longitude": -74.006
+      },
+      "timezone": -240,
+      "date": "2024-06-16",
+      "tier": "published",
+      "rule": "Raja keeps Odisha's date everywhere",
+      "_source": "Published for Odisha: OrissaPost, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_pahili",
+      "city": "Sydney",
+      "location": {
+        "latitude": -33.8688,
+        "longitude": 151.2093
+      },
+      "timezone": 600,
+      "date": "2019-06-14",
+      "tier": "published",
+      "rule": "Raja keeps Odisha's date everywhere",
+      "_source": "Published for Odisha: Odisha government holiday list and Odisha TV, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "Sydney",
+      "location": {
+        "latitude": -33.8688,
+        "longitude": 151.2093
+      },
+      "timezone": 600,
+      "date": "2019-06-15",
+      "tier": "published",
+      "rule": "Raja keeps Odisha's date everywhere",
+      "_source": "Published for Odisha: Odisha government holiday list and Odisha TV, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_basi",
+      "city": "Sydney",
+      "location": {
+        "latitude": -33.8688,
+        "longitude": 151.2093
+      },
+      "timezone": 600,
+      "date": "2019-06-16",
+      "tier": "published",
+      "rule": "Raja keeps Odisha's date everywhere",
+      "_source": "Published for Odisha: OrissaPost, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "Sydney",
+      "location": {
+        "latitude": -33.8688,
+        "longitude": 151.2093
+      },
+      "timezone": 600,
+      "date": "2023-06-15",
+      "tier": "published",
+      "rule": "Raja keeps Odisha's date everywhere",
+      "_source": "Published for Odisha: Odisha Revenue and Disaster Management Department holiday list and OdishaBytes, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "Sydney",
+      "location": {
+        "latitude": -33.8688,
+        "longitude": 151.2093
+      },
+      "timezone": 600,
+      "date": "2027-06-15",
+      "tier": "published",
+      "rule": "Raja keeps Odisha's date everywhere",
+      "_source": "Published for Odisha: Odisha Revenue and Disaster Management Department holiday list and Kohinoor Press almanac, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "vat_savitri_amavasya",
+      "city": "Sebastopol, California",
+      "location": {
+        "latitude": 38.4019,
+        "longitude": -122.8236
+      },
+      "timezone": -420,
+      "date": "2026-05-16",
+      "tier": "reference-almanac",
+      "rule": "Vat Savitri begins before aparahna",
+      "_source": "Reference almanac, year calendar, 2026, Sebastopol, archived copy, read 2026-12-24"
+    },
+    {
+      "festival": "singh_sankranti",
+      "city": "Dehradun",
+      "location": {
+        "latitude": 30.3165,
+        "longitude": 78.0322
+      },
+      "timezone": 330,
+      "date": "2024-08-16",
+      "tier": "published",
+      "rule": "Sankranti before the middle of the night",
+      "_source": "BhaktiBharat, read 2026-12-24"
+    },
+    {
+      "festival": "sair",
+      "city": "Mandi",
+      "location": {
+        "latitude": 31.7087,
+        "longitude": 76.932
+      },
+      "timezone": 330,
+      "date": "2024-09-16",
+      "tier": "published",
+      "rule": "Sankranti before the middle of the night",
+      "_source": "The Tribune, read 2026-12-24"
+    },
+    {
+      "festival": "harela",
+      "city": "Dehradun",
+      "location": {
+        "latitude": 30.3165,
+        "longitude": 78.0322
+      },
+      "timezone": 330,
+      "date": "2022-07-16",
+      "tier": "published",
+      "rule": "Sankranti before the middle of the night",
+      "_source": "Office Holidays, read 2026-12-24",
+      "region": "uttarakhand"
+    },
+    {
+      "festival": "harela",
+      "city": "Dehradun",
+      "location": {
+        "latitude": 30.3165,
+        "longitude": 78.0322
+      },
+      "timezone": 330,
+      "date": "2026-07-16",
+      "tier": "published",
+      "rule": "Sankranti before the middle of the night",
+      "_source": "Lok Bhavan Uttarakhand (Governor), read 2026-12-24",
+      "region": "uttarakhand"
+    },
+    {
+      "festival": "vasant_panchami",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2019-02-09",
+      "tier": "reference-almanac",
+      "rule": "Vasant Panchami begins before midday",
+      "_source": "Reference almanac, Vasant Panchami page, 2019, New Delhi, read through a search index 2026-12-26; Panchami begins at 12:26, midday is 12:35"
+    },
+    {
+      "festival": "vasant_panchami",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2035-02-12",
+      "tier": "reference-almanac",
+      "rule": "Vasant Panchami begins before midday",
+      "_source": "Reference almanac, Saraswati Jayanti and Indian calendar page, 2035, New Delhi, read through a search index 2026-12-26; Panchami begins at 12:26"
+    },
+    {
+      "festival": "sharad_purnima",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2018-10-23",
+      "tier": "reference-almanac",
+      "rule": "Sharad Purnima at midnight",
+      "_source": "Reference almanac, Kojagara Puja and Hindu calendar page, 2018, New Delhi, read through a search index 2026-12-26; Purnima 22:36 to 22:15"
+    },
+    {
+      "festival": "sharad_purnima",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2021-10-19",
+      "tier": "reference-almanac",
+      "rule": "Sharad Purnima at midnight",
+      "_source": "Reference almanac, Sharad Purnima and Kojagara Puja page, 2021, New Delhi, read through a search index 2026-12-26; Purnima 19:03 to 20:26"
+    },
+    {
+      "festival": "sharad_purnima",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2025-10-06",
+      "tier": "reference-almanac",
+      "rule": "Sharad Purnima at midnight",
+      "_source": "Reference almanac, Sharad Purnima page, 2025, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "sharad_purnima",
+      "city": "Bucharest",
+      "location": {
+        "latitude": 44.4268,
+        "longitude": 26.1025
+      },
+      "timezone": 120,
+      "date": "2020-10-30",
+      "tier": "reference-almanac",
+      "rule": "Sharad Purnima at midnight",
+      "_source": "Reference almanac, Sharad Purnima page, 2020, Bucharest, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "vat_savitri_purnima",
+      "city": "Bucharest",
+      "location": {
+        "latitude": 44.4268,
+        "longitude": 26.1025
+      },
+      "timezone": 180,
+      "date": "2019-06-16",
+      "tier": "reference-almanac",
+      "rule": "Vat Savitri begins before aparahna",
+      "_source": "Reference almanac, Vat Purnima page, 2019, Bucharest, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "vat_savitri_purnima",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2024-06-21",
+      "tier": "reference-almanac",
+      "rule": "Vat Savitri begins before aparahna",
+      "_source": "Reference almanac, Vat Purnima page, 2024, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "vat_savitri_purnima",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2025-06-10",
+      "tier": "reference-almanac",
+      "rule": "Vat Savitri begins before aparahna",
+      "_source": "Reference almanac, Vat Purnima page, 2025, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "bhai_dooj",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2023-11-14",
+      "tier": "reference-almanac",
+      "rule": "Bhai Dooj larger aparahna",
+      "_source": "Reference almanac, Bhai Dooj page, 2023, New Delhi, read through a search index 2026-12-26; aparahna 13:10 to 15:19, Dwitiya 14:36 to 13:47"
+    },
+    {
+      "festival": "chhath_nahay_khay",
+      "city": "Patna",
+      "location": {
+        "latitude": 25.5941,
+        "longitude": 85.1376
+      },
+      "timezone": 330,
+      "date": "2025-10-26",
+      "tier": "reference-almanac",
+      "rule": "Shashthi begins minutes after sunrise",
+      "_source": "Reference almanac, Chhath Puja calendar, 2025, Patna, read 2026-12-26"
+    },
+    {
+      "festival": "chhath_kharna",
+      "city": "Patna",
+      "location": {
+        "latitude": 25.5941,
+        "longitude": 85.1376
+      },
+      "timezone": 330,
+      "date": "2025-10-27",
+      "tier": "reference-almanac",
+      "rule": "Shashthi begins minutes after sunrise",
+      "_source": "Reference almanac, Chhath Puja calendar, 2025, Patna, read 2026-12-26"
+    },
+    {
+      "festival": "chhath_sandhya_arghya",
+      "city": "Patna",
+      "location": {
+        "latitude": 25.5941,
+        "longitude": 85.1376
+      },
+      "timezone": 330,
+      "date": "2025-10-28",
+      "tier": "reference-almanac",
+      "rule": "Shashthi begins minutes after sunrise",
+      "_source": "Reference almanac, Chhath Puja calendar, 2025, Patna, read 2026-12-26"
+    },
+    {
+      "festival": "chhath_usha_arghya",
+      "city": "Patna",
+      "location": {
+        "latitude": 25.5941,
+        "longitude": 85.1376
+      },
+      "timezone": 330,
+      "date": "2025-10-29",
+      "tier": "reference-almanac",
+      "rule": "Shashthi begins minutes after sunrise",
+      "_source": "Reference almanac, Chhath Puja calendar, 2025, Patna, read 2026-12-26"
+    },
+    {
+      "festival": "sankranti",
+      "date": "2025-05-15",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "tier": "reference-almanac",
+      "rule": "Sankranti after the middle of the night",
+      "_source": "Reference almanac, Sankranti calendar 2025, New Delhi, read through a search index 2026-12-26; moment 00:21, the middle of the night 00:17"
+    },
+    {
+      "festival": "sankranti",
+      "city": "Detroit",
+      "location": {
+        "latitude": 42.3314,
+        "longitude": -83.0458
+      },
+      "timezone": -300,
+      "date": "2027-02-12",
+      "tier": "reference-almanac",
+      "rule": "Sankranti before the middle of the night",
+      "_source": "Reference almanac, Kumbha Sankranti page, 2027, Detroit, read through a search index 2026-12-26; moment 23:43"
+    },
+    {
+      "festival": "sankranti",
+      "city": "Chicago",
+      "location": {
+        "latitude": 41.85,
+        "longitude": -87.65
+      },
+      "timezone": -360,
+      "date": "2027-02-12",
+      "tier": "reference-almanac",
+      "rule": "Sankranti before the middle of the night",
+      "_source": "Reference almanac, Kumbha Sankranti page, 2027, Chicago, read through a search index 2026-12-26; moment 22:43"
+    },
+    {
+      "festival": "ayudha_puja",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2005-10-12",
+      "tier": "reference-almanac",
+      "rule": "Navami at sunrise",
+      "_source": "Reference almanac, Ayudha Puja, 2005, New Delhi, read through a search index 2026-12-26",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "ayudha_puja",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2014-10-03",
+      "tier": "reference-almanac",
+      "rule": "Navami at sunrise",
+      "_source": "Reference almanac, Ayudha Puja, 2014, New Delhi, read through a search index 2026-12-26",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "ayudha_puja",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2016-10-10",
+      "tier": "reference-almanac",
+      "rule": "Navami at sunrise",
+      "_source": "Reference almanac, Ayudha Puja, 2016, New Delhi, read through a search index 2026-12-26",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "ayudha_puja",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2018-10-18",
+      "tier": "reference-almanac",
+      "rule": "Navami at sunrise",
+      "_source": "Reference almanac, Ayudha Puja, 2018, New Delhi, read through a search index 2026-12-26",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "ayudha_puja",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2020-10-25",
+      "tier": "reference-almanac",
+      "rule": "Navami at sunrise",
+      "_source": "Reference almanac, Ayudha Puja, 2020, New Delhi, read through a search index 2026-12-26",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "ayudha_puja",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2021-10-14",
+      "tier": "reference-almanac",
+      "rule": "Navami at sunrise",
+      "_source": "Reference almanac, Ayudha Puja, 2021, New Delhi, read through a search index 2026-12-26",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "ayudha_puja",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2023-10-23",
+      "tier": "reference-almanac",
+      "rule": "Navami at sunrise",
+      "_source": "Reference almanac, Ayudha Puja, 2023, New Delhi, read through a search index 2026-12-26",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "ayudha_puja",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2024-10-12",
+      "tier": "reference-almanac",
+      "rule": "Navami at sunrise",
+      "_source": "Reference almanac, Ayudha Puja, 2024, New Delhi, read through a search index 2026-12-26",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "ayudha_puja",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2025-10-01",
+      "tier": "reference-almanac",
+      "rule": "Navami at sunrise",
+      "_source": "Reference almanac, Ayudha Puja, 2025, New Delhi, read through a search index 2026-12-26",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "ayudha_puja",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2026-10-20",
+      "tier": "reference-almanac",
+      "rule": "Navami at sunrise",
+      "_source": "Reference almanac, Ayudha Puja, 2026, New Delhi, read through a search index 2026-12-26",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "ayudha_puja",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2027-10-09",
+      "tier": "reference-almanac",
+      "rule": "Navami at sunrise",
+      "_source": "Reference almanac, Ayudha Puja, 2027, New Delhi, read through a search index 2026-12-26",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "ayudha_puja",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2028-09-27",
+      "tier": "reference-almanac",
+      "rule": "Navami at sunrise",
+      "_source": "Reference almanac, Ayudha Puja, 2028, New Delhi, read through a search index 2026-12-26",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "ayudha_puja",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2029-10-15",
+      "tier": "reference-almanac",
+      "rule": "Navami at sunrise",
+      "_source": "Reference almanac, Ayudha Puja, 2029, New Delhi, read through a search index 2026-12-26",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "ayudha_puja",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2033-10-03",
+      "tier": "reference-almanac",
+      "rule": "Navami at sunrise",
+      "_source": "Reference almanac, Ayudha Puja, 2033, New Delhi, read through a search index 2026-12-26",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "dussehra",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2016-10-11",
+      "tier": "reference-almanac",
+      "rule": "Kerala: Dashami at sunrise",
+      "_source": "Reference almanac, Malayalam calendar, 2016, New Delhi, read through a search index 2026-12-26",
+      "region": "kerala"
+    },
+    {
+      "festival": "dussehra",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2018-10-19",
+      "tier": "reference-almanac",
+      "rule": "Kerala: Dashami at sunrise",
+      "_source": "Reference almanac, Malayalam calendar, 2018, New Delhi, read through a search index 2026-12-26",
+      "region": "kerala"
+    },
+    {
+      "festival": "dussehra",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2020-10-26",
+      "tier": "reference-almanac",
+      "rule": "Kerala: Dashami at sunrise",
+      "_source": "Reference almanac, Malayalam calendar, 2020, New Delhi, read through a search index 2026-12-26",
+      "region": "kerala"
+    },
+    {
+      "festival": "dussehra",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2021-10-15",
+      "tier": "reference-almanac",
+      "rule": "Kerala: Dashami at sunrise",
+      "_source": "Reference almanac, Malayalam calendar, 2021, New Delhi, read through a search index 2026-12-26",
+      "region": "kerala"
+    },
+    {
+      "festival": "dussehra",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2024-10-13",
+      "tier": "reference-almanac",
+      "rule": "Kerala: Dashami at sunrise",
+      "_source": "Reference almanac, Malayalam calendar, 2024, New Delhi, read through a search index 2026-12-26",
+      "region": "kerala"
+    },
+    {
+      "festival": "dussehra",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2026-10-21",
+      "tier": "reference-almanac",
+      "rule": "Kerala: Dashami at sunrise",
+      "_source": "Reference almanac, Malayalam calendar, 2026, New Delhi, read through a search index 2026-12-26",
+      "region": "kerala"
+    },
+    {
+      "festival": "dussehra",
+      "city": "Kochi",
+      "location": {
+        "latitude": 9.9312,
+        "longitude": 76.2673
+      },
+      "timezone": 330,
+      "date": "2027-10-10",
+      "tier": "reference-almanac",
+      "rule": "Kerala: Dashami at sunrise",
+      "_source": "Reference almanac, Malayalam calendar, 2027, Kochi, read through a search index 2026-12-26",
+      "region": "kerala"
+    },
+    {
+      "festival": "maha_navami",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2016-10-10",
+      "tier": "reference-almanac",
+      "rule": "Kerala: Navami at sunrise",
+      "_source": "Reference almanac, Malayalam calendar, 2016, New Delhi, read through a search index 2026-12-26",
+      "region": "kerala"
+    },
+    {
+      "festival": "maha_navami",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2018-10-18",
+      "tier": "reference-almanac",
+      "rule": "Kerala: Navami at sunrise",
+      "_source": "Reference almanac, Malayalam calendar, 2018, New Delhi, read through a search index 2026-12-26",
+      "region": "kerala"
+    },
+    {
+      "festival": "maha_navami",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2020-10-25",
+      "tier": "reference-almanac",
+      "rule": "Kerala: Navami at sunrise",
+      "_source": "Reference almanac, Malayalam calendar, 2020, New Delhi, read through a search index 2026-12-26",
+      "region": "kerala"
+    },
+    {
+      "festival": "maha_navami",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2021-10-14",
+      "tier": "reference-almanac",
+      "rule": "Kerala: Navami at sunrise",
+      "_source": "Reference almanac, Malayalam calendar, 2021, New Delhi, read through a search index 2026-12-26",
+      "region": "kerala"
+    },
+    {
+      "festival": "maha_navami",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2024-10-12",
+      "tier": "reference-almanac",
+      "rule": "Kerala: Navami at sunrise",
+      "_source": "Reference almanac, Malayalam calendar, 2024, New Delhi, read through a search index 2026-12-26",
+      "region": "kerala"
+    },
+    {
+      "festival": "maha_navami",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2026-10-20",
+      "tier": "reference-almanac",
+      "rule": "Kerala: Navami at sunrise",
+      "_source": "Reference almanac, Malayalam calendar, 2026, New Delhi, read through a search index 2026-12-26",
+      "region": "kerala"
+    },
+    {
+      "festival": "maha_navami",
+      "city": "Kochi",
+      "location": {
+        "latitude": 9.9312,
+        "longitude": 76.2673
+      },
+      "timezone": 330,
+      "date": "2027-10-09",
+      "tier": "reference-almanac",
+      "rule": "Kerala: Navami at sunrise",
+      "_source": "Reference almanac, Malayalam calendar, 2027, Kochi, read through a search index 2026-12-26",
+      "region": "kerala"
+    },
+    {
+      "festival": "makar_sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2019-01-14",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Uttarayana Makar Sankranti, 2019, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "makar_sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2023-01-14",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Uttarayana Makar Sankranti, 2023, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "makar_sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2024-01-15",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Uttarayana Makar Sankranti, 2024, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "makar_sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2028-01-15",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Uttarayana Makar Sankranti, 2028, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "rig_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2027-08-16",
+      "tier": "reference-almanac",
+      "rule": "Shravana, or Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Rigveda Upakarma, 2027, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2018-02-13",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Kumbha Sankranti, 2018, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2018-05-15",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Brusha Sankranti, 2018, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2018-07-17",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Dakhinaya Karkata Sankranti, 2018, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2018-10-17",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Garbhana Sankranti, 2018, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2018-11-16",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Bichha Sankranti, 2018, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2019-03-15",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Meena Sankranti, 2019, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2019-07-17",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Dakhinaya Karkata Sankranti, 2019, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2019-10-18",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Garbhana Sankranti, 2019, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2019-11-17",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Bichha Sankranti, 2019, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2022-03-15",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Meena Sankranti, 2022, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2022-05-15",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Brusha Sankranti, 2022, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2022-07-17",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Dakhinaya Karkata Sankranti, 2022, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2022-10-17",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Garbhana Sankranti, 2022, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2022-11-16",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Bichha Sankranti, 2022, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2023-10-18",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Garbhana Sankranti, 2023, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2023-11-17",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Bichha Sankranti, 2023, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2024-05-14",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Brusha Sankranti, 2024, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2024-08-16",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Singha Sankranti, 2024, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2024-09-16",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Kanya Sankranti, 2024, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2024-12-15",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Dhanu Sankranti, 2024, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2027-10-18",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Garbhana Sankranti, 2027, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2027-11-17",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Bichha Sankranti, 2027, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2028-05-14",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Brusha Sankranti, 2028, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2028-08-16",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Singha Sankranti, 2028, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2028-09-16",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Kanya Sankranti, 2028, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2028-12-16",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Dhanu Sankranti, 2028, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2029-02-13",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Kumbha Sankranti, 2029, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2029-05-15",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Brusha Sankranti, 2029, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2029-07-16",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Dakhinaya Karkata Sankranti, 2029, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2029-08-17",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Singha Sankranti, 2029, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2029-09-17",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Kanya Sankranti, 2029, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "sankranti",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2029-12-16",
+      "tier": "reference-almanac",
+      "rule": "Odia: a transit after 22:00 is the next day's",
+      "_source": "Reference almanac, Odia calendar, Dhanu Sankranti, 2029, New Delhi, read through a search index 2026-12-26",
+      "region": "odisha"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "1971-07-28",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 1971, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2003-08-11",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 2003, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2007-08-28",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 2007, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2008-08-06",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 2008, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2011-08-13",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 2011, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2012-08-01",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 2012, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2014-08-10",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 2014, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2016-08-18",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 2016, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2017-07-28",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 2017, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2019-08-15",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 2019, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2021-08-22",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 2021, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2023-08-30",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Jandhyala Purnima, 2023, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2024-08-19",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 2024, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2025-08-09",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 2025, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2026-08-27",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 2026, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2027-08-06",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 2027, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2028-08-05",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 2028, New Delhi, read through a search index 2026-12-26"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2036-08-06",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Yajurveda Upakarma, 2036, New Delhi, read through a search index 2026-12-26"
     }
   ],
   "lists": [
@@ -2310,6 +5242,366 @@
         "2027-12-31"
       ],
       "_source": "Reference almanac, Vinayaka Chaturthi year list, 2027, New Delhi, captured 2026-09-24 (complete year list)"
+    },
+    {
+      "keys": [
+        "kartik_somvar"
+      ],
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "year": 2024,
+      "tier": "competitor",
+      "rule": "Kartik Mondays, purnimanta month",
+      "dates": [
+        "2024-10-21",
+        "2024-10-28",
+        "2024-11-04",
+        "2024-11-11"
+      ],
+      "_source": "HinduPad, Kartik Somvar, North Indian list, 2024, read 2026-12-24"
+    },
+    {
+      "keys": [
+        "kartik_somvar"
+      ],
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "year": 2025,
+      "tier": "competitor",
+      "rule": "Kartik Mondays, purnimanta month",
+      "dates": [
+        "2025-10-13",
+        "2025-10-20",
+        "2025-10-27",
+        "2025-11-03"
+      ],
+      "_source": "HinduPad, Kartik Somvar, North Indian list, 2025, read 2026-12-24"
+    },
+    {
+      "keys": [
+        "kartik_somvar"
+      ],
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "year": 2026,
+      "tier": "competitor",
+      "rule": "Kartik Mondays, purnimanta month",
+      "dates": [
+        "2026-11-02",
+        "2026-11-09",
+        "2026-11-16",
+        "2026-11-23"
+      ],
+      "_source": "HinduPad, Kartik Somvar, North Indian list, 2026, read 2026-12-24"
+    },
+    {
+      "keys": [
+        "bathukamma_start"
+      ],
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "year": 2020,
+      "tier": "published",
+      "rule": "Once, in October, in an adhika Ashwin year",
+      "dates": [
+        "2020-10-16"
+      ],
+      "_source": "The Hans India, 2020-09-14 and 2020-10-17, read 2026-12-25"
+    },
+    {
+      "keys": [
+        "bathukamma_saddula"
+      ],
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "year": 2026,
+      "tier": "published",
+      "rule": "Once, on the ninth day",
+      "dates": [
+        "2026-10-18"
+      ],
+      "_source": "Siasat Daily and Deccan Chronicle, 2026-10-18, read 2026-12-24"
+    }
+  ],
+  "disagreements": [
+    {
+      "festival": "chhath_nahay_khay",
+      "city": "Patna",
+      "location": {
+        "latitude": 25.5941,
+        "longitude": 85.1376
+      },
+      "timezone": 330,
+      "date": "2025-10-25",
+      "tier": "published",
+      "rule": "Shashthi begins minutes after sunrise",
+      "_source": "Tribune / PTI, read 2026-12-24. The reference almanac's Patna page has 2025-10-26, as the library"
+    },
+    {
+      "festival": "chhath_kharna",
+      "city": "Patna",
+      "location": {
+        "latitude": 25.5941,
+        "longitude": 85.1376
+      },
+      "timezone": 330,
+      "date": "2025-10-26",
+      "tier": "published",
+      "rule": "Shashthi begins minutes after sunrise",
+      "_source": "Akashvani News, read 2026-12-24. The reference almanac's Patna page has 2025-10-27, as the library"
+    },
+    {
+      "festival": "chhath_usha_arghya",
+      "city": "Patna",
+      "location": {
+        "latitude": 25.5941,
+        "longitude": 85.1376
+      },
+      "timezone": 330,
+      "date": "2025-10-28",
+      "tier": "published",
+      "rule": "Shashthi begins minutes after sunrise",
+      "_source": "Lokmat Times / IANS and Tribune / PTI, read 2026-12-24. The reference almanac's Patna page has 2025-10-29, as the library"
+    },
+    {
+      "festival": "bathukamma_start",
+      "city": "Vemulawada",
+      "location": {
+        "latitude": 18.4667,
+        "longitude": 78.8667
+      },
+      "timezone": 330,
+      "date": "2020-09-17",
+      "tier": "published",
+      "rule": "Bathukamma in an adhika Ashwin year",
+      "_source": "Sakshi, 2020-09-17: Vemulawada held the first day in Bhadrapada and the rest from 2020-10-17, as the Telangana State Vaidika Purohita Sangham had resolved at Hanamkonda (Sakshi, 2020-09-09); most other reports of 2020 have one run from October, read 2026-12-25",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_saddula",
+      "city": "Warangal",
+      "location": {
+        "latitude": 17.9689,
+        "longitude": 79.5941
+      },
+      "timezone": 330,
+      "date": "2016-10-08",
+      "tier": "published",
+      "rule": "Saddula where practice split",
+      "_source": "The Hans India, 2016-10-09: the ninth day, a day before Hyderabad, read 2026-12-25",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_saddula",
+      "city": "Hanamkonda",
+      "location": {
+        "latitude": 18.0058,
+        "longitude": 79.56
+      },
+      "timezone": 330,
+      "date": "2021-10-14",
+      "tier": "published",
+      "rule": "Saddula where practice split",
+      "_source": "ETV Bharat, 2021-10-15: the ninth day, a day after the state date, read 2026-12-25",
+      "region": "telangana"
+    },
+    {
+      "festival": "bathukamma_saddula",
+      "city": "Hyderabad",
+      "location": {
+        "latitude": 17.385,
+        "longitude": 78.4867
+      },
+      "timezone": 330,
+      "date": "2025-09-30",
+      "tier": "published",
+      "rule": "Saddula where practice split",
+      "_source": "State memo in Deccan Chronicle, 2025-09-28, and Sakshi Post: the tenth day; Warangal kept it, most reports have 2025-09-29, read 2026-12-25",
+      "region": "telangana"
+    },
+    {
+      "festival": "pongal",
+      "city": "Chennai",
+      "location": {
+        "latitude": 13.0827,
+        "longitude": 80.2707
+      },
+      "timezone": 330,
+      "date": "2026-01-15",
+      "tier": "published",
+      "rule": "Sankranti day",
+      "_source": "Tamil Nadu Government Gazette Extraordinary No. 721 of 2025, read 2026-12-24. The reference almanac has 2026-01-14 for Chennai, as the library",
+      "region": "tamil-nadu"
+    },
+    {
+      "festival": "kati_bihu",
+      "city": "Guwahati",
+      "location": {
+        "latitude": 26.1445,
+        "longitude": 91.7362
+      },
+      "timezone": 330,
+      "date": "2025-10-18",
+      "tier": "published",
+      "rule": "Sankranti day",
+      "_source": "Assam General Administration Department, holidays of 2025, read 2026-12-24",
+      "region": "assam"
+    },
+    {
+      "festival": "uttarayan",
+      "city": "Ahmedabad",
+      "location": {
+        "latitude": 23.0225,
+        "longitude": 72.5714
+      },
+      "timezone": 330,
+      "date": "2023-01-14",
+      "tier": "published",
+      "rule": "Sankranti day",
+      "_source": "Deccan Herald / PTI, read 2026-12-24. The reference almanac has 2023-01-15 for Ahmedabad, as the library",
+      "region": "gujarat"
+    },
+    {
+      "festival": "ayyappa_makara_jyothi",
+      "city": "Sabarimala",
+      "location": {
+        "latitude": 9.4346,
+        "longitude": 77.0814
+      },
+      "timezone": 330,
+      "date": "2019-01-14",
+      "tier": "published",
+      "rule": "Sankranti day",
+      "_source": "The Quint / PTI, read 2026-12-24",
+      "region": "kerala"
+    },
+    {
+      "festival": "ayyappa_makara_jyothi",
+      "city": "Sabarimala",
+      "location": {
+        "latitude": 9.4346,
+        "longitude": 77.0814
+      },
+      "timezone": 330,
+      "date": "2023-01-14",
+      "tier": "published",
+      "rule": "Sankranti day",
+      "_source": "Onmanorama, read 2026-12-24",
+      "region": "kerala"
+    },
+    {
+      "festival": "raja_pahili",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2016-06-13",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Bhagyadeep almanac; the Kohinoor Press almanac and Office Holidays, with the Orissa High Court calendar, give 14 June, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2016-06-14",
+      "tier": "published",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "Bhagyadeep almanac; four other Odia almanacs and Office Holidays, with the Orissa High Court calendar, give 15 June, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "raja_sankranti",
+      "city": "Bhubaneswar",
+      "location": {
+        "latitude": 20.2961,
+        "longitude": 85.8245
+      },
+      "timezone": 330,
+      "date": "2035-06-15",
+      "tier": "competitor",
+      "rule": "Raja is Mithuna Sankranti",
+      "_source": "qppstudio.net, projected Odisha holidays of 2035; the transit is 44 minutes after sunrise, inside the hour by which almanacs differ, read 2026-12-25",
+      "region": "odisha"
+    },
+    {
+      "festival": "vasant_panchami",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2019-02-10",
+      "tier": "competitor",
+      "rule": "Vasant Panchami begins before midday",
+      "_source": "AstroSage Hindu calendar, New Delhi, 2019 (panchang.astrosage.com, captured 2026-09-24): \"Basant Panchmi\". The reference almanac has 2019-02-09"
+    },
+    {
+      "festival": "vasant_panchami",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2035-02-13",
+      "tier": "competitor",
+      "rule": "Vasant Panchami begins before midday",
+      "_source": "AstroSage Hindu calendar, New Delhi, 2035 (panchang.astrosage.com, captured 2026-09-24): \"Basant Panchmi\". The reference almanac has 2035-02-12"
+    },
+    {
+      "festival": "vasant_panchami",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2040-02-17",
+      "tier": "competitor",
+      "rule": "Vasant Panchami begins before midday",
+      "_source": "AstroSage Hindu calendar, New Delhi, 2040 (panchang.astrosage.com, captured 2026-09-24): \"Basant Panchmi\". The reference almanac's page for 2040 was not seen; by its rule the day is 2040-02-16 (begins 11:56, midday 12:35)"
+    },
+    {
+      "festival": "yajur_upakarma",
+      "city": "New Delhi",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.209
+      },
+      "timezone": 330,
+      "date": "2026-08-28",
+      "tier": "reference-almanac",
+      "rule": "Purnima for 6 muhurtas, else the day before; Hasta when Sankranti or an eclipse bars it",
+      "_source": "Reference almanac, Jandhyala Purnima, 2026, New Delhi, read through a search index 2026-12-26. Its Telugu calendar of 2026 (Hyderabad) and its Yajurveda Upakarma page have 2026-08-27, as the library"
     }
   ]
 }

@@ -188,7 +188,7 @@ func ComputeSankrantisForYear(ctx context.Context,
 		}
 		transitUtcMs := hi
 
-		anchorMs, anchorErr := sankrantiAnchor(eph, hi, location)
+		anchorMs, anchorErr := sankrantiAnchor(eph, hi, rashi, location, options.Region)
 		if anchorErr != nil {
 			if !isPolarRiseSetError(anchorErr) {
 				return nil, anchorErr
@@ -221,7 +221,7 @@ func ComputeSankrantisForYear(ctx context.Context,
 }
 
 func sankrantiAnchor(
-	eph *astronomy.EphemerisCtx, transitMs int64, location types.GeoLocation,
+	eph *astronomy.EphemerisCtx, transitMs int64, rashi int, location types.GeoLocation, region types.FestivalRegion,
 ) (int64, error) {
 	dayStart, err := astronomy.ComputeSunrise(eph, transitMs-30*3600_000, location,
 		astronomy.DefaultRiseSetLimitDays)
@@ -245,15 +245,27 @@ func sankrantiAnchor(
 			break
 		}
 	}
-	dayEnd, err := astronomy.ComputeSunset(eph, dayStart, location,
+	sunset, err := astronomy.ComputeSunset(eph, dayStart, location,
 		astronomy.DefaultRiseSetLimitDays)
 	if err != nil {
 		return 0, err
 	}
-	if transitMs <= dayEnd {
+	if transitMs <= sunset {
 		return dayStart, nil
 	}
-	return astronomy.ComputeSunrise(eph, dayEnd, location, astronomy.DefaultRiseSetLimitDays)
+	nextSunrise, err := astronomy.ComputeSunrise(eph, sunset, location, astronomy.DefaultRiseSetLimitDays)
+	if err != nil {
+		return 0, err
+	}
+	const makara = 9
+	isLate := rashi == makara || transitMs > (sunset+nextSunrise)/2
+	if region == types.RegionOdisha {
+		isLate = transitMs > core.OdiaSankrantiCutMs(sunset, nextSunrise, location)
+	}
+	if !isLate {
+		return dayStart, nil
+	}
+	return nextSunrise, nil
 }
 
 func ComputeFestivalsInRange(ctx context.Context,

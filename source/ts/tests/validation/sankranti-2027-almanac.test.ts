@@ -1,8 +1,8 @@
 /**
  * @tier 1  reference-almanac 2027 Sankranti dates page (Jaipur, geoname-id 1269515)
  *
- * Almanac attribution rule: a daylight transit carries its own civil day, a night
- * transit files under the NEXT sunrise's day. If a day moves, do not re-pin.
+ * Almanac attribution rule: a transit keeps its Hindu day until the middle of the night, then
+ * files under the NEXT sunrise's day; Makara does so from sunset. If a day moves, do not re-pin.
  */
 
 import { describe, it, expect } from 'vitest';

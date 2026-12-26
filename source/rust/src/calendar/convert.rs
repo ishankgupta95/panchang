@@ -1,6 +1,7 @@
 use super::yearly::{bisect_transit, is_no_event, rashi_at, sunrise_before};
 use crate::astronomy::ephemeris::Ephemeris;
 use crate::astronomy::sunrise::{compute_sunrise, compute_sunset, DEFAULT_LIMIT_DAYS};
+use crate::core::day_festivals::odia_sankranti_cut_ms;
 use crate::core::panchang::get_daily_labels;
 use crate::core::samvat::chaitra_new_moon;
 use crate::jsnum::is_date;
@@ -165,8 +166,7 @@ pub fn get_kali_yuga_year(ephemeris: &Ephemeris, ms: i64) -> Result<i32, Panchan
 /// The day the Hindu year begins: Chaitra Shukla Pratipada (the day containing it when no sunrise does,
 /// as for Ugadi), or, in Tamil Nadu, Kerala, Punjab, Bengal, Assam, Odisha and Nepal, the Mesha Sankranti
 /// day by that region's rule (Nepal's Baisakh 1: the transit's civil date; Odisha's Pana Sankranti: the
-/// same, or the next date when the transit falls later than 0.315 of the night after sunset). Either way
-/// the value is the UTC midnight that falls within that local day, the date's own UTC midnight at or east
+/// same, or the next date when the transit falls after 22:00 local mean time). Either way the value is the UTC midnight that falls within that local day, the date's own UTC midnight at or east
 /// of UTC and the next one west of it, so read it in `options.timezone`.
 pub fn get_hindu_new_year(
     ephemeris: &Ephemeris,
@@ -258,11 +258,6 @@ enum MeshaDayRule {
     NightCutoff,
 }
 
-/// Pana Sankranti moves to the next civil date once the transit is this far into the night, in
-/// thousandths of sunset to sunrise: the reference almanac's Bhubaneswar dates put the boundary between
-/// 305 (2067, same date) and 327 (2028, next date).
-const PANA_NIGHT_CUTOFF_PER_MILLE: i64 = 315;
-
 fn mesha_day_rule_for(region: FestivalRegion) -> MeshaDayRule {
     match region {
         FestivalRegion::Punjab | FestivalRegion::Nepal => MeshaDayRule::CivilDay,
@@ -334,8 +329,7 @@ fn find_mesha_sankranti(
                 return Ok(transit);
             }
             let next_sunrise = sunrise(day_end)?;
-            let late =
-                1000 * (transit - day_end) > PANA_NIGHT_CUTOFF_PER_MILLE * (next_sunrise - day_end);
+            let late = transit > odia_sankranti_cut_ms(day_end, next_sunrise, location);
             return Ok(if late { next_sunrise } else { transit });
         }
         if transit <= day_end {

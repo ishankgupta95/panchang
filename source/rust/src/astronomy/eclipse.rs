@@ -21,7 +21,7 @@ use crate::utils::validation::{validate_date, Years};
 
 const HOUR_MS: i64 = 3_600_000;
 const SOLAR_SUTAK_MS: i64 = 12 * HOUR_MS;
-const LUNAR_SUTAK_MS: i64 = 9 * HOUR_MS;
+pub const LUNAR_SUTAK_MS: i64 = 9 * HOUR_MS;
 
 const DAY_MS: f64 = 86_400_000.0;
 

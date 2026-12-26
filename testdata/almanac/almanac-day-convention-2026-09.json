@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "description": "Reference dates for the day-valued new-year and Sankranti results (2026-09 round). panaSankranti pins getHinduNewYear(year, 'odisha') at Bhubaneswar; westOfUtc2027 pins the day a 2027 Sankranti and each solar region's 2027 new year name when read in New York, where the value must be the UTC midnight that falls within that local day.",
-    "scrapedAt": "2026-09-24"
+    "description": "Reference dates for the day-valued new-year and Sankranti results (2026-09 round). panaSankranti pins getHinduNewYear(year, 'odisha') at Bhubaneswar to the reference almanac's dates, and to state holiday lists, printed almanacs and reports of the day for years whose page was not captured, with published dates the library does not give in disagreements; westOfUtc2027 pins the day a 2027 Sankranti and each solar region's 2027 new year name when read in New York, where the value must be the UTC midnight that falls within that local day.",
+    "scrapedAt": "2026-09-24; other panaSankranti sources 2026-12-25"
   },
   "panaSankranti": {
     "city": "Bhubaneswar",
@@ -10,31 +10,44 @@
     "rule": "The reference almanac states that Odisha starts the year on the Sankranti's own day when it occurs before Hindu midnight, but its published dates put the boundary for evening transits between 21:33 (2067, same date) and 21:48 (2028, next date) IST, 0.305 to 0.327 of the night after sunset. A pre-sunrise transit keeps its own civil date (2025).",
     "entries": [
       { "year": 1946, "date": "1946-04-13", "momentIst": "1946-04-13T21:26", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 1946" },
-      { "year": 2020, "date": "2020-04-13", "momentIst": "2020-04-13T20:39", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 2020" },
-      { "year": 2024, "date": "2024-04-13", "momentIst": "2024-04-13T21:15", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 2024" },
+      { "year": 2008, "date": "2008-04-13", "_source": "UNI wire report from Berhampur, 14 April 2008: Danda Nacha ended the day before, on Maha Bishub Sankranti" },
+      { "year": 2012, "date": "2012-04-13", "_source": "Government of Odisha, Revenue and Disaster Management Department, holiday notification 46679, Annexure I" },
+      { "year": 2015, "date": "2015-04-14", "_source": "OrissaPost, Cuttack, 14 April 2015, report of the day" },
+      { "year": 2016, "date": "2016-04-13", "_source": "OrissaPost, Bhubaneswar, 13 April 2016, report of the day" },
+      { "year": 2018, "date": "2018-04-14", "_source": "Bhagyajyoti almanac, April 2018: transit in the day, 4.29" },
+      { "year": 2019, "date": "2019-04-14", "_source": "Government of Odisha, Revenue and Disaster Management Department, holiday notification 40221, Annexure III. Bhagyajyoti almanac: transit at night, 9.44" },
+      { "year": 2020, "date": "2020-04-13", "momentIst": "2020-04-13T20:39", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 2020. Also Government of Odisha, Revenue and Disaster Management Department, holiday notification 32550, Annexure I. Bhagyadeep almanac: transit by Siddhanta Darpana at night, 4-44 (before dawn on the 14th)" },
+      { "year": 2021, "date": "2021-04-14", "_source": "Bhagyadeep almanac, April 2021: transit by Siddhanta Darpana in the day, 10-56, and by the modern Sun the night before, 2-26" },
+      { "year": 2022, "date": "2022-04-14", "_source": "Bhagyajyoti and Bhagyadeep almanacs, April 2022" },
+      { "year": 2023, "date": "2023-04-14", "_source": "Government of Odisha, Revenue and Disaster Management Department, holiday notification 37021, Annexure I" },
+      { "year": 2024, "date": "2024-04-13", "momentIst": "2024-04-13T21:15", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 2024. Also the Bhagyajyoti almanac, with the transit at night, 4.50 (before sunrise), the Biraja almanac, and the makers of the Samanta Chandrasekhar almanac" },
+      { "year": 2025, "date": "2025-04-14", "_source": "Government of Odisha, Revenue and Disaster Management Department, holiday notification 39077, Annexure I" },
+      { "year": 2026, "date": "2026-04-14", "_source": "Government of Odisha, Revenue and Disaster Management Department, holiday notification 42428, Annexure I" },
+      { "year": 2027, "date": "2027-04-14", "_source": "Government of Odisha, Revenue and Disaster Management Department, holiday notification 44027, Annexure I. Bhagyajyoti almanac: transit at night, 12.22 (after midnight)" },
       { "year": 2028, "date": "2028-04-14", "momentIst": "2028-04-13T21:47", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 2028 (its Mesha Sankranti page for 2028 still files the Sankranti itself on Apr 13)" },
       { "year": 2032, "date": "2032-04-14", "momentIst": "2032-04-13T22:14", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 2032" },
-      { "year": 2067, "date": "2067-04-14", "momentIst": "2067-04-14T21:32", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 2067" },
-      { "year": 2023, "date": "2023-04-14", "_source": "officeholidays.com, Odisha Maha Vishuba Sankranti 2023" },
-      { "year": 2025, "date": "2025-04-14", "_source": "officeholidays.com, Odisha Maha Vishuba Sankranti 2025 (transit before sunrise on Apr 14)" },
-      { "year": 2026, "date": "2026-04-14", "_source": "officeholidays.com, Odisha Maha Vishuba Sankranti 2026" },
-      { "year": 2027, "date": "2027-04-14", "_source": "officeholidays.com, Odisha Maha Vishuba Sankranti 2027" }
+      { "year": 2067, "date": "2067-04-14", "momentIst": "2067-04-14T21:32", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 2067" }
+    ],
+    "disagreements": [
+      { "year": 2024, "date": "2024-04-14", "_source": "Government of Odisha, Revenue and Disaster Management Department, holiday notification 39304, Annexure III. Also the Mukti Mandap of the Puri temple and the Kohinoor, Radharaman and Bhagyadeep almanacs, the last with sunrise at 5-30 and the transit by Siddhanta Darpana at 5-40" },
+      { "year": 2028, "date": "2028-04-13", "_source": "calendarlabs.com, Odisha holidays of 2028, no source given" }
     ]
   },
   "westOfUtc2027": {
     "city": "New York",
     "location": { "latitude": 40.7128, "longitude": -74.006 },
     "timezone": -300,
-    "rule": "The reference almanac's attribution rule (a transit between sunrise and sunset keeps its civil day, a night transit files under the next sunrise's day) applied by hand to its 2027 transit moments, converted to UTC-05:00. Sun times: US Naval Observatory, NYC at UTC-05:00, 2025-03-20 05:59/18:08, 2025-06-21 04:25/19:31, 2025-09-22 05:44/17:53, 2025-12-21 07:17/16:32 (testdata/reference/usno-riseset.json). Karka (19:22 on Jul 16, about 5 minutes before sunset) is left out as too close to call by hand.",
+    "rule": "The reference almanac's attribution rule (a transit keeps its Hindu day until the middle of the night and then files under the next sunrise's day; Makara does so from sunset) applied by hand to its 2027 transit moments, converted to UTC-05:00. Sun times: US Naval Observatory, NYC at UTC-05:00, 2025-03-20 05:59/18:08, 2025-06-21 04:25/19:31, 2025-09-22 05:44/17:53, 2025-12-21 07:17/16:32 (testdata/reference/usno-riseset.json).",
     "sankrantis": [
       { "rashi": 9, "momentIst": "2027-01-14T21:14", "localTime": "2027-01-14T10:44", "day": "2027-01-14", "why": "daylight" },
-      { "rashi": 10, "momentIst": "2027-02-13T10:13", "localTime": "2027-02-12T23:43", "day": "2027-02-13", "why": "night, next sunrise's day" },
-      { "rashi": 11, "momentIst": "2027-03-15T07:04", "localTime": "2027-03-14T20:34", "day": "2027-03-15", "why": "night (sunset about 18:00), next sunrise's day" },
+      { "rashi": 10, "momentIst": "2027-02-13T10:13", "localTime": "2027-02-12T23:43", "day": "2027-02-12", "why": "before the middle of the night (about 00:10); the almanac's Detroit and Chicago pages have Feb 12" },
+      { "rashi": 11, "momentIst": "2027-03-15T07:04", "localTime": "2027-03-14T20:34", "day": "2027-03-14", "why": "before the middle of the night" },
       { "rashi": 0, "momentIst": "2027-04-14T15:33", "localTime": "2027-04-14T05:03", "day": "2027-04-14", "why": "before sunrise (about 05:22); a daylight reading also gives Apr 14" },
-      { "rashi": 1, "momentIst": "2027-05-15T12:24", "localTime": "2027-05-15T01:54", "day": "2027-05-15", "why": "night, next sunrise's day" },
+      { "rashi": 1, "momentIst": "2027-05-15T12:24", "localTime": "2027-05-15T01:54", "day": "2027-05-15", "why": "after the middle of the night, next sunrise's day" },
       { "rashi": 2, "momentIst": "2027-06-15T19:00", "localTime": "2027-06-15T08:30", "day": "2027-06-15", "why": "daylight" },
-      { "rashi": 4, "momentIst": "2027-08-17T14:16", "localTime": "2027-08-17T03:46", "day": "2027-08-17", "why": "night, next sunrise's day" },
-      { "rashi": 5, "momentIst": "2027-09-17T14:14", "localTime": "2027-09-17T03:44", "day": "2027-09-17", "why": "night, next sunrise's day" },
+      { "rashi": 3, "momentIst": "2027-07-17T05:52", "localTime": "2027-07-16T19:22", "day": "2027-07-16", "why": "near sunset, hours before the middle of the night" },
+      { "rashi": 4, "momentIst": "2027-08-17T14:16", "localTime": "2027-08-17T03:46", "day": "2027-08-17", "why": "after the middle of the night, next sunrise's day" },
+      { "rashi": 5, "momentIst": "2027-09-17T14:14", "localTime": "2027-09-17T03:44", "day": "2027-09-17", "why": "after the middle of the night, next sunrise's day" },
       { "rashi": 6, "momentIst": "2027-10-18T02:12", "localTime": "2027-10-17T15:42", "day": "2027-10-17", "why": "daylight (sunset about 17:15)" },
       { "rashi": 7, "momentIst": "2027-11-17T02:02", "localTime": "2027-11-16T15:32", "day": "2027-11-16", "why": "daylight (sunset about 16:35)" },
       { "rashi": 8, "momentIst": "2027-12-16T16:42", "localTime": "2027-12-16T06:12", "day": "2027-12-16", "why": "before sunrise (about 07:15), next sunrise's day" }

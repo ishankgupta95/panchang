@@ -2139,7 +2139,16 @@ function writeFestivalDispatchGolden(): void {
         label: `skn|${region}|${rashi}`,
         festivals: run(base({
           tithiIndex: 9, nakshatraIndex: 26, varaIndex: 3, solarMasaIndex: 11,
-          chandraMasaIndex: 8, region, nextDaySankrantiRashi: rashi, prevDaySankrantiRashi: rashi,
+          chandraMasaIndex: 8, region, nextDaySankrantiRashi: rashi,
+        })),
+      });
+    }
+    for (const rajaParbaDay of ['raja_pahili', 'raja_sankranti', 'raja_basi'] as const) {
+      cases.push({
+        label: `rj|${region}|${rajaParbaDay}`,
+        festivals: run(base({
+          tithiIndex: 9, nakshatraIndex: 26, varaIndex: 3, solarMasaIndex: 11,
+          chandraMasaIndex: 8, region, rajaParbaDay,
         })),
       });
     }
@@ -5346,7 +5355,7 @@ const MU_STOCK_IDS: readonly string[] = [
 ];
 
 /**
- * Seven scoring arms are unreachable from the stock rules, which set none of
+ * Some scoring arms are unreachable from the stock rules, which set none of
  * the yoga, paksha, panchaka or bhadra options; `armHits` pins every arm's fire
  * count, so an arm that stops being reached moves a number.
  */
@@ -5377,6 +5386,26 @@ const MU_SYNTHETIC: readonly { id: string; rule: MuhurtaRule }[] = [
   { id: 'syn-eclipse', rule: { occasion: 'syn-eclipse', excludeEclipse: true } },
   { id: 'syn-adhika', rule: { occasion: 'syn-adhika', excludeAdhikaMasa: true } },
   { id: 'syn-ekadashi', rule: { occasion: 'syn-ekadashi', excludeEkadashi: true } },
+  { id: 'syn-kharmas', rule: { occasion: 'syn-kharmas', excludeKharmas: true } },
+  { id: 'syn-chaturmas', rule: { occasion: 'syn-chaturmas', excludeChaturmas: true } },
+  { id: 'syn-amavasya', rule: { occasion: 'syn-amavasya', excludeAmavasya: true } },
+  { id: 'syn-solar-months', rule: { occasion: 'syn-solar-months', excludeSolarMonths: [3, 9] } },
+  { id: 'syn-lunar-months', rule: { occasion: 'syn-lunar-months', excludeLunarMonths: [0, 4, 9] } },
+  { id: 'syn-pitru', rule: { occasion: 'syn-pitru', excludePitruPaksha: true } },
+  { id: 'syn-combustion', rule: { occasion: 'syn-combustion', excludeCombustion: true } },
+  { id: 'syn-window-any', rule: { occasion: 'syn-window-any', window: {} } },
+  { id: 'syn-window-cuts', rule: {
+    occasion: 'syn-window-cuts', bhadra: 'penalize',
+    window: { excludeYogas: [0, 5, 8, 9, 12, 14, 16, 18, 26], excludeVishti: true, excludeFixedKaranas: true },
+  } },
+  { id: 'syn-window-gandanta', rule: {
+    occasion: 'syn-window-gandanta', bhadra: 'penalize', window: { nakshatras: [9, 18, 26], excludeGandanta: true },
+  } },
+  { id: 'syn-window-limits', rule: {
+    occasion: 'syn-window-limits',
+    window: { tithis: [1, 4, 6, 9, 11, 16, 19, 21, 24, 26], varas: [1, 2, 4, 6], daylightShare: 0.7, latestStartHours: 5.5 },
+  } },
+  { id: 'syn-window-none', rule: { occasion: 'syn-window-none', window: { nakshatras: [] } } },
   { id: 'syn-clamp-high', rule: {
     occasion: 'syn-clamp-high',
     auspiciousTithis: Array.from({ length: 30 }, (_, i) => i),
@@ -5405,6 +5434,8 @@ const MU_SPANS: readonly {
   { name: 'Chennai', latitude: 13.0827, longitude: 80.2707, timezone: 330, from: [2027, 7, 1], days: 30 },
   { name: 'Sydney', latitude: -33.8688, longitude: 151.2093, timezone: 600, from: [2026, 3, 1], days: 30 },
   { name: 'Longyearbyen', latitude: 78.2232, longitude: 15.6267, timezone: 60, from: [2025, 11, 1], days: 20 },
+  // Pitru Paksha, and the asta of Venus around its inferior conjunction.
+  { name: 'Kolkata', latitude: 22.5726, longitude: 88.3639, timezone: 330, from: [2026, 8, 25], days: 45 },
 ];
 
 interface MuScoreOut {
@@ -5413,6 +5444,8 @@ interface MuScoreOut {
   passes: boolean;
   reasons: string[];
   factors: { code: string; axis: string; index: number | null; delta: number }[];
+  /** `start/end` in milliseconds; absent for a rule without a window. */
+  windows?: string[];
 }
 
 function writeMuhurtaGolden(): void {
@@ -5424,6 +5457,9 @@ function writeMuhurtaGolden(): void {
   for (const k of [
     'excl_bhadra', 'excl_ekadashi', 'excl_eclipse', 'excl_adhika_masa',
     'excl_ganda_mula', 'excl_panchaka', 'excl_paksha', 'excl_no_sunrise',
+    'excl_kharmas', 'excl_chaturmas', 'excl_solar_month', 'excl_lunar_month', 'excl_amavasya',
+    'excl_pitru_paksha', 'excl_venus_combust', 'excl_jupiter_combust', 'excl_weekday', 'excl_no_window',
+    'one_window', 'many_windows',
     'auspicious_tithi', 'inauspicious_tithi',
     'auspicious_nakshatra', 'inauspicious_nakshatra',
     'auspicious_vara', 'inauspicious_vara',
@@ -5445,7 +5481,7 @@ function writeMuhurtaGolden(): void {
     for (const k of [
       'auspiciousTithis', 'inauspiciousTithis', 'auspiciousNakshatras',
       'inauspiciousNakshatras', 'auspiciousVaras', 'inauspiciousVaras',
-      'auspiciousYogas', 'inauspiciousYogas',
+      'auspiciousYogas', 'inauspiciousYogas', 'excludeSolarMonths', 'excludeLunarMonths',
     ] as const) {
       const v = r[k];
       rh.update(`${k}=${v === undefined ? '<none>' : v.join(',')};`);
@@ -5453,10 +5489,21 @@ function writeMuhurtaGolden(): void {
     for (const k of [
       'bhadra', 'excludeBhadra', 'excludeEkadashi', 'requirePaksha',
       'excludeAdhikaMasa', 'excludeEclipse', 'excludeGandaMula',
-      'excludePanchaka', 'varaTithiYogas',
+      'excludePanchaka', 'excludeKharmas', 'excludeChaturmas', 'excludeAmavasya',
+      'excludePitruPaksha', 'excludeCombustion', 'varaTithiYogas',
     ] as const) {
       const v = r[k];
       rh.update(`${k}=${v === undefined ? '<none>' : String(v)};`);
+    }
+    for (const k of ['nakshatras', 'tithis', 'varas', 'excludeYogas'] as const) {
+      const v = r.window?.[k];
+      rh.update(`window.${k}=${v === undefined ? '<none>' : v.join(',')};`);
+    }
+    for (const k of [
+      'excludeVishti', 'excludeFixedKaranas', 'excludeGandanta', 'daylightShare', 'latestStartHours',
+    ] as const) {
+      const v = r.window?.[k];
+      rh.update(`window.${k}=${v === undefined ? '<none>' : String(v)};`);
     }
     rh.update('\n');
   }
@@ -5488,6 +5535,8 @@ function writeMuhurtaGolden(): void {
         for (const f of r.factors) {
           sh.update(`${f.code}/${f.axis}/${f.index ?? 'n'}/${f.delta};`);
         }
+        const windows = r.windows?.map(w => `${w.start.getTime()}/${w.end.getTime()}`);
+        if (windows) sh.update(`w ${windows.join(',')} `);
         sh.update(`| ${r.reasons.join(' ~ ')}\n`);
         if (r.score !== 50 || r.factors.length > 0 || scoreCases.length % 211 === 0) {
           scoreCases.push({
@@ -5495,6 +5544,7 @@ function writeMuhurtaGolden(): void {
             factors: r.factors.map(f => ({
               code: f.code, axis: f.axis, index: f.index ?? null, delta: f.delta,
             })),
+            ...(windows && { windows }),
           });
         }
       }
@@ -5565,10 +5615,10 @@ function writeMuhurtaGolden(): void {
         'Go internal/muhurta scores the same days the same way, holds the same ' +
         'thirteen stock rules field for field, and emits a byte-identical table.',
       note:
-        'Seven scoring arms are unreachable from the thirteen stock rules, no ' +
-        'stock rule sets a yoga list, requirePaksha, excludePanchaka, the ' +
-        'deprecated excludeBhadra or varaTithiYogas, and all thirteen use ' +
-        "bhadra: 'penalize'. MU_SYNTHETIC exists to reach them and armHits pins " +
+        'Some scoring arms are unreachable from the thirteen stock rules: none ' +
+        'sets a yoga list, requirePaksha, bhadra, excludePanchaka, the ' +
+        'deprecated excludeBhadra or varaTithiYogas. ' +
+        "MU_SYNTHETIC exists to reach them and armHits pins " +
         'every arm\'s fire count, so an arm that stops being reached moves a ' +
         'number instead of passing quietly.',
       tableClaim:
@@ -5620,6 +5670,7 @@ function muCountArms(
     bump(`excl_${r.factors[0]!.code}`);
     return;
   }
+  if (r.windows) bump(r.windows.length === 1 ? 'one_window' : 'many_windows');
   for (const f of r.factors) {
     if (f.axis === 'varaTithiYoga') { bump('vty_scored'); bump(`vty_${f.code.slice('vara_tithi_'.length)}`); }
     else if (f.code === 'bhadra' && f.axis === 'karana') bump('bhadra_penalize');

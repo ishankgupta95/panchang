@@ -181,10 +181,30 @@ For Ujjain it is the civil clock rather than its local mean time, which is 303.2
 A half-filled location throws rather than being completed from a reference point, and
 `{ latitude: 0, longitude: 0 }` is treated as the real place it is, not as missing.
 
-Note that the shipped static tables (`panchang-ts/festivals`, `/eclipses`, `/muhurta`) are
-pre-computed for Varanasi, which is a fourth point again.
+No table ships with the package. The table readers (`panchang-ts/festivals`, `/eclipses`, `/muhurta`) read the
+one you build, and its dates are for the location you built it for.
 
 ---
+
+## Upgrading from 5.6.0
+
+The thirteen stock muhurta rules now give times of the day, not only days, and leave out the periods custom avoids.
+Expect fewer days: in Delhi in 2027 vivah goes from 166 to 96, griha pravesh from 212 to 45 and mundan from 205 to 27.
+
+**A stock rule you changed through its lists needs another change.** The day now passes by the rule's `window`;
+`auspiciousNakshatras`, `inauspiciousVaras` and the other lists only rank the days that pass. To narrow a rule, change
+the window. Without one a day is again scored on its sunrise, as in 5.6.0:
+
+```diff
+- const rule = { ...vivahRule, auspiciousNakshatras: [3], inauspiciousNakshatras: rest };
++ const rule = { ...vivahRule, window: { ...vivahRule.window, nakshatras: [3] } };   // Rohini only
+
++ const { window, ...bySunrise } = vivahRule;   // no windows
+```
+
+The other languages have the same change. There, code that spells out every field of a rule or a score must also name
+the new ones: end a Rust literal with `..MuhurtaRule::new(occasion)`, key the fields of a Go literal, and add the new
+parts to a Java record pattern. The Java constructors of 5.6.0 still work.
 
 ## Upgrading to 5.5
 
@@ -485,8 +505,8 @@ every decade from 1980, where 4.x was seconds out.
 
 That last row is the one to know about. `computeSankrantisForYear` publishes a
 date, and the date is decided by whether the transit precedes sunrise. The 2025
-Tula Sankranti at Reykjavik is such a case: it still falls on Oct 16, but its
-margin narrowed from 7.1 s to 1.4 s. Locations at high latitude with a transit
+Tula Sankranti at Reykjavik is such a case: its margin narrowed from 7.1 s to
+1.4 s. Locations at high latitude with a transit
 near sunrise are where a day could flip.
 
 ### Instant-mode vara was wrong after ~19:00
@@ -868,8 +888,10 @@ computeMoonPhasesInRange(start, end);      // precise new/quarter/full instants
 ```typescript
 import { scoreMuhurta, computeAuspiciousDatesInRange, vivahRule } from 'panchang-ts';
 
-const s = scoreMuhurta(new Date('2026-05-12'), DELHI, vivahRule, { timezone: 330 });
-s.score;            // 0..100; passes when ≥ 50
+const s = scoreMuhurta(new Date('2027-02-22T06:30:00Z'), DELHI, vivahRule, { timezone: 330 });
+s.passes;           // true
+s.windows;          // [{ start, end, startLocal, endLocal }]: 11:55 to 05:00 the next morning
+s.score;            // 50..100 on a day that passes, 0 on one left out: for ranking
 s.factors;          // structured, stable codes: localize/filter on these
 s.reasons;          // diagnostic English
 
@@ -879,7 +901,64 @@ computeAuspiciousDatesInRange(vivahRule, start, end, DELHI, { timezone: 330 });
 13 stock rules (vivah, griha pravesh, namakarana, …) or your own pure-data
 `MuhurtaRule`. Vara × Tithi yogas (Siddha, Amrita, Dagdha, …) are scored
 jointly. Pre-compute a table with `buildMuhurtaTable` and read it back through
-`panchang-ts/muhurta` (~1.7 KB, no astronomy code).
+`panchang-ts/muhurta` (~1.7 KB, no astronomy code); a table keeps the days and scores, not the windows.
+
+**Windows.** Every stock rule has a `window`: the nakshatras, tithis and weekdays it needs, and the times it leaves
+out. The day passes when some stretch of the Hindu day, sunrise to next sunrise, has them all, so a day whose good
+nakshatra comes in the evening counts, and `windows` says when. What is cut out of the window, not held against the
+whole day: for vivah Bhadra (Vishti), nine yogas, the four fixed karanas and gandanta; for the other rules Bhadra,
+Vyatipata and Vaidhriti, but nothing of the kind for griha pravesh and vahan kharidi, whose printed times run through
+Bhadra. Every window leaves out an eclipse while it is above the horizon, unless it is penumbral. Child ceremonies and
+shop openings end at sunset, upanayanam after two thirds of the daylight. A rule without a `window` is scored on the
+tithi, nakshatra and yoga at sunrise and passes from 50.
+
+**Periods left out.** Each field is off unless set and gives the day score 0 with one factor of its own. The tithi and
+the lunar month are read at sunrise, the Sun's sign at sunrise and at the next one, so the day of a Sankranti is out:
+
+| Field | Leaves out | Factor code | Stock rules that set it |
+|---|---|---|---|
+| `excludeKharmas` | the Sun in Dhanu or Meena | `kharmas` | vivah, karnavedha |
+| `excludeChaturmas` | Devshayani Ekadashi up to Devuthani Ekadashi | `chaturmas` | vivah, mundan, upanayanam, karnavedha |
+| `excludeSolarMonths` | the Sun signs listed, 0 = Mesha | `solar_month` | vivah (Karka), mundan (Dakshinayana, Meena), upanayanam and aksharabhyasam (Dakshinayana) |
+| `excludeLunarMonths` | the amanta months listed, 0 = Chaitra | `lunar_month` | griha pravesh (Chaitra, Ashadha to Ashwin, Pausha) |
+| `excludeAdhikaMasa` | an adhika month | `adhika_masa` | all but naming, first rice, seemantham and travel |
+| `excludeAmavasya` | Amavasya at sunrise | `amavasya` | griha pravesh |
+| `excludePitruPaksha` | Pitru Paksha | `pitru_paksha` | vahan kharidi |
+| `excludeCombustion` | the asta of Venus or Jupiter, and three days on each side | `venus_combust`, `jupiter_combust` | vivah, griha pravesh, mundan, upanayanam |
+| `excludeEclipse` | the whole of a day with an eclipse, seen from there or not | `eclipse` | namakarana, mundan, upanayanam |
+| `window` | days without a window, or on another weekday | `no_window`, `weekday` | all |
+
+No season bars naming, first rice, seemantham or travel; published lists have days for them all year. Vidyarambh
+(Vijayadashami is in Chaturmas) and shop openings leave out only an adhika month.
+
+Asta is worked out for the place: the planet is combust while it cannot be seen in the twilight of dusk or dawn, so
+its first and last day can differ by a few days between cities.
+
+How the rules compare with the reference almanac:
+
+| | Published days found, Mumbai 2025 to 2027 | Days it does not list | Printed windows matched within 2.5 minutes, Delhi |
+|---|---|---|---|
+| vivah | 231 of 233 | 2 | 101 of 104, 2022 to 2027 |
+| griha pravesh | 121 of 121 | 1 | 50 of 51, 2024 to 2027 |
+| vahan kharidi | 311 of 311 | 0 | 53 of 53, 2026 to 2027 |
+
+The Mumbai lists are also what these three rules were tuned on, so other years may match a little less well.
+The other ten rules follow the texts and what several published lists share. Those lists differ among themselves, so
+treat these ten as one careful reading, not as the almanac's.
+
+The seasons are North Indian. The almanac's housewarming days go by the lunar month, so some fall in Kharmas or in
+Kartika before Devuthani; for the stricter custom, or for Tamil weddings, change the rule:
+
+```typescript
+const strictHousewarming = { ...grihaPraveshRule, excludeKharmas: true, excludeChaturmas: true };
+const tamilWedding = {
+  ...vivahRule, excludeKharmas: false, excludeChaturmas: false,
+  excludeSolarMonths: [3, 5, 8],   // Aadi, Purattasi, Margazhi; Panguni and Aavani stay
+};
+const daylightWedding = { ...vivahRule, window: { ...vivahRule.window, daylightShare: 1 } };   // ends at sunset
+```
+
+Not checked: the lagna (rising sign) of the moment, and the birth stars of the people concerned.
 
 ## Planetary Positions & Birth Charts
 
@@ -1076,8 +1155,32 @@ London, Sydney, Dubai, Singapore (diaspora fixtures cover DST on
 - **Pradosh** is left out of a fortnight whose Trayodashi touches no evening window (3 at Delhi from 2000 to 2040).
 - **Guru Purnima** is the day with Purnima at sunrise, however briefly. In 2007 it lasted 37 minutes
   and another almanac took the day before.
-- **Odisha's new year** uses a night cutoff fitted to Bhubaneswar dates. Elsewhere it follows the
-  local night, so distant cities can differ by a day.
+- **Odisha's new year** ends the day at 22:00 local mean time, an hour fitted to the reference almanac's
+  Bhubaneswar dates, so distant cities can differ by a day. In 2024 it gives 13 April, as that almanac
+  does, while the state's holiday list and the Puri temple had 14 April.
+- **Raja Parba** follows the classical Sun of most Odia almanacs, which differ by about an hour, and
+  the sunrise-to-sunrise day at Puri. It keeps Odisha's date everywhere. The general `sankranti` entry
+  follows the modern Sun where you are, so the two can be a day apart: Raja Sankranti is a day later in
+  Odisha in some years (2035 and 2039), in New York in about every second one (2024 and 2025). That hour leaves some doubt: for 2035
+  the library gives 16 June and one projected calendar 15 June.
+- **A Sankranti at night** belongs to the day that is ending if it comes before the middle of the night,
+  and to the next day if later. For Makara, Puthandu and the three Bihus sunset is the limit instead. Region
+  `odisha` ends the day at 22:00 local mean time, for every Sankranti: Karka 2026 is on 17 July there and on
+  the 16th elsewhere. No source states that hour; it fits the reference almanac's Odia calendars.
+- **Regional calendars** of the reference almanac differ from its Hindu calendar in some years. Region `kerala`
+  has Maha Navami and Vijayadashami by the tithi at sunrise, 20 and 21 October in 2026, a day after the
+  others. The southern states also have `ayudha_puja`, Navami at sunrise, listed for `all` too.
+- **Yajur Upakarma** needs Purnima for six muhurtas after sunrise, else it is the day before. It and Rig
+  Upakarma move about ten days earlier when an eclipse or a Sankranti spoils the day. The published dates
+  bracket these limits but do not settle them for every year, and the almanac's own page for Jandhyala Purnima has 28 August 2026, its Telugu calendar and
+  the library the 27th.
+- **Bathukamma** opens on the last new moon before Navaratri. When Ashwin is doubled that is in October,
+  as most reports of 2020 have it (the 16th). Some priests' associations resolved on 17 September that
+  year, then a month's pause, and the town of Vemulawada kept it so; the library does not list that day.
+  It ends (Saddula) on the first day with Ashtami at sunrise, or on the ninth day when that is a day
+  sooner and Ashtami has begun by its sunset. No source states this rule; it fits the main dates of 2014
+  to 2027 but for 2025, where the state gave 30 September and most reports have the 29th. Practice also
+  split in 2016 and 2021, and some towns end on the seventh day.
 - **Nepal's new year** is the civil date of the Mesha transit. One projected table puts 2032 (transit
   at 22:31) a day later.
 - **Sade Sati** joins retrograde exits shorter than 90 days into one arc, but a date inside such an
@@ -1086,9 +1189,11 @@ London, Sydney, Dubai, Singapore (diaspora fixtures cover DST on
 **Festival dating** follows the reference almanac's day choice when a tithi
 touches two days: the first of two sunrise days (the later one for the Teej and
 Gangaur Tritiya vratas and Rath Yatra); the day holding more of madhyahna (Ganesh
-and Vinayaka Chaturthi), of pradosha (Diwali, Dhanteras, Pradosh vrat) or of the
-nishita muhurta (Shivaratri); three muhurtas after sunrise for Raksha Bandhan,
-Upakarma, Nag Panchami and Akshaya Tritiya; the Holika Dahan ladder, with Holi on
+and Vinayaka Chaturthi), of aparahna (Mahalaya, Bhai Dooj), of pradosha (Diwali,
+Dhanteras, Pradosh vrat) or of the nishita muhurta (Shivaratri, Sharad Purnima); the
+first whose midday (Vasant Panchami) or aparahna (both Vat Savitri vratas) follows the
+tithi's start; three muhurtas after sunrise for Raksha Bandhan,
+Nag Panchami and Akshaya Tritiya, six for Yajur Upakarma; the Holika Dahan ladder, with Holi on
 the next day; Chhath counted from its Shashthi. Rules with few published years to
 check against can still drift ±1 day. The exact list is
 [documented](https://dharmagya.app/docs/panchang-ts/accuracy#festival-tradeoff).

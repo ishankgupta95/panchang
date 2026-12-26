@@ -5,6 +5,7 @@ import io.github.ishankgupta95.panchang.internal.astronomy.Ephemeris;
 import io.github.ishankgupta95.panchang.internal.astronomy.Moon;
 import io.github.ishankgupta95.panchang.internal.astronomy.Sun;
 import io.github.ishankgupta95.panchang.internal.astronomy.Sunrise;
+import io.github.ishankgupta95.panchang.internal.core.DayFestivals;
 import io.github.ishankgupta95.panchang.internal.core.Panchang;
 import io.github.ishankgupta95.panchang.internal.core.Panchang.DayLabels;
 import io.github.ishankgupta95.panchang.internal.core.Tithi;
@@ -25,6 +26,7 @@ import io.github.ishankgupta95.panchang.types.Elements.EclipseInfo;
 import io.github.ishankgupta95.panchang.types.Elements.FestivalInfo;
 import io.github.ishankgupta95.panchang.types.GeoLocation;
 import io.github.ishankgupta95.panchang.types.Options.AyanamsaType;
+import io.github.ishankgupta95.panchang.types.Options.FestivalRegion;
 import io.github.ishankgupta95.panchang.types.Options.Language;
 import io.github.ishankgupta95.panchang.types.Options.PanchangOptions;
 import io.github.ishankgupta95.panchang.types.Options.PanchangSection;
@@ -43,6 +45,7 @@ public final class Yearly {
     private static final long MINUTE_MS = 60_000L;
     private static final long HOUR_MS = 3_600_000L;
     private static final long DAY_MS = 86_400_000L;
+    private static final int MAKARA = 9;
 
     private Yearly() {
     }
@@ -189,7 +192,16 @@ public final class Yearly {
                 try {
                     long dayStart = sunriseBefore(ephemeris, transit, location);
                     long dayEnd = sunset(ephemeris, dayStart, location);
-                    anchor = transit <= dayEnd ? dayStart : sunrise(ephemeris, dayEnd, location);
+                    anchor = dayStart;
+                    if (transit > dayEnd) {
+                        long nextSunrise = sunrise(ephemeris, dayEnd, location);
+                        boolean keepsDay = options.region() == FestivalRegion.ODISHA
+                            ? transit <= DayFestivals.odiaSankrantiCutMs(dayEnd, nextSunrise, location)
+                            : rashi != MAKARA && transit <= (dayEnd + nextSunrise) / 2;
+                        if (!keepsDay) {
+                            anchor = nextSunrise;
+                        }
+                    }
                 } catch (PanchangException e) {
                     if (!isNoEvent(e)) {
                         throw e;

@@ -339,6 +339,7 @@ public final class Panchang {
             options.region() == FestivalRegion.NEPAL ? (solarMasaIndex + 1) % 12 : chandramasa.index();
         ctx.isAdhika = chandramasa.isAdhika();
         ctx.lostMasaIndex = () -> Chandramasa.lostMasaIndex(ms, getSun, getBounds);
+        ctx.isNextMasaAdhika = () -> Chandramasa.isNextMasaAdhika(ms, getSun, getBounds);
         ctx.varaIndex = vara.index();
         ctx.solarMasaIndex = solarMasaIndex;
         ctx.region = options.region();
@@ -540,6 +541,7 @@ public final class Panchang {
                     return new MonthOfDay(next.amantaIndex(), next.isAdhika());
                 },
                 () -> Chandramasa.lostMasaIndex(sunrise, getSun, getBounds),
+                () -> Chandramasa.isNextMasaAdhika(sunrise, getSun, getBounds),
                 lang,
                 options.region(),
                 moonriseSearch,

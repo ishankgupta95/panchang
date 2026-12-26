@@ -349,7 +349,36 @@ func ruleJSON(r types.MuhurtaRule) object {
 	add("excludeEclipse", true, r.ExcludeEclipse)
 	add("excludeGandaMula", true, r.ExcludeGandaMula)
 	add("excludePanchaka", true, r.ExcludePanchaka)
+	add("excludeKharmas", true, r.ExcludeKharmas)
+	add("excludeChaturmas", true, r.ExcludeChaturmas)
+	add("excludeAmavasya", true, r.ExcludeAmavasya)
+	add("excludeSolarMonths", r.ExcludeSolarMonths, r.ExcludeSolarMonths != nil)
+	add("excludeLunarMonths", r.ExcludeLunarMonths, r.ExcludeLunarMonths != nil)
+	add("excludePitruPaksha", true, r.ExcludePitruPaksha)
+	add("excludeCombustion", true, r.ExcludeCombustion)
+	if r.Window != nil {
+		o.add("window", windowJSON(*r.Window))
+	}
 	add("varaTithiYogas", r.VaraTithiYogas, r.VaraTithiYogas != nil)
+	return o
+}
+
+func windowJSON(w types.MuhurtaWindowRule) object {
+	var o object
+	add := func(key string, v any, set bool) {
+		if set {
+			o.add(key, v)
+		}
+	}
+	add("nakshatras", w.Nakshatras, w.Nakshatras != nil)
+	add("tithis", w.Tithis, w.Tithis != nil)
+	add("varas", w.Varas, w.Varas != nil)
+	add("excludeYogas", w.ExcludeYogas, w.ExcludeYogas != nil)
+	add("excludeVishti", true, w.ExcludeVishti)
+	add("excludeFixedKaranas", true, w.ExcludeFixedKaranas)
+	add("excludeGandanta", true, w.ExcludeGandanta)
+	add("daylightShare", w.DaylightShare, w.DaylightShare != nil)
+	add("latestStartHours", w.LatestStartHours, w.LatestStartHours != nil)
 	return o
 }
 

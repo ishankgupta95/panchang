@@ -950,7 +950,6 @@ fn write_constants(doc: &mut Doc) {
             ("auspiciousTithis", rule.auspicious_tithis),
             ("inauspiciousTithis", rule.inauspicious_tithis),
             ("auspiciousNakshatras", rule.auspicious_nakshatras),
-            ("inauspiciousNakshatras", rule.inauspicious_nakshatras),
             ("auspiciousVaras", rule.auspicious_varas),
             ("inauspiciousVaras", rule.inauspicious_varas),
         ] {
@@ -958,16 +957,63 @@ fn write_constants(doc: &mut Doc) {
                 doc.value(key, indices);
             }
         }
-        doc.text("bhadra", rule.bhadra.as_str());
         for (key, flag) in [
-            ("excludeEkadashi", rule.exclude_ekadashi),
             ("excludeAdhikaMasa", rule.exclude_adhika_masa),
             ("excludeEclipse", rule.exclude_eclipse),
-            ("excludeGandaMula", rule.exclude_ganda_mula),
+            ("excludeKharmas", rule.exclude_kharmas),
+            ("excludeChaturmas", rule.exclude_chaturmas),
+            ("excludeAmavasya", rule.exclude_amavasya),
         ] {
             if let Some(flag) = flag {
                 doc.value(key, &flag);
             }
+        }
+        for (key, list) in [
+            ("excludeSolarMonths", rule.exclude_solar_months),
+            ("excludeLunarMonths", rule.exclude_lunar_months),
+        ] {
+            if let Some(list) = list {
+                doc.value(key, list);
+            }
+        }
+        for (key, flag) in [
+            ("excludePitruPaksha", rule.exclude_pitru_paksha),
+            ("excludeCombustion", rule.exclude_combustion),
+        ] {
+            if let Some(flag) = flag {
+                doc.value(key, &flag);
+            }
+        }
+        if let Some(window) = &rule.window {
+            doc.object("window");
+            for (key, list) in [
+                ("nakshatras", window.nakshatras),
+                ("tithis", window.tithis),
+                ("varas", window.varas),
+                ("excludeYogas", window.exclude_yogas),
+            ] {
+                if let Some(list) = list {
+                    doc.value(key, list);
+                }
+            }
+            for (key, flag) in [
+                ("excludeVishti", window.exclude_vishti),
+                ("excludeFixedKaranas", window.exclude_fixed_karanas),
+                ("excludeGandanta", window.exclude_gandanta),
+            ] {
+                if let Some(flag) = flag {
+                    doc.value(key, &flag);
+                }
+            }
+            for (key, number) in [
+                ("daylightShare", window.daylight_share),
+                ("latestStartHours", window.latest_start_hours),
+            ] {
+                if let Some(number) = number {
+                    doc.value(key, &number);
+                }
+            }
+            doc.0.end_object();
         }
         doc.0.end_object();
     }

@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { computeChandraMasa, lostMasaIndex } from '../../src/core/chandramasa';
+import { computeChandraMasa, isNextMasaAdhika, lostMasaIndex } from '../../src/core/chandramasa';
 import { boundingNewMoons } from '../../src/astronomy/newMoon';
 import { getSiderealSunLongitude } from '../../src/astronomy/sun';
 
@@ -156,5 +156,17 @@ describe('lostMasaIndex', () => {
   it('is null in an adhika month and in the ordinary month after it', () => {
     expect(lostMasaIndex(new Date(Date.UTC(1983, 1, 25)), sun)).toBeNull();
     expect(lostMasaIndex(new Date(Date.UTC(1983, 2, 25)), sun)).toBeNull();
+  });
+});
+
+describe('isNextMasaAdhika', () => {
+  const sun = (d: Date): number => getSiderealSunLongitude(d, 'lahiri');
+  it('is true only in the month before the Adhika Ashwin of 2020', () => {
+    const during = (month: number, day: number): boolean =>
+      isNextMasaAdhika(new Date(Date.UTC(2020, month, day)), sun);
+    expect(during(7, 10)).toBe(false);
+    expect(during(8, 10)).toBe(true);
+    expect(during(9, 10)).toBe(false);
+    expect(during(9, 25)).toBe(false);
   });
 });

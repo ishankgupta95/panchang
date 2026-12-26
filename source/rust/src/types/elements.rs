@@ -2,7 +2,7 @@ use super::{JsDate, MasaSystem, Text};
 use crate::json_writer::{json_object, JsonWriter, WriteJson};
 
 /// `start_local` / `end_local` are offset-carrying ISO 8601 in the result's timezone.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 #[non_exhaustive]
 pub struct TimePeriod {
     /// The UTC start instant.

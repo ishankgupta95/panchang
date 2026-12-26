@@ -172,7 +172,7 @@ pub static EN: PanchangTranslations = PanchangTranslations {
         ("jagannath_rath_yatra", "Jagannath Rath Yatra"),
         ("varamahalakshmi", "Varamahalakshmi Vratam"),
         ("bathukamma_start", "Bathukamma: Engili Pula"),
-        ("bathukamma_saddula", "Bathukamma: Saddula"),
+        ("bathukamma_saddula", "Bathukamma: Saddula"), ("ayudha_puja", "Ayudha Puja"),
         ("chhath_nahay_khay", "Chhath: Nahay Khay"), ("chhath_kharna", "Chhath: Kharna"),
         ("chhath_sandhya_arghya", "Chhath: Sandhya Arghya"),
         ("chhath_usha_arghya", "Chhath: Usha Arghya"),

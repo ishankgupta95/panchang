@@ -40,6 +40,41 @@ fn keyed<K: Copy + AsRef<str>, V: WriteJson>(keys: &[K], values: &[V]) -> Answer
     Ok(Output { json, kept: None })
 }
 
+/// The window of a rule: an empty list of what is allowed stays, for it is not the same as none.
+fn window_json(window: &MuhurtaWindowRule) -> String {
+    let mut out = Vec::new();
+    for (key, of) in [
+        ("nakshatras", &window.nakshatras),
+        ("tithis", &window.tithis),
+        ("varas", &window.varas),
+    ] {
+        if let Some(of) = of {
+            out.push((key, to_json(of)));
+        }
+    }
+    if !window.exclude_yogas.is_empty() {
+        out.push(("excludeYogas", to_json(&window.exclude_yogas)));
+    }
+    for (key, on) in [
+        ("excludeVishti", window.exclude_vishti),
+        ("excludeFixedKaranas", window.exclude_fixed_karanas),
+        ("excludeGandanta", window.exclude_gandanta),
+    ] {
+        if on {
+            out.push((key, to_json(&true)));
+        }
+    }
+    for (key, of) in [
+        ("daylightShare", window.daylight_share),
+        ("latestStartHours", window.latest_start_hours),
+    ] {
+        if let Some(of) = of {
+            out.push((key, to_json(&of)));
+        }
+    }
+    object(out)
+}
+
 /// A rule as TypeScript has it: what is off is left out.
 fn rule_json(rule: &MuhurtaRule) -> String {
     let mut out = vec![("occasion", to_json(&rule.occasion))];
@@ -73,10 +108,32 @@ fn rule_json(rule: &MuhurtaRule) -> String {
         ("excludeEclipse", rule.exclude_eclipse),
         ("excludeGandaMula", rule.exclude_ganda_mula),
         ("excludePanchaka", rule.exclude_panchaka),
+        ("excludeKharmas", rule.exclude_kharmas),
+        ("excludeChaturmas", rule.exclude_chaturmas),
+        ("excludeAmavasya", rule.exclude_amavasya),
     ] {
         if on {
             out.push((key, to_json(&true)));
         }
+    }
+    for (key, of) in [
+        ("excludeSolarMonths", &rule.exclude_solar_months),
+        ("excludeLunarMonths", &rule.exclude_lunar_months),
+    ] {
+        if !of.is_empty() {
+            out.push((key, to_json(of)));
+        }
+    }
+    for (key, on) in [
+        ("excludePitruPaksha", rule.exclude_pitru_paksha),
+        ("excludeCombustion", rule.exclude_combustion),
+    ] {
+        if on {
+            out.push((key, to_json(&true)));
+        }
+    }
+    if let Some(window) = &rule.window {
+        out.push(("window", window_json(window)));
     }
     // This one is on unless it is turned off.
     if !rule.vara_tithi_yogas {

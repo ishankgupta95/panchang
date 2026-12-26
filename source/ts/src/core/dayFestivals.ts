@@ -1,12 +1,15 @@
 import { computeSunrise, computeSunset } from '../astronomy/sunrise';
 import { getMoonrise } from '../astronomy/moonrise';
+import { getUpcomingLunarEclipse, isBodyAboveHorizon, LUNAR_SUTAK_HOURS } from '../astronomy/eclipse';
 import { searchMoonPhase } from '../astronomy/lunation';
 import { PanchangError } from '../types/errors';
 import { nakshatraOf, TOTAL_TITHIS } from '../utils/constants';
 import { normalize360 } from '../utils/angle';
 import { utcToLocalDisplay } from '../utils/timezone';
 import { getTithiIndexFromLons } from './tithi';
-import { computeFestivals, type DayGeometry, type FestivalDateRule, type KalaDay } from './festivals';
+import {
+  computeFestivals, type DayGeometry, type FestivalDateRule, type KalaDay, type RajaParbaDay,
+} from './festivals';
 import { resolveRegionAlias } from './regionAlias';
 import { resolveMasaName } from '../i18n/resolver';
 import type { GeoLocation } from '../types/location';
@@ -15,6 +18,45 @@ import type { ChandraMasaInfo, FestivalInfo, UtcWindow } from '../types/elements
 import type { PanchangTranslations } from '../i18n/types';
 
 const DAY_MS = 86_400_000;
+const MAKARA = 9;
+
+/**
+ * The Sun's entry into Mithuna in most Odia almanacs. They use the classical Sun, hours behind the modern one
+ * (8 h in 2016) and a little later each year, so the modern transit gives the wrong day in some years. Almanacs
+ * differ among themselves by about an hour.
+ */
+const ODIA_MITHUNA_TRANSIT_MS = Date.UTC(2016, 5, 15, 2, 22); // 07:52 IST, Bhagyajyoti almanac
+const SIDDHANTIC_YEAR_MS = 31_558_356_560;                    // 1577917828 days in 4320000 years
+
+/**
+ * Where the Odia calendar cuts the night for a Sankranti: 22:00 local mean time, kept within the night. A later
+ * transit is the next day's, Makara included. Fitted to its published dates; no source states it.
+ */
+export function odiaSankrantiCutMs(sunset: Date, nextSunrise: Date, location: GeoLocation): number {
+  const meanTimeMs = Math.trunc(location.longitude * 240_000);
+  const date = Math.floor((sunset.getTime() + meanTimeMs) / DAY_MS) * DAY_MS;
+  return Math.max(sunset.getTime(), Math.min(nextSunrise.getTime(), date + 22 * 3600_000 - meanTimeMs));
+}
+
+const PURI: GeoLocation = { latitude: 19.8135, longitude: 85.8312 };
+const IST_MS = 330 * 60_000;
+
+/** The yearly return of that transit nearest to `ms`. */
+function odiaMithunaTransitNear(ms: number): number {
+  const years = Math.floor((ms - ODIA_MITHUNA_TRANSIT_MS) / SIDDHANTIC_YEAR_MS + 0.5);
+  return ODIA_MITHUNA_TRANSIT_MS + years * SIDDHANTIC_YEAR_MS;
+}
+
+/**
+ * The date of Raja Sankranti nearest to `nearMs`, as that date's UTC midnight: the day, from sunrise to sunrise,
+ * that holds the transit. The sunrise is Puri's wherever the caller is, because Odisha keeps one date.
+ */
+function rajaSankrantiDate(nearMs: number): number {
+  const transit = odiaMithunaTransitNear(nearMs);
+  const date = Math.floor((transit + IST_MS) / DAY_MS) * DAY_MS;
+  const sunrise = computeSunrise(new Date(date - IST_MS), PURI);
+  return transit < sunrise.getTime() ? date - DAY_MS : date;
+}
 
 export interface DayFestivalInputs {
   sunriseUtc: Date;
@@ -31,6 +73,8 @@ export interface DayFestivalInputs {
   nextDayMasa?: () => { index: number; isAdhika: boolean };
   /** Lazy: the amanta month today's lunation swallows, or `null`. */
   lostMasaIndex?: () => number | null;
+  /** Lazy: whether the lunation after today's is adhika. */
+  isNextMasaAdhika?: () => boolean;
   lang: Language;
   t: PanchangTranslations;
   region?: FestivalRegion | LegacyFestivalRegion;
@@ -46,7 +90,7 @@ export function computeDayFestivals(input: DayFestivalInputs): FestivalInfo[] {
   const {
     sunriseUtc, sunsetUtc, nextSunriseUtc, location, offsetMinutes,
     tithiIndexAtSunrise, siderealMoonAtSunrise, siderealSunAtSunrise,
-    varaIndex, chandramasa, nextDayMasa, lostMasaIndex, lang, t, region,
+    varaIndex, chandramasa, nextDayMasa, lostMasaIndex, isNextMasaAdhika, lang, t, region,
     moonriseUtc, bhadraUtc, getMoon, getSun,
   } = input;
 
@@ -205,8 +249,17 @@ export function computeDayFestivals(input: DayFestivalInputs): FestivalInfo[] {
 
   const rashiAtSunset = Math.floor(getSun(sunsetUtc) / 30) % 12;
   const rashiAtYesterdaySunset = Math.floor(getSun(yesterdaySunsetUtc) / 30) % 12;
-  const sankrantiRashi: number | null =
+  const sunsetSankrantiRashi: number | null =
     rashiAtYesterdaySunset !== rashiAtSunset ? rashiAtSunset : null;
+  // A Sankranti keeps its day until the middle of the night. Makara, whose rites need daylight, only until sunset.
+  const isOdisha = resolveRegionAlias(region) === 'odisha';
+  const nightCut = (sunset: Date, nextSunrise: Date, nishita: Date): Date =>
+    isOdisha ? new Date(odiaSankrantiCutMs(sunset, nextSunrise, location)) : nishita;
+  const rashiAtCut = Math.floor(getSun(nightCut(sunsetUtc, nextSunriseUtc, nishitaUtc)) / 30) % 12;
+  const rashiAtYesterdayCut =
+    Math.floor(getSun(nightCut(yesterdaySunsetUtc, sunriseUtc, yesterdayNishitaUtc)) / 30) % 12;
+  let sankrantiRashi: number | null = !isOdisha && sunsetSankrantiRashi === MAKARA ? MAKARA : null;
+  if (rashiAtCut !== rashiAtYesterdayCut && (isOdisha || rashiAtCut !== MAKARA)) sankrantiRashi = rashiAtCut;
 
   let nextDaySankrantiRashi: number | null = null;
   try {
@@ -248,6 +301,19 @@ export function computeDayFestivals(input: DayFestivalInputs): FestivalInfo[] {
   }
 
   const rashiAt = (d: Date): number => Math.floor(getSun(d) / 30) % 12;
+
+  const SIMHA = 4;
+  /** An eclipse is seen here when the Moon is up as it leaves the umbra: it began before the middle of the night. */
+  const upakarmaBarred = (d: KalaDay): boolean => {
+    const sunrise = new Date(d.sunrise);
+    const middle = new Date((d.sunset + d.nextSunrise) / 2);
+    if (rashiAt(middle) === SIMHA && rashiAt(sunrise) !== SIMHA) return true;
+    const eclipse = getUpcomingLunarEclipse(sunrise, location, 1);
+    if (eclipse === null || eclipse.sutakStart === null || eclipse.sutakEnd === null) return false;
+    const umbraMs = eclipse.sutakStart.getTime() + LUNAR_SUTAK_HOURS * 3600_000;
+    return umbraMs >= d.sunrise && umbraMs < middle.getTime() &&
+      isBodyAboveHorizon(eclipse.sutakEnd, location, 'moon');
+  };
   const nakshatraAtSunrise = nakshatraOf(siderealMoonAtSunrise);
   const nakshatraAtSunset = nakshatraAt(sunsetUtc);
   const nextDayNakshatraIndex = nakshatraAt(nextSunriseUtc);
@@ -332,7 +398,7 @@ export function computeDayFestivals(input: DayFestivalInputs): FestivalInfo[] {
   let vaisakhiToday = false;
   let vishuToday = false;
   let pohelaBoishakhToday = false;
-  if (sankrantiRashi === 0 || nextDaySankrantiRashi === 0 || prevDaySankrantiRashi === 0) {
+  if (sunsetSankrantiRashi === 0 || nextDaySankrantiRashi === 0 || prevDaySankrantiRashi === 0) {
     const localMidnightUtc = (dayOffset: number): Date => {
       const local = new Date(sunriseUtc.getTime() + offsetMinutes * 60_000);
       return new Date(Date.UTC(
@@ -345,6 +411,17 @@ export function computeDayFestivals(input: DayFestivalInputs): FestivalInfo[] {
     vaisakhiToday = midnightToday !== 0 && rashiAtMidnight(1) === 0;
     pohelaBoishakhToday = midnightToday === 0 && rashiAtMidnight(-1) !== 0;
     vishuToday = rashiAtSunrise === 0 && rashiAtYesterdaySunrise !== 0;
+  }
+
+  // Raja keeps Odisha's dates everywhere, so it goes by the calendar date and not by the sunrise here.
+  let rajaParbaDay: RajaParbaDay | null = null;
+  const sunriseMs = sunriseUtc.getTime();
+  if (Math.abs(odiaMithunaTransitNear(sunriseMs) - sunriseMs) < 3 * DAY_MS) {
+    const date = Math.floor((sunriseMs + offsetMinutes * 60_000) / DAY_MS) * DAY_MS;
+    const sankranti = rajaSankrantiDate(sunriseMs);
+    if (date === sankranti - DAY_MS) rajaParbaDay = 'raja_pahili';
+    if (date === sankranti) rajaParbaDay = 'raja_sankranti';
+    if (date === sankranti + DAY_MS) rajaParbaDay = 'raja_basi';
   }
 
   let ekadashiDashamiViddha = false;
@@ -529,13 +606,16 @@ export function computeDayFestivals(input: DayFestivalInputs): FestivalInfo[] {
       kshayaTithiIndices,
       ...(nextDayMasa === undefined ? {} : { nextDayMasa }),
       ...(lostMasaIndex === undefined ? {} : { lostMasaIndex }),
+      ...(isNextMasaAdhika === undefined ? {} : { isNextMasaAdhika }),
       dayGeometry,
+      upakarmaBarred,
       ...(nextDayMasaForKshaya === undefined
         ? {}
         : { nextDayMasaIndex: nextDayMasaForKshaya.index, nextDayIsAdhika: nextDayMasaForKshaya.isAdhika }),
       sankrantiRashi,
+      sunsetSankrantiRashi,
       nextDaySankrantiRashi,
-      prevDaySankrantiRashi,
+      rajaParbaDay,
       vaisakhiToday,
       vishuToday,
       pohelaBoishakhToday,

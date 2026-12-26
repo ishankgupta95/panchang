@@ -2,7 +2,7 @@ use std::cell::RefCell;
 
 use super::anandadi_yoga::compute_anandadi_yoga;
 use super::bhadra::compute_bhadra_kaal;
-use super::chandramasa::{compute_chandra_masa, lost_masa_index};
+use super::chandramasa::{compute_chandra_masa, is_next_masa_adhika, lost_masa_index};
 use super::choghadiya::compute_choghadiya;
 use super::day_festivals::{compute_day_festivals, DayFestivalInputs};
 use super::do_ghati::compute_do_ghati;
@@ -349,6 +349,7 @@ pub fn get_instant_panchang(
             }),
             is_adhika: chandramasa.is_adhika,
             lost_masa_index: Some(&|| lost_masa_index(ms, &get_sun, &get_bounds)),
+            is_next_masa_adhika: Some(&|| is_next_masa_adhika(ms, &get_sun, &get_bounds)),
             vara_index: vara.index,
             solar_masa_index,
             region: Some(options.region),
@@ -630,6 +631,7 @@ fn start_day(
                     })
                 },
                 lost_masa_index: &|| lost_masa_index(sunrise, &get_sun, &get_bounds),
+                is_next_masa_adhika: &|| is_next_masa_adhika(sunrise, &get_sun, &get_bounds),
                 lang,
                 region: options.region,
                 moonrise: moonrise_search,

@@ -211,6 +211,7 @@ class CoverageTest {
         MoonPhaseName Elements.MoonPhaseName
         MoonPhaseEvent Elements.MoonPhaseEvent
         MuhurtaRule Muhurta.MuhurtaRule
+        MuhurtaWindowRule Muhurta.MuhurtaWindowRule
         MuhurtaScore Muhurta.MuhurtaScore
         MuhurtaDay Muhurta.MuhurtaDay
         MuhurtaScoreOptions Muhurta.MuhurtaScoreOptions

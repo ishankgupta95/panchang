@@ -287,6 +287,9 @@ type (
 	// MuhurtaScoreOptions is an alias for [types.MuhurtaScoreOptions].
 	MuhurtaScoreOptions = types.MuhurtaScoreOptions
 
+	// MuhurtaWindowRule is an alias for [types.MuhurtaWindowRule].
+	MuhurtaWindowRule = types.MuhurtaWindowRule
+
 	// NarayanDashaResult is an alias for [types.NarayanDashaResult].
 	NarayanDashaResult = types.NarayanDashaResult
 
@@ -1738,9 +1741,11 @@ func (s *Session) ComputeSamvat(date time.Time) (types.SamvatInfo, error) {
 // ComputeSankrantisForYear returns the Sankrantis (the Sun's sidereal sign
 // ingresses) whose observance date falls in the given Gregorian year by local
 // date, in time order. Moment is the exact transit instant in UTC, Date is the
-// local day the transit is reckoned to (the sunrise-to-sunset day containing
-// it, else the following sunrise's day) as the UTC midnight that falls within
-// that day in options.Timezone, and Rashi is 0-based with 0 = Mesha.
+// local day the transit is reckoned to (the sunrise-to-sunrise day containing
+// it, or the next one after the middle of the night, for Makara after sunset;
+// with RegionOdisha, for every sign after 22:00 local mean time) as the UTC
+// midnight that falls within that day in options.Timezone, and Rashi is
+// 0-based with 0 = Mesha.
 // It errors if the location is invalid, the timezone cannot be resolved, or
 // options.Ayanamsa is unrecognised.
 func (s *Session) ComputeSankrantisForYear(year int, location types.GeoLocation, options types.YearlyListingOptions) ([]types.SankrantiEvent, error) {
@@ -1983,7 +1988,7 @@ func (s *Session) GetEclipseDuringDay(sunrise, nextSunrise time.Time, location t
 // Tamil Nadu, Kerala, Punjab, West Bengal, Assam, Odisha and Nepal, where which
 // civil day the transit is reckoned to varies by region (Nepal's Baisakh 1: the
 // transit's civil date; Odisha's Pana Sankranti: the same, or the next one when
-// the transit falls later than 0.315 of the night after sunset). The value identifies a day, not a moment
+// the transit falls after 22:00 local mean time). The value identifies a day, not a moment
 // within it: the UTC midnight that falls within that local day in
 // options.Timezone, which is the date's own UTC midnight at or east of UTC and
 // the following one west of it, so read it in that zone.
@@ -2084,7 +2089,8 @@ func IsPanchakaDosha(t types.PanchakaType) bool {
 
 // ScoreMuhurta scores one day against rule, starting from 50 and clamped to 0
 // through 100, with Passes true at 50 or above and Reasons and Factors
-// recording what moved it. A polar day with no sunrise or no sunset scores 0
+// recording what moved it. For a rule with a Window, Windows are the times of
+// the day that suit. A polar day with no sunrise or no sunset scores 0
 // with a no_sunrise factor rather than returning an error. options.Timezone is
 // required: it errors for an unset or unresolvable timezone, for a date outside
 // 1900 to 2100, for an invalid location, and for an unrecognised
@@ -2145,7 +2151,7 @@ func deepRule(r types.MuhurtaRule) types.MuhurtaRule {
 		if s == nil {
 			return nil
 		}
-		return append([]int(nil), s...)
+		return append([]int{}, s...)
 	}
 	r.AuspiciousTithis = cp(r.AuspiciousTithis)
 	r.InauspiciousTithis = cp(r.InauspiciousTithis)
@@ -2155,6 +2161,8 @@ func deepRule(r types.MuhurtaRule) types.MuhurtaRule {
 	r.InauspiciousVaras = cp(r.InauspiciousVaras)
 	r.AuspiciousYogas = cp(r.AuspiciousYogas)
 	r.InauspiciousYogas = cp(r.InauspiciousYogas)
+	r.ExcludeSolarMonths = cp(r.ExcludeSolarMonths)
+	r.ExcludeLunarMonths = cp(r.ExcludeLunarMonths)
 	if r.Bhadra != nil {
 		b := *r.Bhadra
 		r.Bhadra = &b
@@ -2162,6 +2170,22 @@ func deepRule(r types.MuhurtaRule) types.MuhurtaRule {
 	if r.VaraTithiYogas != nil {
 		v := *r.VaraTithiYogas
 		r.VaraTithiYogas = &v
+	}
+	if r.Window != nil {
+		w := *r.Window
+		w.Nakshatras = cp(w.Nakshatras)
+		w.Tithis = cp(w.Tithis)
+		w.Varas = cp(w.Varas)
+		w.ExcludeYogas = cp(w.ExcludeYogas)
+		if w.DaylightShare != nil {
+			v := *w.DaylightShare
+			w.DaylightShare = &v
+		}
+		if w.LatestStartHours != nil {
+			v := *w.LatestStartHours
+			w.LatestStartHours = &v
+		}
+		r.Window = &w
 	}
 	return r
 }

@@ -28,6 +28,8 @@ pub mod varjyam;
 pub mod yoga;
 
 #[cfg(test)]
+mod almanac_test;
+#[cfg(test)]
 mod festivals_test;
 #[cfg(test)]
 mod goldens_test;

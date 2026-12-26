@@ -12,7 +12,7 @@ pub(crate) mod table_file;
 pub mod yearly;
 
 #[cfg(test)]
-mod edges_test;
+pub(crate) mod edges_test;
 #[cfg(test)]
 mod goldens_test;
 #[cfg(test)]

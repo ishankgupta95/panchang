@@ -46,6 +46,7 @@
     "noCounterpart": [
       {"symbol": "astronomy/riseSet.ts:clearRiseSetTracks", "why": "the caches belong to a session, so a new `Ephemeris` is a cleared one"},
       {"symbol": "astronomy/riseSetCache.ts:clearRiseSetEventCache", "why": "the same"},
+      {"symbol": "astronomy/eclipse.ts:LUNAR_SUTAK_HOURS", "why": "it is `LUNAR_SUTAK_MS`, in milliseconds"},
       {"symbol": "astronomy/moonPhase.ts:getMoonPhasesInRange", "why": "the deprecated name of `computeMoonPhasesInRange`"},
       {"symbol": "calendar/yearly.ts:getEkadashiDatesForYear", "why": "the deprecated name of `computeEkadashiDatesForYear`"},
       {"symbol": "calendar/yearly.ts:getSankrantisForYear", "why": "the deprecated name of `computeSankrantisForYear`"},

@@ -276,12 +276,6 @@ const (
 	meshaNightCutoff   meshaDayRule = "night-cutoff"
 )
 
-// panaNightCutoffPerMille is how far into the night, in thousandths of sunset
-// to sunrise, a transit moves Pana Sankranti to the next civil date: the
-// reference almanac's Bhubaneswar dates put it between 305 (2067, same date)
-// and 327 (2028, next date).
-const panaNightCutoffPerMille int64 = 315
-
 func meshaDayRuleFor(region types.FestivalRegion) meshaDayRule {
 	switch region {
 	case types.RegionPunjab, types.RegionNepal:
@@ -437,7 +431,7 @@ func meshaSunriseAnchor(
 		if err != nil {
 			return 0, err
 		}
-		if 1000*(transitMs-dayEnd) > panaNightCutoffPerMille*(nextSunrise-dayEnd) {
+		if transitMs > core.OdiaSankrantiCutMs(dayEnd, nextSunrise, location) {
 			return nextSunrise, nil
 		}
 		return transitMs, nil

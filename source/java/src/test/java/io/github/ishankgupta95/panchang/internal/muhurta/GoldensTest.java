@@ -22,6 +22,7 @@ import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaDay;
 import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaRule;
 import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaScore;
 import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaScoreOptions;
+import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaWindowRule;
 import io.github.ishankgupta95.panchang.types.MuhurtaTables.MuhurtaFactor;
 import io.github.ishankgupta95.panchang.types.MuhurtaTables.MuhurtaFile;
 import io.github.ishankgupta95.panchang.types.MuhurtaTables.MuhurtaTableDay;
@@ -68,6 +69,7 @@ class GoldensTest {
     /** {@code MU_SYNTHETIC} of the generator: what no stock rule asks for. */
     private static MuhurtaRule synthetic(String id) {
         MuhurtaRule rule = MuhurtaRule.of(id);
+        MuhurtaWindowRule window = MuhurtaWindowRule.defaults();
         List<Integer> nandaAndPurna = List.of(0, 5, 10, 15, 20, 25);
         return switch (id) {
             case "syn-yoga" -> rule.withAuspiciousYogas(all(8))
@@ -85,6 +87,23 @@ class GoldensTest {
             case "syn-eclipse" -> rule.withExcludeEclipse(true);
             case "syn-adhika" -> rule.withExcludeAdhikaMasa(true);
             case "syn-ekadashi" -> rule.withExcludeEkadashi(true);
+            case "syn-kharmas" -> rule.withExcludeKharmas(true);
+            case "syn-chaturmas" -> rule.withExcludeChaturmas(true);
+            case "syn-amavasya" -> rule.withExcludeAmavasya(true);
+            case "syn-solar-months" -> rule.withExcludeSolarMonths(List.of(3, 9));
+            case "syn-lunar-months" -> rule.withExcludeLunarMonths(List.of(0, 4, 9));
+            case "syn-pitru" -> rule.withExcludePitruPaksha(true);
+            case "syn-combustion" -> rule.withExcludeCombustion(true);
+            case "syn-window-any" -> rule.withWindow(window);
+            case "syn-window-cuts" -> rule.withBhadra(BhadraMode.PENALIZE).withWindow(window
+                .withExcludeYogas(List.of(0, 5, 8, 9, 12, 14, 16, 18, 26)).withExcludeVishti(true)
+                .withExcludeFixedKaranas(true));
+            case "syn-window-gandanta" -> rule.withBhadra(BhadraMode.PENALIZE).withWindow(
+                window.withNakshatras(List.of(9, 18, 26)).withExcludeGandanta(true));
+            case "syn-window-limits" -> rule.withWindow(window
+                .withTithis(List.of(1, 4, 6, 9, 11, 16, 19, 21, 24, 26)).withVaras(List.of(1, 2, 4, 6))
+                .withDaylightShare(0.7).withLatestStartHours(5.5));
+            case "syn-window-none" -> rule.withWindow(window.withNakshatras(List.of()));
             case "syn-clamp-high" -> rule.withAuspiciousTithis(all(30)).withAuspiciousNakshatras(all(27))
                 .withAuspiciousVaras(all(7)).withAuspiciousYogas(all(27));
             case "syn-clamp-low" -> rule.withInauspiciousTithis(all(30)).withInauspiciousNakshatras(all(27))
@@ -94,22 +113,25 @@ class GoldensTest {
         };
     }
 
+    /** What a rule says, without what is the same as saying nothing. No stock rule has an empty list in its window. */
+    private static Map<String, Object> said(Map<?, ?> rule) {
+        Map<String, Object> out = new LinkedHashMap<>();
+        rule.forEach((key, value) -> {
+            boolean nothing = value == null || value.equals(false) || value.equals(List.of());
+            if (!nothing && !key.equals("varaTithiYogas")) {
+                out.put((String) key, value instanceof Map<?, ?> window ? said(window) : value);
+            }
+        });
+        return out;
+    }
+
     @Test
     void theStockRulesAreThoseOfTheTypescript() {
         assertEquals(13, Rules.STOCK_MUHURTA_RULES.size());
         for (Golden row : cases("ruleTable", 13)) {
             String id = row.get("id").str();
             Map<?, ?> want = (Map<?, ?>) row.get("rule").value();
-            // What a rule says, without what is the same as saying nothing.
-            Map<String, Object> said = new LinkedHashMap<>();
-            Map<?, ?> rule = (Map<?, ?>) Json.parse(JsonValues.compact(stock(id)));
-            rule.forEach((key, value) -> {
-                boolean nothing = value == null || value.equals(false) || value.equals(List.of());
-                if (!nothing && !key.equals("varaTithiYogas")) {
-                    said.put((String) key, value);
-                }
-            });
-            assertEquals(want, said, id);
+            assertEquals(want, said((Map<?, ?>) Json.parse(JsonValues.compact(stock(id)))), id);
         }
     }
 
@@ -135,9 +157,9 @@ class GoldensTest {
         Map<String, MuhurtaRule> rules = new LinkedHashMap<>();
         texts(GOLDEN.get("stockIds")).forEach(id -> rules.put(id, stock(id)));
         texts(GOLDEN.get("syntheticIds")).forEach(id -> rules.put(id, synthetic(id)));
-        assertEquals(30, rules.size());
+        assertEquals(42, rules.size());
         Map<String, Golden> wanted = new HashMap<>();
-        cases("scoreCases", 7298).forEach(c -> wanted.put(c.get("label").str(), c));
+        cases("scoreCases", 11655).forEach(c -> wanted.put(c.get("label").str(), c));
 
         List<Day> days = new ArrayList<>();
         for (Golden span : GOLDEN.get("spans").items()) {
@@ -147,7 +169,7 @@ class GoldensTest {
                 days.add(new Day(span, base + i * DAY_MS));
             }
         }
-        assertEquals(275, days.size());
+        assertEquals(320, days.size());
 
         Ephemeris e = new Ephemeris();
         Zones zones = Zones.system();
@@ -158,15 +180,23 @@ class GoldensTest {
             StringBuilder lines = new StringBuilder();
             rules.forEach((id, rule) -> {
                 MuhurtaScore r = Engine.scoreMuhurta(e, zones, day.ms, day.span.place(), rule, options);
+                List<String> windows = r.windows() == null ? null : r.windows().stream()
+                    .map(w -> w.start().toEpochMilli() + "/" + w.end().toEpochMilli()).toList();
+                assertEquals(rule.window() == null, windows == null, at + id);
                 Golden want = wanted.get(at + id);
                 if (want != null) {
                     assertEquals(want.get("score").whole(), r.score(), at + id);
                     want.get("reasons").check(r.reasons(), at + id);
+                    assertEquals(
+                        want.keys().contains("windows") ? texts(want.get("windows")) : null, windows, at + id);
                 }
                 lines.append(at).append(id).append(' ').append(r.score()).append(r.passes() ? " 1 " : " 0 ");
                 for (MuhurtaFactor f : r.factors()) {
                     lines.append(f.code()).append('/').append(f.axis().value()).append('/')
                         .append(f.index() == null ? "n" : f.index()).append('/').append(f.delta()).append(';');
+                }
+                if (windows != null) {
+                    lines.append("w ").append(String.join(",", windows)).append(' ');
                 }
                 lines.append("| ").append(String.join(" ~ ", r.reasons())).append('\n');
             });

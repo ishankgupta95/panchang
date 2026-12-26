@@ -39,6 +39,12 @@ does carry external reference data should declare its tier anyway.
 `tier-policy.test.ts` enforces the marker. It is a test, not a convention, so
 the split is structural rather than a promise.
 
+`festival-published-dates.test.ts` enforces the same for festivals: each one the library emits has a day
+someone else published, or is listed there with the reason it has none. Published dates the library is known
+to miss are `disagreements` in `almanac-festival-selection-2026-09.json` and `open` in
+`almanac-year-calendars.json`, whose whole calendars are compared festival by festival. Goldens and parity cannot replace
+them: they compare the library with itself, so a rule that was wrong when it was written passes both.
+
 ## Two kinds of assertion, two rules
 
 Independently of tier, every assertion is one of:

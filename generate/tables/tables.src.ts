@@ -141,9 +141,9 @@ function checkComplete(spec: ModuleSpec): void {
   };
   same('exports', Object.keys(spec.exports), [...Object.keys(spec.values), ...Object.keys(spec.functions ?? {})]);
   const types = [...typeScript(spec).matchAll(/^export (?:type|interface) (\w+)/gm)].map((m) => m[1]!);
-  // The stock rules' struct and their Bhadra mode are declared here and not there: see the spec.
+  // The stock rules' structs are declared here and not there: see the spec.
   const declared = [...Object.keys(spec.enums ?? {}), ...Object.keys(spec.borrowed ?? {}), ...Object.keys(spec.structs ?? {})];
-  same('types', types, declared.filter((name) => name !== 'StockMuhurtaRule' && name !== 'BhadraMode'));
+  same('types', types, declared.filter((name) => name !== 'StockMuhurtaRule' && name !== 'StockWindowRule'));
 }
 
 /** The listed values in the order the TypeScript declares them. */
@@ -331,6 +331,7 @@ function sampleOf(exported: string, name: string): unknown {
       if (shape.name === name) return value;
       return Object.entries(shape.fields).map(([key, of]) => find(of, (value as Fields)[key])).find((x) => x !== undefined);
     }
+    if (shape.k === 'optional') return find(shape.of, value);
     return shape.k === 'array' ? find(shape.of, itemsOf(value, name)[0]) : undefined;
   };
   for (const spec of MODULES) {

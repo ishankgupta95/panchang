@@ -26,6 +26,7 @@ type DayFestivalInputs struct {
 	Chandramasa           types.ChandraMasaInfo
 	NextDayMasa           func() (index int, isAdhika bool)
 	LostMasaIndex         func() (index int, ok bool)
+	IsNextMasaAdhika      func() bool
 	Lang                  types.Language
 	T                     i18n.PanchangTranslations
 	Region                types.FestivalRegion
@@ -190,10 +191,28 @@ func ComputeDayFestivals(ctx *astronomy.EphemerisCtx, in DayFestivalInputs) ([]t
 
 	rashiAtSunset := int(math.Floor(getSun(sunsetMs)/30)) % 12
 	rashiAtYesterdaySunset := int(math.Floor(getSun(yesterdaySunsetMs)/30)) % 12
-	var sankrantiRashi *int
+	var sunsetSankrantiRashi *int
 	if rashiAtYesterdaySunset != rashiAtSunset {
 		r := rashiAtSunset
-		sankrantiRashi = &r
+		sunsetSankrantiRashi = &r
+	}
+	// A Sankranti keeps its day until the middle of the night. Makara, whose rites need daylight, only
+	// until sunset.
+	const makara = 9
+	isOdisha := ResolveRegionAlias(in.Region, nil) == types.RegionOdisha
+	nightCut := func(sunset, nextSunrise int64) int64 {
+		if isOdisha {
+			return OdiaSankrantiCutMs(sunset, nextSunrise, location)
+		}
+		return (sunset + nextSunrise) / 2
+	}
+	rashiAtCut := int(math.Floor(getSun(nightCut(sunsetMs, nextSunriseMs))/30)) % 12
+	rashiAtYesterdayCut := int(math.Floor(getSun(nightCut(yesterdaySunsetMs, sunriseMs))/30)) % 12
+	var sankrantiRashi *int
+	if rashiAtCut != rashiAtYesterdayCut && (isOdisha || rashiAtCut != makara) {
+		sankrantiRashi = &rashiAtCut
+	} else if !isOdisha && sunsetSankrantiRashi != nil && *sunsetSankrantiRashi == makara {
+		sankrantiRashi = sunsetSankrantiRashi
 	}
 
 	var nextDaySankrantiRashi *int
@@ -239,6 +258,23 @@ func ComputeDayFestivals(ctx *astronomy.EphemerisCtx, in DayFestivalInputs) ([]t
 	}
 
 	rashiAt := func(ms int64) int { return int(math.Floor(getSun(ms)/30)) % 12 }
+
+	// An eclipse is seen here when the Moon is up as it leaves the umbra: it began before the middle of
+	// the night.
+	upakarmaBarred := func(d KalaDay) bool {
+		const simha = 4
+		middle := (d.Sunset + d.NextSunrise) / 2
+		if rashiAt(middle) == simha && rashiAt(d.Sunrise) != simha {
+			return true
+		}
+		eclipse, ok := astronomy.GetUpcomingLunarEclipse(ctx, d.Sunrise, location, 1, types.LanguageEn)
+		if !ok || eclipse.SutakStartMs == nil || eclipse.SutakEndMs == nil {
+			return false
+		}
+		umbraMs := int64(*eclipse.SutakStartMs) + astronomy.LunarSutakHours*hourMs
+		return umbraMs >= d.Sunrise && umbraMs < middle &&
+			astronomy.IsBodyAboveHorizon(ctx, int64(*eclipse.SutakEndMs), location, astronomy.HorizonMoon)
+	}
 	nakshatraAtSunrise := utils.NakshatraOf(in.SiderealMoonAtSunrise)
 	nakshatraAtSunset := nakshatraAt(sunsetMs)
 	nextDayNakshatraIndex := nakshatraAt(nextSunriseMs)
@@ -354,7 +390,7 @@ func ComputeDayFestivals(ctx *astronomy.EphemerisCtx, in DayFestivalInputs) ([]t
 	}
 
 	vaisakhiToday, vishuToday, pohelaBoishakhToday := false, false, false
-	if isMesha(sankrantiRashi) || isMesha(nextDaySankrantiRashi) || isMesha(prevDaySankrantiRashi) {
+	if isMesha(sunsetSankrantiRashi) || isMesha(nextDaySankrantiRashi) || isMesha(prevDaySankrantiRashi) {
 		localMidnightUtc := func(dayOffset int) int64 {
 			local := types.Date(sunriseMs + int64(in.OffsetMinutes)*60_000)
 			return int64(types.DateUTC(
@@ -368,6 +404,26 @@ func ComputeDayFestivals(ctx *astronomy.EphemerisCtx, in DayFestivalInputs) ([]t
 		vaisakhiToday = midnightToday != 0 && rashiAtMidnight(1) == 0
 		pohelaBoishakhToday = midnightToday == 0 && rashiAtMidnight(-1) != 0
 		vishuToday = rashiAtSunrise == 0 && rashiAtYesterdaySunrise != 0
+	}
+
+	// Raja keeps Odisha's dates everywhere, so it goes by the calendar date and
+	// not by the sunrise here.
+	rajaParbaDay := ""
+	const dayMs = 24 * 3600_000
+	if d := odiaMithunaTransitNear(sunriseMs) - sunriseMs; -3*dayMs < d && d < 3*dayMs {
+		date := int64(math.Floor(float64(sunriseMs+int64(in.OffsetMinutes)*60_000)/dayMs)) * dayMs
+		sankranti, err := rajaSankrantiDate(ctx, sunriseMs)
+		if err != nil {
+			return nil, err
+		}
+		switch date {
+		case sankranti - dayMs:
+			rajaParbaDay = "raja_pahili"
+		case sankranti:
+			rajaParbaDay = "raja_sankranti"
+		case sankranti + dayMs:
+			rajaParbaDay = "raja_basi"
+		}
 	}
 
 	ekadashiDashamiViddha := false
@@ -576,7 +632,9 @@ func ComputeDayFestivals(ctx *astronomy.EphemerisCtx, in DayFestivalInputs) ([]t
 			KshayaTithiIndices:               kshayaTithiIndices,
 			NextDayMasa:                      in.NextDayMasa,
 			LostMasaIndex:                    in.LostMasaIndex,
+			IsNextMasaAdhika:                 in.IsNextMasaAdhika,
 			DayGeometry:                      dayGeometry,
+			UpakarmaBarred:                   upakarmaBarred,
 			NextDayMasaIndex:                 nextDayMasaIndex,
 			NextDayIsAdhika:                  nextDayIsAdhika,
 			HasNextDayMasa:                   hasNextDayMasa,
@@ -594,8 +652,9 @@ func ComputeDayFestivals(ctx *astronomy.EphemerisCtx, in DayFestivalInputs) ([]t
 			PriorDayTithiByRuleStart:         priorDayTithiByRuleStart,
 			JanmashtamiNishita:               janmashtamiNishita,
 			SankrantiRashi:                   sankrantiRashi,
+			SunsetSankrantiRashi:             sunsetSankrantiRashi,
 			NextDaySankrantiRashi:            nextDaySankrantiRashi,
-			PrevDaySankrantiRashi:            prevDaySankrantiRashi,
+			RajaParbaDay:                     rajaParbaDay,
 			VaisakhiToday:                    vaisakhiToday,
 			VishuToday:                       vishuToday,
 			PohelaBoishakhToday:              pohelaBoishakhToday,
@@ -784,6 +843,49 @@ func computeKalaAnchors(sunriseMs, sunsetMs, nextSunriseMs int64) kalaAnchors {
 		PradoshaStart:  sunsetMs,
 		NishitaStart:   int64(float64(sunsetMs) + float64(float64(nightLengthMs)*0.3)),
 	}
+}
+
+// The Sun's entry into Mithuna in most Odia almanacs. They use the classical Sun,
+// hours behind the modern one (8 h in 2016) and a little later each year, so the
+// modern transit gives the wrong day in some years. Almanacs differ among
+// themselves by about an hour.
+const (
+	odiaMithunaTransitMs = 1_465_957_320_000 // 2016-06-15 07:52 IST, Bhagyajyoti almanac
+	siddhanticYearMs     = 31_558_356_560    // 1577917828 days in 4320000 years
+)
+
+// OdiaSankrantiCutMs is where the Odia calendar cuts the night for a Sankranti: 22:00 local mean
+// time, kept within the night. A later transit is the next day's, Makara included. Fitted to its
+// published dates; no source states it.
+func OdiaSankrantiCutMs(sunsetMs, nextSunriseMs int64, location types.GeoLocation) int64 {
+	meanTimeMs := int64(location.Longitude * 240_000)
+	date := int64(math.Floor(float64(sunsetMs+meanTimeMs)/festivalDayMs)) * festivalDayMs
+	return max(sunsetMs, min(nextSunriseMs, date+22*hourMs-meanTimeMs))
+}
+
+var puri = types.GeoLocation{Latitude: 19.8135, Longitude: 85.8312}
+
+// odiaMithunaTransitNear is the yearly return of that transit nearest to ms.
+func odiaMithunaTransitNear(ms int64) int64 {
+	years := math.Floor(float64(ms-odiaMithunaTransitMs)/siddhanticYearMs + 0.5)
+	return odiaMithunaTransitMs + int64(years)*siddhanticYearMs
+}
+
+// rajaSankrantiDate is the date of Raja Sankranti nearest to nearMs, as that
+// date's UTC midnight: the day, from sunrise to sunrise, that holds the transit.
+// The sunrise is Puri's wherever the caller is, because Odisha keeps one date.
+func rajaSankrantiDate(ctx *astronomy.EphemerisCtx, nearMs int64) (int64, error) {
+	const istMs, dayMs = 330 * 60_000, 24 * 3600_000
+	transit := odiaMithunaTransitNear(nearMs)
+	date := int64(math.Floor(float64(transit+istMs)/dayMs)) * dayMs
+	sunrise, err := astronomy.ComputeSunrise(ctx, date-istMs, puri, astronomy.DefaultRiseSetLimitDays)
+	if err != nil {
+		return 0, err
+	}
+	if transit < sunrise {
+		return date - dayMs, nil
+	}
+	return date, nil
 }
 
 func tomorrowNight(ctx *astronomy.EphemerisCtx, nextSunriseMs int64,

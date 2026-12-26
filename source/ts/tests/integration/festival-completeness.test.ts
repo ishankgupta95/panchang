@@ -134,7 +134,7 @@ describe('once-a-year festivals', () => {
         return { year, counts };
       });
       const keys = new Set(perYear.flatMap(({ counts }) => [...counts.keys()]).filter((k) => !RECURRING.has(k)));
-      expect(keys.size).toBe(69);
+      expect(keys.size).toBe(70);
       const wrong = perYear.flatMap(({ year, counts }) =>
         [...keys]
           .filter((k) => !KNOWN_EXCEPTIONS.has(k) && counts.get(k) !== 1)
