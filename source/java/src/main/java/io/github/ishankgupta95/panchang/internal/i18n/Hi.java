@@ -189,6 +189,7 @@ public final class Hi {
         map.put("varamahalakshmi", "वरमहालक्ष्मी व्रत");
         map.put("bathukamma_start", "बतुकम्मा: एंगिली पुला");
         map.put("bathukamma_saddula", "बतुकम्मा: सद्दुला");
+        map.put("ayudha_puja", "आयुध पूजा");
         map.put("chhath_nahay_khay", "छठ: नहाय खाय");
         map.put("chhath_kharna", "छठ: खरना");
         map.put("chhath_sandhya_arghya", "छठ: संध्या अर्घ्य");

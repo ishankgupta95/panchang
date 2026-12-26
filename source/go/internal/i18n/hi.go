@@ -213,6 +213,7 @@ var hi = PanchangTranslations{
 		"varamahalakshmi":                      "वरमहालक्ष्मी व्रत",
 		"bathukamma_start":                     "बतुकम्मा: एंगिली पुला",
 		"bathukamma_saddula":                   "बतुकम्मा: सद्दुला",
+		"ayudha_puja":                          "आयुध पूजा",
 		"chhath_nahay_khay":                    "छठ: नहाय खाय",
 		"chhath_kharna":                        "छठ: खरना",
 		"chhath_sandhya_arghya":                "छठ: संध्या अर्घ्य",

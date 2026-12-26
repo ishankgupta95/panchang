@@ -153,7 +153,7 @@ func TestSutakAnchoring(t *testing.T) {
 			t.Errorf("umbral eclipse at %d carries no sutak", info.PeakMs.Ms())
 			continue
 		}
-		if info.SutakEndMs.Ms()-info.SutakStartMs.Ms() <= lunarSutakHours*3600_000 {
+		if info.SutakEndMs.Ms()-info.SutakStartMs.Ms() <= LunarSutakHours*3600_000 {
 			t.Errorf("lunar sutak at %d is shorter than its 9 h lead-in", info.PeakMs.Ms())
 		}
 		if info.SutakStartMs.Ms() >= info.StartMs.Ms() {

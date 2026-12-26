@@ -45,7 +45,7 @@ import {
 import { getEclipseDuringDay } from '../astronomy/eclipse';
 import { computeGowriPanchangam } from './gowri';
 import { computeMasa } from './masa';
-import { computeChandraMasa, lostMasaIndex } from './chandramasa';
+import { computeChandraMasa, isNextMasaAdhika, lostMasaIndex } from './chandramasa';
 import { computeSamvat } from './samvat';
 import { computeChandraRashi, computeSuryaNakshatra } from './rashi';
 import { computeChoghadiya } from './choghadiya';
@@ -321,6 +321,7 @@ export function getInstantPanchang(
       varaMasaIndex: festivalRegion === 'nepal' ? (solarMasaIndex + 1) % 12 : chandramasa.index,
       isAdhika: chandramasa.isAdhika,
       lostMasaIndex: () => lostMasaIndex(date, getSun),
+      isNextMasaAdhika: () => isNextMasaAdhika(date, getSun),
       varaIndex: vara.index,
       solarMasaIndex,
       region: festivalRegion,
@@ -542,6 +543,7 @@ function computeDay(
           return { index: next.amantaIndex, isAdhika: next.isAdhika };
         },
         lostMasaIndex: () => lostMasaIndex(sunriseUtc, getSun, getBounds),
+        isNextMasaAdhika: () => isNextMasaAdhika(sunriseUtc, getSun, getBounds),
         lang, t,
         region: options.region,
         moonriseUtc: moonriseSearchUtc, bhadraUtc,

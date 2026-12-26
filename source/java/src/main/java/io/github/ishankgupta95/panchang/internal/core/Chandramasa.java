@@ -48,6 +48,17 @@ public final class Chandramasa {
     }
 
     /**
+     * Whether the lunation after today's is adhika. Bathukamma opens on the last Amavasya before Navaratri, so an
+     * Adhika Ashwin (2020) moves it on a month.
+     */
+    public static boolean isNextMasaAdhika(
+        long refMs, LongToDoubleFunction getSiderealSun, LongFunction<NewMoonBounds> getBounds) {
+        long next = getBounds.apply(refMs).next();
+        NewMoonBounds following = getBounds.apply(next + 15L * 86_400_000L);
+        return rashiAt(next, getSiderealSun) == rashiAt(following.next(), getSiderealSun);
+    }
+
+    /**
      * The amanta month a kshaya lunation swallows (its two Sankrantis name two months, and it keeps the first), or
      * null. 1983: Pausha held Magha too, and Adhika Phalguna followed.
      */

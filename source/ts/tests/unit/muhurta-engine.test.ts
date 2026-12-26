@@ -104,13 +104,15 @@ describe('scoreMuhurta: hard exclusions', () => {
       const days = findAuspiciousDates(
         vivahRule,
         new Date(Date.UTC(2025, 11, 31, 18, 30)),
-        new Date(Date.UTC(2026, 11, 31, 18, 29)),
+        new Date(Date.UTC(2027, 11, 31, 18, 29)),
         DELHI,
         { timezone: TZ, includeFailures: true },
       );
       const scored = new Set<number>();
       for (const d of days) {
-        for (const f of d.factors) if (f.code === 'auspicious_tithi') scored.add(f.index!);
+        for (const w of d.windows!) {
+          for (const t of d.panchang.angas.tithis) if (t.startTime! < w.end && w.start < t.endTime!) scored.add(t.index);
+        }
       }
       const unreachable = (vivahRule.auspiciousTithis ?? []).filter((t) => !scored.has(t));
       expect(unreachable).toEqual([]);
@@ -281,15 +283,21 @@ describe('Vivah rule: scoring sanity', () => {
 });
 
 describe('scoreMuhurta ≡ computeAuspiciousDatesInRange: single-day agreement (MU-1)', () => {
+  // Without the months a wedding leaves out, whose days would all score zero.
+  const scoredRule = { ...vivahRule, excludeKharmas: false, excludeChaturmas: false, excludeSolarMonths: [], excludeCombustion: false };
+  /** As the rule was when these days were recorded. */
+  const atSunrise: MuhurtaRule = { ...scoredRule, bhadra: 'penalize' };
+  delete atSunrise.window;
+
   it('66 spread days: identical score, passes and factor multiset', () => {
     const start = Date.UTC(2026, 3, 15, 12);
     const strideMs = Math.round(6.4 * 86_400_000);
     let checked = 0;
     for (let i = 0; i < 66; i++) {
       const d = new Date(start + i * strideMs);
-      const single = scoreMuhurta(d, DELHI, vivahRule, { timezone: TZ });
+      const single = scoreMuhurta(d, DELHI, scoredRule, { timezone: TZ });
       const [ranged] = computeAuspiciousDatesInRange(
-        vivahRule, d, d, DELHI, { timezone: TZ, includeFailures: true },
+        scoredRule, d, d, DELHI, { timezone: TZ, includeFailures: true },
       );
       expect(ranged, `range API returned a row for ${d.toISOString()}`).toBeDefined();
       expect(single.score, `score ${d.toISOString()}`).toBe(ranged!.score);
@@ -303,13 +311,13 @@ describe('scoreMuhurta ≡ computeAuspiciousDatesInRange: single-day agreement (
     expect(checked).toBe(66);
   });
 
-  it('the MU-1 repro days converge at 60 (vivah, Delhi)', () => {
-    const may4 = scoreMuhurta(new Date(Date.UTC(2027, 4, 4, 12)), DELHI, vivahRule, { timezone: TZ });
+  it('the MU-1 repro days converge at 60 (vivah in any month, Delhi)', () => {
+    const may4 = scoreMuhurta(new Date(Date.UTC(2027, 4, 4, 12)), DELHI, atSunrise, { timezone: TZ });
     expect(may4.score).toBe(60);
     expect(may4.factors).toContainEqual(expect.objectContaining({ code: 'amrit_siddhi' }));
     expect(may4.factors).toContainEqual(expect.objectContaining({ code: 'sarvartha_siddhi' }));
 
-    const sep29 = scoreMuhurta(new Date(Date.UTC(2027, 8, 29, 12)), DELHI, vivahRule, { timezone: TZ });
+    const sep29 = scoreMuhurta(new Date(Date.UTC(2027, 8, 29, 12)), DELHI, atSunrise, { timezone: TZ });
     expect(sep29.score).toBe(60);
     expect(sep29.factors).toContainEqual(expect.objectContaining({ code: 'sarvartha_siddhi' }));
   });

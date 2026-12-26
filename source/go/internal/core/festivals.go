@@ -1,6 +1,7 @@
 package core
 
 import (
+	"slices"
 	"strconv"
 	"strings"
 
@@ -29,6 +30,9 @@ const (
 	AdhikaSkip          AdhikaBehaviour = "skip"
 	AdhikaShiftToNija   AdhikaBehaviour = "shift-to-nija"
 	AdhikaObserveInBoth AdhikaBehaviour = "observe-in-both"
+	// AdhikaBeforeNextNija ties the rule to the month after its own: when that one has an adhika
+	// month in front, the rule falls in it instead.
+	AdhikaBeforeNextNija AdhikaBehaviour = "before-next-nija"
 )
 
 type NamingSystem string
@@ -71,6 +75,8 @@ type FestivalRule struct {
 	FallbackNakshatra *int
 	// Select is the day choice with a day geometry; DateRule is the sample test without one.
 	Select TithiSelection
+	// UdayaRegions are the regions whose almanac ignores Select and takes the first udaya day.
+	UdayaRegions []types.FestivalRegion
 	// AnchorTithi (default Tithi) and AnchorOffset: the festival falls AnchorOffset days after the
 	// day chosen for AnchorTithi.
 	AnchorTithi  *int
@@ -105,9 +111,8 @@ const (
 	SelectMadhyahna TithiSelection = "madhyahna"
 	SelectPradosha  TithiSelection = "pradosha"
 	SelectDaytime   TithiSelection = "daytime"
-	// SelectMadhyahnaLast and SelectAparahnaLast take the last day whose window touches the tithi.
+	// SelectMadhyahnaLast takes the last day whose window touches the tithi.
 	SelectMadhyahnaLast TithiSelection = "madhyahna-last"
-	SelectAparahnaLast  TithiSelection = "aparahna-last"
 	// SelectAparahna takes the first full aparahna, else the larger overlap, else udaya; then
 	// UdayaNakshatra may move it a day.
 	SelectAparahna TithiSelection = "aparahna"
@@ -116,12 +121,23 @@ const (
 	SelectNishita TithiSelection = "nishita"
 	// SelectArunodaya takes the first day whose arunodaya touches the tithi, else the day it begins.
 	SelectArunodaya TithiSelection = "arunodaya"
-	// SelectSangavaStart takes the first day whose sunrise + 2/5 daytime follows the tithi's start.
-	SelectSangavaStart TithiSelection = "sangava-start"
+	// SelectMiddayStart takes the first day whose midday follows the tithi's start.
+	SelectMiddayStart TithiSelection = "midday-start"
+	// SelectAparahnaStart takes the first day whose aparahna starts after the tithi does (the Savitri
+	// vratas join the tithi before).
+	SelectAparahnaStart TithiSelection = "aparahna-start"
 	// SelectNavamiStart takes the first day whose sunset less 2 muhurtas follows the tithi's start.
 	SelectNavamiStart TithiSelection = "navami-start"
 	// SelectHolika is the Holika Dahan ladder on Phalguna Purnima.
 	SelectHolika TithiSelection = "holika"
+	// SelectUdayaByNinth takes the first udaya day, unless that is the tenth from the Amavasya's and
+	// the tithi had begun by sunset on the ninth: then the ninth (Saddula Bathukamma, fitted to the
+	// dates kept; no source states it).
+	SelectUdayaByNinth TithiSelection = "udaya-by-ninth"
+	// SelectUpakarma takes the last udaya day if it has 6 muhurtas of the tithi after sunrise, else
+	// the day before it. When UpakarmaBarred rejects that day, the FallbackNakshatra day of the same
+	// paksha, by 3 muhurtas.
+	SelectUpakarma TithiSelection = "upakarma"
 )
 
 type KalaPreference string
@@ -152,14 +168,21 @@ type sankrantiRegionalRule struct {
 	Type    types.FestivalType
 }
 
-var sankrantiRegional = map[int][]sankrantiRegionalRule{
+// sunsetSankrantiRegional holds those that keep the sunset rule of Tamil Nadu's
+// calendar: a transit after sunset is the next day's.
+var sunsetSankrantiRegional = map[int][]sankrantiRegionalRule{
 	0: {
 		{Key: "puthandu", Regions: []types.FestivalRegion{"tamil-nadu"}, Type: types.FestivalMajor},
 		{Key: "bohag_bihu", Regions: []types.FestivalRegion{"assam"}, Type: types.FestivalMajor},
 	},
+	6: {
+		{Key: "kati_bihu", Regions: []types.FestivalRegion{"assam"}, Type: types.FestivalMinor},
+	},
+}
+
+var sankrantiRegional = map[int][]sankrantiRegionalRule{
 	3: {
 		{Key: "dakshinayana", Regions: []types.FestivalRegion{"all"}, Type: types.FestivalMinor},
-		{Key: "raja_sankranti", Regions: []types.FestivalRegion{"odisha"}, Type: types.FestivalMajor},
 		{Key: "harela", Regions: []types.FestivalRegion{"uttarakhand"}, Type: types.FestivalMajor},
 	},
 	4: {
@@ -167,9 +190,6 @@ var sankrantiRegional = map[int][]sankrantiRegionalRule{
 	},
 	5: {
 		{Key: "sair", Regions: []types.FestivalRegion{"himachal-pradesh"}, Type: types.FestivalMinor},
-	},
-	6: {
-		{Key: "kati_bihu", Regions: []types.FestivalRegion{"assam"}, Type: types.FestivalMinor},
 	},
 	9: {
 		{Key: "makar_sankranti", Regions: []types.FestivalRegion{"all"}, Type: types.FestivalMajor},
@@ -180,19 +200,22 @@ var sankrantiRegional = map[int][]sankrantiRegionalRule{
 	},
 }
 
+// ekadashiNames is indexed by amanta month, then Shukla and Krishna. Almanacs
+// file the Krishna names under the purnimanta month, one later: amanta Chaitra
+// Krishna is purnimanta Vaishakha Krishna.
 var ekadashiNames = [12][2]string{
-	{"kamada", "papamochani"},
-	{"mohini", "varuthini"},
-	{"nirjala", "apara"},
-	{"devshayani", "yogini"},
-	{"putrada", "kamika"},
-	{"parivartini", "aja"},
-	{"pashankusha", "indira"},
-	{"prabodhini", "rama"},
-	{"mokshada", "utpanna"},
-	{"pausha_putrada", "saphala"},
-	{"jaya", "shattila"},
-	{"amalaki", "vijaya"},
+	{"kamada", "varuthini"},
+	{"mohini", "apara"},
+	{"nirjala", "yogini"},
+	{"devshayani", "kamika"},
+	{"putrada", "aja"},
+	{"parivartini", "indira"},
+	{"pashankusha", "rama"},
+	{"prabodhini", "utpanna"},
+	{"mokshada", "saphala"},
+	{"pausha_putrada", "shattila"},
+	{"jaya", "vijaya"},
+	{"amalaki", "papamochani"},
 }
 
 var adhikaEkadashiNames = [2]string{"padmini", "parama"}
@@ -208,6 +231,9 @@ var pradoshaNames = [7]string{
 }
 
 var lohriRegions = []types.FestivalRegion{"punjab", "haryana", "himachal-pradesh"}
+
+// rajaRegions keep Raja Parba: the days before, of and after Mithuna Sankranti; no
+// 4th day.
 var rajaRegions = []types.FestivalRegion{"odisha"}
 
 // karthigaiDeepamRegions see Karthigai Deepam in place of that day's Masik
@@ -229,10 +255,11 @@ var festivalRegistry = []FestivalRule{
 	{Key: "anant_chaturdashi", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 5, Tithi: 13},
 	{Key: "navaratri", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 6, Tithi: 0},
 	{Key: "durga_ashtami", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 6, Tithi: 7},
-	{Key: "maha_navami", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 6, Tithi: 8, Select: SelectNavamiStart},
+	{Key: "maha_navami", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 6, Tithi: 8, Select: SelectNavamiStart,
+		UdayaRegions: []types.FestivalRegion{"kerala"}},
 	{Key: "dussehra", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 6, Tithi: 9, DateRule: RuleAparahnaFull, Select: SelectAparahna,
-		UdayaNakshatra: intp(21)},
-	{Key: "sharad_purnima", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 6, Tithi: 14},
+		UdayaNakshatra: intp(21), UdayaRegions: []types.FestivalRegion{"kerala"}},
+	{Key: "sharad_purnima", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 6, Tithi: 14, Select: SelectNishita},
 	{Key: "karva_chauth", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 6, Tithi: 18, DateRule: RuleChandrodaya, NamingSystem: NamingPurnimanta},
 	{Key: "dhanteras", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 6, Tithi: 27, DateRule: RulePradosha, NamingSystem: NamingPurnimanta,
 		Select: SelectPradosha},
@@ -241,19 +268,20 @@ var festivalRegistry = []FestivalRule{
 	{Key: "diwali", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 6, Tithi: 29, DateRule: RulePradosha, NamingSystem: NamingPurnimanta,
 		Select: SelectPradosha},
 	{Key: "kartika_purnima", Kind: KindMasaTithi, Type: types.FestivalMinor, Masa: 7, Tithi: 14},
-	{Key: "vasant_panchami", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 10, Tithi: 4, DateRule: RuleMadhyahna, Select: SelectSangavaStart},
+	{Key: "vasant_panchami", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 10, Tithi: 4, DateRule: RuleMadhyahna, Select: SelectMiddayStart},
 	{Key: "maha_shivaratri", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 10, Tithi: 28, DateRule: RuleNishita, Select: SelectNishita},
 	{Key: "holika_dahan", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 11, Tithi: 14, Select: SelectHolika},
 	{Key: "holi", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 11, Tithi: 14, Select: SelectHolika, AnchorOffset: 1},
-	{Key: "mahalaya_amavasya", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 5, Tithi: 29},
+	{Key: "mahalaya_amavasya", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 5, Tithi: 29, DateRule: RuleAparahna, Select: SelectAparahna},
 	{Key: "chhath_nahay_khay", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 7, Tithi: 3, AnchorTithi: intp(5), AnchorOffset: -2},
 	{Key: "chhath_kharna", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 7, Tithi: 4, AnchorTithi: intp(5), AnchorOffset: -1},
 	{Key: "chhath_sandhya_arghya", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 7, Tithi: 5},
 	{Key: "chhath_usha_arghya", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 7, Tithi: 6, AnchorTithi: intp(5), AnchorOffset: 1},
 	{Key: "vat_savitri_amavasya", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 1, Tithi: 29,
-		DateRule: RuleAparahna, KalaPrefers: KalaLast, Select: SelectAparahnaLast},
-	{Key: "vat_savitri_purnima", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 2, Tithi: 14},
-	{Key: "yajur_upakarma", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 4, Tithi: 14, Select: SelectTrimuhurta},
+		DateRule: RuleAparahna, KalaPrefers: KalaLast, Select: SelectAparahnaStart},
+	{Key: "vat_savitri_purnima", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 2, Tithi: 14, Select: SelectAparahnaStart},
+	{Key: "yajur_upakarma", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 4, Tithi: 14, Select: SelectUpakarma,
+		FallbackNakshatra: intp(12)},
 	{Key: "shravan_somvar", Kind: KindMasaVara, Type: types.FestivalMinor, Masa: 4, Vara: 1, AdhikaBehaviour: AdhikaObserveInBoth, FollowsMasaSystem: true},
 	{Key: "mangala_gauri", Kind: KindMasaVara, Type: types.FestivalMinor, Masa: 4, Vara: 2, AdhikaBehaviour: AdhikaObserveInBoth, FollowsMasaSystem: true},
 	{Key: "kartik_somvar", Kind: KindMasaVara, Type: types.FestivalMinor, Masa: 7, Vara: 1, AdhikaBehaviour: AdhikaObserveInBoth, FollowsMasaSystem: true},
@@ -271,12 +299,14 @@ var festivalRegistry = []FestivalRule{
 	{Key: "kajari_teej", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 4, Tithi: 17, Select: SelectUdayaLast, Regions: []types.FestivalRegion{"rajasthan", "uttar-pradesh", "madhya-pradesh"}},
 	{Key: "hartalika_teej", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 5, Tithi: 2, Select: SelectUdayaLast, Regions: []types.FestivalRegion{"rajasthan", "uttar-pradesh", "bihar", "maharashtra", "madhya-pradesh"}},
 	{Key: "govardhan_puja", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 7, Tithi: 0, Select: SelectDaytime, Regions: []types.FestivalRegion{"uttar-pradesh", "bihar", "haryana", "rajasthan", "gujarat", "madhya-pradesh", "punjab", "jharkhand"}},
-	{Key: "bhai_dooj", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 7, Tithi: 1, Select: SelectAparahnaLast, Regions: []types.FestivalRegion{"uttar-pradesh", "bihar", "haryana", "maharashtra", "gujarat", "rajasthan", "madhya-pradesh", "west-bengal", "jharkhand", "nepal"}},
+	{Key: "bhai_dooj", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 7, Tithi: 1, Select: SelectAparahna, Regions: []types.FestivalRegion{"uttar-pradesh", "bihar", "haryana", "maharashtra", "gujarat", "rajasthan", "madhya-pradesh", "west-bengal", "jharkhand", "nepal"}},
 	{Key: "phagli", Kind: KindMasaTithi, Type: types.FestivalMinor, Masa: 11, Tithi: 14, Select: SelectUdayaEach, Regions: []types.FestivalRegion{"himachal-pradesh"}, KshayaRule: KshayaExclude},
 	{Key: "jagannath_rath_yatra", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 3, Tithi: 1, Select: SelectUdayaLast},
 	{Key: "varamahalakshmi", Kind: KindMasaVara, Type: types.FestivalMajor, Masa: 4, Vara: 5, Regions: []types.FestivalRegion{"karnataka", "andhra-pradesh", "telangana", "tamil-nadu"}, TithiRange: &[2]int{7, 13}, VaraBeforeTithi: intp(14)},
-	{Key: "bathukamma_start", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 5, Tithi: 29, Regions: []types.FestivalRegion{"telangana"}},
-	{Key: "bathukamma_saddula", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 6, Tithi: 7, Regions: []types.FestivalRegion{"telangana"}},
+	{Key: "bathukamma_start", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 5, Tithi: 29, AdhikaBehaviour: AdhikaBeforeNextNija, Regions: []types.FestivalRegion{"telangana"}},
+	{Key: "bathukamma_saddula", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 6, Tithi: 7, Select: SelectUdayaByNinth, Regions: []types.FestivalRegion{"telangana"}},
+	{Key: "ayudha_puja", Kind: KindMasaTithi, Type: types.FestivalMajor, Masa: 6, Tithi: 8,
+		Regions: []types.FestivalRegion{"tamil-nadu", "karnataka", "andhra-pradesh", "telangana", "kerala"}},
 }
 
 type FestivalComputeContext struct {
@@ -316,6 +346,11 @@ type FestivalComputeContext struct {
 	NextDayMasa func() (index int, isAdhika bool)
 	// LostMasaIndex is the lazy amanta month today's lunation swallows (kshaya); ok is false otherwise.
 	LostMasaIndex func() (index int, ok bool)
+	// IsNextMasaAdhika is lazy: whether the lunation after today's is adhika. Nil: it is not.
+	IsNextMasaAdhika func() bool
+	// UpakarmaBarred is lazy: Simha Sankranti, or an umbral lunar eclipse seen here, begins on day d
+	// before the middle of its night. Nil: never.
+	UpakarmaBarred func(d KalaDay) bool
 	// DayGeometry nil (the instant path) makes every rule fall back to its DateRule samples.
 	DayGeometry *DayGeometry
 
@@ -326,9 +361,17 @@ type FestivalComputeContext struct {
 
 	JanmashtamiNishita *JanmashtamiNishita
 
-	SankrantiRashi        *int
+	// SankrantiRashi is the sign the Sun enters between the middle of last night
+	// and of tonight; Makara goes by the sunsets. In Odisha the cut is 22:00
+	// local mean time, Makara included.
+	SankrantiRashi *int
+	// SunsetSankrantiRashi is the sign it enters between yesterday's sunset and
+	// today's.
+	SunsetSankrantiRashi  *int
 	NextDaySankrantiRashi *int
-	PrevDaySankrantiRashi *int
+	// RajaParbaDay is the key of the day of Raja Parba this is, by Odisha's own
+	// Mithuna Sankranti, or empty.
+	RajaParbaDay string
 
 	VaisakhiToday       bool
 	VishuToday          bool
@@ -531,6 +574,13 @@ func (s *tithiSelector) udayaAt(tithi, k int, last bool) bool {
 	return ok && (tithi-t+30)%30 == 1 && (next-tithi+30)%30 == 1
 }
 
+// isNinthDay: day k is the ninth from the Amavasya's udaya day, the eve of the tithi's, and saw the
+// tithi begin by sunset.
+func (s *tithiSelector) isNinthDay(tithi, k int) bool {
+	d := s.day(k)
+	return d != nil && s.spanOf(tithi).start <= d.Sunset && s.udayaAt(tithi, k+1, false) && s.udayaAt(29, k-8, false)
+}
+
 func (s *tithiSelector) maxOverlap(tithi int, w kalaWindow, fallback bool) bool {
 	sp := s.spanOf(tithi)
 	today, yesterday, tomorrow := &s.g.Today, s.day(-1), s.day(1)
@@ -646,6 +696,52 @@ func (s *tithiSelector) trimuhurta(tithi int) bool {
 	return tomorrow == nil || !udayaIn(tomorrow, sp) || !lasts(tomorrow)
 }
 
+// lastUdayaFor: day k is the last whose sunrise has target, if it still holds that many of the
+// daytime's 15 muhurtas later, else the day before that one. Touching no sunrise, the day that
+// contains it.
+func (s *tithiSelector) lastUdayaFor(muhurtas int64, indexAt func(ms int64) int, target, size, k int) bool {
+	d, next := s.day(k), s.day(k+1)
+	if d == nil || next == nil {
+		return false
+	}
+	lasts := func(x *KalaDay) bool {
+		return indexAt(int64(float64(x.Sunrise)+float64((x.Sunset-x.Sunrise)*muhurtas)/15)) == target
+	}
+	here, after := indexAt(d.Sunrise), indexAt(next.Sunrise)
+	if after != target {
+		if here == target {
+			return lasts(d)
+		}
+		return here == (target+size-1)%size && after == (target+1)%size
+	}
+	second := s.day(k + 2)
+	return second != nil && indexAt(second.Sunrise) != target && !lasts(next)
+}
+
+// upakarma judges the month first: the rest looks up to 15 days ahead.
+func (s *tithiSelector) upakarma(rule *FestivalRule, tithi int) bool {
+	if s.ctx.ChandraMasaIndex != rule.Masa || s.ctx.IsAdhika || s.ctx.TithiIndex > tithi {
+		return false
+	}
+	isDay := func(k int) bool { return s.lastUdayaFor(6, s.g.TithiAt, tithi, utils.TotalTithis, k) }
+	barred := func(k int) bool {
+		d := s.day(k)
+		return d != nil && s.ctx.UpakarmaBarred != nil && s.ctx.UpakarmaBarred(*d)
+	}
+	if isDay(0) {
+		return !barred(0)
+	}
+	if rule.FallbackNakshatra == nil || !s.lastUdayaFor(3, s.g.NakshatraAt, *rule.FallbackNakshatra, 27, 0) {
+		return false
+	}
+	for k := 1; k <= 15; k++ {
+		if isDay(k) {
+			return barred(k)
+		}
+	}
+	return false
+}
+
 // startsBefore cuts at sunrise + num/den of the daytime: the first day whose cut follows the
 // tithi's start.
 func (s *tithiSelector) startsBefore(tithi int, num, den int64) bool {
@@ -732,7 +828,11 @@ func (s *tithiSelector) holikaDay() (int, bool) {
 // selects reports whether today is the rule's day; masa and adhika are the caller's.
 func (s *tithiSelector) selects(rule *FestivalRule, tithi int) bool {
 	k := 0 - rule.AnchorOffset
-	switch rule.Select {
+	selection := rule.Select
+	if slices.Contains(rule.UdayaRegions, s.ctx.Region) {
+		selection = SelectUdayaFirst
+	}
+	switch selection {
 	case SelectUdayaFirst:
 		return s.near(tithi, -k-2, -k+2) && s.udayaAt(tithi, k, false)
 	case SelectUdayaLast:
@@ -747,16 +847,16 @@ func (s *tithiSelector) selects(rule *FestivalRule, tithi int) bool {
 		return s.near(tithi, -1, 0) && s.maxOverlap(tithi, kalaDaytime, true)
 	case SelectMadhyahnaLast:
 		return s.near(tithi, -1, 0) && s.lastOverlap(tithi, kalaMadhyahna)
-	case SelectAparahnaLast:
-		return s.near(tithi, -1, 0) && s.lastOverlap(tithi, kalaAparahna)
 	case SelectAparahna:
 		return s.near(tithi, -1, 0) && s.vijaya(tithi, rule.UdayaNakshatra)
 	case SelectNishita:
-		return s.near(tithi, -1, 0) && s.nishitaLadder(tithi)
+		return s.near(tithi, -2, 0) && s.nishitaLadder(tithi)
 	case SelectArunodaya:
 		return s.near(tithi, -1, 1) && s.arunodayaFirst(tithi)
-	case SelectSangavaStart:
-		return s.near(tithi, -1, 0) && s.startsBefore(tithi, 2, 5)
+	case SelectMiddayStart:
+		return s.near(tithi, -1, 0) && s.startsBefore(tithi, 1, 2)
+	case SelectAparahnaStart:
+		return s.near(tithi, -1, 0) && s.startsBefore(tithi, 3, 5)
 	case SelectNavamiStart:
 		return s.near(tithi, -1, 0) && s.startsBefore(tithi, 13, 15)
 	case SelectHolika:
@@ -765,6 +865,16 @@ func (s *tithiSelector) selects(rule *FestivalRule, tithi int) bool {
 		}
 		h, ok := s.holikaDay()
 		return ok && h == k
+	case SelectUdayaByNinth:
+		if !s.near(tithi, -2, 0) {
+			return false
+		}
+		if s.udayaAt(tithi, 0, false) {
+			return !s.isNinthDay(tithi, -1)
+		}
+		return s.isNinthDay(tithi, 0)
+	case SelectUpakarma:
+		return s.upakarma(rule, tithi)
 	case SelectUdayaEach:
 		return s.ctx.TithiIndex == tithi
 	}
@@ -783,7 +893,7 @@ func (s *tithiSelector) nextMonth() (int, bool) {
 }
 
 // shivaratri and pradosh are one day per span; a Trayodashi touching no pradosha has none.
-func (s *tithiSelector) shivaratri() bool { return s.near(28, -1, 0) && s.nishitaLadder(28) }
+func (s *tithiSelector) shivaratri() bool { return s.near(28, -2, 0) && s.nishitaLadder(28) }
 
 func (s *tithiSelector) vinayaka() bool {
 	return s.near(3, -1, 0) && s.maxOverlap(3, kalaMadhyahna, true)
@@ -858,6 +968,21 @@ func (v festivalCtxView) nakshatraPrevails(rule *FestivalRule, nakshatra int) bo
 	}
 	ne, ok := nextEnd[dateRule]
 	return !(ok && ne == nakshatra)
+}
+
+// nakshatraDayBarred: UpakarmaBarred rejects the first day from today whose sunrise has the nakshatra.
+func (v festivalCtxView) nakshatraDayBarred(nakshatra int) bool {
+	g := v.ctx.DayGeometry
+	for k := 0; g != nil && k <= 15; k++ {
+		d, ok := g.Day(k)
+		if !ok {
+			return false
+		}
+		if g.NakshatraAt(d.Sunrise) == nakshatra {
+			return v.ctx.UpakarmaBarred != nil && v.ctx.UpakarmaBarred(d)
+		}
+	}
+	return false
 }
 
 func (v festivalCtxView) tithiForRule(rule FestivalDateRule) int {
@@ -1030,6 +1155,14 @@ func ComputeFestivals(
 		return ok && lost == masa
 	}
 
+	// Today's lunation is the last before the nija month that follows masa.
+	isBeforeNextNija := func(masa int) bool {
+		if ctx.IsAdhika {
+			return ctx.ChandraMasaIndex == (masa+1)%12
+		}
+		return ctx.ChandraMasaIndex == masa && (ctx.IsNextMasaAdhika == nil || !ctx.IsNextMasaAdhika())
+	}
+
 	for i := range festivalRegistry {
 		rule := &festivalRegistry[i]
 
@@ -1050,6 +1183,12 @@ func ComputeFestivals(
 				anchor = *rule.AnchorTithi
 			}
 			if !selector.selects(rule, anchor) {
+				continue
+			}
+			if adhikaBehaviour == AdhikaBeforeNextNija {
+				if isBeforeNextNija(rule.Masa) {
+					pushRule(rule)
+				}
 				continue
 			}
 			masa, masaAdhika := ctx.ChandraMasaIndex, ctx.IsAdhika
@@ -1076,6 +1215,14 @@ func ComputeFestivals(
 			masaIndex, isAdhika = ctx.NextDayMasaIndex, ctx.NextDayIsAdhika
 		}
 
+		if adhikaBehaviour == AdhikaBeforeNextNija {
+			if rule.Kind == KindMasaTithi &&
+				(kshaya || v.prevailsInKala(rule.Tithi, dateRule, rule.KalaPrefers == KalaLast)) &&
+				isBeforeNextNija(rule.Masa) {
+				pushRule(rule)
+			}
+			continue
+		}
 		if isAdhika && adhikaBehaviour == AdhikaSkip {
 			continue
 		}
@@ -1107,12 +1254,12 @@ func ComputeFestivals(
 			pakshaMatches := rule.Paksha == PakshaAny ||
 				(rule.Paksha == PakshaShukla) == (ctx.TithiIndex < utils.TotalTithis/2)
 			if masaMatches && pakshaMatches {
-				match = v.nakshatraPrevails(rule, rule.Nakshatra)
-				if !match && rule.FallbackNakshatra != nil &&
-					(v.nakshatraPrevails(rule, *rule.FallbackNakshatra) || v.isKshayaNakshatra(*rule.FallbackNakshatra)) {
-					if ctx.RemainingPakshaSunriseNakshatras != nil {
-						match = !ctx.RemainingPakshaSunriseNakshatras()[rule.Nakshatra]
-					}
+				n, fallback := rule.Nakshatra, rule.FallbackNakshatra
+				if v.nakshatraPrevails(rule, n) {
+					match = fallback == nil || !v.nakshatraDayBarred(n)
+				} else if fallback != nil && (v.nakshatraPrevails(rule, *fallback) || v.isKshayaNakshatra(*fallback)) {
+					match = (ctx.RemainingPakshaSunriseNakshatras != nil &&
+						!ctx.RemainingPakshaSunriseNakshatras()[n]) || v.nakshatraDayBarred(n)
 				}
 			}
 		case KindMasaVara:
@@ -1266,16 +1413,20 @@ func ComputeFestivals(
 	}
 
 	if ctx.SankrantiRashi != nil {
-		name := rashiName(*ctx.SankrantiRashi)
-		push("sankranti", types.FestivalSankranti, name)
-
-		for _, r := range sankrantiRegional[*ctx.SankrantiRashi] {
-			if !regionAllows(region, r.Regions) {
-				continue
+		push("sankranti", types.FestivalSankranti, rashiName(*ctx.SankrantiRashi))
+	}
+	pushRegional := func(rashi *int, rules map[int][]sankrantiRegionalRule) {
+		if rashi == nil {
+			return
+		}
+		for _, r := range rules[*rashi] {
+			if regionAllows(region, r.Regions) {
+				push(r.Key, types.FestivalSankranti, rashiName(*rashi))
 			}
-			push(r.Key, types.FestivalSankranti, name)
 		}
 	}
+	pushRegional(ctx.SankrantiRashi, sankrantiRegional)
+	pushRegional(ctx.SunsetSankrantiRashi, sunsetSankrantiRegional)
 
 	for _, r := range []struct {
 		flag    bool
@@ -1301,15 +1452,11 @@ func ComputeFestivals(
 		}
 	}
 
-	if ctx.NextDaySankrantiRashi != nil && *ctx.NextDaySankrantiRashi == 3 {
-		if region == types.RegionAll || containsRegion(rajaRegions, region) {
-			push("raja_pahili", types.FestivalMajor, "")
-		}
-	}
-
-	if ctx.PrevDaySankrantiRashi != nil && *ctx.PrevDaySankrantiRashi == 3 {
-		if region == types.RegionAll || containsRegion(rajaRegions, region) {
-			push("raja_basi", types.FestivalMajor, "")
+	if ctx.RajaParbaDay != "" && (region == types.RegionAll || containsRegion(rajaRegions, region)) {
+		if ctx.RajaParbaDay == "raja_sankranti" {
+			push(ctx.RajaParbaDay, types.FestivalSankranti, rashiName(2))
+		} else {
+			push(ctx.RajaParbaDay, types.FestivalMajor, "")
 		}
 	}
 

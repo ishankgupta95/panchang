@@ -1,6 +1,7 @@
 package io.github.ishankgupta95.panchang.types;
 
 import io.github.ishankgupta95.panchang.types.Calendar.Paksha;
+import io.github.ishankgupta95.panchang.types.Elements.TimePeriod;
 import io.github.ishankgupta95.panchang.types.MuhurtaTables.MuhurtaFactor;
 import io.github.ishankgupta95.panchang.types.Options.AyanamsaType;
 import io.github.ishankgupta95.panchang.types.Options.Language;
@@ -39,6 +40,154 @@ public final class Muhurta {
     }
 
     /**
+     * When within the Hindu day, sunrise to next sunrise, an occasion may be held: while a good nakshatra and a good
+     * tithi run together, less the times left out. Windows under five minutes are dropped, and so is the time of an
+     * eclipse while it is above the horizon, unless it is penumbral. Start from {@link #defaults}, which allows the
+     * whole day.
+     *
+     * <p>The indices are those of {@link MuhurtaRule}. For {@code nakshatras}, {@code tithis} and {@code varas} null is
+     * any, and an empty list is none.
+     *
+     * @param nakshatras Any nakshatra when null
+     * @param tithis Any tithi when null
+     * @param varas Weekdays of the Hindu day; any when null
+     * @param excludeYogas the time of these yogas is left out. Null is the same as an empty list
+     * @param excludeVishti Vishti karana, which is Bhadra
+     * @param excludeFixedKaranas Shakuni, Chatushpada, Naga and Kimstughna, from the second half of Krishna
+     *     Chaturdashi to the first of Shukla Pratipada
+     * @param excludeGandanta The first quarter of Magha and of Mula, and the last of Revati
+     * @param daylightShare Only this share of the daylight, from sunrise: 1 is until sunset. The whole Hindu day when
+     *     null
+     * @param latestStartHours A window must open within this many hours of sunrise. Any time when null
+     */
+    public record MuhurtaWindowRule(
+        @OmittedWhenNull List<Integer> nakshatras,
+        @OmittedWhenNull List<Integer> tithis,
+        @OmittedWhenNull List<Integer> varas,
+        List<Integer> excludeYogas,
+        boolean excludeVishti,
+        boolean excludeFixedKaranas,
+        boolean excludeGandanta,
+        @OmittedWhenNull Double daylightShare,
+        @OmittedWhenNull Double latestStartHours) {
+        /** Copies the lists. */
+        public MuhurtaWindowRule {
+            nakshatras = nakshatras == null ? null : List.copyOf(nakshatras);
+            tithis = tithis == null ? null : List.copyOf(tithis);
+            varas = varas == null ? null : List.copyOf(varas);
+            excludeYogas = excludeYogas == null ? List.of() : List.copyOf(excludeYogas);
+        }
+
+        /**
+         * The whole Hindu day but the time of an eclipse seen from there, unless it is penumbral.
+         *
+         * @return the rule
+         */
+        public static MuhurtaWindowRule defaults() {
+            return new MuhurtaWindowRule(null, null, null, List.of(), false, false, false, null, null);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #nakshatras}}
+         *
+         * @param value the new value, or null for any
+         */
+        public MuhurtaWindowRule withNakshatras(List<Integer> value) {
+            return new MuhurtaWindowRule(
+                value, tithis, varas, excludeYogas, excludeVishti, excludeFixedKaranas, excludeGandanta, daylightShare,
+                latestStartHours);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #tithis}}
+         *
+         * @param value the new value, or null for any
+         */
+        public MuhurtaWindowRule withTithis(List<Integer> value) {
+            return new MuhurtaWindowRule(
+                nakshatras, value, varas, excludeYogas, excludeVishti, excludeFixedKaranas, excludeGandanta,
+                daylightShare, latestStartHours);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #varas}}
+         *
+         * @param value the new value, or null for any
+         */
+        public MuhurtaWindowRule withVaras(List<Integer> value) {
+            return new MuhurtaWindowRule(
+                nakshatras, tithis, value, excludeYogas, excludeVishti, excludeFixedKaranas, excludeGandanta,
+                daylightShare, latestStartHours);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #excludeYogas}}
+         *
+         * @param value the new value
+         */
+        public MuhurtaWindowRule withExcludeYogas(List<Integer> value) {
+            return new MuhurtaWindowRule(
+                nakshatras, tithis, varas, value, excludeVishti, excludeFixedKaranas, excludeGandanta, daylightShare,
+                latestStartHours);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #excludeVishti}}
+         *
+         * @param value the new value
+         */
+        public MuhurtaWindowRule withExcludeVishti(boolean value) {
+            return new MuhurtaWindowRule(
+                nakshatras, tithis, varas, excludeYogas, value, excludeFixedKaranas, excludeGandanta, daylightShare,
+                latestStartHours);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #excludeFixedKaranas}}
+         *
+         * @param value the new value
+         */
+        public MuhurtaWindowRule withExcludeFixedKaranas(boolean value) {
+            return new MuhurtaWindowRule(
+                nakshatras, tithis, varas, excludeYogas, excludeVishti, value, excludeGandanta, daylightShare,
+                latestStartHours);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #excludeGandanta}}
+         *
+         * @param value the new value
+         */
+        public MuhurtaWindowRule withExcludeGandanta(boolean value) {
+            return new MuhurtaWindowRule(
+                nakshatras, tithis, varas, excludeYogas, excludeVishti, excludeFixedKaranas, value, daylightShare,
+                latestStartHours);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #daylightShare}}
+         *
+         * @param value the new value, or null for the whole Hindu day
+         */
+        public MuhurtaWindowRule withDaylightShare(Double value) {
+            return new MuhurtaWindowRule(
+                nakshatras, tithis, varas, excludeYogas, excludeVishti, excludeFixedKaranas, excludeGandanta, value,
+                latestStartHours);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #latestStartHours}}
+         *
+         * @param value the new value, or null for any time
+         */
+        public MuhurtaWindowRule withLatestStartHours(Double value) {
+            return new MuhurtaWindowRule(
+                nakshatras, tithis, varas, excludeYogas, excludeVishti, excludeFixedKaranas, excludeGandanta,
+                daylightShare, value);
+        }
+    }
+
+    /**
      * What makes a day fit for an occasion. Start from {@link #of}, which asks for nothing.
      *
      * <p>Rule indices: tithi 0..29 (0 = Shukla Pratipada, 29 = Amavasya), nakshatra 0..26 (Ashwini = 0), vara 0..6
@@ -69,11 +218,29 @@ public final class Muhurta {
      * @param requirePaksha Null for either
      * @param excludeAdhikaMasa zeroes a day in an intercalary lunar month, read from the daily panchang's
      *     {@code calendar.chandramasa.isAdhika}; factor code adhika_masa
-     * @param excludeEclipse zeroes a day whose daily panchang eclipse is there; factor code eclipse
+     * @param excludeEclipse zeroes a day whose daily panchang eclipse is there, seen from the location or not; factor
+     *     code eclipse
      * @param excludeGandaMula zeroes a day whose nakshatra at sunrise is a Ganda Mula one
      *     ({@code inauspicious.gandaMula.active}); factor code ganda_mula
      * @param excludePanchaka Only a Panchaka carrying a dosha vetoes; a Wednesday or Thursday spell ("Samanya") has
      *     none
+     * @param excludeKharmas Kharmas: the Sun in sidereal Dhanu or Meena at sunrise or at the next one, so the Hindu
+     *     day of the Sankranti counts; factor code kharmas
+     * @param excludeChaturmas Chaturmas by the tithi at sunrise: from the first sunrise in Ashadha Shukla Ekadashi or
+     *     later, up to but not including the first in Kartika Shukla Ekadashi or later. An adhika month inside it
+     *     counts; Adhika Ashadha does not. Factor code chaturmas
+     * @param excludeAmavasya Amavasya at sunrise; factor code amavasya
+     * @param excludeSolarMonths the Sun's sidereal sign at sunrise or at the next one, 0 = Mesha to 11 = Meena;
+     *     factor code solar_month
+     * @param excludeLunarMonths amanta lunar month at sunrise whatever the masa system, 0 = Chaitra to 11 = Phalguna;
+     *     factor code lunar_month
+     * @param excludePitruPaksha Pitru Paksha: the dark half of amanta Bhadrapada, by the tithi at sunrise; factor
+     *     code pitru_paksha
+     * @param excludeCombustion the asta (combustion) of Venus or Jupiter as the location sees it, from last sight to
+     *     first, with three days before and three after; factor codes venus_combust and jupiter_combust
+     * @param window Null for a rule of whole days. With one, a day that has a window passes, and one that has none does
+     *     not; factor codes weekday and no_window. The score then ranks the days, from 50 up, by the tithi, nakshatra
+     *     and yoga that open the longest window instead of those at sunrise
      * @param varaTithiYogas Score the classical Vara x Tithi yogas at +10 / −15. Defaults to {@code true}
      */
     public record MuhurtaRule(
@@ -95,6 +262,14 @@ public final class Muhurta {
         boolean excludeEclipse,
         boolean excludeGandaMula,
         boolean excludePanchaka,
+        boolean excludeKharmas,
+        boolean excludeChaturmas,
+        boolean excludeAmavasya,
+        List<Integer> excludeSolarMonths,
+        List<Integer> excludeLunarMonths,
+        boolean excludePitruPaksha,
+        boolean excludeCombustion,
+        @OmittedWhenNull MuhurtaWindowRule window,
         boolean varaTithiYogas) {
         /** Checks what is given. */
         public MuhurtaRule {
@@ -110,6 +285,45 @@ public final class Muhurta {
             inauspiciousVaras = inauspiciousVaras == null ? List.of() : List.copyOf(inauspiciousVaras);
             auspiciousYogas = auspiciousYogas == null ? List.of() : List.copyOf(auspiciousYogas);
             inauspiciousYogas = inauspiciousYogas == null ? List.of() : List.copyOf(inauspiciousYogas);
+            excludeSolarMonths = excludeSolarMonths == null ? List.of() : List.copyOf(excludeSolarMonths);
+            excludeLunarMonths = excludeLunarMonths == null ? List.of() : List.copyOf(excludeLunarMonths);
+        }
+
+        /**
+         * Without the exclusions that came later, which are off.
+         *
+         * @param occasion see {@link #occasion}
+         * @param name see {@link #name}
+         * @param auspiciousTithis see {@link #auspiciousTithis}
+         * @param inauspiciousTithis see {@link #inauspiciousTithis}
+         * @param auspiciousNakshatras see {@link #auspiciousNakshatras}
+         * @param inauspiciousNakshatras see {@link #inauspiciousNakshatras}
+         * @param auspiciousVaras see {@link #auspiciousVaras}
+         * @param inauspiciousVaras see {@link #inauspiciousVaras}
+         * @param auspiciousYogas see {@link #auspiciousYogas}
+         * @param inauspiciousYogas see {@link #inauspiciousYogas}
+         * @param bhadra see {@link #bhadra}
+         * @param excludeBhadra see {@link #excludeBhadra}
+         * @param excludeEkadashi see {@link #excludeEkadashi}
+         * @param requirePaksha see {@link #requirePaksha}
+         * @param excludeAdhikaMasa see {@link #excludeAdhikaMasa}
+         * @param excludeEclipse see {@link #excludeEclipse}
+         * @param excludeGandaMula see {@link #excludeGandaMula}
+         * @param excludePanchaka see {@link #excludePanchaka}
+         * @param varaTithiYogas see {@link #varaTithiYogas}
+         */
+        public MuhurtaRule(
+            String occasion, String name, List<Integer> auspiciousTithis, List<Integer> inauspiciousTithis,
+            List<Integer> auspiciousNakshatras, List<Integer> inauspiciousNakshatras, List<Integer> auspiciousVaras,
+            List<Integer> inauspiciousVaras, List<Integer> auspiciousYogas, List<Integer> inauspiciousYogas,
+            BhadraMode bhadra, boolean excludeBhadra, boolean excludeEkadashi, Paksha requirePaksha,
+            boolean excludeAdhikaMasa, boolean excludeEclipse, boolean excludeGandaMula, boolean excludePanchaka,
+            boolean varaTithiYogas) {
+            this(
+                occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
+                auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
+                excludeEkadashi, requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka,
+                false, false, false, List.of(), List.of(), false, false, null, varaTithiYogas);
         }
 
         /**
@@ -135,7 +349,8 @@ public final class Muhurta {
                 value, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
                 auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
                 excludeEkadashi, requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka,
-                varaTithiYogas);
+                excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths,
+                excludePitruPaksha, excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -148,7 +363,8 @@ public final class Muhurta {
                 occasion, value, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
                 auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
                 excludeEkadashi, requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka,
-                varaTithiYogas);
+                excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths,
+                excludePitruPaksha, excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -161,7 +377,8 @@ public final class Muhurta {
                 occasion, name, value, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
                 auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
                 excludeEkadashi, requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka,
-                varaTithiYogas);
+                excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths,
+                excludePitruPaksha, excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -173,7 +390,9 @@ public final class Muhurta {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, value, auspiciousNakshatras, inauspiciousNakshatras, auspiciousVaras,
                 inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra, excludeEkadashi,
-                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
+                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, excludeKharmas,
+                excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths, excludePitruPaksha,
+                excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -185,7 +404,9 @@ public final class Muhurta {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, value, inauspiciousNakshatras, auspiciousVaras,
                 inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra, excludeEkadashi,
-                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
+                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, excludeKharmas,
+                excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths, excludePitruPaksha,
+                excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -197,7 +418,9 @@ public final class Muhurta {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, value, auspiciousVaras,
                 inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra, excludeEkadashi,
-                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
+                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, excludeKharmas,
+                excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths, excludePitruPaksha,
+                excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -209,7 +432,9 @@ public final class Muhurta {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
                 value, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra, excludeEkadashi,
-                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
+                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, excludeKharmas,
+                excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths, excludePitruPaksha,
+                excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -221,7 +446,9 @@ public final class Muhurta {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
                 auspiciousVaras, value, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra, excludeEkadashi,
-                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
+                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, excludeKharmas,
+                excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths, excludePitruPaksha,
+                excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -233,7 +460,9 @@ public final class Muhurta {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
                 auspiciousVaras, inauspiciousVaras, value, inauspiciousYogas, bhadra, excludeBhadra, excludeEkadashi,
-                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
+                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, excludeKharmas,
+                excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths, excludePitruPaksha,
+                excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -245,7 +474,9 @@ public final class Muhurta {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
                 auspiciousVaras, inauspiciousVaras, auspiciousYogas, value, bhadra, excludeBhadra, excludeEkadashi,
-                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
+                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, excludeKharmas,
+                excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths, excludePitruPaksha,
+                excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -258,7 +489,8 @@ public final class Muhurta {
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
                 auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, value, excludeBhadra,
                 excludeEkadashi, requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka,
-                varaTithiYogas);
+                excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths,
+                excludePitruPaksha, excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -270,7 +502,9 @@ public final class Muhurta {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
                 auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, value, excludeEkadashi,
-                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
+                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, excludeKharmas,
+                excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths, excludePitruPaksha,
+                excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -282,7 +516,9 @@ public final class Muhurta {
             return new MuhurtaRule(
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
                 auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra, value,
-                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, varaTithiYogas);
+                requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka, excludeKharmas,
+                excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths, excludePitruPaksha,
+                excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -295,7 +531,8 @@ public final class Muhurta {
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
                 auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
                 excludeEkadashi, value, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka,
-                varaTithiYogas);
+                excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths,
+                excludePitruPaksha, excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -308,7 +545,8 @@ public final class Muhurta {
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
                 auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
                 excludeEkadashi, requirePaksha, value, excludeEclipse, excludeGandaMula, excludePanchaka,
-                varaTithiYogas);
+                excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths,
+                excludePitruPaksha, excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -321,7 +559,8 @@ public final class Muhurta {
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
                 auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
                 excludeEkadashi, requirePaksha, excludeAdhikaMasa, value, excludeGandaMula, excludePanchaka,
-                varaTithiYogas);
+                excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths,
+                excludePitruPaksha, excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -334,7 +573,8 @@ public final class Muhurta {
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
                 auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
                 excludeEkadashi, requirePaksha, excludeAdhikaMasa, excludeEclipse, value, excludePanchaka,
-                varaTithiYogas);
+                excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths,
+                excludePitruPaksha, excludeCombustion, window, varaTithiYogas);
         }
 
         /**
@@ -347,7 +587,120 @@ public final class Muhurta {
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
                 auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
                 excludeEkadashi, requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, value,
-                varaTithiYogas);
+                excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths,
+                excludePitruPaksha, excludeCombustion, window, varaTithiYogas);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #excludeKharmas}}
+         *
+         * @param value the new value
+         */
+        public MuhurtaRule withExcludeKharmas(boolean value) {
+            return new MuhurtaRule(
+                occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
+                auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
+                excludeEkadashi, requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka,
+                value, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths, excludePitruPaksha,
+                excludeCombustion, window, varaTithiYogas);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #excludeChaturmas}}
+         *
+         * @param value the new value
+         */
+        public MuhurtaRule withExcludeChaturmas(boolean value) {
+            return new MuhurtaRule(
+                occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
+                auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
+                excludeEkadashi, requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka,
+                excludeKharmas, value, excludeAmavasya, excludeSolarMonths, excludeLunarMonths, excludePitruPaksha,
+                excludeCombustion, window, varaTithiYogas);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #excludeAmavasya}}
+         *
+         * @param value the new value
+         */
+        public MuhurtaRule withExcludeAmavasya(boolean value) {
+            return new MuhurtaRule(
+                occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
+                auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
+                excludeEkadashi, requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka,
+                excludeKharmas, excludeChaturmas, value, excludeSolarMonths, excludeLunarMonths, excludePitruPaksha,
+                excludeCombustion, window, varaTithiYogas);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #excludeSolarMonths}}
+         *
+         * @param value the new value
+         */
+        public MuhurtaRule withExcludeSolarMonths(List<Integer> value) {
+            return new MuhurtaRule(
+                occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
+                auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
+                excludeEkadashi, requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka,
+                excludeKharmas, excludeChaturmas, excludeAmavasya, value, excludeLunarMonths, excludePitruPaksha,
+                excludeCombustion, window, varaTithiYogas);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #excludeLunarMonths}}
+         *
+         * @param value the new value
+         */
+        public MuhurtaRule withExcludeLunarMonths(List<Integer> value) {
+            return new MuhurtaRule(
+                occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
+                auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
+                excludeEkadashi, requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka,
+                excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, value, excludePitruPaksha,
+                excludeCombustion, window, varaTithiYogas);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #excludePitruPaksha}}
+         *
+         * @param value the new value
+         */
+        public MuhurtaRule withExcludePitruPaksha(boolean value) {
+            return new MuhurtaRule(
+                occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
+                auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
+                excludeEkadashi, requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka,
+                excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths, value,
+                excludeCombustion, window, varaTithiYogas);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #excludeCombustion}}
+         *
+         * @param value the new value
+         */
+        public MuhurtaRule withExcludeCombustion(boolean value) {
+            return new MuhurtaRule(
+                occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
+                auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
+                excludeEkadashi, requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka,
+                excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths,
+                excludePitruPaksha, value, window, varaTithiYogas);
+        }
+
+        /**
+         * {@return a copy with another value of {@link #window}}
+         *
+         * @param value the new value, or null for a rule of whole days
+         */
+        public MuhurtaRule withWindow(MuhurtaWindowRule value) {
+            return new MuhurtaRule(
+                occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
+                auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
+                excludeEkadashi, requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka,
+                excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths,
+                excludePitruPaksha, excludeCombustion, value, varaTithiYogas);
         }
 
         /**
@@ -360,7 +713,8 @@ public final class Muhurta {
                 occasion, name, auspiciousTithis, inauspiciousTithis, auspiciousNakshatras, inauspiciousNakshatras,
                 auspiciousVaras, inauspiciousVaras, auspiciousYogas, inauspiciousYogas, bhadra, excludeBhadra,
                 excludeEkadashi, requirePaksha, excludeAdhikaMasa, excludeEclipse, excludeGandaMula, excludePanchaka,
-                value);
+                excludeKharmas, excludeChaturmas, excludeAmavasya, excludeSolarMonths, excludeLunarMonths,
+                excludePitruPaksha, excludeCombustion, window, value);
         }
     }
 
@@ -373,9 +727,29 @@ public final class Muhurta {
      * @param passes Clears every hard exclusion and scores ≥ 50
      * @param reasons English diagnostics: unlocalized, not a stable format, branch on {@code factors}
      * @param factors every input to the score, in the order applied; a zeroed day has exactly one
+     * @param windows the times that suit, in order. Null when the rule has no {@code window}, and empty when it has one
+     *     and the day does not pass
      */
     public record MuhurtaScore(
-        Instant date, int score, boolean passes, List<String> reasons, List<MuhurtaFactor> factors) {
+        Instant date,
+        int score,
+        boolean passes,
+        List<String> reasons,
+        List<MuhurtaFactor> factors,
+        @OmittedWhenNull List<TimePeriod> windows) {
+        /**
+         * Of a rule without a window.
+         *
+         * @param date see {@link #date}
+         * @param score see {@link #score}
+         * @param passes see {@link #passes}
+         * @param reasons see {@link #reasons}
+         * @param factors see {@link #factors}
+         */
+        public MuhurtaScore(
+            Instant date, int score, boolean passes, List<String> reasons, List<MuhurtaFactor> factors) {
+            this(date, score, passes, reasons, factors, null);
+        }
     }
 
     /**
@@ -387,6 +761,8 @@ public final class Muhurta {
      * @param reasons the factors in English, for a person to read. The texts can change: a program should go by the
      *     factors.
      * @param factors every input to the score, in the order applied; a zeroed day has exactly one
+     * @param windows the times that suit, in order. Null when the rule has no {@code window}, and empty when it has one
+     *     and the day does not pass
      * @param panchang the whole panchang of the day
      */
     public record MuhurtaDay(
@@ -395,7 +771,23 @@ public final class Muhurta {
         boolean passes,
         List<String> reasons,
         List<MuhurtaFactor> factors,
+        @OmittedWhenNull List<TimePeriod> windows,
         DailyPanchangResult panchang) {
+        /**
+         * Of a rule without a window.
+         *
+         * @param date see {@link #date}
+         * @param score see {@link #score}
+         * @param passes see {@link #passes}
+         * @param reasons see {@link #reasons}
+         * @param factors see {@link #factors}
+         * @param panchang see {@link #panchang}
+         */
+        public MuhurtaDay(
+            Instant date, int score, boolean passes, List<String> reasons, List<MuhurtaFactor> factors,
+            DailyPanchangResult panchang) {
+            this(date, score, passes, reasons, factors, null, panchang);
+        }
     }
 
     /**

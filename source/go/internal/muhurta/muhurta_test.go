@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"math"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -610,6 +612,11 @@ func TestScoreOnlyCivilDaysScoresLikeTheFullWalk(t *testing.T) {
 		{Occasion: "penalties", Bhadra: &penalize, RequirePaksha: PakshaShukla,
 			AuspiciousNakshatras: []int{3, 12, 21}, InauspiciousVaras: []int{2, 6},
 			AuspiciousYogas: []int{1, 2}, InauspiciousYogas: []int{0, 5}},
+		{Occasion: "months", ExcludeKharmas: true, ExcludeChaturmas: true, ExcludeAmavasya: true,
+			ExcludeSolarMonths: []int{3}, ExcludeLunarMonths: []int{0, 9}},
+		{Occasion: "windows", Bhadra: &penalize, ExcludePitruPaksha: true, AuspiciousTithis: []int{1, 2, 4, 6},
+			Window: &MuhurtaWindowRule{Nakshatras: []int{0, 3, 4, 9, 12, 13, 18, 21, 26}, ExcludeYogas: []int{16, 26},
+				ExcludeVishti: true, ExcludeGandanta: true}},
 	}
 	type walk struct {
 		loc        types.GeoLocation
@@ -650,5 +657,103 @@ func TestScoreOnlyCivilDaysScoresLikeTheFullWalk(t *testing.T) {
 	}
 	if days < 700 {
 		t.Fatalf("compared %d scored days", days)
+	}
+}
+
+// A nil list allows anything and an empty one nothing; a nil share differs from zero.
+func TestAWindowTellsUnsetFromEmpty(t *testing.T) {
+	ctx := astronomy.NewEphemerisCtx()
+	ms := types.DateUTC(2026, 10, 25).Ms() + 6*3600_000
+	number := func(v float64) *float64 { return &v }
+	for _, c := range []struct {
+		name   string
+		window *MuhurtaWindowRule
+		want   string
+	}{
+		{"no window", nil, ""},
+		{"zero value", &MuhurtaWindowRule{}, "open"},
+		{"no tithi", &MuhurtaWindowRule{Tithis: []int{}}, "no_window"},
+		{"no nakshatra", &MuhurtaWindowRule{Nakshatras: []int{}}, "no_window"},
+		{"no weekday", &MuhurtaWindowRule{Varas: []int{}}, "weekday"},
+		{"no yoga left out", &MuhurtaWindowRule{ExcludeYogas: []int{}}, "open"},
+		{"none of the daylight", &MuhurtaWindowRule{DaylightShare: number(0)}, "no_window"},
+		{"at sunrise only", &MuhurtaWindowRule{LatestStartHours: number(0)}, "open"},
+		{"before sunrise", &MuhurtaWindowRule{LatestStartHours: number(-1)}, "no_window"},
+		{"share not a number", &MuhurtaWindowRule{DaylightShare: number(math.NaN())}, "no_window"},
+		{"hours not a number", &MuhurtaWindowRule{LatestStartHours: number(math.NaN())}, "no_window"},
+		{"any hour", &MuhurtaWindowRule{LatestStartHours: number(math.Inf(1))}, "open"},
+	} {
+		r, err := ScoreMuhurta(ctx, ms, pune, MuhurtaRule{Occasion: "x", Window: c.window}, ist)
+		if err != nil {
+			t.Fatal(err)
+		}
+		raw, err := json.Marshal(r)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if c.want == "" {
+			if r.Windows != nil || strings.Contains(string(raw), "windows") {
+				t.Errorf("%s: %s", c.name, raw)
+			}
+			continue
+		}
+		if r.Windows == nil {
+			t.Errorf("%s: no list of windows", c.name)
+			continue
+		}
+		if c.want == "open" {
+			if len(*r.Windows) != 1 || !r.Passes || r.Score < 50 {
+				t.Errorf("%s: %s", c.name, raw)
+			}
+			continue
+		}
+		if len(*r.Windows) != 0 || r.Score != 0 || len(r.Factors) != 1 || r.Factors[0].Code != c.want ||
+			!strings.Contains(string(raw), `"windows":[]`) {
+			t.Errorf("%s: want %s, got %s", c.name, c.want, raw)
+		}
+	}
+}
+
+func TestADaylightShareEndsWithTheHinduDay(t *testing.T) {
+	noon := types.DateUTC(2026, 10, 25).Ms() + 6*3600_000
+	windows := func(window MuhurtaWindowRule) []types.TimePeriod {
+		r, err := ScoreMuhurta(astronomy.NewEphemerisCtx(), noon, pune, MuhurtaRule{Occasion: "x", Window: &window}, ist)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return *r.Windows
+	}
+	whole := windows(MuhurtaWindowRule{})
+	if len(whole) != 1 {
+		t.Fatalf("want the whole day, got %v", whole)
+	}
+	for _, share := range []float64{3, 1e30, math.Inf(1)} {
+		if got := windows(MuhurtaWindowRule{DaylightShare: &share}); len(got) != 1 || got[0] != whole[0] {
+			t.Errorf("share %v: want %v, got %v", share, whole, got)
+		}
+	}
+	for _, share := range []float64{0, -1, math.NaN()} {
+		if got := windows(MuhurtaWindowRule{DaylightShare: &share}); len(got) != 0 {
+			t.Errorf("share %v: want none, got %v", share, got)
+		}
+	}
+}
+
+func TestSpans(t *testing.T) {
+	day := []span{{0, 100}}
+	for _, c := range []struct {
+		name      string
+		got, want []span
+	}{
+		{"cut inside", without(day, span{40, 60}), []span{{0, 40}, {60, 100}}},
+		{"cut at the start", without(day, span{-5, 60}), []span{{60, 100}}},
+		{"cut outside", without(day, span{100, 120}), day},
+		{"cut all", without(day, span{-5, 120}), nil},
+		{"overlap", overlap([]span{{0, 30}, {50, 90}}, []span{{20, 60}, {90, 95}}), []span{{20, 30}, {50, 60}}},
+		{"joined over the seam", joined([]span{{0, 40}, {41, 60}, {62, 70}}), []span{{0, 60}, {62, 70}}},
+	} {
+		if !reflect.DeepEqual(c.got, c.want) {
+			t.Errorf("%s: want %v, got %v", c.name, c.want, c.got)
+		}
 	}
 }

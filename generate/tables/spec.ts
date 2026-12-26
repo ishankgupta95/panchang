@@ -150,6 +150,18 @@ const SAHAM_FORMULA: Shape = struct('SahamFormula', {
 
 const indices = optional(list(i32));
 
+const WINDOW_RULE: Shape = struct('StockWindowRule', {
+  nakshatras: indices,
+  tithis: indices,
+  varas: indices,
+  excludeYogas: indices,
+  excludeVishti: optional(bool),
+  excludeFixedKaranas: optional(bool),
+  excludeGandanta: optional(bool),
+  daylightShare: optional(f64),
+  latestStartHours: optional(f64),
+});
+
 /**
  * The stock rules' own type, holding the fields they use. The engine's public rule converts from it,
  * so the data does not settle what that type looks like.
@@ -160,14 +172,18 @@ const STOCK_RULE: Shape = struct('StockMuhurtaRule', {
   auspiciousTithis: indices,
   inauspiciousTithis: indices,
   auspiciousNakshatras: indices,
-  inauspiciousNakshatras: indices,
   auspiciousVaras: indices,
   inauspiciousVaras: indices,
-  bhadra: en('BhadraMode'),
-  excludeEkadashi: optional(bool),
   excludeAdhikaMasa: optional(bool),
   excludeEclipse: optional(bool),
-  excludeGandaMula: optional(bool),
+  excludeKharmas: optional(bool),
+  excludeChaturmas: optional(bool),
+  excludeAmavasya: optional(bool),
+  excludeSolarMonths: indices,
+  excludeLunarMonths: indices,
+  excludePitruPaksha: optional(bool),
+  excludeCombustion: optional(bool),
+  window: optional(WINDOW_RULE),
 });
 
 export const MODULES: readonly ModuleSpec[] = [
@@ -329,17 +345,7 @@ export const MODULES: readonly ModuleSpec[] = [
     rust: 'muhurta/rules',
     java: 'muhurta/Rules',
     exports: rules,
-    borrowed: {
-      BhadraMode: {
-        name: 'BhadraMode',
-        source: 'muhurta/engine.ts',
-        field: 'bhadra',
-        members: ['ignore', 'penalize'],
-        rust: 'types',
-        java: 'types/Muhurta',
-      },
-    },
-    structs: { StockMuhurtaRule: STOCK_RULE },
+    structs: { StockWindowRule: WINDOW_RULE, StockMuhurtaRule: STOCK_RULE },
     values: {
       ...Object.fromEntries(Object.keys(rules).filter((name) => name.endsWith('Rule')).map((name) => [name, STOCK_RULE])),
       STOCK_MUHURTA_RULES: map(str, { k: 'ref', of: STOCK_RULE }),

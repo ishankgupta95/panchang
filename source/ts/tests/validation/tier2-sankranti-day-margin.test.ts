@@ -3,8 +3,8 @@
  *
  * The 2025 Reykjavik Tula Sankranti falls 1.4 s before sunrise, well inside the
  * solar error bar (0.3233″ is ~7.8 s of sankranti instant), so a movement here is
- * an ephemeris movement to explain from the Tier 0 delta, not to re-pin. A night
- * transit files under the next sunrise's day, so a change in the published
+ * an ephemeris movement to explain from the Tier 0 delta, not to re-pin. A transit past the
+ * middle of the night files under the next sunrise's day, so a change in the published
  * `Tula 2025 -> Oct 17 (Reykjavik)` means the attribution rule changed.
  */
 import { describe, it, expect } from 'vitest';
@@ -53,7 +53,7 @@ describe('Tier 2: the Reykjavik Tula Sankranti ephemeris pin', () => {
     expect(Math.abs(tula!.moment.getTime() - transit.getTime())).toBeLessThan(1500);
   });
 
-  it('the published list files Tula under Oct 17 (night transit → next sunrise\'s day)', () => {
+  it('the published list files Tula under Oct 17 (late in the night → next sunrise\'s day)', () => {
     const sankrantis = computeSankrantisForYear(2025, REYKJAVIK, { timezone: TIMEZONE });
     const tula = sankrantis.find(s => s.rashiName === 'Tula');
     expect(tula, 'Tula Sankranti must be in the 2025 list').toBeDefined();

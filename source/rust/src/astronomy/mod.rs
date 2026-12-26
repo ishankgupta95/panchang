@@ -1,3 +1,4 @@
+pub mod asta;
 pub mod ayanamsa;
 pub mod cache;
 pub mod delta_t;

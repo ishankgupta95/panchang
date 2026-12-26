@@ -133,12 +133,19 @@ fn festivals_of(label: &str) -> Vec<FestivalInfo> {
         "sk" => run(FestivalComputeContext {
             region: Some(region(p[1])),
             sankranti_rashi: Some(num(2)),
+            sunset_sankranti_rashi: Some(num(2)),
             ..plain()
         }),
         "skn" => run(FestivalComputeContext {
             region: Some(region(p[1])),
             next_day_sankranti_rashi: Some(num(2)),
-            prev_day_sankranti_rashi: Some(num(2)),
+            ..plain()
+        }),
+        "rj" => run(FestivalComputeContext {
+            region: Some(region(p[1])),
+            raja_parba_day: ["raja_pahili", "raja_sankranti", "raja_basi"]
+                .into_iter()
+                .find(|&key| key == p[2]),
             ..plain()
         }),
         "ny" => run(FestivalComputeContext {

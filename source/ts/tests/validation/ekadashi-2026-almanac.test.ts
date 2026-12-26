@@ -2,12 +2,43 @@
  * @tier 1  Reference-almanac published Ekadashi list (rule-level reference)
  *
  * Smarta fast days against the almanac's published Ekadashi-dates list: 2026 at
- * its default location Ujjain, 2027 at Jaipur (geoname-id 1269515).
+ * its default location Ujjain, 2027 at Jaipur (geoname-id 1269515). The names come
+ * from testdata/almanac/almanac-ekadashi-names-2026-2027.json.
  */
 
 import { describe, it, expect } from 'vitest';
 import { computeEkadashiDatesForYear } from '../../src/calendar/yearly';
 import { getDailyPanchang } from '../../src/core/panchang';
+import type { Language, MasaSystem } from '../../src/types/options';
+import { readTestData } from '../testdata';
+
+interface NamedDay { date: string; name: string; hindi?: string }
+interface NamedYear {
+  year: number;
+  location: { latitude: number; longitude: number };
+  timezone: number;
+  fasts: NamedDay[];
+  gauna: NamedDay[];
+}
+const NAMES = readTestData<{
+  spellings: Record<Language, Record<string, string>>;
+  years: NamedYear[];
+}>('almanac', 'almanac-ekadashi-names-2026-2027.json');
+
+/** The library's text for a published name. */
+const spelled = (name: string, lang: Language = 'en'): string => NAMES.spellings[lang][name] ?? name;
+
+/** Festival type to description, for the Ekadashi entries of a day. */
+const ekadashiTexts = (
+  iso: string,
+  location: { latitude: number; longitude: number },
+  options: { language?: Language; masaSystem?: MasaSystem } = {},
+): Record<string, string | undefined> => {
+  const p = getDailyPanchang(new Date(`${iso}T12:00:00Z`), location, {
+    timezone: 330, sections: ['festivals'], ...options,
+  })!;
+  return Object.fromEntries(p.festivals.filter((f) => f.type.includes('ekadashi')).map((f) => [f.type, f.description]));
+};
 
 const UJJAIN = { latitude: 23.1765, longitude: 75.7885 };
 const TZ = { timezone: 330 };
@@ -137,6 +168,37 @@ describe('Ekadashi 2027: reference-almanac parity (Jaipur)', () => {
   });
 });
 
+describe('Ekadashi names: the almanac, 2026 and 2027', () => {
+  it('names every date of the two lists above', () => {
+    expect(NAMES.years.map((y) => y.fasts.map((f) => f.date))).toEqual([ALMANAC_SMARTA_2026, ALMANAC_SMARTA_2027]);
+  });
+
+  for (const { year, location, fasts, gauna } of NAMES.years) {
+    for (const { date, name, hindi } of fasts) {
+      it(`${date} is ${name} in both month systems${hindi === undefined ? '' : ' and in Hindi'}`, () => {
+        for (const masaSystem of ['purnimanta', 'amanta'] as const) {
+          expect(ekadashiTexts(date, location, { masaSystem })['smarta_ekadashi']).toBe(spelled(name));
+        }
+        if (hindi !== undefined) {
+          expect(ekadashiTexts(date, location, { language: 'hi' })['smarta_ekadashi']).toBe(spelled(hindi, 'hi'));
+        }
+      });
+    }
+
+    it(`the Gauna fasts of ${year} carry the name of the day before`, () => {
+      expect(gauna).toHaveLength(2);
+      for (const { date, name } of gauna) {
+        expect(ekadashiTexts(date, location)).toEqual({ vaishnava_ekadashi: spelled(name) });
+      }
+    });
+  }
+
+  it('Padmini and Parama in the adhika month, then Nirjala and Yogini in the month after it', () => {
+    const texts = ['2026-05-27', '2026-06-11', '2026-06-25', '2026-07-10'].map((d) => ekadashiTexts(d, UJJAIN)['ekadashi']);
+    expect(texts).toEqual(['Padmini Ekadashi', 'Parama Ekadashi', 'Nirjala Ekadashi', 'Yogini Ekadashi']);
+  });
+});
+
 /**
  * Every two-day pair the almanac publishes in 2024-2028 (Jaipur). Its own rule
  * prose fixes the orientation: whatever the tithi geometry, the earlier day is
@@ -180,6 +242,8 @@ describe('Smarta/Vaishnava split orientation: the almanac, 2024-2028 (Jaipur)', 
         const second = festivalTypes(vaishnavaDay);
         expect(second).toContain('vaishnava_ekadashi');
         expect(second).not.toContain('smarta_ekadashi');
+
+        expect(ekadashiTexts(smartaDay, JAIPUR)['smarta_ekadashi']).toBe(spelled(`${name} Ekadashi`));
       });
     }
   }

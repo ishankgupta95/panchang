@@ -35,6 +35,7 @@ import io.github.ishankgupta95.panchang.types.Muhurta.BuildMuhurtaTableOptions;
 import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaRule;
 import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaScore;
 import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaScoreOptions;
+import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaWindowRule;
 import io.github.ishankgupta95.panchang.types.MuhurtaTables.MuhurtaFile;
 import io.github.ishankgupta95.panchang.types.Options.AyanamsaType;
 import io.github.ishankgupta95.panchang.types.Options.FestivalRegion;
@@ -106,6 +107,18 @@ class EdgesTest {
         return has(rule, key) ? rule.get(key).items().stream().map(i -> (int) i.whole()).toList() : null;
     }
 
+    private static Double number(Golden json, String key) {
+        return has(json, key) ? json.get(key).num() : null;
+    }
+
+    private static MuhurtaWindowRule window(Golden json) {
+        return new MuhurtaWindowRule(
+            indices(json, "nakshatras"), indices(json, "tithis"), indices(json, "varas"),
+            indices(json, "excludeYogas"), flag(json, "excludeVishti", false),
+            flag(json, "excludeFixedKaranas", false), flag(json, "excludeGandanta", false),
+            number(json, "daylightShare"), number(json, "latestStartHours"));
+    }
+
     private static MuhurtaRule rule(Golden json) {
         return MuhurtaRule.of(json.get("occasion").str())
             .withAuspiciousTithis(indices(json, "auspiciousTithis"))
@@ -120,6 +133,14 @@ class EdgesTest {
             .withExcludeEclipse(flag(json, "excludeEclipse", false))
             .withExcludeGandaMula(flag(json, "excludeGandaMula", false))
             .withExcludePanchaka(flag(json, "excludePanchaka", false))
+            .withExcludeKharmas(flag(json, "excludeKharmas", false))
+            .withExcludeChaturmas(flag(json, "excludeChaturmas", false))
+            .withExcludeAmavasya(flag(json, "excludeAmavasya", false))
+            .withExcludeSolarMonths(indices(json, "excludeSolarMonths"))
+            .withExcludeLunarMonths(indices(json, "excludeLunarMonths"))
+            .withExcludePitruPaksha(flag(json, "excludePitruPaksha", false))
+            .withExcludeCombustion(flag(json, "excludeCombustion", false))
+            .withWindow(has(json, "window") ? window(json.get("window")) : null)
             .withVaraTithiYogas(flag(json, "varaTithiYogas", true));
     }
 
@@ -223,7 +244,7 @@ class EdgesTest {
     void scoresOfRulesNoStockRuleIsLike() {
         Ephemeris e = new Ephemeris();
         Zones zones = Zones.system();
-        for (Golden c : cases("scores", 16, 4, 1)) {
+        for (Golden c : cases("scores", 46, 4, 1)) {
             check(c, "score", () -> Engine.scoreMuhurta(e, zones, c.get("date").whole(), at(c),
                 rule(c.get("rule")), scoring(c.get("options"), false)));
         }
@@ -231,7 +252,7 @@ class EdgesTest {
         for (Golden c : cases("years", 8, 3, 1)) {
             check(c, "auspicious", () -> Engine.computeAuspiciousDatesForYear(
                 e, zones, whole(c, "year"), rule, at(c), scoring(c.get("options"), false), Cancel.NEVER).stream()
-                .map(d -> new MuhurtaScore(d.date(), d.score(), d.passes(), d.reasons(), d.factors()))
+                .map(d -> new MuhurtaScore(d.date(), d.score(), d.passes(), d.reasons(), d.factors(), d.windows()))
                 .toList());
         }
     }

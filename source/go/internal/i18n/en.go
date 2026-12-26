@@ -215,6 +215,7 @@ var en = PanchangTranslations{
 		"varamahalakshmi":                      "Varamahalakshmi Vratam",
 		"bathukamma_start":                     "Bathukamma: Engili Pula",
 		"bathukamma_saddula":                   "Bathukamma: Saddula",
+		"ayudha_puja":                          "Ayudha Puja",
 		"chhath_nahay_khay":                    "Chhath: Nahay Khay",
 		"chhath_kharna":                        "Chhath: Kharna",
 		"chhath_sandhya_arghya":                "Chhath: Sandhya Arghya",

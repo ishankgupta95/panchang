@@ -1033,8 +1033,65 @@ func writeMuhurtaRule(parent *obj, id string, r muhurta.MuhurtaRule) {
 	if r.ExcludePanchaka {
 		o.put("excludePanchaka", true)
 	}
+	if r.ExcludeKharmas {
+		o.put("excludeKharmas", true)
+	}
+	if r.ExcludeChaturmas {
+		o.put("excludeChaturmas", true)
+	}
+	if r.ExcludeAmavasya {
+		o.put("excludeAmavasya", true)
+	}
+	if r.ExcludeSolarMonths != nil {
+		o.put("excludeSolarMonths", r.ExcludeSolarMonths)
+	}
+	if r.ExcludeLunarMonths != nil {
+		o.put("excludeLunarMonths", r.ExcludeLunarMonths)
+	}
+	if r.ExcludePitruPaksha {
+		o.put("excludePitruPaksha", true)
+	}
+	if r.ExcludeCombustion {
+		o.put("excludeCombustion", true)
+	}
+	if r.Window != nil {
+		writeWindowRule(o, *r.Window)
+	}
 	if r.VaraTithiYogas != nil {
 		o.put("varaTithiYogas", *r.VaraTithiYogas)
+	}
+	o.end()
+}
+
+func writeWindowRule(parent *obj, w muhurta.MuhurtaWindowRule) {
+	o := parent.obj("window")
+	for _, f := range []struct {
+		key  string
+		list []int
+	}{
+		{"nakshatras", w.Nakshatras},
+		{"tithis", w.Tithis},
+		{"varas", w.Varas},
+		{"excludeYogas", w.ExcludeYogas},
+	} {
+		if f.list != nil {
+			o.put(f.key, f.list)
+		}
+	}
+	if w.ExcludeVishti {
+		o.put("excludeVishti", true)
+	}
+	if w.ExcludeFixedKaranas {
+		o.put("excludeFixedKaranas", true)
+	}
+	if w.ExcludeGandanta {
+		o.put("excludeGandanta", true)
+	}
+	if w.DaylightShare != nil {
+		o.put("daylightShare", *w.DaylightShare)
+	}
+	if w.LatestStartHours != nil {
+		o.put("latestStartHours", *w.LatestStartHours)
 	}
 	o.end()
 }

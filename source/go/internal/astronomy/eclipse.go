@@ -29,7 +29,7 @@ const (
 
 const (
 	solarSutakHours = 12
-	lunarSutakHours = 9
+	LunarSutakHours = 9
 )
 
 const eclipseLatitudeLimitDeg = 1.8
@@ -135,7 +135,7 @@ func GetUpcomingLunarEclipse(
 			EclipseLunar, subtype, eclipse.UmbralObscuration, visibleFromLocation, lang),
 	}
 	if hasUmbra {
-		start := types.Date(*umbralBegin - lunarSutakHours*3600_000)
+		start := types.Date(*umbralBegin - LunarSutakHours*3600_000)
 		end := types.Date(*umbralEnd)
 		out.SutakStartMs = &start
 		out.SutakEndMs = &end

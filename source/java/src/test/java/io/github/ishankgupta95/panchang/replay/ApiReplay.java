@@ -33,6 +33,7 @@ import io.github.ishankgupta95.panchang.types.MoonPhaseTables.AnyMoonPhasesFile;
 import io.github.ishankgupta95.panchang.types.Muhurta.BuildMuhurtaTableOptions;
 import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaRule;
 import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaScoreOptions;
+import io.github.ishankgupta95.panchang.types.Muhurta.MuhurtaWindowRule;
 import io.github.ishankgupta95.panchang.types.MuhurtaTables.MuhurtaFile;
 import io.github.ishankgupta95.panchang.types.Options.AyanamsaType;
 import io.github.ishankgupta95.panchang.types.Options.BirthChartOptions;
@@ -150,17 +151,17 @@ public final class ApiReplay {
         return out;
     }
 
-    /** A rule as TypeScript has it: what is off is left out. */
-    private static Map<String, Object> ruleJson(MuhurtaRule rule) {
+    /** A rule, or the window of one, as TypeScript has it: what is off is left out. */
+    private static Map<String, Object> ruleJson(Record rule) {
         Map<String, Object> out = new LinkedHashMap<>();
         try {
-            for (RecordComponent component : MuhurtaRule.class.getRecordComponents()) {
+            for (RecordComponent component : rule.getClass().getRecordComponents()) {
                 Object value = component.getAccessor().invoke(rule);
                 // This one is on unless it is turned off.
                 boolean usual = component.getName().equals("varaTithiYogas") == Boolean.TRUE.equals(value);
                 boolean off = value == null || value.equals(List.of()) || value instanceof Boolean && usual;
                 if (!off) {
-                    out.put(component.getName(), value);
+                    out.put(component.getName(), value instanceof MuhurtaWindowRule window ? ruleJson(window) : value);
                 }
             }
         } catch (ReflectiveOperationException e) {
@@ -561,7 +562,7 @@ public final class ApiReplay {
         if (type == int.class || type == Integer.class) {
             return whole(value);
         }
-        if (type == boolean.class || type == String.class) {
+        if (type == boolean.class || type == Double.class || type == String.class) {
             return value;
         }
         if (type == GeoLocation.class) {
@@ -572,6 +573,9 @@ public final class ApiReplay {
         }
         if (type == MuhurtaRule.class) {
             return ruleOf(value);
+        }
+        if (type == MuhurtaWindowRule.class) {
+            return with(MuhurtaWindowRule.defaults(), value);
         }
         if (type == DivisionalChart.class) {
             return resultOf(value);

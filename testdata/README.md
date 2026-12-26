@@ -116,10 +116,14 @@ call site: sunrise/sunset ±2 min, element end-times ±3 min, planetary longitud
 | `almanac-precise.json` | vara, tithi and nakshatra at sunrise, sunrise/sunset, chandra masa |
 | `almanac-planets.json` | sidereal longitude, rashi, nakshatra and retrograde flag for the nine grahas |
 | `almanac-festivals.json` | festival name → date across two years |
-| `almanac-festival-selection-2026-09.json` | the day a festival takes when its tithi touches two days (vriddhi, kala windows, Holika Dahan, Chhath, the Diwali cluster): almanac festival pages and year lists, plus competitor-calendar dates marked `tier: competitor` where the almanac page was not captured |
+| `almanac-festival-selection-2026-09.json` | the day a festival takes when its tithi touches two days (vriddhi, kala windows, Holika Dahan, Chhath, the Diwali cluster, Mahalaya, Bathukamma) and the days of Raja Parba, also read abroad: almanac festival pages and year lists, plus competitor-calendar dates marked `tier: competitor` where the almanac page was not captured, and government lists, printed regional almanacs and news reports marked `tier: published`. All four languages read `dates` and `lists`. `disagreements` holds published dates the library does not give, each an open question or a source the others outvote |
+| `almanac-year-calendars.json` | whole year and month calendars of the almanac, 2005 to 2037, Hindu and regional, India and California: every entry whose name is one of the library's festivals, compared in both directions (`sankranti` and `vaishnava_ekadashi` one way, as the pages do not name them all). `open` holds the dates that still differ, with the library's |
+| `almanac-day-convention-2026-09.json` | the date of Odisha's new year at Bhubaneswar, 1946 to 2067, from the reference almanac, and from state holiday lists, printed Odia almanacs and reports of the day where its page was not captured, with dates the library does not give in `disagreements`; and the 2027 Sankrantis and solar new years read in New York |
+| `almanac-ekadashi-names-2026-2027.json` | the published name of every Ekadashi of 2026 and 2027, Hindi for 2026, and the Gauna days, New Delhi |
 | `almanac-diaspora.json` | vara, tithi and nakshatra at sunrise, sunrise/sunset for five non-Indian cities spanning DST and the solstices |
 | `almanac-phase28.json` | a fifty-entry cross-check of the daily panchang |
 | `almanac-muhurat-days-2025-2027.json` | the published muhurat day lists per occasion |
+| `almanac-muhurta-windows-delhi.json` | the printed times of 208 wedding, housewarming and vehicle days at New Delhi, 2022 to 2027, and the first and last sight of Venus and Jupiter around 14 asta |
 | `almanac-sarvartha-siddhi-*.txt` | the published Sarvartha Siddhi yoga day lists, four city-years |
 | `almanac-parity/charts.json` | per-chart Mangal, Kaal Sarp and Sade Sati expectations for twelve natives |
 | `almanac-parity/pairs.json` | three structurally determinate (perfect-36) compatibility pairs |
