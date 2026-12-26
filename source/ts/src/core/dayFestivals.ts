@@ -6,7 +6,9 @@ import { nakshatraOf, TOTAL_TITHIS } from '../utils/constants';
 import { normalize360 } from '../utils/angle';
 import { utcToLocalDisplay } from '../utils/timezone';
 import { getTithiIndexFromLons } from './tithi';
-import { computeFestivals, type DayGeometry, type FestivalDateRule, type KalaDay } from './festivals';
+import {
+  computeFestivals, type DayGeometry, type FestivalDateRule, type KalaDay, type RajaParbaDay,
+} from './festivals';
 import { resolveRegionAlias } from './regionAlias';
 import { resolveMasaName } from '../i18n/resolver';
 import type { GeoLocation } from '../types/location';
@@ -15,6 +17,34 @@ import type { ChandraMasaInfo, FestivalInfo, UtcWindow } from '../types/elements
 import type { PanchangTranslations } from '../i18n/types';
 
 const DAY_MS = 86_400_000;
+
+/**
+ * The Sun's entry into Mithuna in most Odia almanacs. They use the classical Sun, hours behind the modern one
+ * (8 h in 2016) and a little later each year, so the modern transit gives the wrong day in some years. Almanacs
+ * differ among themselves by about an hour.
+ */
+const ODIA_MITHUNA_TRANSIT_MS = Date.UTC(2016, 5, 15, 2, 22); // 07:52 IST, Bhagyajyoti almanac
+const SIDDHANTIC_YEAR_MS = 31_558_356_560;                    // 1577917828 days in 4320000 years
+
+const PURI: GeoLocation = { latitude: 19.8135, longitude: 85.8312 };
+const IST_MS = 330 * 60_000;
+
+/** The yearly return of that transit nearest to `ms`. */
+function odiaMithunaTransitNear(ms: number): number {
+  const years = Math.floor((ms - ODIA_MITHUNA_TRANSIT_MS) / SIDDHANTIC_YEAR_MS + 0.5);
+  return ODIA_MITHUNA_TRANSIT_MS + years * SIDDHANTIC_YEAR_MS;
+}
+
+/**
+ * The date of Raja Sankranti nearest to `nearMs`, as that date's UTC midnight: the day, from sunrise to sunrise,
+ * that holds the transit. The sunrise is Puri's wherever the caller is, because Odisha keeps one date.
+ */
+function rajaSankrantiDate(nearMs: number): number {
+  const transit = odiaMithunaTransitNear(nearMs);
+  const date = Math.floor((transit + IST_MS) / DAY_MS) * DAY_MS;
+  const sunrise = computeSunrise(new Date(date - IST_MS), PURI);
+  return transit < sunrise.getTime() ? date - DAY_MS : date;
+}
 
 export interface DayFestivalInputs {
   sunriseUtc: Date;
@@ -31,6 +61,8 @@ export interface DayFestivalInputs {
   nextDayMasa?: () => { index: number; isAdhika: boolean };
   /** Lazy: the amanta month today's lunation swallows, or `null`. */
   lostMasaIndex?: () => number | null;
+  /** Lazy: whether the lunation after today's is adhika. */
+  isNextMasaAdhika?: () => boolean;
   lang: Language;
   t: PanchangTranslations;
   region?: FestivalRegion | LegacyFestivalRegion;
@@ -46,7 +78,7 @@ export function computeDayFestivals(input: DayFestivalInputs): FestivalInfo[] {
   const {
     sunriseUtc, sunsetUtc, nextSunriseUtc, location, offsetMinutes,
     tithiIndexAtSunrise, siderealMoonAtSunrise, siderealSunAtSunrise,
-    varaIndex, chandramasa, nextDayMasa, lostMasaIndex, lang, t, region,
+    varaIndex, chandramasa, nextDayMasa, lostMasaIndex, isNextMasaAdhika, lang, t, region,
     moonriseUtc, bhadraUtc, getMoon, getSun,
   } = input;
 
@@ -347,6 +379,17 @@ export function computeDayFestivals(input: DayFestivalInputs): FestivalInfo[] {
     vishuToday = rashiAtSunrise === 0 && rashiAtYesterdaySunrise !== 0;
   }
 
+  // Raja keeps Odisha's dates everywhere, so it goes by the calendar date and not by the sunrise here.
+  let rajaParbaDay: RajaParbaDay | null = null;
+  const sunriseMs = sunriseUtc.getTime();
+  if (Math.abs(odiaMithunaTransitNear(sunriseMs) - sunriseMs) < 3 * DAY_MS) {
+    const date = Math.floor((sunriseMs + offsetMinutes * 60_000) / DAY_MS) * DAY_MS;
+    const sankranti = rajaSankrantiDate(sunriseMs);
+    if (date === sankranti - DAY_MS) rajaParbaDay = 'raja_pahili';
+    if (date === sankranti) rajaParbaDay = 'raja_sankranti';
+    if (date === sankranti + DAY_MS) rajaParbaDay = 'raja_basi';
+  }
+
   let ekadashiDashamiViddha = false;
   if (tithiIndexAtSunrise === 10 || tithiIndexAtSunrise === 25) {
     const tithiAtArunodaya = tithiAt(arunodayaUtc);
@@ -529,13 +572,14 @@ export function computeDayFestivals(input: DayFestivalInputs): FestivalInfo[] {
       kshayaTithiIndices,
       ...(nextDayMasa === undefined ? {} : { nextDayMasa }),
       ...(lostMasaIndex === undefined ? {} : { lostMasaIndex }),
+      ...(isNextMasaAdhika === undefined ? {} : { isNextMasaAdhika }),
       dayGeometry,
       ...(nextDayMasaForKshaya === undefined
         ? {}
         : { nextDayMasaIndex: nextDayMasaForKshaya.index, nextDayIsAdhika: nextDayMasaForKshaya.isAdhika }),
       sankrantiRashi,
       nextDaySankrantiRashi,
-      prevDaySankrantiRashi,
+      rajaParbaDay,
       vaisakhiToday,
       vishuToday,
       pohelaBoishakhToday,

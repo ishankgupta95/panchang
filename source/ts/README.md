@@ -1076,8 +1076,21 @@ London, Sydney, Dubai, Singapore (diaspora fixtures cover DST on
 - **Pradosh** is left out of a fortnight whose Trayodashi touches no evening window (3 at Delhi from 2000 to 2040).
 - **Guru Purnima** is the day with Purnima at sunrise, however briefly. In 2007 it lasted 37 minutes
   and another almanac took the day before.
-- **Odisha's new year** uses a night cutoff fitted to Bhubaneswar dates. Elsewhere it follows the
-  local night, so distant cities can differ by a day.
+- **Odisha's new year** uses a night cutoff fitted to the reference almanac's Bhubaneswar dates. Elsewhere it
+  follows the local night, so distant cities can differ by a day. In 2024 it gives 13 April, as that almanac
+  does, while the state's holiday list and the Puri temple had 14 April.
+- **Raja Parba** follows the classical Sun of most Odia almanacs, which differ by about an hour, and
+  the sunrise-to-sunrise day at Puri. It keeps Odisha's date everywhere. The general `sankranti` entry
+  follows the modern Sun where you are, so the two can be a day apart: in Odisha Raja Sankranti is a
+  day earlier in 2023 and 2027, in New York a day later in 2024. That hour leaves some doubt: for 2035
+  the library gives 16 June and one projected calendar 15 June.
+- **Bathukamma** opens on the last new moon before Navaratri. When Ashwin is doubled that is in October,
+  as most reports of 2020 have it (the 16th). Some priests' associations resolved on 17 September that
+  year, then a month's pause, and the town of Vemulawada kept it so; the library does not list that day.
+  It ends (Saddula) on the first day with Ashtami at sunrise, or on the ninth day when that is a day
+  sooner and Ashtami has begun by its sunset. No source states this rule; it fits the main dates of 2014
+  to 2027 but for 2025, where the state gave 30 September and most reports have the 29th. Practice also
+  split in 2016 and 2021, and some towns end on the seventh day.
 - **Nepal's new year** is the civil date of the Mesha transit. One projected table puts 2032 (transit
   at 22:31) a day later.
 - **Sade Sati** joins retrograde exits shorter than 90 days into one arc, but a date inside such an

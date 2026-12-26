@@ -53,6 +53,9 @@ enum TithiSelection {
     NavamiStart,
     /// The Holika Dahan ladder on Phalguna Purnima: pradosha free of Bhadra, else Bhadra-puchha.
     Holika,
+    /// The first udaya day, unless that is the tenth from the Amavasya's and the tithi had begun by sunset on
+    /// the ninth: then the ninth (Saddula Bathukamma, fitted to the dates kept; no source states it).
+    UdayaByNinth,
 }
 
 /// `Skip` and `ShiftToNija` are deliberately identical: one Nija per masa index per year.
@@ -61,6 +64,9 @@ enum AdhikaBehaviour {
     Skip,
     ShiftToNija,
     ObserveInBoth,
+    /// Ties the rule to the month after its own: when that one has an adhika month in front, the rule
+    /// falls in it instead.
+    BeforeNextNija,
 }
 
 /// Keyed by exactly one of: masa+tithi, solarMasa+nakshatra, masa+nakshatra, masa+vara.
@@ -280,10 +286,6 @@ fn sankranti_regional(rashi: i32) -> &'static [SankrantiRegionalRule] {
                 regions: &[All],
             },
             SankrantiRegionalRule {
-                key: "raja_sankranti",
-                regions: &[Odisha],
-            },
-            SankrantiRegionalRule {
                 key: "harela",
                 regions: &[Uttarakhand],
             },
@@ -328,7 +330,7 @@ fn sankranti_regional(rashi: i32) -> &'static [SankrantiRegionalRule] {
 
 const LOHRI_REGIONS: &[FestivalRegion] = &[Punjab, Haryana, HimachalPradesh];
 
-/// Raja Parba: the days before, of and after Karka Sankranti; no 4th day.
+/// Raja Parba: the days before, of and after Mithuna Sankranti; no 4th day.
 const RAJA_REGIONS: &[FestivalRegion] = &[Odisha];
 
 /// Karthigai Deepam replaces that day's Masik Karthigai; elsewhere the day stays Masik Karthigai.
@@ -414,7 +416,10 @@ static FESTIVAL_REGISTRY: [FestivalRule; 54] = [
         .tithi(11, 14)
         .select(TithiSelection::Holika)
         .anchor_offset(1),
-    major("mahalaya_amavasya").tithi(5, 29),
+    major("mahalaya_amavasya")
+        .tithi(5, 29)
+        .date_rule(FestivalDateRule::Aparahna)
+        .select(TithiSelection::Aparahna),
     major("chhath_nahay_khay")
         .tithi(7, 3)
         .anchor_tithi(5)
@@ -527,26 +532,31 @@ static FESTIVAL_REGISTRY: [FestivalRule; 54] = [
         .regions(&[Karnataka, AndhraPradesh, Telangana, TamilNadu])
         .tithi_range(7, 13)
         .vara_before_tithi(14),
-    major("bathukamma_start").tithi(5, 29).regions(&[Telangana]),
+    major("bathukamma_start")
+        .tithi(5, 29)
+        .adhika_behaviour(AdhikaBehaviour::BeforeNextNija)
+        .regions(&[Telangana]),
     major("bathukamma_saddula")
         .tithi(6, 7)
+        .select(TithiSelection::UdayaByNinth)
         .regions(&[Telangana]),
 ];
 
-/// Named by (amanta masa, paksha): paksha 0 = Shukla (tithi 10), 1 = Krishna (tithi 25).
+/// Named by (amanta masa, paksha): paksha 0 = Shukla (tithi 10), 1 = Krishna (tithi 25). Almanacs file the
+/// Krishna names under the purnimanta month, one later: amanta Chaitra Krishna is purnimanta Vaishakha Krishna.
 const EKADASHI_NAMES: [[&str; 2]; 12] = [
-    ["kamada", "papamochani"],
-    ["mohini", "varuthini"],
-    ["nirjala", "apara"],
-    ["devshayani", "yogini"],
-    ["putrada", "kamika"], // Putrada = Pavitra
-    ["parivartini", "aja"],
-    ["pashankusha", "indira"],
-    ["prabodhini", "rama"],
-    ["mokshada", "utpanna"],
-    ["pausha_putrada", "saphala"],
-    ["jaya", "shattila"],
-    ["amalaki", "vijaya"],
+    ["kamada", "varuthini"],
+    ["mohini", "apara"],
+    ["nirjala", "yogini"],
+    ["devshayani", "kamika"],
+    ["putrada", "aja"], // Putrada = Pavitra
+    ["parivartini", "indira"],
+    ["pashankusha", "rama"],
+    ["prabodhini", "utpanna"],
+    ["mokshada", "saphala"],
+    ["pausha_putrada", "shattila"],
+    ["jaya", "vijaya"],
+    ["amalaki", "papamochani"],
 ];
 
 const ADHIKA_EKADASHI_NAMES: [&str; 2] = ["padmini", "parama"];
@@ -679,6 +689,8 @@ pub struct FestivalComputeContext<'a> {
     pub next_day_masa: Option<&'a dyn Fn() -> Result<MonthOfDay, PanchangError>>,
     /// Lazy: the amanta month today's lunation swallows (kshaya), or `None`.
     pub lost_masa_index: Option<&'a dyn Fn() -> Result<Option<i32>, PanchangError>>,
+    /// Lazy: whether the lunation after today's is adhika. Absent: it is not.
+    pub is_next_masa_adhika: Option<&'a dyn Fn() -> Result<bool, PanchangError>>,
     /// Absent (the instant path), every rule falls back to its `date_rule` samples.
     pub day_geometry: Option<&'a DayGeometry<'a>>,
     /// Amanta.
@@ -701,7 +713,8 @@ pub struct FestivalComputeContext<'a> {
     pub janmashtami_nishita: Option<JanmashtamiNishita>,
     pub sankranti_rashi: Option<i32>,
     pub next_day_sankranti_rashi: Option<i32>,
-    pub prev_day_sankranti_rashi: Option<i32>,
+    /// The key of the day of Raja Parba this is, by Odisha's own Mithuna Sankranti.
+    pub raja_parba_day: Option<&'static str>,
     pub vaisakhi_today: bool,
     pub vishu_today: bool,
     pub pohela_boishakh_today: bool,
@@ -1032,6 +1045,17 @@ impl<'a> TithiSelector<'a> {
         Ok(yesterday.map_or(true, |d| sp.start >= cut(&d)))
     }
 
+    /// Day `k` is the ninth from the Amavasya's udaya day, the eve of the tithi's, and saw the tithi begin by
+    /// sunset.
+    fn is_ninth_day(&self, tithi: i32, k: i32) -> Selected {
+        let Some(d) = self.day(k)? else {
+            return Ok(false);
+        };
+        Ok(self.span_of(tithi).start <= d.sunset
+            && self.udaya_at(tithi, k + 1, false)?
+            && self.udaya_at(29, k - 8, false)?)
+    }
+
     /// Holika Dahan's day relative to today: Nirnaya Sindhu's pradosha, Bhadra and prahara ladder.
     fn holika_day(&self) -> Result<Option<i32>, PanchangError> {
         if let Some(known) = self.holika_memo.get() {
@@ -1119,6 +1143,14 @@ impl<'a> TithiSelector<'a> {
             Some(S::SangavaStart) => near(-1, 0) && self.starts_before(tithi, 2, 5)?,
             Some(S::NavamiStart) => near(-1, 0) && self.starts_before(tithi, 13, 15)?,
             Some(S::Holika) => near(-1, 2) && self.holika_day()? == Some(k),
+            Some(S::UdayaByNinth) => {
+                near(-2, 0)
+                    && if self.udaya_at(tithi, 0, false)? {
+                        !self.is_ninth_day(tithi, -1)?
+                    } else {
+                        self.is_ninth_day(tithi, 0)?
+                    }
+            }
             Some(S::UdayaEach) => self.ctx.tithi_index == tithi,
         })
     }
@@ -1326,6 +1358,20 @@ impl FestivalComputeContext<'_> {
         }
     }
 
+    /// Today's lunation is the last before the nija month that follows `masa`.
+    fn is_before_next_nija(&self, masa: i32) -> Selected {
+        if self.is_adhika {
+            return Ok(self.chandra_masa_index == (masa + 1) % 12);
+        }
+        if self.chandra_masa_index != masa {
+            return Ok(false);
+        }
+        match self.is_next_masa_adhika {
+            Some(is_next_masa_adhika) => Ok(!is_next_masa_adhika()?),
+            None => Ok(true),
+        }
+    }
+
     fn is_in_region(&self, regions: &[FestivalRegion]) -> bool {
         let region = self.region.unwrap_or(All);
         region == All || regions.contains(&region)
@@ -1382,6 +1428,12 @@ pub fn compute_festivals(
                 if !selector.selects(rule, anchor)? {
                     continue;
                 }
+                if adhika_behaviour == AdhikaBehaviour::BeforeNextNija {
+                    if ctx.is_before_next_nija(rule_masa)? {
+                        push_rule(&mut results, ctx, rule);
+                    }
+                    continue;
+                }
                 let opens_next_month = ctx.tithi_index - anchor > 15;
                 let masa = if opens_next_month {
                     selector.next_month()?
@@ -1421,6 +1473,16 @@ pub fn compute_festivals(
             (ctx.chandra_masa_index, ctx.is_adhika)
         };
 
+        if adhika_behaviour == AdhikaBehaviour::BeforeNextNija {
+            if let (Some(masa), Some(tithi)) = (rule.masa, rule.tithi) {
+                if (kshaya || ctx.prevails_in_kala(tithi, date_rule, rule.prefers_last))
+                    && ctx.is_before_next_nija(masa)?
+                {
+                    push_rule(&mut results, ctx, rule);
+                }
+            }
+            continue;
+        }
         if is_adhika && adhika_behaviour != AdhikaBehaviour::ObserveInBoth {
             continue;
         }
@@ -1590,12 +1652,15 @@ pub fn compute_festivals(
         results.push("lohri", FestivalType::Major, None);
     }
 
-    if ctx.next_day_sankranti_rashi == Some(3) && ctx.is_in_region(RAJA_REGIONS) {
-        results.push("raja_pahili", FestivalType::Major, None);
-    }
-
-    if ctx.prev_day_sankranti_rashi == Some(3) && ctx.is_in_region(RAJA_REGIONS) {
-        results.push("raja_basi", FestivalType::Major, None);
+    if let Some(key) = ctx
+        .raja_parba_day
+        .filter(|_| ctx.is_in_region(RAJA_REGIONS))
+    {
+        if key == "raja_sankranti" {
+            results.push(key, FestivalType::Sankranti, Some(rashi_name_resolver(2)));
+        } else {
+            results.push(key, FestivalType::Major, None);
+        }
     }
 
     Ok(results.list)

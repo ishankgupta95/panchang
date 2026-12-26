@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import {
   computeFestivals, type DayGeometry, type FestivalComputeContext, type KalaDay,
 } from '../../src/core/festivals';
+import { computeFestivalsForYear, computeFestivalsInRange } from '../../src/calendar/yearly';
+import { getDailyPanchang } from '../../src/core/panchang';
 import type { FestivalRegion } from '../../src/types/options';
 
 const resolver = (key: string) => key;
@@ -245,7 +247,7 @@ describe('computeFestivals', () => {
       );
       expect(r.filter(f => f.type.endsWith('ekadashi')).map(f => f.type))
         .toEqual(['smarta_ekadashi', 'ekadashi']);
-      expect(r.find(f => f.type === 'smarta_ekadashi')?.description).toBe('ekadashi_apara');
+      expect(r.find(f => f.type === 'smarta_ekadashi')?.description).toBe('ekadashi_yogini');
     });
 
     it('emits Vaishnava Ekadashi on the first day of a vriddha Dwadashi', () => {
@@ -265,10 +267,10 @@ describe('computeFestivals', () => {
       expect(vaishnava?.description).toBe('ekadashi_nirjala');
     });
 
-    it('uses Apara name for Jyeshtha Krishna Ekadashi', () => {
+    it('uses Yogini name for amanta Jyeshtha (purnimanta Ashadha) Krishna Ekadashi', () => {
       const r = computeFestivals(ctx({ tithiIndex: 25, chandraMasaIndex: 2 }), resolver);
       const vaishnava = r.find(f => f.type === 'vaishnava_ekadashi');
-      expect(vaishnava?.description).toBe('ekadashi_apara');
+      expect(vaishnava?.description).toBe('ekadashi_yogini');
     });
 
     it('uses Padmini name for Adhika Shukla Ekadashi', () => {
@@ -932,9 +934,9 @@ describe('computeFestivals', () => {
       expect(r.some(f => f.name === 'kati_bihu')).toBe(true);
     });
 
-    it('Raja Sankranti + Harela fire on Karka transit scoped to odisha/uttarakhand', () => {
+    it('Harela fires on Karka transit scoped to uttarakhand; Raja Sankranti does not', () => {
       const odisha = computeFestivals(ctx({ sankrantiRashi: 3, region: 'odisha' }), resolver, rashiResolver);
-      expect(odisha.some(f => f.name === 'raja_sankranti')).toBe(true);
+      expect(odisha.some(f => f.name === 'raja_sankranti')).toBe(false);
       expect(odisha.some(f => f.name === 'dakshinayana')).toBe(true);
       expect(odisha.some(f => f.name === 'harela')).toBe(false);
 
@@ -1116,7 +1118,7 @@ describe('computeFestivals', () => {
       { region: 'andhra-pradesh',   ctx: ctx({ chandraMasaIndex: 4, varaIndex: 5, tithiIndex: 12, region: 'andhra-pradesh' }), expectKey: 'varamahalakshmi' },
       { region: 'telangana',        ctx: ctx({ chandraMasaIndex: 3, varaIndex: 0, region: 'telangana' }),            expectKey: 'bonalu' },
       { region: 'west-bengal',      ctx: ctx({ pohelaBoishakhToday: true, region: 'west-bengal' }),                  expectKey: 'pohela_boishakh' },
-      { region: 'odisha',           ctx: ctx({ sankrantiRashi: 3, region: 'odisha' }),                               expectKey: 'raja_sankranti' },
+      { region: 'odisha',           ctx: ctx({ rajaParbaDay: 'raja_sankranti', region: 'odisha' }),                  expectKey: 'raja_sankranti' },
       { region: 'assam',            ctx: ctx({ sankrantiRashi: 0, region: 'assam' }),                                expectKey: 'bohag_bihu' },
       { region: 'bihar',            ctx: ctx({ tithiIndex: 1, chandraMasaIndex: 7, region: 'bihar' }),               expectKey: 'bhai_dooj' },
       { region: 'jharkhand',        ctx: ctx({ tithiIndex: 0, chandraMasaIndex: 7, region: 'jharkhand' }),           expectKey: 'govardhan_puja' },
@@ -1216,6 +1218,42 @@ describe('computeFestivals', () => {
       expect(r.some(f => f.name === 'mahalaya_amavasya')).toBe(true);
     });
 
+    it('waits for the last Amavasya before Navaratri when Ashwin is doubled', () => {
+      const has = (c: Parameters<typeof ctx>[0], key: string): boolean =>
+        computeFestivals(ctx({ tithiIndex: 29, region: 'telangana', ...c }), resolver).some(f => f.key === key);
+      expect(has({ chandraMasaIndex: 5, isNextMasaAdhika: () => true }, 'bathukamma_start')).toBe(false);
+      expect(has({ chandraMasaIndex: 5, isNextMasaAdhika: () => true }, 'mahalaya_amavasya')).toBe(true);
+      expect(has({ chandraMasaIndex: 6, isAdhika: true }, 'bathukamma_start')).toBe(true);
+      expect(has({ chandraMasaIndex: 6, isAdhika: true }, 'mahalaya_amavasya')).toBe(false);
+      expect(has({ chandraMasaIndex: 5, isAdhika: true }, 'bathukamma_start')).toBe(false);
+      expect(has({ chandraMasaIndex: 6 }, 'bathukamma_start')).toBe(false);
+    });
+
+    it('runs once a year, from the eve of Navaratri for eight to ten days, at every location', () => {
+      const PLACES = [
+        { location: { latitude: 17.385, longitude: 78.4867 }, timezone: 330 },
+        { location: { latitude: 40.7128, longitude: -74.006 }, timezone: -240 },
+      ];
+      for (const { location, timezone } of PLACES) {
+        for (let year = 1900; year <= 2100; year++) {
+          const autumn = computeFestivalsInRange(
+            new Date(Date.UTC(year, 8, 5)), new Date(Date.UTC(year, 10, 5)), location,
+            { timezone, region: 'telangana' },
+          );
+          const days = (key: string): number[] =>
+            autumn.filter(f => f.festival.key === key).map(f => Math.round(f.date.getTime() / 86_400_000));
+          const start = days('bathukamma_start');
+          expect(start, `${year} at ${location.latitude}`).toHaveLength(1);
+          const eve = days('navaratri')[0]! - start[0]!;
+          expect([0, 1, 2], `${year} at ${location.latitude}: ${eve}`).toContain(eve);
+          const saddula = days('bathukamma_saddula');
+          expect(saddula, `${year} at ${location.latitude}`).toHaveLength(1);
+          const length = saddula[0]! - start[0]! + 1;
+          expect([8, 9, 10], `${year} at ${location.latitude}: ${length}`).toContain(length);
+        }
+      }
+    });
+
     it('Saddula Bathukamma: Ashwin (6) Shukla Ashtami (7), the Durgashtami day', () => {
       const r = computeFestivals(
         ctx({ tithiIndex: 7, chandraMasaIndex: 6, region: 'telangana' }),
@@ -1253,50 +1291,58 @@ describe('computeFestivals', () => {
     });
   });
 
-  describe('v2.1: Raja Parba 3-day arc (Odisha)', () => {
-    it('Pahili Raja: emits when nextDaySankrantiRashi=3 (Karka)', () => {
-      const r = computeFestivals(
-        ctx({ nextDaySankrantiRashi: 3, region: 'odisha' }),
-        resolver, rashiResolver,
-      );
-      expect(r.some(f => f.name === 'raja_pahili')).toBe(true);
+  describe('Raja Parba 3-day arc (Odisha)', () => {
+    const DAYS = ['raja_pahili', 'raja_sankranti', 'raja_basi'] as const;
+    const raja = (over: Partial<FestivalComputeContext>) =>
+      computeFestivals(ctx(over), resolver, rashiResolver).filter(f => f.name.startsWith('raja_'));
+
+    it('emits the day it is given, in odisha and under region=all', () => {
+      for (const day of DAYS) {
+        expect(raja({ rajaParbaDay: day, region: 'odisha' }).map(f => f.name)).toEqual([day]);
+        expect(raja({ rajaParbaDay: day }).map(f => f.name)).toEqual([day]);
+      }
     });
 
-    it('Raja Sankranti: emits on Karka transit (sankrantiRashi=3)', () => {
-      const r = computeFestivals(
-        ctx({ sankrantiRashi: 3, region: 'odisha' }),
-        resolver, rashiResolver,
-      );
-      expect(r.some(f => f.name === 'raja_sankranti')).toBe(true);
+    it('does NOT emit outside odisha (region=kerala)', () => {
+      for (const day of DAYS) expect(raja({ rajaParbaDay: day, region: 'kerala' })).toEqual([]);
     });
 
-    it('Basi Raja: emits when prevDaySankrantiRashi=3 (yesterday was Karka)', () => {
-      const r = computeFestivals(
-        ctx({ prevDaySankrantiRashi: 3, region: 'odisha' }),
-        resolver, rashiResolver,
-      );
-      expect(r.some(f => f.name === 'raja_basi')).toBe(true);
+    it('does NOT emit from the modern Sankranti of any rashi', () => {
+      for (let rashi = 0; rashi < 12; rashi++) {
+        expect(raja({ sankrantiRashi: rashi, nextDaySankrantiRashi: rashi, region: 'odisha' })).toEqual([]);
+      }
     });
 
-    it('does NOT emit Raja markers outside odisha (region=kerala)', () => {
-      const r1 = computeFestivals(ctx({ nextDaySankrantiRashi: 3, region: 'kerala' }), resolver, rashiResolver);
-      expect(r1.some(f => f.name === 'raja_pahili')).toBe(false);
-
-      const r2 = computeFestivals(ctx({ prevDaySankrantiRashi: 3, region: 'kerala' }), resolver, rashiResolver);
-      expect(r2.some(f => f.name === 'raja_basi')).toBe(false);
+    it('comes once in a whole year', () => {
+      const year = computeFestivalsForYear(2027, { latitude: 19.8135, longitude: 85.8312 }, { timezone: 330, region: 'odisha' });
+      expect(year.filter(e => e.festival.key.startsWith('raja_')).map(e => e.festival.key)).toEqual(DAYS);
     });
 
-    it('Pahili/Basi Raja emit under region=all (default)', () => {
-      const pahili = computeFestivals(ctx({ nextDaySankrantiRashi: 3 }), resolver, rashiResolver);
-      expect(pahili.some(f => f.name === 'raja_pahili')).toBe(true);
-
-      const basi = computeFestivals(ctx({ prevDaySankrantiRashi: 3 }), resolver, rashiResolver);
-      expect(basi.some(f => f.name === 'raja_basi')).toBe(true);
-    });
-
-    it('does NOT cross-fire: Lohri transit (Makara=9) does not emit Raja', () => {
-      const r = computeFestivals(ctx({ nextDaySankrantiRashi: 9, region: 'odisha' }), resolver, rashiResolver);
-      expect(r.some(f => f.name === 'raja_pahili')).toBe(false);
+    it("is Odisha's three days in June at every location, every year", () => {
+      const PLACES = [
+        { location: { latitude: 19.8135, longitude: 85.8312 }, timezone: 330 },
+        { location: { latitude: 51.5074, longitude: -0.1278 }, timezone: 60 },
+        { location: { latitude: -33.8688, longitude: 151.2093 }, timezone: 600 },
+        { location: { latitude: 37.7749, longitude: -122.4194 }, timezone: -420 },
+        // A calendar day here can hold two sunrises.
+        { location: { latitude: 65.5833, longitude: -171 }, timezone: 720 },
+      ];
+      const inOdisha = new Map<number, number>();
+      for (const { location, timezone } of PLACES) {
+        for (let year = 1900; year <= 2100; year++) {
+          const found: string[] = [];
+          for (let day = 11; day <= 20; day++) {
+            const noon = new Date(Date.UTC(year, 5, day, 12) - timezone * 60_000);
+            for (const f of getDailyPanchang(noon, location, { timezone, region: 'odisha' })?.festivals ?? []) {
+              if (f.key.startsWith('raja_')) found.push(`${day} ${f.key}`);
+            }
+          }
+          const first = Number(found[0]?.split(' ')[0]);
+          expect(found, `${year} at ${location.latitude}`).toEqual(DAYS.map((key, i) => `${first + i} ${key}`));
+          if (location === PLACES[0]!.location) inOdisha.set(year, first);
+          expect(first, `${year} at ${location.latitude}`).toBe(inOdisha.get(year));
+        }
+      }
     });
   });
 
@@ -1381,7 +1427,8 @@ describe('computeFestivals', () => {
         }),
         resolver,
       );
-      expect(navaratri.map(f => f.name)).toEqual(['navaratri']);
+      // This Amavasya, the last before Navaratri, also opens Bathukamma.
+      expect(navaratri.map(f => f.name)).toEqual(['navaratri', 'bathukamma_start']);
 
       const ugadi = computeFestivals(
         ctx({

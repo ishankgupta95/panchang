@@ -32,23 +32,36 @@ interface ListCase extends Located {
   dates: string[];
 }
 
-const FIXTURE = readTestData<{ dates: DateCase[]; lists: ListCase[] }>(
+const FIXTURE = readTestData<{ dates: DateCase[]; lists: ListCase[]; disagreements: DateCase[] }>(
   'almanac', 'almanac-festival-selection-2026-09.json',
 );
 const DAY_MS = 86_400_000;
 const localDate = (d: Date, timezone: number): string =>
   new Date(d.getTime() + timezone * 60_000).toISOString().slice(0, 10);
 
+/** The days within three of `c.date` on which the library puts the festival. */
+function emittedNear(c: DateCase): string[] {
+  const [y, m, d] = c.date.split('-').map(Number) as [number, number, number];
+  const localMidnight = Date.UTC(y, m - 1, d) - c.timezone * 60_000;
+  return computeFestivalsInRange(
+    new Date(localMidnight - 3 * DAY_MS), new Date(localMidnight + 3 * DAY_MS), c.location,
+    { timezone: c.timezone, ...(c.region === undefined ? {} : { region: c.region }) },
+  ).filter((f) => f.festival.key === c.festival).map((f) => localDate(f.date, c.timezone));
+}
+
 describe('festival day selection vs external dates', () => {
   for (const c of FIXTURE.dates) {
     it(`${c.rule}: ${c.festival} ${c.city} ${c.date} (${c.tier})`, () => {
-      const [y, m, d] = c.date.split('-').map(Number) as [number, number, number];
-      const localMidnight = Date.UTC(y, m - 1, d) - c.timezone * 60_000;
-      const emitted = computeFestivalsInRange(
-        new Date(localMidnight - 3 * DAY_MS), new Date(localMidnight + 3 * DAY_MS), c.location,
-        { timezone: c.timezone, ...(c.region === undefined ? {} : { region: c.region }) },
-      ).filter((f) => f.festival.key === c.festival).map((f) => localDate(f.date, c.timezone));
-      expect(emitted).toEqual([c.date]);
+      expect(emittedNear(c)).toEqual([c.date]);
+    });
+  }
+});
+
+/** Known and open. A row that starts to agree fails here: move it to `dates`. */
+describe('published dates the library does not give', () => {
+  for (const c of FIXTURE.disagreements) {
+    it(`${c.rule}: ${c.festival} ${c.city} ${c.date} (${c.tier})`, () => {
+      expect(emittedNear(c)).not.toEqual([c.date]);
     });
   }
 });

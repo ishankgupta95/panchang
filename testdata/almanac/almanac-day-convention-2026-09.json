@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "description": "Reference dates for the day-valued new-year and Sankranti results (2026-09 round). panaSankranti pins getHinduNewYear(year, 'odisha') at Bhubaneswar; westOfUtc2027 pins the day a 2027 Sankranti and each solar region's 2027 new year name when read in New York, where the value must be the UTC midnight that falls within that local day.",
-    "scrapedAt": "2026-09-24"
+    "description": "Reference dates for the day-valued new-year and Sankranti results (2026-09 round). panaSankranti pins getHinduNewYear(year, 'odisha') at Bhubaneswar to the reference almanac's dates, and to state holiday lists, printed almanacs and reports of the day for years whose page was not captured, with published dates the library does not give in disagreements; westOfUtc2027 pins the day a 2027 Sankranti and each solar region's 2027 new year name when read in New York, where the value must be the UTC midnight that falls within that local day.",
+    "scrapedAt": "2026-09-24; other panaSankranti sources 2026-12-25"
   },
   "panaSankranti": {
     "city": "Bhubaneswar",
@@ -10,15 +10,27 @@
     "rule": "The reference almanac states that Odisha starts the year on the Sankranti's own day when it occurs before Hindu midnight, but its published dates put the boundary for evening transits between 21:33 (2067, same date) and 21:48 (2028, next date) IST, 0.305 to 0.327 of the night after sunset. A pre-sunrise transit keeps its own civil date (2025).",
     "entries": [
       { "year": 1946, "date": "1946-04-13", "momentIst": "1946-04-13T21:26", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 1946" },
-      { "year": 2020, "date": "2020-04-13", "momentIst": "2020-04-13T20:39", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 2020" },
-      { "year": 2024, "date": "2024-04-13", "momentIst": "2024-04-13T21:15", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 2024" },
+      { "year": 2008, "date": "2008-04-13", "_source": "UNI wire report from Berhampur, 14 April 2008: Danda Nacha ended the day before, on Maha Bishub Sankranti" },
+      { "year": 2012, "date": "2012-04-13", "_source": "Government of Odisha, Revenue and Disaster Management Department, holiday notification 46679, Annexure I" },
+      { "year": 2015, "date": "2015-04-14", "_source": "OrissaPost, Cuttack, 14 April 2015, report of the day" },
+      { "year": 2016, "date": "2016-04-13", "_source": "OrissaPost, Bhubaneswar, 13 April 2016, report of the day" },
+      { "year": 2018, "date": "2018-04-14", "_source": "Bhagyajyoti almanac, April 2018: transit in the day, 4.29" },
+      { "year": 2019, "date": "2019-04-14", "_source": "Government of Odisha, Revenue and Disaster Management Department, holiday notification 40221, Annexure III. Bhagyajyoti almanac: transit at night, 9.44" },
+      { "year": 2020, "date": "2020-04-13", "momentIst": "2020-04-13T20:39", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 2020. Also Government of Odisha, Revenue and Disaster Management Department, holiday notification 32550, Annexure I. Bhagyadeep almanac: transit by Siddhanta Darpana at night, 4-44 (before dawn on the 14th)" },
+      { "year": 2021, "date": "2021-04-14", "_source": "Bhagyadeep almanac, April 2021: transit by Siddhanta Darpana in the day, 10-56, and by the modern Sun the night before, 2-26" },
+      { "year": 2022, "date": "2022-04-14", "_source": "Bhagyajyoti and Bhagyadeep almanacs, April 2022" },
+      { "year": 2023, "date": "2023-04-14", "_source": "Government of Odisha, Revenue and Disaster Management Department, holiday notification 37021, Annexure I" },
+      { "year": 2024, "date": "2024-04-13", "momentIst": "2024-04-13T21:15", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 2024. Also the Bhagyajyoti almanac, with the transit at night, 4.50 (before sunrise), the Biraja almanac, and the makers of the Samanta Chandrasekhar almanac" },
+      { "year": 2025, "date": "2025-04-14", "_source": "Government of Odisha, Revenue and Disaster Management Department, holiday notification 39077, Annexure I" },
+      { "year": 2026, "date": "2026-04-14", "_source": "Government of Odisha, Revenue and Disaster Management Department, holiday notification 42428, Annexure I" },
+      { "year": 2027, "date": "2027-04-14", "_source": "Government of Odisha, Revenue and Disaster Management Department, holiday notification 44027, Annexure I. Bhagyajyoti almanac: transit at night, 12.22 (after midnight)" },
       { "year": 2028, "date": "2028-04-14", "momentIst": "2028-04-13T21:47", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 2028 (its Mesha Sankranti page for 2028 still files the Sankranti itself on Apr 13)" },
       { "year": 2032, "date": "2032-04-14", "momentIst": "2032-04-13T22:14", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 2032" },
-      { "year": 2067, "date": "2067-04-14", "momentIst": "2067-04-14T21:32", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 2067" },
-      { "year": 2023, "date": "2023-04-14", "_source": "officeholidays.com, Odisha Maha Vishuba Sankranti 2023" },
-      { "year": 2025, "date": "2025-04-14", "_source": "officeholidays.com, Odisha Maha Vishuba Sankranti 2025 (transit before sunrise on Apr 14)" },
-      { "year": 2026, "date": "2026-04-14", "_source": "officeholidays.com, Odisha Maha Vishuba Sankranti 2026" },
-      { "year": 2027, "date": "2027-04-14", "_source": "officeholidays.com, Odisha Maha Vishuba Sankranti 2027" }
+      { "year": 2067, "date": "2067-04-14", "momentIst": "2067-04-14T21:32", "_source": "Reference almanac, Odia New Year (Pana Sankranti) date page /festivals/oriya-newyear/oriya-newyear-date-time.html, geoname-id 1275817, year 2067" }
+    ],
+    "disagreements": [
+      { "year": 2024, "date": "2024-04-14", "_source": "Government of Odisha, Revenue and Disaster Management Department, holiday notification 39304, Annexure III. Also the Mukti Mandap of the Puri temple and the Kohinoor, Radharaman and Bhagyadeep almanacs, the last with sunrise at 5-30 and the transit by Siddhanta Darpana at 5-40" },
+      { "year": 2028, "date": "2028-04-13", "_source": "calendarlabs.com, Odisha holidays of 2028, no source given" }
     ]
   },
   "westOfUtc2027": {

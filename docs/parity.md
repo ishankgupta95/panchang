@@ -77,7 +77,7 @@ one diff run still notices a regression, and `cmp` says where it is.
 A band moves only after a written prediction of the delta and its cause
 (`docs/validation-tiers.md` discipline), never by observing an excess and accepting it.
 
-The `full` document byte pins have moved seventeen times. The first four were the festival registry and
+The `full` document byte pins have moved twenty times. The first four were the festival registry and
 none of them the arithmetic: no numeric pin moved, the 105 byte TS-to-Go gap survived all four, and
 none touched the `g2` or `g3` pins, which exclude the festival block. The next nine are the 2026-09-24
 audit fixes and festival-rule corrections; the first five of those are the first to move numeric pins,
@@ -102,12 +102,19 @@ and three of them also move the `g2` and `g3` pins (see below the table). In ord
 | -49   | 255590766 to 255590717 | the ascendant, midheaven and cusps take true obliquity (Go -37) |
 | +3    | 255590717 to 255590720 | the library's own transcendental functions, in both languages (Go -138) |
 | +2984 | 255590720 to 255593704 | Hindi names of the Vidaal yoga (+3324) and the Raja days (-324), KP cusp digits (-16); the corrected ayanamsas and Nepali new year keep their width |
+| +53   | 255593704 to 255593757 | the Krishna Ekadashi names, which were one month late (1258 names); no date moves |
+| +144  | 255593757 to 255593901 | Raja Parba, which hung on Karka Sankranti instead of Mithuna, a month late |
+| -3    | 255593901 to 255593898 | Raja Parba on Odisha's date at every location (New York 1912 moves a day) |
 
-The row before the last closes the TS-to-Go gap: **the two documents are the same bytes at every stage**, and
+The +3 row closes the TS-to-Go gap: **the two documents are the same bytes at every stage**, and
 so are all twelve tables. `numericLeaves`, `changedNumericValues` and the worst delta are 0. The bands
 stay as they are, because they say what a port must reach, not what this one does. The same change
-moves `g2` to 250798256 and `g3` to 251403025; its cause is in `docs/porting.md` 1.4. The last row
-moves them to 250801580 and 251406333.
+moves `g2` to 250798256 and `g3` to 251403025; its cause is in `docs/porting.md` 1.4. The +2984
+row moves them to 250801580 and 251406333. The last three rows are festival text and leave them alone.
+
+A change can also keep the count. `mahalaya_amavasya` moved from sunrise to aparahna on 2026-12-24: the same
+festival on another day is the same number of bytes, so no pin moved, and the goldens show it instead.
+`bathukamma_saddula` did the same on 2026-12-25, from the tenth day of the festival to the ninth.
 
 The 2026-09-24 audit moves changed two numeric pins. `numericLeaves` went from 99 to 102: three Shadbala
 leaves at `e5-2088-reykjavik` whose existing ULP-level Paksha difference now rounds differently

@@ -44,6 +44,17 @@ public final class DayFestivals {
     private static final long HOUR_MS = 3_600_000;
     private static final long DAY_MS = 86_400_000;
 
+    /**
+     * The Sun's entry into Mithuna in most Odia almanacs, 2016-06-15 07:52 IST (Bhagyajyoti almanac). They use the
+     * classical Sun, hours behind the modern one (8 h in 2016) and a little later each year, so the modern transit
+     * gives the wrong day in some years. Almanacs differ among themselves by about an hour.
+     */
+    private static final long ODIA_MITHUNA_TRANSIT_MS = 1_465_957_320_000L;
+    /** 1577917828 days in 4320000 years. */
+    private static final long SIDDHANTIC_YEAR_MS = 31_558_356_560L;
+    private static final GeoLocation PURI = new GeoLocation(19.8135, 85.8312);
+    private static final long IST_MS = 330 * 60_000;
+
     private static final int KRITTIKA = 2;
     private static final int VRISCHIKA = 7;
     private static final int KRISHNA_ASHTAMI = 22;
@@ -53,6 +64,7 @@ public final class DayFestivals {
     /**
      * @param nextDayMasa Lazy: costs a bounding-new-moon search, and only a kshaya Shukla Pratipada reads it
      * @param lostMasaIndex Lazy: the amanta month today's lunation swallows, or null
+     * @param isNextMasaAdhika Lazy: whether the lunation after today's is adhika
      * @param moonrise First moonrise at/after local midnight, or empty when there is none
      * @param bhadra Null when there is none
      */
@@ -69,6 +81,7 @@ public final class DayFestivals {
         ChandraMasaInfo chandramasa,
         Supplier<MonthOfDay> nextDayMasa,
         Supplier<Integer> lostMasaIndex,
+        Supplier<Boolean> isNextMasaAdhika,
         Language lang,
         FestivalRegion region,
         OptionalLong moonrise,
@@ -192,6 +205,39 @@ public final class DayFestivals {
 
     private int rashiAt(long ms) {
         return Constants.rashiOf(in.getSun.applyAsDouble(ms)) % 12;
+    }
+
+    /** The yearly return of that transit nearest to {@code ms}. */
+    private static long odiaMithunaTransitNear(long ms) {
+        double years = Math.floor((double) (ms - ODIA_MITHUNA_TRANSIT_MS) / SIDDHANTIC_YEAR_MS + 0.5);
+        return ODIA_MITHUNA_TRANSIT_MS + (long) years * SIDDHANTIC_YEAR_MS;
+    }
+
+    /**
+     * The date of Raja Sankranti nearest to {@code near}, as that date's UTC midnight: the day, from sunrise to
+     * sunrise, that holds the transit. The sunrise is Puri's wherever the caller is, because Odisha keeps one date.
+     */
+    private static long rajaSankrantiDate(Ephemeris ephemeris, long near) {
+        long nearest = odiaMithunaTransitNear(near);
+        long date = Math.floorDiv(nearest + IST_MS, DAY_MS) * DAY_MS;
+        long daybreak = Sunrise.computeSunrise(ephemeris, date - IST_MS, PURI, DEFAULT_LIMIT_DAYS);
+        return nearest < daybreak ? date - DAY_MS : date;
+    }
+
+    /** Raja keeps Odisha's dates everywhere, so it goes by the calendar date and not by the sunrise here. */
+    private String rajaParbaDay() {
+        if (Math.abs(odiaMithunaTransitNear(sunrise) - sunrise) >= 3 * DAY_MS) {
+            return null;
+        }
+        long date = Math.floorDiv(sunrise + in.offsetMinutes * 60_000L, DAY_MS) * DAY_MS;
+        long sankranti = rajaSankrantiDate(ephemeris, sunrise);
+        if (date == sankranti - DAY_MS) {
+            return "raja_pahili";
+        }
+        if (date == sankranti) {
+            return "raja_sankranti";
+        }
+        return date == sankranti + DAY_MS ? "raja_basi" : null;
     }
 
     /** Whatever stops the search for tomorrow's sunset leaves the samples empty. */
@@ -518,9 +564,10 @@ public final class DayFestivals {
         ctx.kshayaTithiIndices = kshayaTithiIndices;
         ctx.nextDayMasa = in.nextDayMasa;
         ctx.lostMasaIndex = in.lostMasaIndex;
+        ctx.isNextMasaAdhika = in.isNextMasaAdhika;
         ctx.sankrantiRashi = sankrantiRashi;
         ctx.nextDaySankrantiRashi = nextDaySankrantiRashi;
-        ctx.prevDaySankrantiRashi = prevDaySankrantiRashi;
+        ctx.rajaParbaDay = rajaParbaDay();
         ctx.vaisakhiToday = vaisakhiToday;
         ctx.vishuToday = vishuToday;
         ctx.pohelaBoishakhToday = pohelaBoishakhToday;

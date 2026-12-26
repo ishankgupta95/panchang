@@ -178,9 +178,14 @@ func ctxForLabel(t *testing.T, label string) *FestivalComputeContext {
 		if p[0] == "sk" {
 			c.SankrantiRashi = intp(r)
 		} else {
-			c.NextDaySankrantiRashi, c.PrevDaySankrantiRashi = intp(r), intp(r)
+			c.NextDaySankrantiRashi = intp(r)
 		}
 		return c
+	case "rj":
+		return &FestivalComputeContext{
+			TithiIndex: 9, NakshatraIndex: 26, VaraIndex: 3, SolarMasaIndex: 11,
+			ChandraMasaIndex: 8, Region: types.FestivalRegion(p[1]), RajaParbaDay: p[2],
+		}
 	case "ny":
 		c := &FestivalComputeContext{
 			TithiIndex: 9, NakshatraIndex: 26, VaraIndex: 3, SolarMasaIndex: 11,
@@ -443,7 +448,7 @@ func TestFestivalRegistryShape(t *testing.T) {
 		}
 		total += len(rules)
 	}
-	if total != 13 {
-		t.Errorf("sankrantiRegional holds %d regional rules, want 13", total)
+	if total != 12 {
+		t.Errorf("sankrantiRegional holds %d regional rules, want 12", total)
 	}
 }

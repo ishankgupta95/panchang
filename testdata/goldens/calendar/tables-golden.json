@@ -116,9 +116,9 @@
       "endYear": 2033
     }
   ],
-  "digest": "98e1b7acd68cf5f98ae8163a3caf7013d277d2bb2f84200e389690312b361be0",
+  "digest": "281197b1286e462ace3a713ab460b6f190579195cb1d5db032def802b24f18d6",
   "tblHits": {
-    "festivalDays": 2992,
+    "festivalDays": 3016,
     "festivalEntries": 4940,
     "festivalWithDescription": 2556,
     "eclipseDays": 44,
@@ -137,17 +137,17 @@
     {
       "key": "pune-2025",
       "sha256": {
-        "festivals": "c521c6edf49cf988fdea272a19f86ef5d526d7d6848d784354d338591dbc0064",
+        "festivals": "1ffba47c8f7348936bacbe6b934a00ad6eaaf60940105acec93c61ac3f0404d8",
         "eclipses": "ea93f0c1b9abc693c7e303136a92b0c99d8d738b48853ffa8c5340a18c1bfc84",
         "moonPhases": "328ca2f8e4460996a8967dad941b3b06fc981906edec8e93bd90214fecb16a4a"
       },
       "sha256Masked": {
-        "festivals": "c521c6edf49cf988fdea272a19f86ef5d526d7d6848d784354d338591dbc0064",
+        "festivals": "1ffba47c8f7348936bacbe6b934a00ad6eaaf60940105acec93c61ac3f0404d8",
         "eclipses": "755e2b0783fba6f0fb948cc5505eb029de215a7a6f9b22ad88771eeea188ba51",
         "moonPhases": "328ca2f8e4460996a8967dad941b3b06fc981906edec8e93bd90214fecb16a4a"
       },
       "bytes": {
-        "festivals": 59008,
+        "festivals": 59058,
         "eclipses": 1929,
         "moonPhases": 9320
       },
@@ -223,7 +223,7 @@
       },
       "dayCounts": {
         "festivals": {
-          "2025": 149
+          "2025": 150
         },
         "eclipses": {
           "2025": 1
@@ -614,17 +614,17 @@
     {
       "key": "pune-1912",
       "sha256": {
-        "festivals": "065769b272f1e7645f8abab2ce5cd1abe9e4a34f4b886064a5ab6d3b75cf1f6d",
+        "festivals": "3703d904bf99fed1eeb1d1141a661fda1c3a24e3c6021b094c4c85edaf5035d7",
         "eclipses": "8b63e69087d1f634f9d51639adc342c53f17bd3b52588d6c196add650027a52d",
         "moonPhases": "4aca676e7e07aec6ffd0686c22b6402c2d8f0c8f394736e9bb3a18bdd3be183c"
       },
       "sha256Masked": {
-        "festivals": "065769b272f1e7645f8abab2ce5cd1abe9e4a34f4b886064a5ab6d3b75cf1f6d",
+        "festivals": "3703d904bf99fed1eeb1d1141a661fda1c3a24e3c6021b094c4c85edaf5035d7",
         "eclipses": "018db6a5da150896586063d8d988e00f72df8bda36a1285eecf69bb83d65b843",
         "moonPhases": "4aca676e7e07aec6ffd0686c22b6402c2d8f0c8f394736e9bb3a18bdd3be183c"
       },
       "bytes": {
-        "festivals": 60037,
+        "festivals": 60137,
         "eclipses": 2917,
         "moonPhases": 9522
       },
@@ -701,7 +701,7 @@
       },
       "dayCounts": {
         "festivals": {
-          "1912": 160
+          "1912": 161
         },
         "eclipses": {
           "1912": 2
@@ -781,7 +781,7 @@
                 "key": "smarta_ekadashi",
                 "name": "Smarta Ekadashi",
                 "type": "smarta_ekadashi",
-                "description": "Saphala Ekadashi"
+                "description": "Shattila Ekadashi"
               },
               {
                 "key": "ekadashi",
@@ -990,7 +990,7 @@
                 "key": "smarta_ekadashi",
                 "name": "स्मार्त एकादशी",
                 "type": "smarta_ekadashi",
-                "description": "सफला एकादशी"
+                "description": "षट्तिला एकादशी"
               },
               {
                 "key": "ekadashi",
@@ -1163,17 +1163,17 @@
     {
       "key": "pune-2088",
       "sha256": {
-        "festivals": "480a8315e2bdb2560679fbbb65c590b8a52b9313f87f7ff5ed78a2cba36e00a9",
+        "festivals": "66a1ab61778a6c40541b03d490fb259de898c68df5d4ac36e7b28e4fd3a15a05",
         "eclipses": "fa8c0bad269b8a5e5b380b02514a3e77af6d55681649254d48788b60a795d117",
         "moonPhases": "e73551d18546afa4a2e088dcef0c8d3f2f0ef2c4cf94c0582dbdc28287059588"
       },
       "sha256Masked": {
-        "festivals": "480a8315e2bdb2560679fbbb65c590b8a52b9313f87f7ff5ed78a2cba36e00a9",
+        "festivals": "66a1ab61778a6c40541b03d490fb259de898c68df5d4ac36e7b28e4fd3a15a05",
         "eclipses": "f5b14cdcd5025248b4bb5dda9e5218a824fb77aa37640481b6bf4de3151a585c",
         "moonPhases": "e73551d18546afa4a2e088dcef0c8d3f2f0ef2c4cf94c0582dbdc28287059588"
       },
       "bytes": {
-        "festivals": 60683,
+        "festivals": 60882,
         "eclipses": 3885,
         "moonPhases": 9472
       },
@@ -1250,7 +1250,7 @@
       },
       "dayCounts": {
         "festivals": {
-          "2088": 164
+          "2088": 166
         },
         "eclipses": {
           "2088": 3
@@ -1711,17 +1711,17 @@
     {
       "key": "newyork-2026",
       "sha256": {
-        "festivals": "a3be8ef2ee425b7e9a499fe6b0189dc6ec69585e581e9d99d5b94f1b1665a5ad",
+        "festivals": "64c146ebb987b99757442dd8bc65e4d16d7069ff5a09d249df93f9599d831b28",
         "eclipses": "bbd57b1d1f0af4a9c3188cbb5441599214cb4dcbe44029a7b7795a58ccdd8095",
         "moonPhases": "1fa335271099e7a3a111dce767813817fcb4e103e0e58f4be27e3241c913dc6a"
       },
       "sha256Masked": {
-        "festivals": "a3be8ef2ee425b7e9a499fe6b0189dc6ec69585e581e9d99d5b94f1b1665a5ad",
+        "festivals": "64c146ebb987b99757442dd8bc65e4d16d7069ff5a09d249df93f9599d831b28",
         "eclipses": "e8e7d4ee83624321f9c8f483f61b7312efcd2814dce46454f40e284f308ddb73",
         "moonPhases": "1fa335271099e7a3a111dce767813817fcb4e103e0e58f4be27e3241c913dc6a"
       },
       "bytes": {
-        "festivals": 58089,
+        "festivals": 58393,
         "eclipses": 3866,
         "moonPhases": 9476
       },
@@ -1797,7 +1797,7 @@
       },
       "dayCounts": {
         "festivals": {
-          "2026": 156
+          "2026": 159
         },
         "eclipses": {
           "2026": 3
@@ -1865,19 +1865,19 @@
                 "key": "vaishnava_ekadashi",
                 "name": "Vaishnava Ekadashi",
                 "type": "vaishnava_ekadashi",
-                "description": "Saphala Ekadashi"
+                "description": "Shattila Ekadashi"
               },
               {
                 "key": "smarta_ekadashi",
                 "name": "Smarta Ekadashi",
                 "type": "smarta_ekadashi",
-                "description": "Saphala Ekadashi"
+                "description": "Shattila Ekadashi"
               },
               {
                 "key": "ekadashi",
                 "name": "Ekadashi",
                 "type": "ekadashi",
-                "description": "Saphala Ekadashi"
+                "description": "Shattila Ekadashi"
               },
               {
                 "key": "sankranti",
@@ -2090,19 +2090,19 @@
                 "key": "vaishnava_ekadashi",
                 "name": "वैष्णव एकादशी",
                 "type": "vaishnava_ekadashi",
-                "description": "सफला एकादशी"
+                "description": "षट्तिला एकादशी"
               },
               {
                 "key": "smarta_ekadashi",
                 "name": "स्मार्त एकादशी",
                 "type": "smarta_ekadashi",
-                "description": "सफला एकादशी"
+                "description": "षट्तिला एकादशी"
               },
               {
                 "key": "ekadashi",
                 "name": "एकादशी",
                 "type": "ekadashi",
-                "description": "सफला एकादशी"
+                "description": "षट्तिला एकादशी"
               },
               {
                 "key": "sankranti",
@@ -2291,17 +2291,17 @@
     {
       "key": "chennai-2026-2027",
       "sha256": {
-        "festivals": "8898fab8a13cbd786758b133c29735c37cb46cac65617cf74f4e6d7313216cf7",
+        "festivals": "d06db8235f91a5c212f2c5aaea51c896535ab5ba768d7b5688754ef440028ff6",
         "eclipses": "a277cd19faab6ecc6707f724077f66b5061db0f37dc96d5327214308d36f8151",
         "moonPhases": "6ab3ec5379463c2a9e274a3437c4d70c230210870a4551b0711fe5005ebbaf76"
       },
       "sha256Masked": {
-        "festivals": "8898fab8a13cbd786758b133c29735c37cb46cac65617cf74f4e6d7313216cf7",
+        "festivals": "d06db8235f91a5c212f2c5aaea51c896535ab5ba768d7b5688754ef440028ff6",
         "eclipses": "4e74ef1459f77d36c0a48a532730816e8559212227185b130c09839402855b2c",
         "moonPhases": "6ab3ec5379463c2a9e274a3437c4d70c230210870a4551b0711fe5005ebbaf76"
       },
       "bytes": {
-        "festivals": 77382,
+        "festivals": 77545,
         "eclipses": 4750,
         "moonPhases": 16948
       },
@@ -2390,8 +2390,8 @@
       },
       "dayCounts": {
         "festivals": {
-          "2026": 146,
-          "2027": 152
+          "2026": 147,
+          "2027": 153
         },
         "eclipses": {
           "2026": 1,
@@ -2452,19 +2452,19 @@
                 "key": "vaishnava_ekadashi",
                 "name": "Vaishnava Ekadashi",
                 "type": "vaishnava_ekadashi",
-                "description": "Saphala Ekadashi"
+                "description": "Shattila Ekadashi"
               },
               {
                 "key": "smarta_ekadashi",
                 "name": "Smarta Ekadashi",
                 "type": "smarta_ekadashi",
-                "description": "Saphala Ekadashi"
+                "description": "Shattila Ekadashi"
               },
               {
                 "key": "ekadashi",
                 "name": "Ekadashi",
                 "type": "ekadashi",
-                "description": "Saphala Ekadashi"
+                "description": "Shattila Ekadashi"
               },
               {
                 "key": "sankranti",
@@ -2640,19 +2640,19 @@
                 "key": "vaishnava_ekadashi",
                 "name": "वैष्णव एकादशी",
                 "type": "vaishnava_ekadashi",
-                "description": "सफला एकादशी"
+                "description": "षट्तिला एकादशी"
               },
               {
                 "key": "smarta_ekadashi",
                 "name": "स्मार्त एकादशी",
                 "type": "smarta_ekadashi",
-                "description": "सफला एकादशी"
+                "description": "षट्तिला एकादशी"
               },
               {
                 "key": "ekadashi",
                 "name": "एकादशी",
                 "type": "ekadashi",
-                "description": "सफला एकादशी"
+                "description": "षट्तिला एकादशी"
               },
               {
                 "key": "sankranti",
@@ -2806,17 +2806,17 @@
     {
       "key": "pune-2025-hi-first",
       "sha256": {
-        "festivals": "09db45d7013c188d6518e5c611f57895001f4cb93540e8f563076701aec5587c",
+        "festivals": "e3f00d1a347193633b557440c833dbf9d7284959c039e892274cab74eb9d975b",
         "eclipses": "74343f881881933bf4866a617f1f369b617ffa8f950c31aaf166ab4427ca1105",
         "moonPhases": "a501b2a0901eece3a26779144ef75f33312f7449f886a8573aa6a4d8d507732b"
       },
       "sha256Masked": {
-        "festivals": "09db45d7013c188d6518e5c611f57895001f4cb93540e8f563076701aec5587c",
+        "festivals": "e3f00d1a347193633b557440c833dbf9d7284959c039e892274cab74eb9d975b",
         "eclipses": "87b02832fb6853641e93ec1ec80ae9026d64e040ea8ed68fbf2862a1b5a8dad5",
         "moonPhases": "a501b2a0901eece3a26779144ef75f33312f7449f886a8573aa6a4d8d507732b"
       },
       "bytes": {
-        "festivals": 59017,
+        "festivals": 59067,
         "eclipses": 1938,
         "moonPhases": 9329
       },
@@ -2892,7 +2892,7 @@
       },
       "dayCounts": {
         "festivals": {
-          "2025": 149
+          "2025": 150
         },
         "eclipses": {
           "2025": 1
@@ -3283,17 +3283,17 @@
     {
       "key": "pune-2025-en-only",
       "sha256": {
-        "festivals": "ffde1a338932d8a12e376416d85c0692d6a546e925ba1634b6994326675994f1",
+        "festivals": "dc7099989a03ae8ffc2438c27648c9ccdfc9588812ef29b0446ee30b94df8fbf",
         "eclipses": "99e5c629962d46d6eb50b356b2f17b470d6e9fcab93efac64996ac2e451bdecc",
         "moonPhases": "8b02946ced19fabe047427ed4a445d9e3e003e6cd55edac523cf4b48305098d7"
       },
       "sha256Masked": {
-        "festivals": "ffde1a338932d8a12e376416d85c0692d6a546e925ba1634b6994326675994f1",
+        "festivals": "dc7099989a03ae8ffc2438c27648c9ccdfc9588812ef29b0446ee30b94df8fbf",
         "eclipses": "229eae26f15358257e204a3d6a590b7a8b2152363ee4f7c8a7c795305656f91b",
         "moonPhases": "8b02946ced19fabe047427ed4a445d9e3e003e6cd55edac523cf4b48305098d7"
       },
       "bytes": {
-        "festivals": 44458,
+        "festivals": 44529,
         "eclipses": 1758,
         "moonPhases": 8768
       },
@@ -3369,7 +3369,7 @@
       },
       "dayCounts": {
         "festivals": {
-          "2025": 149
+          "2025": 150
         },
         "eclipses": {
           "2025": 1
@@ -3760,17 +3760,17 @@
     {
       "key": "pune-2025-hi-only",
       "sha256": {
-        "festivals": "a45c5aafdee3b81dbff8942ce101eb7adedc6f9155d4627aa54d802f21d88360",
+        "festivals": "adf3af346afcf5a7e79ae1c795e91425c3f992520e09dff674b8aa11fea9955e",
         "eclipses": "b99bf88a234f9b550794344acbd8dec58e42943f82dee0c37fd15419c81db6cf",
         "moonPhases": "ad47f5d7c5e7f6b931798bee51ceaae726a462f33f658546961e167a02a83b44"
       },
       "sha256Masked": {
-        "festivals": "a45c5aafdee3b81dbff8942ce101eb7adedc6f9155d4627aa54d802f21d88360",
+        "festivals": "adf3af346afcf5a7e79ae1c795e91425c3f992520e09dff674b8aa11fea9955e",
         "eclipses": "f37cd9b8edf908e6db0c1c8040e2817c1881ad011e82f1abefe4ea9fba547bfc",
         "moonPhases": "ad47f5d7c5e7f6b931798bee51ceaae726a462f33f658546961e167a02a83b44"
       },
       "bytes": {
-        "festivals": 49796,
+        "festivals": 49854,
         "eclipses": 1820,
         "moonPhases": 9027
       },
@@ -3846,7 +3846,7 @@
       },
       "dayCounts": {
         "festivals": {
-          "2025": 149
+          "2025": 150
         },
         "eclipses": {
           "2025": 1
@@ -4237,17 +4237,17 @@
     {
       "key": "longyearbyen-2025-all",
       "sha256": {
-        "festivals": "3de70189edaaf089d81bf4df9ee621a0c92dc33218d6bb47022c2c1f24de656b",
+        "festivals": "e3a3758488c8e6dc2308bf2da80b60717e2aed32289304521fb2b507a634b73c",
         "eclipses": "2b0e5f2839f194fa5c8fd993ffc87f80d5f6607ffea618a16ba8fcc59d876546",
         "moonPhases": "4a6b89c06372c9d7a4e38aee7d84deacd8229e34c70ffdf4ecd5902997bbd43f"
       },
       "sha256Masked": {
-        "festivals": "3de70189edaaf089d81bf4df9ee621a0c92dc33218d6bb47022c2c1f24de656b",
+        "festivals": "e3a3758488c8e6dc2308bf2da80b60717e2aed32289304521fb2b507a634b73c",
         "eclipses": "f08c125bede337537d465f53e66f84eed59192288e5cf9d39a9c6e62a554d5b2",
         "moonPhases": "4a6b89c06372c9d7a4e38aee7d84deacd8229e34c70ffdf4ecd5902997bbd43f"
       },
       "bytes": {
-        "festivals": 23738,
+        "festivals": 23847,
         "eclipses": 3856,
         "moonPhases": 9331
       },
@@ -4323,7 +4323,7 @@
       },
       "dayCounts": {
         "festivals": {
-          "2025": 52
+          "2025": 53
         },
         "eclipses": {
           "2025": 3
@@ -4351,13 +4351,13 @@
                 "key": "smarta_ekadashi",
                 "name": "Smarta Ekadashi",
                 "type": "smarta_ekadashi",
-                "description": "Shattila Ekadashi"
+                "description": "Vijaya Ekadashi"
               },
               {
                 "key": "ekadashi",
                 "name": "Ekadashi",
                 "type": "ekadashi",
-                "description": "Shattila Ekadashi"
+                "description": "Vijaya Ekadashi"
               }
             ]
           },
@@ -4368,7 +4368,7 @@
                 "key": "vaishnava_ekadashi",
                 "name": "Vaishnava Ekadashi",
                 "type": "vaishnava_ekadashi",
-                "description": "Shattila Ekadashi"
+                "description": "Vijaya Ekadashi"
               }
             ]
           },
@@ -4536,13 +4536,13 @@
                 "key": "smarta_ekadashi",
                 "name": "स्मार्त एकादशी",
                 "type": "smarta_ekadashi",
-                "description": "षट्तिला एकादशी"
+                "description": "विजया एकादशी"
               },
               {
                 "key": "ekadashi",
                 "name": "एकादशी",
                 "type": "ekadashi",
-                "description": "षट्तिला एकादशी"
+                "description": "विजया एकादशी"
               }
             ]
           },
@@ -4553,7 +4553,7 @@
                 "key": "vaishnava_ekadashi",
                 "name": "वैष्णव एकादशी",
                 "type": "vaishnava_ekadashi",
-                "description": "षट्तिला एकादशी"
+                "description": "विजया एकादशी"
               }
             ]
           },
@@ -4730,17 +4730,17 @@
     {
       "key": "alert-2027",
       "sha256": {
-        "festivals": "2946323b0b9604f8ddd3ef7b805270d4dff6fb811c41f3f35e204d4be95689b1",
+        "festivals": "e1e29f8be4a5cd6f73954ba56bf982b8e84cf7bb0c718860aee4f08301676fc3",
         "eclipses": "4247649ff19f14b19ec96ec1fe159ebd50f327628fbe2bb86614c0da4652e2df",
         "moonPhases": "eb78a373e113001ef160eaa9eb9560c7b6d5fa2fccf4f6482b52a247cf3d9afe"
       },
       "sha256Masked": {
-        "festivals": "2946323b0b9604f8ddd3ef7b805270d4dff6fb811c41f3f35e204d4be95689b1",
+        "festivals": "e1e29f8be4a5cd6f73954ba56bf982b8e84cf7bb0c718860aee4f08301676fc3",
         "eclipses": "76e9db62970d3587921bdd86e9a7eee50352897e54fcc092b2b4b4482d938a1d",
         "moonPhases": "eb78a373e113001ef160eaa9eb9560c7b6d5fa2fccf4f6482b52a247cf3d9afe"
       },
       "bytes": {
-        "festivals": 14313,
+        "festivals": 14376,
         "eclipses": 1900,
         "moonPhases": 9322
       },
@@ -4834,19 +4834,19 @@
                 "key": "vaishnava_ekadashi",
                 "name": "Vaishnava Ekadashi",
                 "type": "vaishnava_ekadashi",
-                "description": "Shattila Ekadashi"
+                "description": "Vijaya Ekadashi"
               },
               {
                 "key": "smarta_ekadashi",
                 "name": "Smarta Ekadashi",
                 "type": "smarta_ekadashi",
-                "description": "Shattila Ekadashi"
+                "description": "Vijaya Ekadashi"
               },
               {
                 "key": "ekadashi",
                 "name": "Ekadashi",
                 "type": "ekadashi",
-                "description": "Shattila Ekadashi"
+                "description": "Vijaya Ekadashi"
               }
             ]
           },
@@ -4977,19 +4977,19 @@
                 "key": "vaishnava_ekadashi",
                 "name": "वैष्णव एकादशी",
                 "type": "vaishnava_ekadashi",
-                "description": "षट्तिला एकादशी"
+                "description": "विजया एकादशी"
               },
               {
                 "key": "smarta_ekadashi",
                 "name": "स्मार्त एकादशी",
                 "type": "smarta_ekadashi",
-                "description": "षट्तिला एकादशी"
+                "description": "विजया एकादशी"
               },
               {
                 "key": "ekadashi",
                 "name": "एकादशी",
                 "type": "ekadashi",
-                "description": "षट्तिला एकादशी"
+                "description": "विजया एकादशी"
               }
             ]
           },
@@ -5146,17 +5146,17 @@
     {
       "key": "alert-2027-all",
       "sha256": {
-        "festivals": "447a647a670a1a1ad02809f2199b12d242f730aa5f2cd8ac2a37c4d7d1d4676c",
+        "festivals": "3e52a5cfcf87323d79eec13f2762e6122d4963a2d390d07862c5abd1cc06f494",
         "eclipses": "9efbfa910df2a32d79ab3dca1018416dec25bbb84da2ef1a112f4096f35178b3",
         "moonPhases": "aee4ba55ab8d217d5fbe4c177ab3038259aa12f028cc2e552dcf88d3ef3edd07"
       },
       "sha256Masked": {
-        "festivals": "447a647a670a1a1ad02809f2199b12d242f730aa5f2cd8ac2a37c4d7d1d4676c",
+        "festivals": "3e52a5cfcf87323d79eec13f2762e6122d4963a2d390d07862c5abd1cc06f494",
         "eclipses": "ca7dbb3c8e3a09c39edad60a5eb20037d3663bc7c8ab4c1399055ddd0445dbd3",
         "moonPhases": "aee4ba55ab8d217d5fbe4c177ab3038259aa12f028cc2e552dcf88d3ef3edd07"
       },
       "bytes": {
-        "festivals": 14317,
+        "festivals": 14380,
         "eclipses": 3733,
         "moonPhases": 9326
       },
@@ -5250,19 +5250,19 @@
                 "key": "vaishnava_ekadashi",
                 "name": "Vaishnava Ekadashi",
                 "type": "vaishnava_ekadashi",
-                "description": "Shattila Ekadashi"
+                "description": "Vijaya Ekadashi"
               },
               {
                 "key": "smarta_ekadashi",
                 "name": "Smarta Ekadashi",
                 "type": "smarta_ekadashi",
-                "description": "Shattila Ekadashi"
+                "description": "Vijaya Ekadashi"
               },
               {
                 "key": "ekadashi",
                 "name": "Ekadashi",
                 "type": "ekadashi",
-                "description": "Shattila Ekadashi"
+                "description": "Vijaya Ekadashi"
               }
             ]
           },
@@ -5429,19 +5429,19 @@
                 "key": "vaishnava_ekadashi",
                 "name": "वैष्णव एकादशी",
                 "type": "vaishnava_ekadashi",
-                "description": "षट्तिला एकादशी"
+                "description": "विजया एकादशी"
               },
               {
                 "key": "smarta_ekadashi",
                 "name": "स्मार्त एकादशी",
                 "type": "smarta_ekadashi",
-                "description": "षट्तिला एकादशी"
+                "description": "विजया एकादशी"
               },
               {
                 "key": "ekadashi",
                 "name": "एकादशी",
                 "type": "ekadashi",
-                "description": "षट्तिला एकादशी"
+                "description": "विजया एकादशी"
               }
             ]
           },
@@ -5634,17 +5634,17 @@
     {
       "key": "newyork-2031-2033",
       "sha256": {
-        "festivals": "4f9d2ab7d819143cff3b6bc40d140387f446997948837ae763f39554418bf5cb",
+        "festivals": "dbd7227b2fa3a8c2701fd3273789f86b1c8bca84cda950d3b75ca54134c8c604",
         "eclipses": "675f7df678f5ac9f98a8eede8e7e8e7cec8232dc7d1977abe5f55e6f7195c76f",
         "moonPhases": "310697f1e3bc195ae2a98a92d35fd4aeafa86af6717eae8ecc27aed37efd693e"
       },
       "sha256Masked": {
-        "festivals": "4f9d2ab7d819143cff3b6bc40d140387f446997948837ae763f39554418bf5cb",
+        "festivals": "dbd7227b2fa3a8c2701fd3273789f86b1c8bca84cda950d3b75ca54134c8c604",
         "eclipses": "cb18ad52d1dfeaf4305068cfab36b437e4f554e5a50c07ac032b90103d2e589c",
         "moonPhases": "310697f1e3bc195ae2a98a92d35fd4aeafa86af6717eae8ecc27aed37efd693e"
       },
       "bytes": {
-        "festivals": 94859,
+        "festivals": 95180,
         "eclipses": 4766,
         "moonPhases": 24417
       },
@@ -5734,8 +5734,8 @@
       "dayCounts": {
         "festivals": {
           "2031": 160,
-          "2032": 144,
-          "2033": 162
+          "2032": 145,
+          "2033": 165
         },
         "eclipses": {
           "2031": 2,

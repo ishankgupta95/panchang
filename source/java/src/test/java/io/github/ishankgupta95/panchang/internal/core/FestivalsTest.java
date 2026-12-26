@@ -136,7 +136,10 @@ class FestivalsTest {
             case "skn" -> {
                 c.region = oneOf(FestivalRegion.values(), p[1]);
                 c.nextDaySankrantiRashi = maybe(p[2]);
-                c.prevDaySankrantiRashi = maybe(p[2]);
+            }
+            case "rj" -> {
+                c.region = oneOf(FestivalRegion.values(), p[1]);
+                c.rajaParbaDay = p[2];
             }
             case "ny" -> {
                 c.region = oneOf(FestivalRegion.values(), p[1]);

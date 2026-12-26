@@ -535,14 +535,14 @@ func readDayConventionFixture(t *testing.T) dayConventionFixture {
 	if err := json.Unmarshal(raw, &fx); err != nil {
 		t.Fatal(err)
 	}
-	if len(fx.PanaSankranti.Entries) != 10 || len(fx.WestOfUtc2027.Sankrantis) != 11 || len(fx.WestOfUtc2027.NewYears) != 6 {
+	if len(fx.PanaSankranti.Entries) != 18 || len(fx.WestOfUtc2027.Sankrantis) != 11 || len(fx.WestOfUtc2027.NewYears) != 6 {
 		t.Fatalf("fixture shape changed: %d Pana Sankranti entries, %d Sankrantis, %d new years",
 			len(fx.PanaSankranti.Entries), len(fx.WestOfUtc2027.Sankrantis), len(fx.WestOfUtc2027.NewYears))
 	}
 	return fx
 }
 
-func TestPanaSankrantiMatchesTheReferenceAlmanac(t *testing.T) {
+func TestPanaSankrantiMatchesThePublishedDates(t *testing.T) {
 	fx := readDayConventionFixture(t)
 	s := New()
 	kolkata := listingZone(t, "Asia/Kolkata")

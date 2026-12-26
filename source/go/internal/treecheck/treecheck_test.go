@@ -50,7 +50,7 @@ func TestTreeCensusIsPinned(t *testing.T) {
 		wantTS        = 120
 		wantDTS       = 1
 		wantGo        = 157
-		wantGoTests   = 88
+		wantGoTests   = 89
 		wantPairs     = 118
 		wantAllowedTS = 2
 		wantAllowedGo = 39

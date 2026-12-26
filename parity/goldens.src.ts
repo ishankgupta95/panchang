@@ -2139,7 +2139,16 @@ function writeFestivalDispatchGolden(): void {
         label: `skn|${region}|${rashi}`,
         festivals: run(base({
           tithiIndex: 9, nakshatraIndex: 26, varaIndex: 3, solarMasaIndex: 11,
-          chandraMasaIndex: 8, region, nextDaySankrantiRashi: rashi, prevDaySankrantiRashi: rashi,
+          chandraMasaIndex: 8, region, nextDaySankrantiRashi: rashi,
+        })),
+      });
+    }
+    for (const rajaParbaDay of ['raja_pahili', 'raja_sankranti', 'raja_basi'] as const) {
+      cases.push({
+        label: `rj|${region}|${rajaParbaDay}`,
+        festivals: run(base({
+          tithiIndex: 9, nakshatraIndex: 26, varaIndex: 3, solarMasaIndex: 11,
+          chandraMasaIndex: 8, region, rajaParbaDay,
         })),
       });
     }

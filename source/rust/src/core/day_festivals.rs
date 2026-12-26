@@ -37,6 +37,8 @@ pub struct DayFestivalInputs<'a> {
     pub next_day_masa: &'a dyn Fn() -> Result<MonthOfDay, PanchangError>,
     /// Lazy: the amanta month today's lunation swallows, or `None`.
     pub lost_masa_index: &'a dyn Fn() -> Result<Option<i32>, PanchangError>,
+    /// Lazy: whether the lunation after today's is adhika.
+    pub is_next_masa_adhika: &'a dyn Fn() -> Result<bool, PanchangError>,
     pub lang: Language,
     pub region: FestivalRegion,
     /// First moonrise at/after local midnight, or `None` when there is none.
@@ -104,6 +106,39 @@ fn samples_of_day(sunrise: i64, sunset: i64, at: &dyn Fn(i64) -> i32) -> KalaSam
     }
 }
 
+/// The Sun's entry into Mithuna in most Odia almanacs, 2016-06-15 07:52 IST (Bhagyajyoti almanac). They use
+/// the classical Sun, hours behind the modern one (8 h in 2016) and a little later each year, so the modern
+/// transit gives the wrong day in some years. Almanacs differ among themselves by about an hour.
+const ODIA_MITHUNA_TRANSIT_MS: i64 = 1_465_957_320_000;
+/// 1577917828 days in 4320000 years.
+const SIDDHANTIC_YEAR_MS: i64 = 31_558_356_560;
+
+const PURI: GeoLocation = GeoLocation {
+    latitude: 19.8135,
+    longitude: 85.8312,
+    elevation: None,
+};
+const IST_MS: i64 = 330 * 60_000;
+
+/// The yearly return of that transit nearest to `ms`.
+fn odia_mithuna_transit_near(ms: i64) -> i64 {
+    let years = ((ms - ODIA_MITHUNA_TRANSIT_MS) as f64 / SIDDHANTIC_YEAR_MS as f64 + 0.5).floor();
+    ODIA_MITHUNA_TRANSIT_MS + years as i64 * SIDDHANTIC_YEAR_MS
+}
+
+/// The date of Raja Sankranti nearest to `near`, as that date's UTC midnight: the day, from sunrise to sunrise,
+/// that holds the transit. The sunrise is Puri's wherever the caller is, because Odisha keeps one date.
+fn raja_sankranti_date(ephemeris: &Ephemeris, near: i64) -> Result<i64, PanchangError> {
+    let transit = odia_mithuna_transit_near(near);
+    let date = (transit + IST_MS).div_euclid(DAY_MS) * DAY_MS;
+    let sunrise = compute_sunrise(ephemeris, date - IST_MS, &PURI, DEFAULT_LIMIT_DAYS)?;
+    Ok(if transit < sunrise {
+        date - DAY_MS
+    } else {
+        date
+    })
+}
+
 /// The value, or `None` where the Sun does not rise or set.
 fn unless_polar<T>(result: Result<T, PanchangError>) -> Result<Option<T>, PanchangError> {
     match result {
@@ -131,6 +166,7 @@ pub fn compute_day_festivals(
         chandramasa,
         next_day_masa,
         lost_masa_index,
+        is_next_masa_adhika,
         lang,
         region,
         moonrise,
@@ -361,6 +397,21 @@ pub fn compute_day_festivals(
         vishu_today = rashi_at_sunrise == 0 && rashi_at_yesterday_sunrise != 0;
     }
 
+    // Raja keeps Odisha's dates everywhere, so it goes by the calendar date and not by the sunrise here.
+    let mithuna_transit = odia_mithuna_transit_near(sunrise);
+    let raja_parba_day = if (mithuna_transit - sunrise).abs() < 3 * DAY_MS {
+        let date = (sunrise + i64::from(offset_minutes) * 60_000).div_euclid(DAY_MS) * DAY_MS;
+        let sankranti = raja_sankranti_date(ephemeris, sunrise)?;
+        match (date - sankranti) / DAY_MS {
+            -1 => Some("raja_pahili"),
+            0 => Some("raja_sankranti"),
+            1 => Some("raja_basi"),
+            _ => None,
+        }
+    } else {
+        None
+    };
+
     // Where the sunrise tithi lies in its paksha, 0 to 14: Dashami, Ekadashi and Dwadashi are 9, 10 and
     // 11 in both. `in_paksha` turns such a number back into a tithi of the same paksha.
     let paksha_start = tithi_index_at_sunrise / 15 * 15;
@@ -506,12 +557,13 @@ pub fn compute_day_festivals(
             kshaya_tithi_indices,
             next_day_masa: Some(next_day_masa),
             lost_masa_index: Some(lost_masa_index),
+            is_next_masa_adhika: Some(is_next_masa_adhika),
             day_geometry: Some(&day_geometry),
             next_day_masa_index: next_day_masa_for_kshaya.map(|next| next.index),
             next_day_is_adhika: next_day_masa_for_kshaya.map(|next| next.is_adhika),
             sankranti_rashi,
             next_day_sankranti_rashi,
-            prev_day_sankranti_rashi,
+            raja_parba_day,
             vaisakhi_today,
             vishu_today,
             pohela_boishakh_today,

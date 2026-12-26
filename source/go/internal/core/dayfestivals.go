@@ -26,6 +26,7 @@ type DayFestivalInputs struct {
 	Chandramasa           types.ChandraMasaInfo
 	NextDayMasa           func() (index int, isAdhika bool)
 	LostMasaIndex         func() (index int, ok bool)
+	IsNextMasaAdhika      func() bool
 	Lang                  types.Language
 	T                     i18n.PanchangTranslations
 	Region                types.FestivalRegion
@@ -370,6 +371,26 @@ func ComputeDayFestivals(ctx *astronomy.EphemerisCtx, in DayFestivalInputs) ([]t
 		vishuToday = rashiAtSunrise == 0 && rashiAtYesterdaySunrise != 0
 	}
 
+	// Raja keeps Odisha's dates everywhere, so it goes by the calendar date and
+	// not by the sunrise here.
+	rajaParbaDay := ""
+	const dayMs = 24 * 3600_000
+	if d := odiaMithunaTransitNear(sunriseMs) - sunriseMs; -3*dayMs < d && d < 3*dayMs {
+		date := int64(math.Floor(float64(sunriseMs+int64(in.OffsetMinutes)*60_000)/dayMs)) * dayMs
+		sankranti, err := rajaSankrantiDate(ctx, sunriseMs)
+		if err != nil {
+			return nil, err
+		}
+		switch date {
+		case sankranti - dayMs:
+			rajaParbaDay = "raja_pahili"
+		case sankranti:
+			rajaParbaDay = "raja_sankranti"
+		case sankranti + dayMs:
+			rajaParbaDay = "raja_basi"
+		}
+	}
+
 	ekadashiDashamiViddha := false
 	if in.TithiIndexAtSunrise == 10 || in.TithiIndexAtSunrise == 25 {
 		tithiAtArunodaya := tithiAt(a.Arunodaya)
@@ -576,6 +597,7 @@ func ComputeDayFestivals(ctx *astronomy.EphemerisCtx, in DayFestivalInputs) ([]t
 			KshayaTithiIndices:               kshayaTithiIndices,
 			NextDayMasa:                      in.NextDayMasa,
 			LostMasaIndex:                    in.LostMasaIndex,
+			IsNextMasaAdhika:                 in.IsNextMasaAdhika,
 			DayGeometry:                      dayGeometry,
 			NextDayMasaIndex:                 nextDayMasaIndex,
 			NextDayIsAdhika:                  nextDayIsAdhika,
@@ -595,7 +617,7 @@ func ComputeDayFestivals(ctx *astronomy.EphemerisCtx, in DayFestivalInputs) ([]t
 			JanmashtamiNishita:               janmashtamiNishita,
 			SankrantiRashi:                   sankrantiRashi,
 			NextDaySankrantiRashi:            nextDaySankrantiRashi,
-			PrevDaySankrantiRashi:            prevDaySankrantiRashi,
+			RajaParbaDay:                     rajaParbaDay,
 			VaisakhiToday:                    vaisakhiToday,
 			VishuToday:                       vishuToday,
 			PohelaBoishakhToday:              pohelaBoishakhToday,
@@ -784,6 +806,40 @@ func computeKalaAnchors(sunriseMs, sunsetMs, nextSunriseMs int64) kalaAnchors {
 		PradoshaStart:  sunsetMs,
 		NishitaStart:   int64(float64(sunsetMs) + float64(float64(nightLengthMs)*0.3)),
 	}
+}
+
+// The Sun's entry into Mithuna in most Odia almanacs. They use the classical Sun,
+// hours behind the modern one (8 h in 2016) and a little later each year, so the
+// modern transit gives the wrong day in some years. Almanacs differ among
+// themselves by about an hour.
+const (
+	odiaMithunaTransitMs = 1_465_957_320_000 // 2016-06-15 07:52 IST, Bhagyajyoti almanac
+	siddhanticYearMs     = 31_558_356_560    // 1577917828 days in 4320000 years
+)
+
+var puri = types.GeoLocation{Latitude: 19.8135, Longitude: 85.8312}
+
+// odiaMithunaTransitNear is the yearly return of that transit nearest to ms.
+func odiaMithunaTransitNear(ms int64) int64 {
+	years := math.Floor(float64(ms-odiaMithunaTransitMs)/siddhanticYearMs + 0.5)
+	return odiaMithunaTransitMs + int64(years)*siddhanticYearMs
+}
+
+// rajaSankrantiDate is the date of Raja Sankranti nearest to nearMs, as that
+// date's UTC midnight: the day, from sunrise to sunrise, that holds the transit.
+// The sunrise is Puri's wherever the caller is, because Odisha keeps one date.
+func rajaSankrantiDate(ctx *astronomy.EphemerisCtx, nearMs int64) (int64, error) {
+	const istMs, dayMs = 330 * 60_000, 24 * 3600_000
+	transit := odiaMithunaTransitNear(nearMs)
+	date := int64(math.Floor(float64(transit+istMs)/dayMs)) * dayMs
+	sunrise, err := astronomy.ComputeSunrise(ctx, date-istMs, puri, astronomy.DefaultRiseSetLimitDays)
+	if err != nil {
+		return 0, err
+	}
+	if transit < sunrise {
+		return date - dayMs, nil
+	}
+	return date, nil
 }
 
 func tomorrowNight(ctx *astronomy.EphemerisCtx, nextSunriseMs int64,
