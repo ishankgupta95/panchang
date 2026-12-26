@@ -3,7 +3,7 @@ members = ["parity", "replay"]
 
 [package]
 name = "panchang"
-version = "5.6.0"
+version = "5.7.0"
 edition = "2021"
 # The compiler Ubuntu 24.04 LTS ships. Clippy flags a library call newer than this.
 rust-version = "1.75"
