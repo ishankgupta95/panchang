@@ -111,7 +111,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "^2.30.0",
-    "@types/node": "^24.3.0",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^4.1.0",
     "astronomy-engine": "^2.1.19",
     "eslint": "^10.1.0",
